@@ -16,7 +16,7 @@ abstract class TpAliasMixin {
     @ModifyVariable(method = "performUnsignedChatCommand", at = @At("HEAD"), argsOnly = true)
     private String pokeserver$tpToRequest(String command) {
         if (!player.hasPermissions(2) && command.matches("tp \\S+")) return "가기 " + command.substring(3);
-        if (command.startsWith("tp ") || command.startsWith("teleport ")) return com.pokeserver.Nicknames.tpNames(player.server, command);   // OP: 닉네임도 받음
+        if (player.hasPermissions(2)) return com.pokeserver.Nicknames.tpNames(player.server, command);   // OP: tp·포켓몬·돈 명령의 플레이어 자리에 닉네임도 받음
         return command;
     }
 }

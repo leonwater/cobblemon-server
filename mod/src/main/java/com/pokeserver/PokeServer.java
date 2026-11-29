@@ -278,6 +278,28 @@ public class PokeServer implements ModInitializer {
                     c.getSource().sendSuccess(() -> Component.literal("땅 문서 지급: " + targets.size() + "명"), true);
                     return targets.size();
                 })))
+                // 땅 주인 정하기 (문서·거리·값 없이 바로): /pokeserver farm give 번호 닉네임
+                .then(Commands.literal("farm").then(Commands.literal("give").then(Commands.argument("plot", IntegerArgumentType.integer(1))
+                        .then(Commands.argument("target", EntityArgument.player()).executes(c -> {
+                            int n = IntegerArgumentType.getInteger(c, "plot");
+                            ServerPlayer t = EntityArgument.getPlayer(c, "target");
+                            if (Farms.PLOTS.stream().noneMatch(p -> p.id() == n)) { c.getSource().sendFailure(Component.literal("없는 땅 번호: " + n)); return 0; }
+                            ServerData.get(c.getSource().getServer()).plotOwners.put(n, new ServerData.Owner(t.getUUID(), t.getGameProfile().getName()));
+                            ServerData.get(c.getSource().getServer()).setDirty();
+                            Farms.refreshLabels(c.getSource().getServer());
+                            c.getSource().sendSuccess(() -> Component.literal("농장 " + n + " 주인 → " + Nicknames.nick(t)), true);
+                            return 1;
+                        })))))
+                // 한 사람 정보 보기: 돈·배지·땅·포켓몬
+                .then(Commands.literal("info").then(Commands.argument("target", EntityArgument.player()).executes(c -> {
+                    ServerPlayer t = EntityArgument.getPlayer(c, "target");
+                    var plots = new java.util.TreeSet<Integer>();
+                    ServerData.get(t.server).plotOwners.forEach((k, o) -> { if (o.id().equals(t.getUUID())) plots.add(k); });
+                    String mons = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.summary(t) : "";
+                    c.getSource().sendSuccess(() -> Component.literal("── " + Nicknames.nick(t) + " (" + t.getGameProfile().getName() + ") ──\n잔액 " + Money.fmt(Money.get(t))
+                            + " · 배지 " + Nicknames.badges(t) + "개 · 농장 " + (plots.isEmpty() ? "없음" : plots + "번") + mons), false);
+                    return 1;
+                })))
                 .then(Commands.literal("unclaim").then(Commands.argument("plot", IntegerArgumentType.integer(1)).executes(c -> {
                     int n = IntegerArgumentType.getInteger(c, "plot");
                     var data = ServerData.get(c.getSource().getServer());

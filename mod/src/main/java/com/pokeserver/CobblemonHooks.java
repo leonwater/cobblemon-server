@@ -168,6 +168,19 @@ public final class CobblemonHooks {
         });
     }
 
+    /** /pokeserver info: 파티(칸 번호·이름·레벨)와 PC 마리 수. */
+    static String summary(net.minecraft.server.level.ServerPlayer p) {
+        var sb = new StringBuilder("\n파티:");
+        int i = 0;
+        for (var mon : com.cobblemon.mod.common.util.PlayerExtensionsKt.party(p)) {
+            i++;
+            if (mon != null) sb.append(' ').append(i).append('.').append(mon.getDisplayName(false).getString()).append(" Lv").append(mon.getLevel());
+        }
+        int pc = 0;
+        for (var mon : com.cobblemon.mod.common.util.PlayerExtensionsKt.pc(p)) if (mon != null) pc++;
+        return sb.append(" · PC ").append(pc).append("마리").toString();
+    }
+
     /** RCT가 남겨 둔 트레이너 배틀 기록 지우기 (RCT는 컴파일 경로에 없어 이름으로 찾음). */
     static void clearRctBattle(UUID id) {
         try {

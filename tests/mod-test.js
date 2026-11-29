@@ -328,6 +328,14 @@ const within = (p, ms) => Promise.race([p, sleep(ms).then(() => 'timeout')]).cat
   assert.match(await cmd('data get entity A Pos[0]'), /2005\.5d/, 'OP의 /tp 아이디 닉네임 형태도')
   await cmd('deop A')
   console.log('> OP /tp 닉네임')
+  // 3.9.0 운영자 정보 수정: 닉네임으로 돈·땅 주인·정보 (A는 OP, B의 닉네임은 B2)
+  await cmd('op A'); await sleep(300)
+  A.chat('/pokeserver money set B2 4321'); await sleep(400)
+  assert.equal(await bal('B'), 4321, '/pokeserver money 닉네임')
+  A.chat('/pokeserver farm give 7 B2'); await sleep(400)
+  assert.match(await cmd('pokeserver info B'), /4,321원.*농장 \[7\]번|농장 \[7\]번/, '/pokeserver farm give 번호 닉네임 + info')
+  await cmd('pokeserver unclaim 7'); await cmd('deop A')
+  console.log('> 운영자 돈·땅·정보 명령 (닉네임)')
 
   // 15. 광장 마을: 모드가 자리·지형을 정하고 지음, 둘레 72칸은 수정 금지
   await rc.send('tick sprint 4800')
@@ -394,8 +402,21 @@ const within = (p, ms) => Promise.race([p, sleep(ms).then(() => 'timeout')]).cat
   // 3.4.0: 농장에 아무도 없어도 작물이 자람 (땅 청크 강제 로드 + 사람이 없는 청크는 모드가 직접 무작위 틱)
   for (const p of ['A', 'B']) await cmd(`execute in poke:town run tp ${p} 2000.5 -56 0.5`)
   await cmd('execute in poke:farm run setblock 30 -60 30 minecraft:farmland[moisture=7]'); await cmd('execute in poke:farm run setblock 30 -59 30 minecraft:wheat[age=0]')
+  // 3.9.0 땅 밖으로 못 자람: 땅 끝(x=4, 3번 땅은 x 4~35)의 호박 줄기는 안쪽 자리를 막아 두면 길(x=3)에 호박을 못 맺고, 묘목은 잎·나무가 길로 안 나감
+  const F = c => cmd('execute in poke:farm run ' + c)
+  await F('setblock 4 -60 26 minecraft:farmland[moisture=7]'); await F('setblock 4 -59 26 minecraft:pumpkin_stem[age=7]')
+  for (const [x, z] of [[5, 26], [4, 25], [4, 27]]) await F(`setblock ${x} -59 ${z} minecraft:stone`)
+  await F('setblock 3 -60 26 minecraft:dirt'); await F('setblock 3 -59 26 minecraft:air')
+  await F('setblock 20 -60 26 minecraft:farmland[moisture=7]'); await F('setblock 20 -59 26 minecraft:pumpkin_stem[age=7]')   // 비교: 땅 안쪽 줄기는 맺음
+  await F('fill 2 -59 8 9 -50 16 minecraft:air'); await F('fill 2 -60 8 9 -60 16 minecraft:dirt'); await F('setblock 4 -59 12 minecraft:oak_sapling')
   await ff(400)   // 사람이 다 나간 뒤 300틱이 지나도 (빈 차원은 원래 멈춤) 강제 로드로 계속 돎
   await cmd('gamerule randomTickSpeed 4096'); await ff(200); await cmd('gamerule randomTickSpeed 3')
+  assert.ok(!(await F('fill 3 -59 26 3 -59 26 minecraft:air replace minecraft:pumpkin')).includes('Success'), '땅 끝 호박 줄기가 길에 호박을 못 맺음')
+  assert.ok((await F('fill 19 -59 25 21 -59 27 minecraft:air replace minecraft:pumpkin')).includes('Success'), '땅 안쪽 줄기는 호박을 맺음')
+  assert.ok((await cmd('execute in poke:farm if block 4 -59 12 minecraft:oak_log')).includes('passed'), '땅 끝 묘목도 나무로 자람')
+  assert.ok(!(await F('fill 2 -59 8 3 -50 16 minecraft:air replace #minecraft:logs')).includes('Success')
+    && !(await F('fill 2 -59 8 3 -50 16 minecraft:air replace #minecraft:leaves')).includes('Success'), '나무가 땅 밖(길)으로 안 자람')
+  console.log('> 농장 작물·나무는 땅 안에서만 자람')
   const grown = (await cmd('execute in poke:farm if block 30 -59 30 minecraft:wheat[age=7]')).includes('passed')
   if (!grown) for (const c of ['execute in poke:farm run forceload query 30 30', 'execute in poke:farm run forceload query', 'execute in poke:farm run data get block 30 -59 30', 'time query daytime', 'execute in poke:farm if block 30 -59 30 minecraft:wheat[age=0]', 'execute in poke:farm if block 30 -60 30 minecraft:farmland']) await cmd(c)   // 실패 원인 기록
   assert.ok(grown, '농장에 아무도 없어도 밀이 다 자람')

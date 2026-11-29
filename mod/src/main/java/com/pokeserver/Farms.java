@@ -58,6 +58,9 @@ public final class Farms {
         }
     }
 
+    /** 지금 자라고 있는 블록 자리 (서버 스레드에서 무작위 틱·뼛가루 동안만, 아니면 null). GrowthGuardMixin이 봄. */
+    public static BlockPos growFrom;
+
     /** 땅이 걸친 청크 (ChunkPos.asLong). */
     static final java.util.Set<Long> CHUNKS = new java.util.LinkedHashSet<>();
 

@@ -56,9 +56,30 @@ public final class Nicknames {
         return null;
     }
 
-    /** OP의 바닐라 /tp: 인자 중 접속 중인 사람의 닉네임을 마크 아이디로 바꿈 (좌표·@선택자는 그대로). */
+    /** OP 명령의 플레이어 자리(명령 → 몇 번째 단어)에 쓴 닉네임을 마크 아이디로 바꿈. tp는 모든 자리(좌표·@선택자는 그대로).
+     *  포켓몬 이름 등 다른 자리는 안 바꿈 (닉네임과 같은 포켓몬 이름이 바뀌지 않게). */
+    static final java.util.Map<String, Integer> PLAYER_ARG = java.util.Map.ofEntries(
+            java.util.Map.entry("pokegiveother", 1), java.util.Map.entry("givepokemonother", 1), java.util.Map.entry("pokeeditother", 1),
+            java.util.Map.entry("pokemoneditother", 1), java.util.Map.entry("takepokemon", 1), java.util.Map.entry("healpokemon", 1),
+            java.util.Map.entry("levelup", 1), java.util.Map.entry("clearparty", 1), java.util.Map.entry("clearpc", 1), java.util.Map.entry("pctake", 1),
+            java.util.Map.entry("teach", 1), java.util.Map.entry("friendship", 1), java.util.Map.entry("give", 1), java.util.Map.entry("clear", 1),
+            java.util.Map.entry("held_item", 1), java.util.Map.entry("pokeheal", 1), java.util.Map.entry("pokebox", 1), java.util.Map.entry("givemark", 1),
+            java.util.Map.entry("takemark", 1), java.util.Map.entry("unlockpcboxwallpaper", 1), java.util.Map.entry("boxcount", 2),
+            java.util.Map.entry("pcsearch", 2), java.util.Map.entry("gamemode", 2));
+
     public static String tpNames(MinecraftServer server, String command) {
         String[] w = command.split(" ");
+        if (w[0].equals("pokeserver") && w.length > 2) {   // /pokeserver money give 닉네임 금액, /pokeserver deed·shop·info 닉네임, /pokeserver farm give 번호 닉네임
+            int i = w[1].equals("money") ? 3 : w[1].equals("farm") ? 4 : 2;
+            if (i < w.length && find(server, w[i]) != null) w[i] = find(server, w[i]).getGameProfile().getName();
+            return String.join(" ", w);
+        }
+        Integer at = PLAYER_ARG.get(w[0]);
+        if (at != null) {
+            if (at < w.length && find(server, w[at]) != null) w[at] = find(server, w[at]).getGameProfile().getName();
+            return String.join(" ", w);
+        }
+        if (!w[0].equals("tp") && !w[0].equals("teleport")) return command;
         for (int i = 1; i < w.length; i++) {
             if (w[i].startsWith("@") || w[i].matches("[~^]?-?[0-9]*\\.?[0-9]*")) continue;   // 좌표(~, ^, 숫자)·선택자는 그대로 (숫자로만 된 닉네임보다 좌표 우선)
             ServerPlayer p = find(server, w[i]);
