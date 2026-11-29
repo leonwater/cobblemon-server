@@ -96,8 +96,10 @@ public final class CobblemonHooks {
                 !(victim instanceof net.minecraft.server.level.ServerPlayer p && com.cobblemon.mod.common.battles.BattleRegistry.INSTANCE.getBattleByParticipatingPlayer(p) != null));
         CobblemonEvents.BATTLE_STARTED_PRE.subscribe(Priority.NORMAL, e -> {
             var b = e.getBattle();
+            if (Arena.intercept(e)) return Unit.INSTANCE;   // 4.0.0 경기장 안 신청 → 준비 화면
+            boolean arena = Arena.starting;                 // 준비를 마친 경기장 배틀: 마을이어도 되고, 레벨 50 복제라 레벨 제한 검사 안 함
             boolean outside = b.getPlayers().stream().anyMatch(p -> !battleArea(p));
-            if (!b.isPvN() && outside) {
+            if (!arena && !b.isPvN() && outside) {
                 e.setReason(Component.literal("배틀은 야생·광장에서만 할 수 있어요.").withStyle(ChatFormatting.RED));
                 e.cancel();
             }
@@ -107,7 +109,7 @@ public final class CobblemonHooks {
             // 체육관·사천왕: 도전자를 필드 끝 자리로 (포켓몬 위치는 holdBattlePokemon이 고정)
             if (b.isPvN()) for (var p : b.getPlayers()) if (inGym(p)) Menu.run(p, "function poke:gym/place");
             // 레벨 제한(RCT)을 넘은 포켓몬은 어떤 배틀에도 못 나감 (못 잡고 못 키우지만, 교환 등으로 들어온 경우 대비): 그 배틀 팀에서 빼고, 나갈 포켓몬이 없으면 배틀 취소
-            for (var a : b.getActors()) if (a instanceof com.cobblemon.mod.common.battles.actor.PlayerBattleActor pa && pa.getEntity() != null) {
+            if (!arena) for (var a : b.getActors()) if (a instanceof com.cobblemon.mod.common.battles.actor.PlayerBattleActor pa && pa.getEntity() != null) {
                 int cap = levelCap(pa.getEntity());
                 var over = pa.getPokemonList().stream().filter(bp -> cap > 0 && bp.getOriginalPokemon().getLevel() > cap).toList();
                 if (over.isEmpty()) continue;
@@ -546,7 +548,9 @@ public final class CobblemonHooks {
     /** 사선 자리: 몸 크기 s(폭·키 중 큰 값)만큼 더 멀리 (큰 포켓몬이 도전자 화면을 막지 않게). 내 포켓몬 앞 +s·옆 +s/2(최대 6), 상대 앞 +s/2·옆 +s/4. */
     static net.minecraft.world.phys.Vec3 battleSpot(net.minecraft.world.phys.Vec3[] g, boolean mine, double s) {
         double fx = g[1].x, fz = g[1].z;
-        double fwd = mine ? OWN_F + s : FOE_F + s / 2, side = mine ? Math.min(6, OWN_L + s / 2) : -(FOE_R + s / 4);   // 왼쪽 = (fz, -fx)
+        // 배틀 경기장(양 끝 54칸, 4.0.0)은 서로 자기 포켓몬만 놓으므로 더 멀리: 앞 6+1.2s·옆 3+s/2(최대 8) (고래왕 8칸이 내 화면을 막지 않게)
+        boolean pvp = g.length > 2;
+        double fwd = pvp ? 6 + 1.2 * s : mine ? OWN_F + s : FOE_F + s / 2, side = pvp ? Math.min(8, 3 + s / 2) : mine ? Math.min(6, OWN_L + s / 2) : -(FOE_R + s / 4);   // 왼쪽 = (fz, -fx)
         return new net.minecraft.world.phys.Vec3(g[0].x + fx * fwd + fz * side, g[0].y, g[0].z + fz * fwd - fx * side);
     }
 
@@ -557,11 +561,14 @@ public final class CobblemonHooks {
             if (battle == null) continue;
             seen.add(p.getUUID());
             net.minecraft.world.phys.Vec3[] gym = null;   // {도전자 처음 자리, 앞 방향(x,0,z)}
-            if (inGym(p) && battle.isPvN()) {
+            if (inGym(p) && battle.isPvN() || Arena.isBattle(battle)) {   // 경기장: 양 끝에서 서로 자기 포켓몬을 앞·왼쪽 사선에 (체육관과 같은 배치)
+                boolean pvp = Arena.isBattle(battle);
                 gym = GYM_SPOT.computeIfAbsent(p.getUUID(), k -> {
                     var f = p.getForward();
                     double n = Math.hypot(f.x, f.z);
-                    return new net.minecraft.world.phys.Vec3[]{p.position(), new net.minecraft.world.phys.Vec3(f.x / n, 0, f.z / n)};
+                    var pos = p.position();
+                    var dir = new net.minecraft.world.phys.Vec3(f.x / n, 0, f.z / n);
+                    return pvp ? new net.minecraft.world.phys.Vec3[]{pos, dir, dir} : new net.minecraft.world.phys.Vec3[]{pos, dir};   // 길이 3 = 배틀 경기장 표시
                 });
             }
             for (var a : battle.getActors()) {
@@ -581,7 +588,7 @@ public final class CobblemonHooks {
                     en.getNavigation().stop();
                     if (en.distanceToSqr(spot) > (gym != null ? 4 : 2.25)) en.teleportTo(spot.x, spot.y, spot.z);
                     if (gym != null) {   // 서로 마주 보게
-                        var o = battleSpot(gym, !mine, 0);
+                        var o = gym.length > 2 ? spot.add(gym[1].scale(10)) : battleSpot(gym, !mine, 0);   // 배틀 경기장: 맞은편 끝을 봄
                         float yaw = (float) (Math.toDegrees(Math.atan2(o.z - spot.z, o.x - spot.x)) - 90);
                         en.setYRot(yaw); en.setYHeadRot(yaw); en.setYBodyRot(yaw);
                         // 막 나오는 순간(내보내기 연출 중)의 순간이동은 클라이언트가 놓치기도 함 → 1초마다 위치를 다시 보냄

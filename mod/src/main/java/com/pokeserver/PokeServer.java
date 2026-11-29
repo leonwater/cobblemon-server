@@ -49,6 +49,9 @@ public class PokeServer implements ModInitializer {
         PayloadTypeRegistry.playS2C().register(Net.MenuOpen.TYPE, Net.MenuOpen.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.MenuAction.TYPE, Net.MenuAction.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.Mods.TYPE, Net.Mods.CODEC);
+        PayloadTypeRegistry.playS2C().register(Net.ArenaOpen.TYPE, Net.ArenaOpen.CODEC);
+        PayloadTypeRegistry.playC2S().register(Net.ArenaAction.TYPE, Net.ArenaAction.CODEC);
+        PayloadTypeRegistry.playS2C().register(Net.BattleTimer.TYPE, Net.BattleTimer.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Net.Mods.TYPE, (m, ctx) -> ctx.player().server.execute(() -> ModCheck.report(ctx.player(), m.ids())));
         PayloadTypeRegistry.playS2C().register(Net.GymOpen.TYPE, Net.GymOpen.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.GymPick.TYPE, Net.GymPick.CODEC);
@@ -61,6 +64,7 @@ public class PokeServer implements ModInitializer {
             CobblemonHooks.register();
             ServerPlayNetworking.registerGlobalReceiver(Net.BattleSpeed.TYPE, (m, ctx) -> ctx.player().server.execute(() -> CobblemonHooks.setSpeed(ctx.player(), m.speed())));
             ServerPlayNetworking.registerGlobalReceiver(Net.BattleQuit.TYPE, (m, ctx) -> ctx.player().server.execute(() -> CobblemonHooks.quitBattle(ctx.player())));
+            ServerPlayNetworking.registerGlobalReceiver(Net.ArenaAction.TYPE, (m, ctx) -> ctx.player().server.execute(() -> Arena.action(ctx.player(), m.action())));
         }
         ServerPlayNetworking.registerGlobalReceiver(Net.ClaimConfirm.TYPE,
                 (payload, ctx) -> ctx.player().server.execute(() -> Farms.claim(ctx.player(), payload.plot())));
@@ -88,7 +92,7 @@ public class PokeServer implements ModInitializer {
             if (server.getTickCount() % 100 == 0) { Farms.refreshLabels(server); Farms.forceLoad(server); }   // 농장 짓기(build/farm_run)가 forceload remove all을 하므로 다시 걺
             if (server.getTickCount() % 20 == 0) { Teleport.tick(server); ModCheck.tick(server); Nicknames.tick(server); Plaza.modes(server); Gym.unstick(server); }
             if (server.getTickCount() % 200 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.reapply(server);
-            if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); }
+            if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { Arena.tick(server); Arena.turnTimer(server); CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); }
             if (server.getTickCount() % CobblemonHooks.LEGEND_TICKS == 0 && ServerData.get(server).legendsOn && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.spawnLegend(server);
         });
         // 상인(poke.merchant) → 상점, 체육관 안내원(poke.gymguide) → 도전 목록, 오박사(poke.tutor) → 튜토리얼 설명 창 (Cobblemon NPC 스크립트 대신 직접 처리)
@@ -144,6 +148,14 @@ public class PokeServer implements ModInitializer {
                         return 1;
                     })));
             // 1. /공지 /announce 내용: 운영자(OP)만, 서버 전체 채팅에 공지
+            // 4.0.0 배틀 경기장: /경기장신청 닉네임 (/arena), 받은 사람은 [수락] 버튼 (/경기장수락, /arenaaccept)
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) {
+                for (String name : new String[]{"경기장신청", "arena"}) dispatcher.register(Commands.literal(name)
+                        .then(Commands.argument("player", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).suggests(Nicknames::suggest)
+                                .executes(c -> Arena.challenge(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "player")))));
+                for (String name : new String[]{"경기장수락", "arenaaccept"}) dispatcher.register(Commands.literal(name)
+                        .executes(c -> Arena.accept(c.getSource().getPlayerOrException())));
+            }
             for (String name : new String[]{"announce", "공지"}) dispatcher.register(Commands.literal(name).requires(s -> s.hasPermission(2))
                     .then(Commands.argument("message", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
                         String msg = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "message");

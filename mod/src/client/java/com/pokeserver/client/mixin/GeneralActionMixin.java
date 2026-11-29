@@ -78,6 +78,18 @@ abstract class GeneralActionMixin {
         g.drawString(font, val, Math.round(half / k + ((SW - half) / k - font.width(val)) / 2), 0,
                 BattleScale.speed > 1 ? Theme.GOLD : Theme.TEXT, false);
         g.pose().popPose();
+        // 5. 플레이어 배틀 턴 시간: 전투 속도 버튼 오른쪽 (10초 이하는 빨강)
+        if (BattleScale.timer >= 0) {
+            int tx = x + SW + 3, tw = 40;
+            g.fill(tx, y, tx + tw, y + SH, 0xE0101319);
+            g.renderOutline(tx, y, tw, SH, BattleScale.timer <= 10 ? 0xFFE05050 : 0xFF3A4152);
+            var t = Theme.t("남은 " + BattleScale.timer + "초");
+            g.pose().pushPose();
+            g.pose().translate(tx, y + (SH - 8) / 2f + 2.5f, 0);
+            g.pose().scale(k, k, 1);
+            g.drawString(font, t, Math.round((tw / k - font.width(t)) / 2), 0, BattleScale.timer <= 10 ? 0xFFFF6060 : Theme.TEXT, false);
+            g.pose().popPose();
+        }
     }
 
     @Inject(method = "mousePrimaryClicked", at = @At("HEAD"), cancellable = true)

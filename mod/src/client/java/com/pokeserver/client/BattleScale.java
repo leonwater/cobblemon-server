@@ -52,4 +52,6 @@ public final class BattleScale {
 
     /** 5. 배틀 배속 (1·2·4). 서버가 기억, 배틀 화면을 열 때마다 다시 보냄 (다시 접속해도 맞게). */
     public static int speed = 1;
+    /** 플레이어 배틀에서 내가 고를 남은 초 (서버 Net.BattleTimer, -1 = 숨김). */
+    public static int timer = -1;
 }

@@ -61,7 +61,7 @@ final class Menu {
                 if (FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.STARTER_AT.put(p.getUUID(), p.server.getTickCount() + 40);
             }
             case "starter" -> { if (FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.offerStarter(p); }
-            case "warp:hall", "warp:wild", "warp:gym", "warp:farm" -> {
+            case "warp:hall", "warp:wild", "warp:gym", "warp:farm", "warp:arena" -> {
                 // 튜토리얼을 건너뛰지 못하게
                 if (!p.getTags().contains("poke.tutorial_done")) {
                     p.displayClientMessage(Component.literal("튜토리얼을 먼저 끝내 주세요.").withStyle(ChatFormatting.RED), true);

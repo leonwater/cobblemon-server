@@ -31,7 +31,8 @@ public class MenuScreen extends Screen {
                     new Tile("광장", "minecraft:bell", "warp:hall"),          // 광장 마을 (항상 같은 자리)
                     new Tile("야생", "minecraft:grass_block", "warp:wild"),   // 야생에서 마지막으로 있던 자리 (처음이면 광장)
                     new Tile("농장", "minecraft:wheat", "warp:farm"),
-                    new Tile("체육관", "minecraft:red_banner", "warp:gym"))));
+                    new Tile("체육관", "minecraft:red_banner", "warp:gym"),
+                    new Tile("경기장", "cobblemon:poke_ball", "warp:arena"))));   // 4.0.0 배틀 경기장 (플레이어끼리)
     /** 왼쪽 아래 작은 버튼 (참고 사진). */
     static final List<Tile> SMALL = List.of(new Tile("명령어", "minecraft:oak_sign", "help"), new Tile("휴지통", "minecraft:lava_bucket", "trash"));
     static int cat;                       // 마지막으로 고른 분류 (다시 열어도 유지)
@@ -78,10 +79,11 @@ public class MenuScreen extends Screen {
     private int cx() { return side() + 22; }                                 // 오른쪽 내용 시작
     private int cw() { return Math.min(width - cx() - 22, 460); }
     static final int TILE = 78, GAP = 8, SW = 58;   // SW: 왼쪽 아래 작은 버튼 폭
-    private int perRow() { return Math.max(1, (cw() + GAP) / (TILE + GAP)); }
     private List<Tile> tiles() { return CATS.get(cat).tiles(); }
-    private int tileX(int i) { return cx() + (i % perRow()) * (TILE + GAP); }
-    private int tileY(int i) { return 26 + (i / perRow()) * (TILE + GAP); }
+    /** 칸 크기: 한 줄에 다 들어가게 (4.0.0 워프 5칸: 둘째 줄로 내려가 정보 카드와 겹치던 것). 넓으면 TILE. */
+    private int tile() { return Math.min(TILE, (cw() + GAP) / Math.max(1, tiles().size()) - GAP); }
+    private int tileX(int i) { return cx() + i * (tile() + GAP); }
+    private int tileY(int i) { return 26; }
     private int cardY() { return 26 + TILE + 14; }                           // 분류마다 칸은 한 줄 (가장 많은 워프 4칸)
     private int noticeY() { return height - 40; }                         // 공지사항은 맨 아래 (왼쪽 아래 작은 버튼과 나란히)
     static final int CARD_H = 122;
@@ -150,23 +152,23 @@ public class MenuScreen extends Screen {
     private void tile(GuiGraphics g, int i, int mx, int my) {
         Tile t = tiles().get(i);
         int x = tileX(i), y = tileY(i);
-        boolean hov = mx >= x && mx < x + TILE && my >= y && my < y + TILE;
+        boolean hov = mx >= x && mx < x + tile() && my >= y && my < y + tile();
         float h = anim.to(cat * 10 + i, hov);
         float sc = t.action().equals(pressed) ? Theme.press(pressedAt) : 1f;
         g.pose().pushPose();
-        g.pose().translate(x + TILE / 2f, y + TILE / 2f, 0);   // 누르면 0.97배 (배치는 그대로)
+        g.pose().translate(x + tile() / 2f, y + tile() / 2f, 0);   // 누르면 0.97배 (배치는 그대로)
         g.pose().scale(sc, sc, 1);
-        g.pose().translate(-TILE / 2f, -TILE / 2f, 0);
-        Theme.panel(g, 0, 0, TILE, TILE, Theme.mix(0xE01C2029, 0xF0363D4C, h), Theme.mix(0xFF3A4152, Theme.ACCENT, h));
+        g.pose().translate(-tile() / 2f, -tile() / 2f, 0);
+        Theme.panel(g, 0, 0, tile(), tile(), Theme.mix(0xE01C2029, 0xF0363D4C, h), Theme.mix(0xFF3A4152, Theme.ACCENT, h));
         boolean locked = !tutorialDone && t.action().startsWith("warp:");
         g.pose().pushPose();
-        g.pose().translate(TILE / 2f - 12, 8, 0);
+        g.pose().translate(tile() / 2f - 12, 8, 0);
         g.pose().scale(1.5f, 1.5f, 1);
         g.renderItem(Shop.stack(t.icon()), 0, 0);
         g.pose().popPose();
-        g.hLine(8, TILE - 9, 40, 0x604A5366);
-        center(g, Theme.fit(font, t.label(), TILE - 6), TILE / 2, 47, locked ? Theme.SUBTEXT : Theme.TEXT);
-        if (locked) g.fill(1, 1, TILE - 1, TILE - 1, 0x90101319);
+        g.hLine(8, tile() - 9, 40, 0x604A5366);
+        center(g, Theme.fit(font, t.label(), tile() - 6), tile() / 2, 47, locked ? Theme.SUBTEXT : Theme.TEXT);
+        if (locked) g.fill(1, 1, tile() - 1, tile() - 1, 0x90101319);
         g.pose().popPose();
     }
 
@@ -238,7 +240,7 @@ public class MenuScreen extends Screen {
         }
         for (int i = 0; i < tiles().size(); i++) {
             int x = tileX(i), y = tileY(i);
-            if (mx >= x && mx < x + TILE && my >= y && my < y + TILE) {
+            if (mx >= x && mx < x + tile() && my >= y && my < y + tile()) {
                 Tile t = tiles().get(i);
                 if (!tutorialDone && t.action().startsWith("warp:")) { toast("튜토리얼을 끝낸 뒤에 이동할 수 있어요."); return true; }
                 pressed = t.action();

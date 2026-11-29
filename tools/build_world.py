@@ -31,8 +31,11 @@ LOBBY_Y = G + 3                      # 체육관 선택 건물 바닥 높이 (�
 ARENA_X, ARENA_STEP = 3000, 50       # n번 경기장: x ARENA_X+50(n-1) ~ +30, z -18~18 (닫힌 방)
 E4 = (3500, 3550, -46, 65)           # 사천왕 본부 (닫힌 방 4개 + 명예의 전당). 방 폭 21·높이 16·도전자↔사천왕 27칸: 고래왕 같은 큰 포켓몬도 벽·천장에 안 걸리게
 E4_TOP = 16                          # 바닥 G 위로 천장 높이
+PVP = (4000, 4060, -36, 36)          # 배틀 경기장 (플레이어끼리, 4.0.0): 필드 31x55 + 양옆 관중석. 가장 큰 포켓몬(고래왕·레쿠쟈 8칸)도 들어가게 체육관(17x25)보다 크게
+PVP_TOP = 30                         # 바닥 G 위로 천장 높이
 # 워프 도착 (x, y, z, yaw): 0 남, 180 북
-WARPS = {'gym': (2000.5, LOBBY_Y + 1, -11.5, 0)}   # 광장(hall)은 모드가 정함 (Plaza.java)
+WARPS = {'gym': (2000.5, LOBBY_Y + 1, -11.5, 0),   # 광장(hall)은 모드가 정함 (Plaza.java)
+         'arena': (4013.5, G + 1, 0.5, -90)}        # 배틀 경기장: 서쪽 관중석 앞 통로 (필드를 봄)
 NPCS = [  # (NPC 종류, 차원, x, y, z, 태그, yaw). 광장 NPC는 tools/plaza.py
     ('poke:gym_guide', 'poke:town', 2000, LOBBY_Y + 1, 12, 'poke.gymguide', 180),
 ]
@@ -74,9 +77,16 @@ def e4_geom():
                 exit=(x1 + 2, rooms[4][0] + 4, 1, 3),
                 giveup=[(x1 + 2, (a + b) // 2, 1, 1) for a, b in rooms[:4]])   # 방마다 사천왕 맞은편(서쪽 끝) 포기 발판
 
+def pvp_geom():
+    """배틀 경기장: 필드 가운데 x, 양 끝 자리 a(북쪽, 남쪽을 봄)·b(남쪽, 북쪽을 봄). 모드(Arena.java)는 storage poke:config pvp에서 읽음."""
+    x1, x2, z1, z2 = PVP
+    xm = (x1 + x2) // 2
+    return dict(box=PVP, field=(xm - 15, xm + 15, z1 + 6, z2 - 6), a=(xm + .5, G + 1, z1 + 9.5, 0), b=(xm + .5, G + 1, z2 - 8.5, 180))
+
+
 def arenas():
     """닫힌 방들의 (x1, x2, z1, z2) — 범위 검사·청크 불러오기에 씀."""
-    return [gym_geom(n)['box'] for n in range(1, 9)] + [E4]
+    return [gym_geom(n)['box'] for n in range(1, 9)] + [E4, PVP]
 
 
 # ── 농장 (poke:farm, 평지 지면 y=-60) ──
@@ -577,6 +587,57 @@ def arena(n):
     return L
 
 
+def pvp_arena():
+    """배틀 경기장 (닫힌 방): 체육관 경기장 구조 그대로 크게 — 몬스터볼 바닥 필드, 양 끝 플레이어 자리, 양옆 6단 관중석."""
+    g = pvp_geom()
+    x1, x2, z1, z2 = g['box']
+    fx1, fx2, fz1, fz2 = g['field']
+    xm, top = (x1 + x2) // 2, G + PVP_TOP
+    m = lambda b: 'minecraft:' + b
+    L = ['# ── 배틀 경기장 (플레이어끼리) ──', fill(x1, G - 1, z1, x2, G - 1, z2, m('bedrock')),
+         fill(x1, G, z1, x2, G, z2, m('stone_bricks')), fill(x1 + 1, G, z1 + 1, x2 - 1, G, z2 - 1, m('polished_andesite'))]
+    L += walls(x1, x2, z1, z2, G + 1, G + 2, m('chiseled_stone_bricks'))
+    L += walls(x1, x2, z1, z2, G + 3, top, m('stone_bricks'))
+    for x in range(x1, x2 + 1, 6):
+        L += [fill(x, G + 1, z1, x, top, z1, m('quartz_pillar')), fill(x, G + 1, z2, x, top, z2, m('quartz_pillar'))]
+    for z in range(z1, z2 + 1, 6):
+        L += [fill(x1, G + 1, z, x1, top, z, m('quartz_pillar')), fill(x2, G + 1, z, x2, top, z, m('quartz_pillar'))]
+    L.append(fill(x1, top + 1, z1, x2, top + 1, z2, m('gray_concrete')))
+    for z in range(z1 + 1, z2, 3):
+        L.append(fill(x1 + 1, top + 1, z, x2 - 1, top + 1, z, m('sea_lantern')))
+    # 필드: 팔각형, 흰 테두리·가로선, 가운데 큰 몬스터볼 (체육관과 같은 모양을 크게)
+    L += [fill(fx1, G, fz1, fx2, G, fz2, m('smooth_sandstone'))]
+    L += walls(fx1, fx2, fz1, fz2, G, G, m('quartz_block'))
+    for dz in (-12, 12):
+        L.append(fill(fx1, G, dz, fx2, G, dz, m('quartz_block')))
+    for cx, cz in ((fx1, fz1), (fx2, fz1), (fx1, fz2), (fx2, fz2)):
+        sx, sz = (1 if cx == fx1 else -1), (1 if cz == fz1 else -1)
+        L += [sb(cx, G, cz, m('polished_andesite')), sb(cx + sx, G, cz, m('polished_andesite')), sb(cx, G, cz + sz, m('polished_andesite')),
+              sb(cx + sx, G, cz + sz, m('quartz_block'))]
+    L += floor_ball(xm, 0, 9, 'z')
+    # 양 끝 플레이어 자리 (석영 단 + 색 띠): a = 북쪽(빨강), b = 남쪽(파랑)
+    for key, col, back in (('a', 'red_concrete', -1), ('b', 'blue_concrete', 1)):
+        px, _, pz, _ = g[key]
+        L += [fill(int(px) - 3, G, int(pz) - 1, int(px) + 3, G, int(pz) + 1, m('quartz_block')),
+              fill(int(px) - 3, G + 1, int(pz) + 2 * back, int(px) + 3, G + 1, int(pz) + 2 * back, m(col))]
+    # 관중석: 양옆 6단 (계단 의자는 필드를 바라봄), 앞 통로 2칸
+    for k in range(6):
+        for front, face, step in ((fx1 - 3 - 2 * k, 'east', -1), (fx2 + 3 + 2 * k, 'west', 1)):
+            back = front + step
+            if k:
+                L.append(fill(min(front, back), G + 1, fz1 + 2, max(front, back), G + k, fz2 - 2, m('stone_bricks')))
+            L += [fill(back, G + 1 + k, fz1 + 2, back, G + 1 + k, fz2 - 2, m('spruce_planks')),
+                  fill(front, G + 1 + k, fz1 + 2, front, G + 1 + k, fz2 - 2, m(f'spruce_stairs[facing={face}]'))]
+    for z in range(z1 + 3, z2 - 2, 6):
+        L += [sb(x1 + 1, G + 9, z, m('lantern')), sb(x2 - 1, G + 9, z, m('lantern'))]
+    L += [label(xm + .5, G + 14, z2 - 1.5, '배틀 경기장', 'gold', 2.2),
+          label(xm + .5, G + 14, z1 + 1.5, '배틀 경기장', 'gold', 2.2),
+          label(fx1 - 1.5, G + 3.2, .5, '상대를 보고 R키로 배틀 신청', 'yellow', 0.8, sub='→ 준비 화면에서 6:6 / 6:3·순서 고르기 · 레벨 50 · 끝나면 그대로'),
+          label(fx2 + 2.5, G + 3.2, .5, '구경은 /관전 닉네임', 'yellow', 0.8)]
+    L += glow(x1, x2, z1, z2, G + 5) + glow(x1, x2, z1, z2, G + 14, 6) + glow(x1, x2, z1, z2, G + 24, 8)
+    return L
+
+
 def e4_hall():
     """사천왕 본부 (닫힌 방 4개, 서로 막힘) + 명예의 전당. 순간이동으로만 드나듦."""
     g = e4_geom()
@@ -625,7 +686,7 @@ def town():
     L += lobby() + island_walls(GYM_PLAY, '체육관')
     for n in range(1, 9):
         L += arena(n)
-    L += e4_hall()
+    L += e4_hall() + pvp_arena()
     return L
 
 
@@ -649,6 +710,7 @@ def chunks(box, pad=0):
 
 ARENA_REGION = (ARENA_X - 10, ARENA_X + ARENA_STEP * 7 + 40, -28, 22)   # 체육관 경기장 8개
 E4_REGION = (E4[0] - 10, E4[1] + 10, E4[2] - 4, E4[3] + 4)            # 사천왕 본부 (forceload 한도 256청크라 경기장과 따로)
+PVP_REGION = (PVP[0] - 4, PVP[1] + 4, PVP[2] - 4, PVP[3] + 4)       # 배틀 경기장
 
 
 def build_start():
@@ -657,6 +719,7 @@ def build_start():
         L.append(f'execute in poke:town run forceload add {chunks(I.outer)}')
     L.append(f'execute in poke:town run forceload add {chunks(ARENA_REGION)}')
     L.append(f'execute in poke:town run forceload add {chunks(E4_REGION)}')
+    L.append(f'execute in poke:town run forceload add {chunks(PVP_REGION)}')
     for _, box in OLD_ISLANDS:
         L.append(f'execute in poke:town run forceload add {chunks(box)}')
     L += ['# 청크가 다 불러와질 때까지 3초 기다렸다가 짓기', 'schedule function poke:build/run 60t']
@@ -683,6 +746,7 @@ def terrain_parts():
         cmds += I.biomes() + I.commands()
     for a1, a2, c1, c2 in (ARENA_REGION, E4_REGION):
         cmds += ['# ── 경기장 자리 비우기 ──'] + clear_box(a1, a2, c1, c2, G - 2, G + E4_TOP + 1)
+    cmds += ['# ── 배틀 경기장 자리 비우기 ──'] + clear_box(*PVP_REGION, G - 2, G + PVP_TOP + 1)
     for name, (x1, x2, z1, z2) in OLD_ISLANDS:                      # 15. 없앤 회의장·상점가 섬 지우기
         cmds += [f'# ── 예전 {name} 섬 지우기 ──'] + clear_box(x1, x2, z1, z2, G - 4, G + 64)
     return [cmds[i:i + 3000] for i in range(0, len(cmds), 3000)]
@@ -770,8 +834,12 @@ def lab_mod():
 
 
 def config_warps():
+    g = pvp_geom()
+    spot = lambda k: '{x:%sd,y:%sd,z:%sd,yaw:%sf}' % g[k]
     return [f'data modify storage poke:config {k} set value {{dim:"poke:town", x:{x}, y:{y}, z:{z}, yaw:{yaw}}}'
-            for k, (x, y, z, yaw) in WARPS.items()]
+            for k, (x, y, z, yaw) in WARPS.items()] + [
+        # 배틀 경기장: 모드(Arena.java)가 읽음 — 안에 있는지(box), 배틀 시작 때 양 끝 자리(a·b)
+        'data modify storage poke:config pvp set value {x1:%d,x2:%d,z1:%d,z2:%d,a:%s,b:%s}' % (*g['box'], spot('a'), spot('b'))]
 
 
 if __name__ == '__main__':

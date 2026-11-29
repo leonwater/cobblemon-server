@@ -111,6 +111,30 @@ public final class Net {
     }
 
     /** 클라이언트 → 서버: 메인 메뉴 동작 (open, pc, trash, tutorial, tutorial_done, starter, warp:hall|gym|farm). */
+    /** 서버 → 클라이언트: 경기장 배틀 준비 화면 (Arena.send의 JSON, 빈 글이면 닫기). */
+    public record ArenaOpen(String json) implements CustomPacketPayload {
+        public static final Type<ArenaOpen> TYPE = id("arena_open");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ArenaOpen> CODEC =
+                StreamCodec.composite(ByteBufCodecs.stringUtf8(1 << 14), ArenaOpen::json, ArenaOpen::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** 클라이언트 → 서버: 경기장 준비 화면 버튼 (six:1|0, order:id,..., ready:1|0, cancel). */
+    public record ArenaAction(String action) implements CustomPacketPayload {
+        public static final Type<ArenaAction> TYPE = id("arena_action");
+        public static final StreamCodec<RegistryFriendlyByteBuf, ArenaAction> CODEC =
+                StreamCodec.composite(ByteBufCodecs.stringUtf8(1024), ArenaAction::action, ArenaAction::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** 서버 → 클라이언트: 플레이어 배틀에서 내가 고를 남은 초 (-1 = 숨김). */
+    public record BattleTimer(int seconds) implements CustomPacketPayload {
+        public static final Type<BattleTimer> TYPE = id("battle_timer");
+        public static final StreamCodec<RegistryFriendlyByteBuf, BattleTimer> CODEC =
+                StreamCodec.composite(ByteBufCodecs.VAR_INT, BattleTimer::seconds, BattleTimer::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** 클라이언트 → 서버: 접속 때 깔린 맨 위 모드 id들 (쉼표로). ModCheck가 허용 목록과 비교. */
     public record Mods(String ids) implements CustomPacketPayload {
         public static final Type<Mods> TYPE = id("mods");

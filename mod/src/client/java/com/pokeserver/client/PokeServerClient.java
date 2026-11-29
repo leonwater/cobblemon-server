@@ -47,6 +47,8 @@ public class PokeServerClient implements ClientModInitializer {
             sender.sendPacket(new Net.Mods(String.join(",", net.fabricmc.loader.api.FabricLoader.getInstance().getAllMods().stream()
                     .filter(m -> m.getContainingMod().isEmpty()).map(m -> m.getMetadata().getId()).sorted().toList())));
         });
+        ClientPlayNetworking.registerGlobalReceiver(Net.ArenaOpen.TYPE, (p, ctx) -> ctx.client().execute(() -> ArenaScreen.receive(p.json())));
+        ClientPlayNetworking.registerGlobalReceiver(Net.BattleTimer.TYPE, (p, ctx) -> BattleScale.timer = p.seconds());
         ClientPlayNetworking.registerGlobalReceiver(Net.MenuOpen.TYPE,
                 (p, ctx) -> ctx.client().execute(() -> ctx.client().setScreen(new MenuScreen(p))));
         ClientPlayNetworking.registerGlobalReceiver(Net.TitlesOpen.TYPE,
