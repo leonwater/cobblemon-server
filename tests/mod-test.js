@@ -401,5 +401,21 @@ const within = (p, ms) => Promise.race([p, sleep(ms).then(() => 'timeout')]).cat
   assert.ok(grown, '농장에 아무도 없어도 밀이 다 자람')
   console.log('> 빈 농장에서도 작물 성장')
 
+  // 3.8.0 모드 검사: 모드 목록을 안 보내면(10초) / 허용 목록 밖 모드가 있으면 내보냄, 맞는 목록이면 그대로
+  const mj = __dirname + '/.modwork/config/pokeserver/mods.json', mods = JSON.parse(require('fs').readFileSync(mj))
+  require('fs').writeFileSync(mj, JSON.stringify({ ...mods, enabled: true })); await cmd('pokeserver reload')
+  const kicks = {}
+  const sendMods = (b, ids) => { const d = Buffer.from(ids.join(','), 'utf8'); b._client.write('custom_payload', { channel: 'pokeserver:mods', data: Buffer.concat([Buffer.from(vint(d.length)), d]) }) }
+  const [M1, M2, M3] = [await join('M1'), await join('M2'), await join('M3')]
+  for (const [n, b] of [['M1', M1], ['M2', M2], ['M3', M3]]) b.on('kicked', r => { kicks[n] = JSON.stringify(r) })
+  sendMods(M2, mods.allowed); sendMods(M3, [...mods.allowed, 'xray_mod'])
+  await sleep(500); await ff(260); await sleep(1000)
+  assert.match(kicks.M3 || '', /xray_mod/, '허용 목록 밖 모드가 있으면 그 이름과 함께 내보냄')
+  assert.match(kicks.M1 || '', /옛 버전|모드팩이 아니/, '목록을 안 보내면 10초 뒤 내보냄')
+  assert.equal(kicks.M2, undefined, '모드팩 그대로면 그대로 접속')
+  require('fs').writeFileSync(mj, JSON.stringify({ ...mods, enabled: false })); await cmd('pokeserver reload')
+  M2.quit()
+  console.log('> 모드팩 밖 모드 접속 막기')
+
   console.log('ALL PASS'); A.quit(); B.quit(); await rc.end(); process.exit(0)
 })().catch(e => { console.error('FAIL', e.message); process.exit(1) })

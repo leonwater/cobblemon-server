@@ -15,6 +15,8 @@ f=$R/pack/mods/fabric-api.pw.toml; name=$(grep '^filename' $f | cut -d'"' -f2)
 [ -f "$W/mods/$name" ] || curl -sfL -o "$W/mods/$name" "$(grep '^url' $f | cut -d'"' -f2)"
 rm -f $W/mods/pokeserver-*.jar; cp $R/mod/build/libs/pokeserver-*.jar $W/mods/
 cp $R/pack/config/pokeserver/*.json $W/config/pokeserver/
+# 모드 검사: 봇은 우리 모드가 없어 10초 뒤 쫓겨나므로 끄고 시작 (mod-test.js 마지막에 켜서 시험)
+python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d['enabled']=False;json.dump(d,open(p,'w'))" $W/config/pokeserver/mods.json
 # 배지 해금 시험용: 실제 상점의 해금 물품은 Cobblemon 것이라(이 서버엔 없음) 바닐라 철 블록(배지 1개)을 생활 상점(mc) 마지막 분류 끝에 덧붙임
 python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));[c for c in d['categories'] if c.get('shop')=='mc'][-1]['items'].append({'item':'minecraft:iron_block','buy':1200,'sell':300,'badges':1});json.dump(d,open(p,'w'),ensure_ascii=False)" $W/config/pokeserver/shop.json
 rm -rf $W/world $W/world-backup-* && mkdir -p $W/world/datapacks $W/world/region && cp -r $R/pack/world/datapacks/pokeserver $W/world/datapacks/

@@ -41,12 +41,15 @@ public class PokeServer implements ModInitializer {
                 return;
             }
             Nicknames.join();
+            ModCheck.joined(h.player);
         });
         PayloadTypeRegistry.playC2S().register(Net.ShopTrade.TYPE, Net.ShopTrade.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.BattleSpeed.TYPE, Net.BattleSpeed.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.BattleQuit.TYPE, Net.BattleQuit.CODEC);
         PayloadTypeRegistry.playS2C().register(Net.MenuOpen.TYPE, Net.MenuOpen.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.MenuAction.TYPE, Net.MenuAction.CODEC);
+        PayloadTypeRegistry.playC2S().register(Net.Mods.TYPE, Net.Mods.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(Net.Mods.TYPE, (m, ctx) -> ctx.player().server.execute(() -> ModCheck.report(ctx.player(), m.ids())));
         PayloadTypeRegistry.playS2C().register(Net.GymOpen.TYPE, Net.GymOpen.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.GymPick.TYPE, Net.GymPick.CODEC);
         PayloadTypeRegistry.playS2C().register(Net.TutorialOpen.TYPE, Net.TutorialOpen.CODEC);
@@ -65,7 +68,7 @@ public class PokeServer implements ModInitializer {
                 () -> Shop.trade(ctx.player(), t.sell(), t.category(), t.item(), t.qty())));
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-            Farms.load(); Shop.load(); Menu.load(); Gym.load(); Plaza.start(server);
+            Farms.load(); Shop.load(); Menu.load(); Gym.load(); ModCheck.load(); Plaza.start(server);
             // 3. 렉 줄이기: server.properties가 기본값(10)이면 보이는 거리 8·처리 거리 6 (직접 바꿔 두었으면 그대로)
             if (server instanceof net.minecraft.server.dedicated.DedicatedServer ds) {
                 var props = ds.getProperties();
@@ -83,7 +86,7 @@ public class PokeServer implements ModInitializer {
             // 데이터팩 league/pads가 봄: 배틀 중이면 포기 발판이 안 먹음
             if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.tagBattling(server); CobblemonHooks.ACTION_SPEED.set(1); /* 안전장치: 연출 중 예외로 못 되돌려도 다음 틱엔 1배 */ if (server.getTickCount() % 2 == 0) CobblemonHooks.holdBattlePokemon(server); }
             if (server.getTickCount() % 100 == 0) { Farms.refreshLabels(server); Farms.forceLoad(server); }   // 농장 짓기(build/farm_run)가 forceload remove all을 하므로 다시 걺
-            if (server.getTickCount() % 20 == 0) { Teleport.tick(server); Nicknames.tick(server); Plaza.modes(server); Gym.unstick(server); }
+            if (server.getTickCount() % 20 == 0) { Teleport.tick(server); ModCheck.tick(server); Nicknames.tick(server); Plaza.modes(server); Gym.unstick(server); }
             if (server.getTickCount() % 200 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.reapply(server);
             if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); }
             if (server.getTickCount() % CobblemonHooks.LEGEND_TICKS == 0 && ServerData.get(server).legendsOn && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.spawnLegend(server);
@@ -265,7 +268,7 @@ public class PokeServer implements ModInitializer {
                     return n;
                 }))
                 .then(Commands.literal("reload").executes(c -> {
-                    Farms.load(); Shop.load(); Menu.load();
+                    Farms.load(); Shop.load(); Menu.load(); ModCheck.load();
                     c.getSource().sendSuccess(() -> Component.literal("농장·상점·메뉴 설정을 다시 불러왔습니다."), true);
                     return 1;
                 }))

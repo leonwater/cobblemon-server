@@ -111,6 +111,14 @@ public final class Net {
     }
 
     /** 클라이언트 → 서버: 메인 메뉴 동작 (open, pc, trash, tutorial, tutorial_done, starter, warp:hall|gym|farm). */
+    /** 클라이언트 → 서버: 접속 때 깔린 맨 위 모드 id들 (쉼표로). ModCheck가 허용 목록과 비교. */
+    public record Mods(String ids) implements CustomPacketPayload {
+        public static final Type<Mods> TYPE = id("mods");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Mods> CODEC =
+                StreamCodec.composite(ByteBufCodecs.stringUtf8(1 << 14), Mods::ids, Mods::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public record MenuAction(String action) implements CustomPacketPayload {
         public static final Type<MenuAction> TYPE = id("menu_action");
         public static final StreamCodec<RegistryFriendlyByteBuf, MenuAction> CODEC =

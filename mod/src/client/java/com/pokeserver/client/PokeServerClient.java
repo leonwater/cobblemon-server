@@ -41,6 +41,12 @@ public class PokeServerClient implements ClientModInitializer {
                     mc.options.save();
                 }
         });
+        // 모드 검사: 서버가 받을 수 있다고 알리면(채널 등록) 깔린 맨 위 모드 id들을 보냄 (안에 묶인 라이브러리는 뺌)
+        net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents.REGISTER.register((h, sender, mc, channels) -> {
+            if (!channels.contains(Net.Mods.TYPE.id())) return;
+            sender.sendPacket(new Net.Mods(String.join(",", net.fabricmc.loader.api.FabricLoader.getInstance().getAllMods().stream()
+                    .filter(m -> m.getContainingMod().isEmpty()).map(m -> m.getMetadata().getId()).sorted().toList())));
+        });
         ClientPlayNetworking.registerGlobalReceiver(Net.MenuOpen.TYPE,
                 (p, ctx) -> ctx.client().execute(() -> ctx.client().setScreen(new MenuScreen(p))));
         ClientPlayNetworking.registerGlobalReceiver(Net.TitlesOpen.TYPE,

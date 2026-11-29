@@ -25,6 +25,10 @@ file = "config/pokeserver/menu.json"
 hash = "d610d16929a9487d0765afa4ea2410403a054eb7e034e0403eb1fa02ff550e06"
 
 [[files]]
+file = "config/pokeserver/mods.json"
+hash = "f88b348078e30853725be36b021e677819173232c99b56aca518eabca8de6eb1"
+
+[[files]]
 file = "config/pokeserver/reset.json"
 hash = "a344cbc4e4e69b4c507e5e616dd95d9414263eb1958c79d4d9c12629c63ef8fe"
 
@@ -101,8 +105,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-3.7.0.jar"
-hash = "28f3d28c3eca636547f45db7cd837790b1cf362e65bdd15be6dc91b46b184695"
+file = "mods/pokeserver-3.8.0.jar"
+hash = "7ba84aa232c3cc165136e5427c7b0d68a3cd19a5d5a5191bd34f5af7db32e039"
 
 [[files]]
 file = "mods/pokeserver-assets-1.0.0.jar"

@@ -1,0 +1,25 @@
+{
+ "enabled": true,
+ "allowed": [
+  "accessories",
+  "architectury",
+  "cobblemon",
+  "cobblemonextendedbattleui",
+  "fabric-api",
+  "fabric-language-kotlin",
+  "fabricloader",
+  "forgeconfigapiport",
+  "java",
+  "mega_showdown",
+  "minecraft",
+  "modcccwlegends",
+  "owo",
+  "pokeserver",
+  "pokeserver_assets",
+  "rctapi",
+  "rctmod",
+  "sodium",
+  "xaerominimap",
+  "xaeroworldmap"
+ ]
+}
