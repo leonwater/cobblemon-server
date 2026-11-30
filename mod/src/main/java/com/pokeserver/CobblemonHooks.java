@@ -106,6 +106,12 @@ public final class CobblemonHooks {
             // RCT는 "트레이너와 배틀 중"을 플레이어 UUID로 기억했다가 다음 승리 때 그 트레이너를 이긴 것으로 처리함.
             // 관장전을 중간에 포기하면 기록이 남아, 야생에서 이기거나 잡을 때 관장 대사만 뜨고 RCT 진행(레벨 제한)만 오름 → 트레이너 배틀이 아니면 지움
             if (!b.isPvN()) for (var p : b.getPlayers()) clearRctBattle(p.getUUID());
+            // 4.0.1: Cobblemon이 새 플레이어들에게 같은 keyItems 집합을 나눠 줌 → Mega Showdown이 턴마다 플레이어별로 기믹 도구를 넣고 빼면
+            // 플레이어끼리 배틀에서 마지막 사람 결과가 모두에게 적용됨 (오브를 낀 Dev도 상대 Ash 때문에 테라스탈 버튼이 안 뜸). 각자 따로 갖게
+            for (var p : b.getPlayers()) {
+                var d = com.cobblemon.mod.common.Cobblemon.INSTANCE.getPlayerDataManager().getGenericData(p);
+                d.setKeyItems(new java.util.LinkedHashSet<>(d.getKeyItems()));
+            }
             // 체육관·사천왕: 도전자를 필드 끝 자리로 (포켓몬 위치는 holdBattlePokemon이 고정)
             if (b.isPvN()) for (var p : b.getPlayers()) if (inGym(p)) Menu.run(p, "function poke:gym/place");
             // 레벨 제한(RCT)을 넘은 포켓몬은 어떤 배틀에도 못 나감 (못 잡고 못 키우지만, 교환 등으로 들어온 경우 대비): 그 배틀 팀에서 빼고, 나갈 포켓몬이 없으면 배틀 취소

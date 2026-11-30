@@ -172,6 +172,7 @@ NPC는 Cobblemon NPC 하나로 통일합니다 (대화·회복·배틀 파티를
 - RCT 기본 전리품(관장 그룹: 특성패치·특성캡슐·변함없는돌·행복의알 중 하나가 관장 발밑에 떨어짐)은 3.4.0부터 끔: `build_league.py`가 트레이너마다 빈 `rctmod/loot_table/trainers/single/<ID>.json`을 씀
 - 포켓몬 모델 보정(3.5.0): `tools/fix_models.py`가 `mod/src/main/resources/assets/cobblemon/bedrock/pokemon/`에 order 99 resolver 51종 + 히스이 가디 poser를 만듦 (없던 poser 때문에 히스이 가디가 안 보였음, 아르세우스·우라오스 등은 CCC와 Mega Showdown이 같은 경로에 다른 내용을 넣어 어느 쪽이 로드되느냐에 따라 텍스처가 깨지거나 폼이 빠질 수 있었음)
 - 배틀 경기장(4.0.0): `Arena.java` — 경기장(storage `poke:config pvp`, `tools/build_world.py` pvp_geom) 안 플레이어 배틀 신청은 BATTLE_STARTED_PRE에서 막고 준비 화면(`ArenaScreen`), 시작은 코블몬 `BattleBuilder.pvp1v1`(복제 파티·형식 adjustLevel 50·고른 순서의 임시 파티). 테라스탈 오브는 시작 때 손상값을 기억했다가 끝나면 되돌림. 턴 시간은 `Arena.turnTimer`(60초, 지나면 쇼다운 default)
+- 기믹 도구 확인(4.1.0): Mega Showdown은 턴마다 `GimmickTurnCheck.check`로 플레이어의 Cobblemon keyItems에 도구를 넣고 빼는데(장신구 칸만 봄, 손은 안 봄), Cobblemon이 새 플레이어들에게 **같은 keyItems 집합**을 줘서 플레이어끼리 배틀이면 마지막 사람 결과가 모두에게 적용됨 → `CobblemonHooks` BATTLE_STARTED_PRE에서 플레이어마다 집합을 새로 만들어 줌
 - 농장 시간: 1.21.1은 플레이어 128칸 안 청크만 작물이 자람 → 땅 청크를 강제 로드(5초마다 다시 검, 농장 짓기가 `forceload remove all`을 하므로)하고, 근처에 사람이 없는 청크는 `Farms.tickEmpty`가 직접 무작위 틱
 - **레벨 제한**: 다음 상대 에이스 레벨 + 5 (RCT `relativeLevelCap = 5`). 처음 20 → 배지마다 10씩 (30·…·90), 배지 8개 뒤 95, 레드 앞 100
 - **순서** = 같은 레벨 기준 약한 쪽부터 (원작 최종 팀 종족값 평균, `ORIGINAL`·`strength()`가 검사): 웅 → 초련 → 강연 → 독수 → 마티스 → 비주기 → 민화 → 이슬

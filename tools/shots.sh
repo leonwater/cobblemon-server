@@ -63,7 +63,7 @@ if [ "${PROD:-}" = 1 ]; then
 fi
 start_client() {
   local n=$(grep -c 'Dev joined the game' $S/run.log)
-  DISPLAY=:99 python3 $R/tools/prod_client.py $W/client localhost:25565 > $W/client.log 2>&1 &
+  DISPLAY=:99 CLIENT_XMX=${CLIENT_XMX:-3G} python3 $R/tools/prod_client.py $W/client localhost:25565 > $W/client.log 2>&1 &
   CL=$!
   timeout 300 bash -c "until [ \$(grep -c 'Dev joined the game' $S/run.log) -gt $n ]; do sleep 2; done" || { echo "FAIL client join"; tail -5 $W/client.log; kill $CL $XV; exit 1; }
 }
@@ -83,7 +83,7 @@ for (const line of fs.readFileSync(process.argv[2],"utf8").split("\n")) {
   else if (k==="xdo") { execSync(`DISPLAY=:99 xdotool ${a}`); console.log("xdo",a) }
   else if (k==="xdo2") { execSync(`DISPLAY=:100 xdotool ${a}`); console.log("xdo2",a) }
   else if (k==="shot2") { execSync(`import -display :100 -window root ${process.argv[3]}/${a}.png`); console.log("shot2",a) }
-  else if (k==="player2") { execSync(`(Xvfb :100 -screen 0 1280x720x24 >/dev/null 2>&1 &); sleep 2; (DISPLAY=:100 WIN=1280x720 python3 ${process.env.R}/tools/prod_client.py ${process.env.W}/client localhost:25565 ${a} > ${process.env.W}/client2.log 2>&1 &)`); console.log("player2",a) }
+  else if (k==="player2") { execSync(`(Xvfb :100 -screen 0 1280x720x24 >/dev/null 2>&1 &); sleep 2; (DISPLAY=:100 WIN=1280x720 CLIENT_XMX=2G python3 ${process.env.R}/tools/prod_client.py ${process.env.W}/client localhost:25565 ${a} > ${process.env.W}/client2.log 2>&1 &)`); console.log("player2",a) }
   else if (k==="shot") { execSync(`import -display :99 -window root ${process.argv[3]}/${a}.png`); console.log("shot",a) }
 }
 r.end()})().catch(e=>{console.error("FAIL",e.message);process.exit(1)})

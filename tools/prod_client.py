@@ -67,7 +67,7 @@ def main(work, server, user='Dev'):
         (game / 'mods' / j.name).write_bytes(j.read_bytes())
     (game / 'options.txt').write_text('onboardAccessibility:false\nguiScale:' + os.environ.get('GUI_SCALE', '2') + '\nlang:ko_kr\nsoundCategory_master:0.0\n'
                                       'tutorialStep:none\njoinedFirstServer:true\nskipMultiplayerWarning:true\n')
-    cmd = ['java', '-Xmx3G', '-cp', ':'.join(map(str, cp)), fabric['mainClass'],
+    cmd = ['java', '-Xmx' + os.environ.get('CLIENT_XMX', '3G'), '-cp', ':'.join(map(str, cp)), fabric['mainClass'],
            '--username', user, '--version', MC, '--gameDir', str(game), '--assetsDir', str(ASSETS),
            '--assetIndex', vjson['assetIndex']['id'], '--uuid', '0000000000000000000000000000000' + ('1' if user == 'Dev' else '2'), '--accessToken', '0',
            '--userType', 'legacy', '--versionType', 'release', '--width', WIN[0], '--height', WIN[1],
