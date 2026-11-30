@@ -1,3 +1,27 @@
 {
-  "advisorModel": "opus"
+  "advisorModel": "opus",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/korean_guard.py\" prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/korean_guard.py\" stop",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
 }
