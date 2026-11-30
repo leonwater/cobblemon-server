@@ -48,6 +48,9 @@ public final class CobblemonHooks {
             // 첫 스폰 근처: 종족값 합 SAFE_BST 넘는 종, 그 레벨엔 아직 진화 못 했을 종(예: 30레벨 진화형이 15레벨)은 안 나옴
             if (near && (bst(mon.getForm()) > SAFE_BST || evolveLevel(mon.getForm()) > mon.getLevel())) { e.cancel(); return Unit.INSTANCE; }
             if (near) mon.initializeMoveset(true);
+            // 4.7.0 지옥·엔더는 야생(평균 약 24)보다 높게: 이 아래면 하한~하한+9로 (지옥 35, 엔더 50 → 배지 2개·4개쯤)
+            int min = minLevel(level);
+            if (mon.getLevel() < min) { mon.setLevel(min + level.getRandom().nextInt(10)); mon.initializeMoveset(true); }
             WILD_COUNT.merge(level.dimension(), 1, Integer::sum);   // 실제로 나온 것만 셈 (취소된 스폰까지 세면 상한이 일찍 참)
             return Unit.INSTANCE;
         });
@@ -545,6 +548,11 @@ public final class CobblemonHooks {
     static final java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, Integer> WILD_COUNT = new java.util.HashMap<>();
 
     /** 포켓몬이 자연히 나오는 차원: 야생, 4.5.0 지옥·엔더 월드. */
+    static int minLevel(net.minecraft.world.level.Level level) {
+        String d = level.dimension().location().toString();
+        return d.equals("poke:nether") ? 35 : d.equals("poke:end") ? 50 : 0;
+    }
+
     static boolean spawnDim(net.minecraft.world.level.Level level) {
         String d = level.dimension().location().toString();
         return d.equals("poke:wild") || d.equals("poke:nether") || d.equals("poke:end");

@@ -13,7 +13,7 @@ if [ ! -f $W/fabric-server-launch.jar ]; then
 fi
 f=$R/pack/mods/fabric-api.pw.toml; name=$(grep '^filename' $f | cut -d'"' -f2)
 [ -f "$W/mods/$name" ] || curl -sfL -o "$W/mods/$name" "$(grep '^url' $f | cut -d'"' -f2)"
-rm -f $W/mods/pokeserver-*.jar; cp $R/mod/build/libs/pokeserver-*.jar $W/mods/
+rm -f $W/mods/pokeserver-*.jar; for k in mod_version assets_version; do v=$(grep ^$k= $R/mod/gradle.properties | cut -d= -f2); [ $k = mod_version ] && n=pokeserver || n=pokeserver-assets; cp $R/mod/build/libs/$n-$v.jar $W/mods/; done   # build/libs엔 옛 버전 jar도 남아 있어 지금 버전만
 cp $R/pack/config/pokeserver/*.json $W/config/pokeserver/
 # 모드 검사: 봇은 우리 모드가 없어 10초 뒤 쫓겨나므로 끄고 시작 (mod-test.js 마지막에 켜서 시험)
 python3 -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d['enabled']=False;json.dump(d,open(p,'w'))" $W/config/pokeserver/mods.json

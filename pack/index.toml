@@ -105,8 +105,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.6.0.jar"
-hash = "fc06e29f5cd6e356550090556f816baae4d537529ed60eec8cd7efce9dab00cd"
+file = "mods/pokeserver-4.7.0.jar"
+hash = "444490b95468ad1e63715e857615a9d60d37ea33c81397f0bc888864cda1119a"
 
 [[files]]
 file = "mods/pokeserver-assets-1.1.0.jar"
@@ -1007,7 +1007,7 @@ hash = "12887e59c01139d64926db88570a2b17ff4cb8ff655fe28cac41bb93175180b6"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/spawn_pool_world/extra.json"
-hash = "568fc55be72e725709f259c810dbabde004b03617fd02bc908ae85bf762ccd0c"
+hash = "8de345ebf4a804bd5c9266cd76741dc98e288576504458a1fbe7728739f1dfab"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/tags/entity_type/blocked_mobs.json"

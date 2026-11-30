@@ -54,7 +54,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 224.4,
+   "weight": 124.52,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -77,7 +77,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 67.5,
+   "weight": 37.45,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -100,7 +100,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 7.5,
+   "weight": 4.17,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -120,7 +120,7 @@
    "pokemon": "sigilyph",
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 360.0
+   "weight": 199.76
   },
   {
    "bucket": "common",
@@ -134,7 +134,7 @@
    "pokemon": "gothita",
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 151.2,
+   "weight": 83.91,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -154,7 +154,7 @@
    "pokemon": "gothorita",
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 25.92,
+   "weight": 14.38,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -174,7 +174,7 @@
    "pokemon": "gothitelle",
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 2.88,
+   "weight": 1.6,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -197,7 +197,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 80.64,
+   "weight": 44.74,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -220,7 +220,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 13.82,
+   "weight": 7.68,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -243,7 +243,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 1.54,
+   "weight": 0.86,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -287,7 +287,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 403.2,
+   "weight": 223.74,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -331,7 +331,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 76.8,
+   "weight": 42.61,
    "weightMultiplier": {
     "condition": {
      "isPokeSnack": true
@@ -355,7 +355,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 100.8
+   "weight": 55.93
   },
   {
    "bucket": "common",
@@ -373,7 +373,7 @@
    ],
    "spawnablePositionType": "grounded",
    "type": "pokemon",
-   "weight": 19.2
+   "weight": 10.65
   }
  ]
 }
