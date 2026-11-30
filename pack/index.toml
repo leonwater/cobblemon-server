@@ -105,8 +105,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.1.0.jar"
-hash = "540fcef77102e5c06750d9fe416a44634aa6bfa268e17c802defe90dcfc5ea87"
+file = "mods/pokeserver-4.2.0.jar"
+hash = "2822a375aa9795e5bf50e1706ac2164995fb0adf53f24fc0ea1658a52532046b"
 
 [[files]]
 file = "mods/pokeserver-assets-1.0.0.jar"
@@ -395,7 +395,7 @@ hash = "518d55a1c83476f020a3302eab5e3adc8e40a9625e14d0c739973871515820ef"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/finish.mcfunction"
-hash = "16a4d065b030572b05e2652dae03bd4342edeb0796ef64e90f3ab31475465c6c"
+hash = "1660bba36328b0f3da48b7eb60b31e7964ac985234ae344ce7f1cdd8372ba642"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/plaza/0.mcfunction"
@@ -503,7 +503,7 @@ hash = "60db275f35a489be796fbaaeaa6ea739d357dc28e255aa8902f561ad28b08df6"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/6.mcfunction"
-hash = "1ae1547a03f5daed16c3e0db6f02df56585b807db45a4e2568769465b013509d"
+hash = "28c4721861ae99eba2f2f0d5c8fdbec6c97687f06cc99b5e161f10f18da65a0d"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/run_0.mcfunction"
@@ -539,7 +539,7 @@ hash = "beb927fdf5ec6ae413b526b10684229d494736bf11a89121cd047eb4c281cc59"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/config.mcfunction"
-hash = "ce9be4522eec23da3af24ec1bdafdf8ce631e7884f9384914f04427653e69ea3"
+hash = "a725ce7d4792ac01b6f155aeb9ff77eeef811d0dd96774bf79056a0a3509b89a"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/e4/clear.mcfunction"
@@ -711,7 +711,7 @@ hash = "6ef1376eb907d5b2e470eb5ee1baf1a3cc387609aa21fe269cec732408145dca"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/load.mcfunction"
-hash = "10fcedc80ce34c93179f1ffff8f5411760d661e40387dc58214087cd9bd9b965"
+hash = "22013212462b547e9962ef5bfd64091e96376ef7f31d44d5063e9ba886eab569"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mobs.mcfunction"

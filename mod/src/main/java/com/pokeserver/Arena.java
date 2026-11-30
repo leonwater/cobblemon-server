@@ -166,6 +166,7 @@ final class Arena {
             var j = new JsonObject();
             j.addProperty("me", Nicknames.nick(p));
             j.addProperty("opp", Nicknames.nick(o));
+            j.addProperty("oppId", o.getUUID().toString());   // 상대 얼굴(스킨)
             j.addProperty("host", p == a);
             j.addProperty("six", s.six);
             j.addProperty("need", s.need());
@@ -191,6 +192,9 @@ final class Arena {
             if (mon.getNickname() != null) o.addProperty("name", mon.getNickname().getString());
             else o.addProperty("key", "cobblemon.species." + mon.getSpecies().getResourceIdentifier().getPath() + ".name");
             o.addProperty("species", mon.getSpecies().getResourceIdentifier().toString());
+            var asp = new JsonArray();   // 모습(이로치·폼) — 준비 화면 칸에 모델로 그림
+            mon.getAspects().forEach(asp::add);
+            o.add("aspects", asp);
             o.addProperty("lv", mon.getLevel());
             arr.add(o);
         }

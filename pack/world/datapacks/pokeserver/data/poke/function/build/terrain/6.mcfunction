@@ -1408,10 +1408,10 @@ setblock 4039 -60 0 minecraft:black_concrete
 setblock 4039 -60 1 minecraft:black_concrete
 setblock 4039 -60 2 minecraft:black_concrete
 setblock 4039 -60 3 minecraft:black_concrete
-fill 4027 -60 -27 4033 -60 -25 minecraft:quartz_block
-fill 4027 -59 -28 4033 -59 -28 minecraft:red_concrete
-fill 4027 -60 26 4033 -60 28 minecraft:quartz_block
-fill 4027 -59 29 4033 -59 29 minecraft:blue_concrete
+fill 4027 -60 -20 4033 -60 -18 minecraft:quartz_block
+fill 4027 -59 -21 4033 -59 -21 minecraft:red_concrete
+fill 4027 -60 19 4033 -60 21 minecraft:quartz_block
+fill 4027 -59 22 4033 -59 22 minecraft:blue_concrete
 fill 4011 -59 -28 4011 -59 28 minecraft:spruce_planks
 fill 4012 -59 -28 4012 -59 28 minecraft:spruce_stairs[facing=east]
 fill 4049 -59 -28 4049 -59 28 minecraft:spruce_planks

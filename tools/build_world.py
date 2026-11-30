@@ -81,7 +81,7 @@ def pvp_geom():
     """배틀 경기장: 필드 가운데 x, 양 끝 자리 a(북쪽, 남쪽을 봄)·b(남쪽, 북쪽을 봄). 모드(Arena.java)는 storage poke:config pvp에서 읽음."""
     x1, x2, z1, z2 = PVP
     xm = (x1 + x2) // 2
-    return dict(box=PVP, field=(xm - 15, xm + 15, z1 + 6, z2 - 6), a=(xm + .5, G + 1, z1 + 9.5, 0), b=(xm + .5, G + 1, z2 - 8.5, 180))
+    return dict(box=PVP, field=(xm - 15, xm + 15, z1 + 6, z2 - 6), a=(xm + .5, G + 1, z1 + 16.5, 0), b=(xm + .5, G + 1, z2 - 15.5, 180))   # 4.2.0: 54칸 → 40칸 (서로 보이게)
 
 
 def arenas():
@@ -918,7 +918,7 @@ if __name__ == '__main__':
     # 워프 위치는 config.mcfunction의 해당 줄만 바꿔 씀 (나머지는 손으로 고치는 설정)
     cfg = FN / 'config.mcfunction'
     keep = [l for l in cfg.read_text(encoding='utf-8').splitlines()
-            if not any(l.startswith(f'data modify storage poke:config {k} ') for k in WARPS)]
+            if not any(l.startswith(f'data modify storage poke:config {k} ') for k in [*WARPS, 'pvp'])]
     i = next(i for i, l in enumerate(keep) if 'poke:config tutorial' in l) + 2
     cfg.write_text('\n'.join(keep[:i] + config_warps() + keep[i:]) + '\n', encoding='utf-8')
     # 모드(땅 문서·보호)가 읽는 땅 목록

@@ -554,9 +554,9 @@ public final class CobblemonHooks {
     /** 사선 자리: 몸 크기 s(폭·키 중 큰 값)만큼 더 멀리 (큰 포켓몬이 도전자 화면을 막지 않게). 내 포켓몬 앞 +s·옆 +s/2(최대 6), 상대 앞 +s/2·옆 +s/4. */
     static net.minecraft.world.phys.Vec3 battleSpot(net.minecraft.world.phys.Vec3[] g, boolean mine, double s) {
         double fx = g[1].x, fz = g[1].z;
-        // 배틀 경기장(양 끝 54칸, 4.0.0)은 서로 자기 포켓몬만 놓으므로 더 멀리: 앞 6+1.2s·옆 3+s/2(최대 8) (고래왕 8칸이 내 화면을 막지 않게)
+        // 배틀 경기장(양 끝 40칸, 4.2.0)은 서로 자기 포켓몬만 놓으므로 더 멀리: 앞 6+1.2s(최대 16, 가운데에서 4칸 전)·옆 3+s/2(최대 8) (고래왕 8칸이 내 화면을 막지 않게)
         boolean pvp = g.length > 2;
-        double fwd = pvp ? 6 + 1.2 * s : mine ? OWN_F + s : FOE_F + s / 2, side = pvp ? Math.min(8, 3 + s / 2) : mine ? Math.min(6, OWN_L + s / 2) : -(FOE_R + s / 4);   // 왼쪽 = (fz, -fx)
+        double fwd = pvp ? Math.min(16, 6 + 1.2 * s) : mine ? OWN_F + s : FOE_F + s / 2, side = pvp ? Math.min(8, 3 + s / 2) : mine ? Math.min(6, OWN_L + s / 2) : -(FOE_R + s / 4);   // 왼쪽 = (fz, -fx)
         return new net.minecraft.world.phys.Vec3(g[0].x + fx * fwd + fz * side, g[0].y, g[0].z + fz * fwd - fx * side);
     }
 
