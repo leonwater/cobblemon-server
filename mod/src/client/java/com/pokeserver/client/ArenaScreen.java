@@ -42,7 +42,8 @@ public class ArenaScreen extends Screen {
     static final int BG = 0xE00E1424, EDGE = 0x50FFFFFF, LINE = 0x38FFFFFF, READY = 0xFF4CD07A, BAR = 0xFF7F8CFF, DIM = 0xFF6A7080;
     private JsonObject d;
     private final List<String> order = new ArrayList<>();
-    private final Map<String, FloatingState> states = new HashMap<>();   // 칸마다 모델 움직임
+    private final Map<String, RenderablePokemon> mons = new HashMap<>();   // 칸 모델 (종·모습이 같으면 다시 안 만듦)
+    private final Map<String, FloatingState> states = new HashMap<>();     // 칸마다 모델 움직임
     private int total = -1;   // 처음 받은 남은 시간 (막대 길이 기준)
 
     ArenaScreen(String json) {
@@ -133,7 +134,7 @@ public class ArenaScreen extends Screen {
         g.fill(bx1, by, bx2, by + 3, 0x40FFFFFF);
         g.fill(bx1, by, bx1 + Math.round((bx2 - bx1) * Mth.clamp(left / (float) Math.max(1, total), 0f, 1f)), by + 3, left <= 10 ? 0xFFE05050 : BAR);
         var sec = Theme.t(left + "초");
-        g.drawString(font, sec, tx + (tw - font.width(sec)) / 2, by + 2 - font.lineHeight / 2, left <= 10 ? 0xFFFF6060 : Theme.SUBTEXT, false);
+        g.drawString(font, sec, tx + (tw - font.width(sec)) / 2, by + 2 - font.lineHeight / 2, left <= 10 ? 0xFFFF6060 : left <= 20 ? Theme.GOLD : Theme.SUBTEXT, false);
         // 확정하기 (판 밖 아래)
         boolean ok = ready() || (picked() && order.size() == need() && need() > 0);
         int bx = btnX(), byy = btnY();
@@ -227,11 +228,15 @@ public class ArenaScreen extends Screen {
 
     /** 포켓몬 모델을 칸 안에 (Cobblemon PC 칸과 같은 방식, 칸 밖은 잘라냄). */
     private void mon(GuiGraphics g, JsonObject m, int sx, int sy, float pt, boolean dim) {
-        var sp = PokemonSpecies.getByIdentifier(ResourceLocation.parse(m.get("species").getAsString()));
-        if (sp == null) return;
-        var asp = new HashSet<String>();
-        if (m.has("aspects")) m.getAsJsonArray("aspects").forEach(e -> asp.add(e.getAsString()));
         String key = m.has("id") ? m.get("id").getAsString() : m.get("species").getAsString() + sx;
+        var rp = mons.computeIfAbsent(key + m.get("species").getAsString() + m.get("aspects"), kk -> {
+            var sp = PokemonSpecies.getByIdentifier(ResourceLocation.parse(m.get("species").getAsString()));
+            if (sp == null) return null;
+            var asp = new HashSet<String>();
+            if (m.has("aspects")) m.getAsJsonArray("aspects").forEach(e -> asp.add(e.getAsString()));
+            return new RenderablePokemon(sp, asp, ItemStack.EMPTY);
+        });
+        if (rp == null) return;
         var st = states.computeIfAbsent(key, kk -> new FloatingState());
         float k = k();
         g.enableScissor(Math.round((sx + 1) * k), Math.round((sy + 1) * k), Math.round((sx + SLOT - 1) * k), Math.round((sy + SLOT - 1) * k));
@@ -239,7 +244,7 @@ public class ArenaScreen extends Screen {
         g.pose().translate(sx + SLOT / 2f, sy + 2, 0);
         g.pose().scale(2.8f, 2.8f, 1);
         float c = dim ? 0.4f : 1f;   // 형식 고르기 전·다 고른 뒤 나머지는 어둡게
-        PokemonGuiUtilsKt.drawProfilePokemon(new RenderablePokemon(sp, asp, ItemStack.EMPTY), g.pose(),
+        PokemonGuiUtilsKt.drawProfilePokemon(rp, g.pose(),
                 QuaternionUtilsKt.fromEulerXYZDegrees(new Quaternionf(), new Vector3f(13f, 35f, 0f)), PoseType.PROFILE, st, pt, 4.5f,
                 ProfileTransformType.PROFILE, false, c, c, c, 1f, 0f, 0f, 13);   // Cobblemon PC 칸과 같은 값 (기본값)
         g.pose().popPose();

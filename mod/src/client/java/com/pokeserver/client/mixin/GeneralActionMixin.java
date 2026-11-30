@@ -78,16 +78,18 @@ abstract class GeneralActionMixin {
         g.drawString(font, val, Math.round(half / k + ((SW - half) / k - font.width(val)) / 2), 0,
                 BattleScale.speed > 1 ? Theme.GOLD : Theme.TEXT, false);
         g.pose().popPose();
-        // 5. 플레이어 배틀 턴 시간: 전투 속도 버튼 오른쪽 (10초 이하는 빨강)
+        // 5. 플레이어 배틀 턴 시간: 전투 속도 버튼 오른쪽 (20초 이하 노랑, 10초 이하 빨강)
         if (BattleScale.timer >= 0) {
-            var t = Theme.t("남은 " + BattleScale.timer + "초");
-            int tx = x + SW + 3, tw = Math.max(40, (int) Math.ceil(font.width(t) * k) + 8);   // 글자 폭에 맞춰 (테두리 밖으로 안 나가게)
+            int sec = BattleScale.timer;   // 4.4.0: "N초"만, 20초 이하 노랑·10초 이하 빨강
+            int col = sec <= 10 ? 0xFFFF6060 : sec <= 20 ? Theme.GOLD : Theme.TEXT, edge = sec <= 10 ? 0xFFE05050 : sec <= 20 ? 0xFFC09A30 : 0xFF3A4152;
+            var t = Theme.t(sec + "초");
+            int tx = x + SW + 3, tw = Math.max(26, (int) Math.ceil(font.width(t) * k) + 10);   // 글자 폭에 맞춰 (테두리 밖으로 안 나가게)
             g.fill(tx, y, tx + tw, y + SH, 0xE0101319);
-            g.renderOutline(tx, y, tw, SH, BattleScale.timer <= 10 ? 0xFFE05050 : 0xFF3A4152);
+            g.renderOutline(tx, y, tw, SH, edge);
             g.pose().pushPose();
             g.pose().translate(tx, y + (SH - 8 * k) / 2f, 0);
             g.pose().scale(k, k, 1);
-            g.drawString(font, t, Math.round((tw / k - font.width(t)) / 2), 0, BattleScale.timer <= 10 ? 0xFFFF6060 : Theme.TEXT, false);
+            g.drawString(font, t, Math.round((tw / k - font.width(t)) / 2), 0, col, false);
             g.pose().popPose();
         }
     }

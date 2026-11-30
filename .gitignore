@@ -5,3 +5,4 @@ tests/.modwork/
 tools/__pycache__/
 tests/.cache/
 tools/.jarcache/
+graphify-out/
