@@ -41,6 +41,7 @@ final class Arena {
     static final class Session {
         final UUID a, b;                 // a = 신청한 사람(형식을 정함, 북쪽 끝), b = 받은 사람(남쪽 끝)
         boolean six = true;              // true = 6:6, false = 6:3
+        boolean picked;                  // 4.3.0: 신청한 사람이 형식을 먼저 골라야 포켓몬을 고름
         final List<UUID> orderA = new ArrayList<>(), orderB = new ArrayList<>();
         boolean readyA, readyB;
         int until;                       // 준비 화면 시간 제한 (틱)
@@ -129,8 +130,11 @@ final class Arena {
         if (act.equals("cancel")) { cancel(p.server, Nicknames.nick(p) + "님이 경기장 배틀 준비를 취소했어요."); return; }
         if (act.startsWith("six:") && s.isA(p)) {
             s.six = act.endsWith("1");
+            s.picked = true;
             s.readyA = s.readyB = false;
             for (var o : List.of(s.orderA, s.orderB)) while (o.size() > s.need()) o.remove(o.size() - 1);
+        } else if (!s.picked) {
+            return;   // 형식을 고르기 전엔 포켓몬·확정을 받지 않음
         } else if (act.startsWith("order:")) {
             var party = PlayerExtensionsKt.party(p);
             var o = s.order(p);
@@ -169,6 +173,7 @@ final class Arena {
             j.addProperty("oppId", o.getUUID().toString());   // 상대 얼굴(스킨)
             j.addProperty("host", p == a);
             j.addProperty("six", s.six);
+            j.addProperty("picked", s.picked);
             j.addProperty("need", s.need());
             j.addProperty("ready", p == a ? s.readyA : s.readyB);
             j.addProperty("oppReady", p == a ? s.readyB : s.readyA);

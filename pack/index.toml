@@ -105,12 +105,12 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.2.0.jar"
-hash = "2822a375aa9795e5bf50e1706ac2164995fb0adf53f24fc0ea1658a52532046b"
+file = "mods/pokeserver-4.3.0.jar"
+hash = "a08de0e15935369b7f4c35cbb0510911d64ecae2d058b978d0e6211c1676f3c2"
 
 [[files]]
-file = "mods/pokeserver-assets-1.0.0.jar"
-hash = "86c82371b16d1bd0fe8d25bf00a51b03ff00fb8fd0cec25d26a368e23cacaf5d"
+file = "mods/pokeserver-assets-1.1.0.jar"
+hash = "f1cb6bf90d5b0b1a6312087d9d03c6a12efae42cb90cb2113ab1550155c9ee33"
 
 [[files]]
 file = "mods/rctapi.pw.toml"

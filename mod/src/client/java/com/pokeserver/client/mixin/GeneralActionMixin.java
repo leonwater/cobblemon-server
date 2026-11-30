@@ -72,7 +72,7 @@ abstract class GeneralActionMixin {
         var label = Theme.t("전투 속도");
         var val = Theme.t(BattleScale.speed + "x");
         g.pose().pushPose();
-        g.pose().translate(x, y + (SH - 8) / 2f + 2.5f, 0);   // Galmuri 글자는 그리는 자리보다 약 2.5 위로 올라감
+        g.pose().translate(x, y + (SH - 8 * k) / 2f, 0);   // 글자 높이(8·k) 기준 가운데
         g.pose().scale(k, k, 1);
         g.drawString(font, label, Math.round((half / k - font.width(label)) / 2), 0, Theme.SUBTEXT, false);
         g.drawString(font, val, Math.round(half / k + ((SW - half) / k - font.width(val)) / 2), 0,
@@ -80,12 +80,12 @@ abstract class GeneralActionMixin {
         g.pose().popPose();
         // 5. 플레이어 배틀 턴 시간: 전투 속도 버튼 오른쪽 (10초 이하는 빨강)
         if (BattleScale.timer >= 0) {
-            int tx = x + SW + 3, tw = 40;
+            var t = Theme.t("남은 " + BattleScale.timer + "초");
+            int tx = x + SW + 3, tw = Math.max(40, (int) Math.ceil(font.width(t) * k) + 8);   // 글자 폭에 맞춰 (테두리 밖으로 안 나가게)
             g.fill(tx, y, tx + tw, y + SH, 0xE0101319);
             g.renderOutline(tx, y, tw, SH, BattleScale.timer <= 10 ? 0xFFE05050 : 0xFF3A4152);
-            var t = Theme.t("남은 " + BattleScale.timer + "초");
             g.pose().pushPose();
-            g.pose().translate(tx, y + (SH - 8) / 2f + 2.5f, 0);
+            g.pose().translate(tx, y + (SH - 8 * k) / 2f, 0);
             g.pose().scale(k, k, 1);
             g.drawString(font, t, Math.round((tw / k - font.width(t)) / 2), 0, BattleScale.timer <= 10 ? 0xFFFF6060 : Theme.TEXT, false);
             g.pose().popPose();

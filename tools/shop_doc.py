@@ -1,4 +1,4 @@
-"""상점 문서(직접 눌러 보는 인게임 상점 화면) 만들기: pack/config/pokeserver/shop.json → <출력 폴더>/index.html + data.json + galmuri9.ttf
+"""상점 문서(직접 눌러 보는 인게임 상점 화면) 만들기: pack/config/pokeserver/shop.json → <출력 폴더>/index.html + data.json + pretendard.ttf
 사용: python3 tools/shop_doc.py <출력 폴더>   상점을 바꿀 때마다 돌리고 상점 문서 아티팩트를 다시 올림 (docs/작업규칙.md)
 아이콘 = 각 jar의 아이템 모델 → 텍스처 (블록은 윗면·옆면으로 게임처럼 비스듬한 정육면체), 이름 = 한국어 언어 파일."""
 import base64, io, json, shutil, sys, warnings, zipfile
@@ -134,7 +134,7 @@ def main(out):
         {'n': g['n'], 'leader': g['leader'], 'badge': g['badge']} for g in json.loads((ROOT / 'pack/config/pokeserver/league.json').read_text(encoding='utf-8'))[:8]]}
     (out / 'data.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     shutil.copy(ROOT / 'tools/shop_doc.html', out / 'index.html')
-    shutil.copy(MOD_RES / 'assets/pokeserver/font/galmuri9.ttf', out / 'galmuri9.ttf')
+    shutil.copy(MOD_RES / 'assets/pokeserver/font/pretendard.ttf', out / 'pretendard.ttf')
     print(f'상품 {sum(len(c["items"]) for c in shop["categories"])}개, 아이콘 {len(icons)}/{len(ids)}', '아이콘 없음:', missing[:20])
 
 
