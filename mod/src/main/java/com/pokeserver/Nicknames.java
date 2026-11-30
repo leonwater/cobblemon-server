@@ -135,6 +135,8 @@ public final class Nicknames {
             case "poke:farm" -> "농장";
             case "poke:town" -> p.getX() >= 3990 ? "배틀 경기장" : p.getX() >= 3490 ? (p.getZ() >= 42 ? "명예의 전당" : "사천왕 본부") : p.getX() >= 2990 ? "경기장" : "체육관";   // 경기장 x 3000~, 사천왕 본부 x 3500~ (tools/build_world.py ARENA_X·E4), 로비는 2000 근처
             case "poke:hub" -> "오박사 연구소";
+            case "poke:nether" -> "지옥";
+            case "poke:end" -> "엔더 월드";
             default -> "-";
         };
     }

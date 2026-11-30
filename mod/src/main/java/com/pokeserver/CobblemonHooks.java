@@ -33,22 +33,22 @@ public final class CobblemonHooks {
         CobblemonEvents.ENTITY_SPAWN.subscribe(Priority.NORMAL, e -> {
             if (!(e.getEntity() instanceof com.cobblemon.mod.common.entity.pokemon.PokemonEntity pe)) return Unit.INSTANCE;
             var level = e.getSpawnablePosition().getWorld();
-            if (!level.dimension().location().toString().equals("poke:wild") || Plaza.noSpawn(level, e.getSpawnablePosition().getPosition())) {
+            if (!spawnDim(level) || Plaza.noSpawn(level, e.getSpawnablePosition().getPosition())) {   // 4.5.0 지옥·엔더 월드도
                 e.cancel(); return Unit.INSTANCE;                         // 15. 광장 둘레(마을의 1.5배)엔 포켓몬이 안 나옴
             }
             // 10. 렉 방지: 야생 포켓몬 수 상한 (야생에 있는 사람 1명당 WILD_PER_PLAYER마리)
-            if (wildCount >= wildCap) { e.cancel(); return Unit.INSTANCE; }
+            if (WILD_COUNT.getOrDefault(level.dimension(), 0) >= wildCap(level)) { e.cancel(); return Unit.INSTANCE; }
             var mon = pe.getPokemon();
             // 전설·환상은 자연 출현(낚시 포함) 없음: 1시간마다 서버가 직접 소환하는 것만 (spawnLegend는 이 이벤트를 안 거침)
             if (mon.getSpecies().getLabels().contains("legendary") || mon.getSpecies().getLabels().contains("mythical")) { e.cancel(); return Unit.INSTANCE; }
-            boolean near = nearFirstSpawn(level.getServer(), e.getSpawnablePosition().getPosition());
+            boolean near = level.dimension().location().toString().equals("poke:wild") && nearFirstSpawn(level.getServer(), e.getSpawnablePosition().getPosition());   // 첫 스폰 근처는 야생에만 (지옥·엔더의 같은 좌표 X)
             // 전설·환상·울트라비스트·패러독스(Complete Cobblemon Collection의 야생 출현)는 첫 스폰 근처에선 아예 안 나옴 (15레벨로 깎이면 너무 쉬움)
             if (near && mon.getSpecies().getLabels().stream().anyMatch(STRONG::contains)) { e.cancel(); return Unit.INSTANCE; }
             if (mon.getLevel() > SAFE_LEVEL && near) mon.setLevel(SAFE_LEVEL - 7 + level.getRandom().nextInt(8));   // 8~15
             // 첫 스폰 근처: 종족값 합 SAFE_BST 넘는 종, 그 레벨엔 아직 진화 못 했을 종(예: 30레벨 진화형이 15레벨)은 안 나옴
             if (near && (bst(mon.getForm()) > SAFE_BST || evolveLevel(mon.getForm()) > mon.getLevel())) { e.cancel(); return Unit.INSTANCE; }
             if (near) mon.initializeMoveset(true);
-            wildCount++;   // 실제로 나온 것만 셈 (취소된 스폰까지 세면 상한이 일찍 참)
+            WILD_COUNT.merge(level.dimension(), 1, Integer::sum);   // 실제로 나온 것만 셈 (취소된 스폰까지 세면 상한이 일찍 참)
             return Unit.INSTANCE;
         });
         // 6. 내 포켓몬보다 레벨이 많이 높은 포켓몬은 잡기 어려움: 5레벨 넘게 차이 나면 1레벨당 5%씩, 최저 10%
@@ -200,9 +200,9 @@ public final class CobblemonHooks {
         }
     }
 
-    /** 야생 (광장 마을도 야생 안에 있음). */
+    /** 야생 (광장 마을도 야생 안에 있음), 4.5.0 지옥·엔더 월드. */
     static boolean battleArea(net.minecraft.server.level.ServerPlayer p) {
-        return p.level().dimension().location().toString().equals("poke:wild");
+        return spawnDim(p.level());
     }
 
     static final int SAFE_LEVEL = 15, SAFE_RADIUS = 170, SAFE_BST = 300;
@@ -541,7 +541,18 @@ public final class CobblemonHooks {
     }
 
     static final int WILD_PER_PLAYER = 30, WILD_MIN = 30;
-    static int wildCount, wildCap = WILD_MIN;
+    /** 포켓몬이 나오는 차원별 주인 없는 포켓몬 수 (1초마다 다시 셈). 상한 = 그 차원에 있는 사람 × WILD_PER_PLAYER (최소 WILD_MIN). */
+    static final java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, Integer> WILD_COUNT = new java.util.HashMap<>();
+
+    /** 포켓몬이 자연히 나오는 차원: 야생, 4.5.0 지옥·엔더 월드. */
+    static boolean spawnDim(net.minecraft.world.level.Level level) {
+        String d = level.dimension().location().toString();
+        return d.equals("poke:wild") || d.equals("poke:nether") || d.equals("poke:end");
+    }
+
+    static int wildCap(net.minecraft.world.level.Level level) {
+        return Math.max(WILD_MIN, WILD_PER_PLAYER * level.players().size());
+    }
 
     /** 1초마다: 야생에 있는 주인 없는 포켓몬 수와 상한을 다시 셈 (스폰 때마다 세면 느려서). */
     /** 배틀 중 포켓몬은 처음 나온 자리에 고정 (R로 배틀 화면을 닫고 걸어도 따라오지 않게). 자리는 배틀이 끝나거나 포켓몬이 들어가면 지움.
@@ -634,11 +645,11 @@ public final class CobblemonHooks {
     }
 
     static void countWild(MinecraftServer server) {
-        var level = Plaza.wild(server);
-        if (level == null) return;
-        wildCount = level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(com.cobblemon.mod.common.entity.pokemon.PokemonEntity.class),
-                pe -> pe.getOwnerUUID() == null).size();
-        wildCap = Math.max(WILD_MIN, WILD_PER_PLAYER * level.players().size());
+        for (ServerLevel level : server.getAllLevels()) {
+            if (!spawnDim(level)) continue;
+            WILD_COUNT.put(level.dimension(), level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(com.cobblemon.mod.common.entity.pokemon.PokemonEntity.class),
+                    pe -> pe.getOwnerUUID() == null).size());
+        }
     }
 
     static boolean nearFirstSpawn(MinecraftServer server, net.minecraft.core.BlockPos pos) {

@@ -105,8 +105,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.4.0.jar"
-hash = "d2df4f0b3ccb2b530c3baad9c13502681e792881fe49a98ae83ab8a687fd19f6"
+file = "mods/pokeserver-4.5.0.jar"
+hash = "1ece6e757c2691e75e49b7bac195507c56755ae57f7e1a9d9cbdb80c01d5e487"
 
 [[files]]
 file = "mods/pokeserver-assets-1.1.0.jar"
@@ -346,6 +346,10 @@ file = "world/datapacks/pokeserver/data/poke/dialogues/tip_types.json"
 hash = "87e707841c674fd3add1e829535d6b715e215f8584960152463b9a2f4e5e3b50"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/dimension/end.json"
+hash = "e466dbf4639c651813986aa79b341638da869be120b52d600c0cf39b5560de14"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/dimension/farm.json"
 hash = "f0890af1f948d918b0c1f38c5d6b0dfac95e17b3b8fd451c57454306fc8df04d"
 
@@ -354,12 +358,20 @@ file = "world/datapacks/pokeserver/data/poke/dimension/hub.json"
 hash = "7f2a0102d92e8ddb75d0cbf429d3a4578c5aac8dd615f057575a5eccf101efab"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/dimension/nether.json"
+hash = "e577683b77126ba2ff833d40d21e00214343285d917e5009e05463e9e63f5fa7"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/dimension/town.json"
 hash = "b6c255fc61350a13195fb8a6ce7443922aa972a03b4ca81572d7c70455bc5825"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/dimension/wild.json"
 hash = "5e9a776692f6d587b76a8a8b4d23466cac3fe5e97fc61d89ed82adf5315dd002"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/dimension_type/end.json"
+hash = "6186e2dc90651fb3b9c3ad2df49416c655a7c6431b8cf83236ac0f7e8fe5dd2e"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/admin/rebuild.mcfunction"
@@ -866,8 +878,16 @@ file = "world/datapacks/pokeserver/data/poke/function/util/tp.mcfunction"
 hash = "208f1eb986c9d5ec8e3874da03709b3b419225b79c3652c514db87ca1b291448"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/function/warp/first_end.mcfunction"
+hash = "a270604daa149709997965babe8f3a8436b4fafb28006be4fdfe92d9272dd7d1"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/first_farm.mcfunction"
 hash = "f857e79df8185f3e2ecf5c99bee0baaf2abf145229670da4c71b023ed18bda7c"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/warp/first_nether.mcfunction"
+hash = "a0b78edd021c4240307b11646d52f257506ca57dc51c600b34df7b45901a4c97"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/first_wild.mcfunction"
@@ -886,8 +906,16 @@ file = "world/datapacks/pokeserver/data/poke/function/warp/go_m.mcfunction"
 hash = "c36e92faccd2e593e6692f1d309875da9f0b51ada7cb04efca690a868f27253d"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/function/warp/last_end.mcfunction"
+hash = "941d8e1c861a3592fe3cd992954524b593d9961c98055f05b090c25abd1bd21f"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/last_farm.mcfunction"
 hash = "cf6e42d4db8e74ba27d6382983099ae953ae372040e981e11e5dec4df47b4bc9"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/warp/last_nether.mcfunction"
+hash = "779670350db5253595fecb0327b88d98fd5710cb7dc78952a56a683a587a5d89"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/last_wild.mcfunction"
@@ -899,7 +927,7 @@ hash = "965668b85a6dbb98b6b10727d4946f46949378dc01e5343d209ce85d8b61f280"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/save_here.mcfunction"
-hash = "83cc42b162d94003ebe58a29d6bb49528dc9893f7569f3c728d95b67659b982a"
+hash = "0edbca5e7d12f7bb821b7bce0be538fec717c8046b0d9beaa7fd443818868829"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/save_m.mcfunction"
@@ -976,6 +1004,10 @@ hash = "f31ca89ae73413e704ab629d360567fb11665c77687288ade14ec6c4e5428811"
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/predicate/on_ground.json"
 hash = "12887e59c01139d64926db88570a2b17ff4cb8ff655fe28cac41bb93175180b6"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/spawn_pool_world/extra.json"
+hash = "568fc55be72e725709f259c810dbabde004b03617fd02bc908ae85bf762ccd0c"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/tags/entity_type/blocked_mobs.json"

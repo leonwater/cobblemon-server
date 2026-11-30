@@ -122,6 +122,7 @@ public final class Farms {
         // 클라이언트는 땅 주인 목록이 없으므로 판단은 서버에 맡김 (서버가 막으면 블록이 되돌아감)
         if (level.isClientSide() || player.isCreative() && player.hasPermissions(2)) return true;
         if (level.dimension().location().toString().equals("poke:wild")) return !Plaza.protects(level, pos);   // 15. 광장 둘레만 막음
+        if (level.dimension().location().toString().matches("poke:(nether|end)")) return true;                 // 4.5.0 지옥·엔더 월드는 누구나
         if (!isFarm(level)) return false;
         Plot p = plotAt(pos);
         if (p == null) return false;

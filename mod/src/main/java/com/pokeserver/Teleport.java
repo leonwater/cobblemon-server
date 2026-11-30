@@ -18,6 +18,24 @@ import net.minecraft.server.level.ServerPlayer;
 /** 텔레포트: /가기 /tp <플레이어> (그 사람에게 감), /부르기 /tpa <플레이어> (데려옴), /수락 /accept · /거절 /deny.
  *  OP는 바로 이동. 일반 사용자는 상대가 채팅의 [예]를 눌러야 이동, 10초 안에 안 고르면 취소. */
 final class Teleport {
+    /** 4.5.0 엔더 월드 첫 도착 자리: 가운데 섬에서 1100~2000칸 떨어진 바깥 섬의 단단한 땅 (허공·코러스 위 X). 한 번 찾으면 서버가 켜져 있는 동안 기억. */
+    private static net.minecraft.world.phys.Vec3 endSpot;
+
+    static net.minecraft.world.phys.Vec3 endSpot(net.minecraft.server.level.ServerLevel end) {
+        if (endSpot != null) return endSpot;
+        for (int r = 1100; r <= 2000; r += 150)
+            for (int a = 0; a < 360; a += 20) {
+                int x = (int) (r * Math.cos(Math.toRadians(a))), z = (int) (r * Math.sin(Math.toRadians(a)));
+                end.getChunk(x >> 4, z >> 4);   // 처음이면 여기서 지형을 만듦
+                int y = end.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                var ground = end.getBlockState(new net.minecraft.core.BlockPos(x, y - 1, z));
+                if (y > end.getMinBuildHeight() + 10 && ground.is(net.minecraft.world.level.block.Blocks.END_STONE))
+                    return endSpot = new net.minecraft.world.phys.Vec3(x + 0.5, y, z + 0.5);
+            }
+        int y = end.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 20, 0);   // 바깥 섬을 못 찾으면 가운데 섬
+        return new net.minecraft.world.phys.Vec3(20.5, Math.max(y, 70), 0.5);
+    }
+
     private Teleport() {}
 
     static final int TIMEOUT_TICKS = 200;

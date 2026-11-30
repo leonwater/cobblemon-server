@@ -242,6 +242,15 @@ public class PokeServer implements ModInitializer {
                                     c.getSource().sendSuccess(() -> Component.literal("NPC 스킨 " + (skin.equals("reset") ? "기본으로" : "→ " + skin) + ": " + n + "명 (저장됨)"), true);
                                     return n;
                                 })))))
+                .then(Commands.literal("endspot").then(Commands.argument("targets", EntityArgument.players()).executes(c -> {   // 4.5.0 엔더 월드 첫 도착 (데이터팩 warp/first_end)
+                    var end = c.getSource().getServer().getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,
+                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("poke", "end")));
+                    if (end == null) return 0;
+                    var spot = Teleport.endSpot(end);
+                    var targets = EntityArgument.getPlayers(c, "targets");
+                    targets.forEach(p -> p.teleportTo(end, spot.x, spot.y, spot.z, p.getYRot(), 0));
+                    return targets.size();
+                })))
                 .then(Commands.literal("tutorial").then(Commands.argument("targets", EntityArgument.players()).executes(c -> {
                     var targets = EntityArgument.getPlayers(c, "targets");
                     targets.forEach(p -> ServerPlayNetworking.send(p, Net.TutorialOpen.of(p)));

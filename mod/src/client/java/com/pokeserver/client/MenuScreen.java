@@ -32,7 +32,9 @@ public class MenuScreen extends Screen {
                     new Tile("야생", "minecraft:grass_block", "warp:wild"),   // 야생에서 마지막으로 있던 자리 (처음이면 광장)
                     new Tile("농장", "minecraft:wheat", "warp:farm"),
                     new Tile("체육관", "minecraft:red_banner", "warp:gym"),
-                    new Tile("경기장", "cobblemon:poke_ball", "warp:arena"))));   // 4.0.0 배틀 경기장 (플레이어끼리)
+                    new Tile("경기장", "cobblemon:poke_ball", "warp:arena"),   // 4.0.0 배틀 경기장 (플레이어끼리)
+                    new Tile("지옥", "minecraft:netherrack", "warp:nether"),   // 4.5.0 지옥·엔더 월드 (마지막 위치, 처음이면 안전한 땅)
+                    new Tile("엔더 월드", "minecraft:end_stone", "warp:end"))));
     /** 왼쪽 아래 작은 버튼 (참고 사진). */
     static final List<Tile> SMALL = List.of(new Tile("명령어", "minecraft:oak_sign", "help"), new Tile("휴지통", "minecraft:lava_bucket", "trash"));
     static int cat;                       // 마지막으로 고른 분류 (다시 열어도 유지)
@@ -84,7 +86,7 @@ public class MenuScreen extends Screen {
     private int tile() { return Math.min(TILE, (cw() + GAP) / Math.max(1, tiles().size()) - GAP); }
     private int tileX(int i) { return cx() + i * (tile() + GAP); }
     private int tileY(int i) { return 26; }
-    private int cardY() { return 26 + TILE + 14; }                           // 분류마다 칸은 한 줄 (가장 많은 워프 4칸)
+    private int cardY() { return 26 + TILE + 14; }                           // 분류마다 칸은 한 줄 (가장 많은 워프 7칸)
     private int noticeY() { return height - 40; }                         // 공지사항은 맨 아래 (왼쪽 아래 작은 버튼과 나란히)
     static final int CARD_H = 122;
     private int smallX(int i) { return 18 + i * 66; }
@@ -166,8 +168,9 @@ public class MenuScreen extends Screen {
         g.pose().scale(1.5f, 1.5f, 1);
         g.renderItem(Shop.stack(t.icon()), 0, 0);
         g.pose().popPose();
-        g.hLine(8, tile() - 9, 40, 0x604A5366);
-        center(g, Theme.fit(font, t.label(), tile() - 6), tile() / 2, 47, locked ? Theme.SUBTEXT : Theme.TEXT);
+        int ly = Math.min(47, tile() - 15);   // 칸이 작으면(워프 7칸) 이름이 아래 테두리에 걸리지 않게 올림
+        g.hLine(8, tile() - 9, ly - 7, 0x604A5366);
+        center(g, Theme.fit(font, t.label(), tile() - 6), tile() / 2, ly, locked ? Theme.SUBTEXT : Theme.TEXT);
         if (locked) g.fill(1, 1, tile() - 1, tile() - 1, 0x90101319);
         g.pose().popPose();
     }

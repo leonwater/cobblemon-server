@@ -1,0 +1,379 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "poke-smoochum-1",
+   "pokemon": "smoochum",
+   "presets": [
+    "natural"
+   ],
+   "type": "pokemon",
+   "spawnablePositionType": "grounded",
+   "bucket": "uncommon",
+   "level": "5-28",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_freezing"
+    ],
+    "minSkyLight": 8,
+    "maxSkyLight": 15
+   }
+  },
+  {
+   "id": "poke-gougingfire-1",
+   "pokemon": "gougingfire",
+   "presets": [
+    "natural"
+   ],
+   "type": "pokemon",
+   "spawnablePositionType": "grounded",
+   "bucket": "ultra-rare",
+   "level": "65-80",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "minecraft:basalt_deltas"
+    ]
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-beldum-2",
+   "level": "5-30",
+   "pokemon": "beldum",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 224.4,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 2.0
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-metang-2",
+   "level": "20-44",
+   "pokemon": "metang",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 67.5,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 2.0
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-metagross-2",
+   "level": "45-60",
+   "pokemon": "metagross",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 7.5,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 2.0
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-sigilyph-7",
+   "level": "24-49",
+   "pokemon": "sigilyph",
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 360.0
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-gothita-2",
+   "level": "4-29",
+   "pokemon": "gothita",
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 151.2,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 2.0
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-gothorita-2",
+   "level": "32-39",
+   "pokemon": "gothorita",
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 25.92,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 2.0
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-gothitelle-2",
+   "level": "41-49",
+   "pokemon": "gothitelle",
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 2.88,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 2.0
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-solosis-2",
+   "level": "4-29",
+   "pokemon": "solosis",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 80.64,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 1.25
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-duosion-2",
+   "level": "32-37",
+   "pokemon": "duosion",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 13.82,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 1.25
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-reuniclus-2",
+   "level": "41-49",
+   "pokemon": "reuniclus",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 1.54,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 1.25
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "drops": {
+    "amount": 4,
+    "entries": [
+     {
+      "item": "minecraft:ender_pearl",
+      "quantityRange": "0-1"
+     },
+     {
+      "item": "minecraft:chorus_fruit",
+      "quantityRange": "0-1"
+     },
+     {
+      "item": "cobblemon:light_clay",
+      "percentage": 2.5
+     },
+     {
+      "item": "cobblemon:colbur_berry",
+      "percentage": 2.5
+     }
+    ]
+   },
+   "id": "poke-end-elgyem-1",
+   "level": "9-34",
+   "pokemon": "elgyem",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 403.2,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 1.25
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "drops": {
+    "amount": 6,
+    "entries": [
+     {
+      "item": "minecraft:ender_pearl",
+      "quantityRange": "0-2"
+     },
+     {
+      "item": "minecraft:chorus_fruit",
+      "quantityRange": "0-2"
+     },
+     {
+      "item": "cobblemon:light_clay",
+      "percentage": 5.0
+     },
+     {
+      "item": "cobblemon:colbur_berry",
+      "percentage": 5.0
+     }
+    ]
+   },
+   "id": "poke-end-beheeyem-1",
+   "level": "42-49",
+   "pokemon": "beheeyem",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 76.8,
+   "weightMultiplier": {
+    "condition": {
+     "isPokeSnack": true
+    },
+    "multiplier": 1.25
+   }
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-inkay-3",
+   "level": "4-29",
+   "pokemon": "inkay",
+   "presets": [
+    "natural",
+    "wild"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 100.8
+  },
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_end"
+    ]
+   },
+   "id": "poke-end-malamar-3",
+   "level": "30-48",
+   "pokemon": "malamar",
+   "presets": [
+    "natural",
+    "wild"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 19.2
+  }
+ ]
+}
