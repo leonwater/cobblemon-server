@@ -34,7 +34,7 @@ hash = "a344cbc4e4e69b4c507e5e616dd95d9414263eb1958c79d4d9c12629c63ef8fe"
 
 [[files]]
 file = "config/pokeserver/shop.json"
-hash = "f4deba455f066f168130f125a08a92b527042b126668b8e40dd891bafa24ee39"
+hash = "81dd343bc712ea8990035c4fe40da302f06a09c589500dbe77a882654940ac87"
 
 [[files]]
 file = "config/rctmod-server.toml"
@@ -105,12 +105,12 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.7.0.jar"
-hash = "444490b95468ad1e63715e857615a9d60d37ea33c81397f0bc888864cda1119a"
+file = "mods/pokeserver-4.8.0.jar"
+hash = "52f4704b702491d55dd4f6bc1738aee167d7ced651d314bdbb61acf6c4e9f573"
 
 [[files]]
-file = "mods/pokeserver-assets-1.1.0.jar"
-hash = "f1cb6bf90d5b0b1a6312087d9d03c6a12efae42cb90cb2113ab1550155c9ee33"
+file = "mods/pokeserver-assets-1.2.0.jar"
+hash = "01ae90e66e5a1d7834cdb3446a3dcb7db2e0c65b0d00507a71fb01cfe96572b7"
 
 [[files]]
 file = "mods/rctapi.pw.toml"
@@ -896,6 +896,14 @@ hash = "648595efa42ab8bb1a5e7d2dc2e7c0805a455d10a646512ab94c020025ee14e5"
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/fixed.mcfunction"
 hash = "1717ef33d74307da7cd1fc11a0ea16463d9b5595e862b0f5b36a71ee29589035"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/warp/forget.mcfunction"
+hash = "06c836b1ae95b9b02cf6a0a9db1d09b5be62f64b7508adabd40a4fcaee00f2f8"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/warp/forget_m.mcfunction"
+hash = "de69c458b5a0f12406df032d15a071529f4392c399a8880dd7d012aefb2c492e"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/go.mcfunction"

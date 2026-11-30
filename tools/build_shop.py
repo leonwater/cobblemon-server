@@ -230,7 +230,8 @@ def base_categories(megas, zs, shards):
                                                ('rabbit_hide', 3), ('arrow', 1))],
             *[sell_only(M + i, p) for i, p in (('beef', 6), ('porkchop', 6), ('chicken', 5), ('mutton', 5))]]),
         ('낚시', M + 'cod', [   # 3.4.0: 낚싯대로 낚은 물고기 (판매만)
-            *[sell_only(M + i, p) for i, p in (('cod', 5), ('salmon', 8), ('tropical_fish', 10), ('pufferfish', 10))]]),
+            *[sell_only(M + i, p) for i, p in (('cod', 5), ('salmon', 8), ('tropical_fish', 10), ('pufferfish', 10),
+                                               ('cooked_cod', 7), ('cooked_salmon', 10))]]),   # 4.8.0 구운 생선도 (바닐라 물고기는 날것 4종 + 구운 것 2종이 전부)
     ]
 
 

@@ -43,6 +43,12 @@ public class PokeServer implements ModInitializer {
             Nicknames.join();
             ModCheck.joined(h.player);
         });
+        // 4.8.0 야생·지옥·엔더·농장에서 죽고 부활하면 그곳 마지막 위치를 지움 → 다음 워프는 처음 자리 (죽은 자리 근처로 다시 가 또 죽던 것)
+        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((old, now, alive) -> {
+            var d = old.level().dimension().location();
+            if (!alive && d.getNamespace().equals("poke") && java.util.Set.of("wild", "nether", "end", "farm").contains(d.getPath()))
+                Menu.run(now, "function poke:warp/forget {key:\"" + d.getPath() + "\"}");
+        });
         PayloadTypeRegistry.playC2S().register(Net.ShopTrade.TYPE, Net.ShopTrade.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.BattleSpeed.TYPE, Net.BattleSpeed.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.BattleQuit.TYPE, Net.BattleQuit.CODEC);

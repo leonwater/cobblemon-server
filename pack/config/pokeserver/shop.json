@@ -5841,6 +5841,16 @@
           "item": "minecraft:pufferfish",
           "buy": 0,
           "sell": 10
+        },
+        {
+          "item": "minecraft:cooked_cod",
+          "buy": 0,
+          "sell": 7
+        },
+        {
+          "item": "minecraft:cooked_salmon",
+          "buy": 0,
+          "sell": 10
         }
       ]
     },

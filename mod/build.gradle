@@ -27,10 +27,10 @@ processResources {
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
 
-// 큰 자원(글꼴 4.6MB·배경음악 15MB)은 따로 pokeserver-assets-<assets_version>.jar로: 거의 안 바뀌어서
+// 큰 자원(글꼴 4.6MB·배경음악 15MB·튜토리얼 사진 2MB)은 따로 pokeserver-assets-<assets_version>.jar로: 거의 안 바뀌어서
 // 모드 jar(1MB 남짓)만 버전마다 바뀌고, 저장소·플레이어 다운로드가 매번 18MB씩 늘지 않음.
 // 자원을 바꾸면 gradle.properties의 assets_version을 올리고 새 jar를 pack/mods에 넣음 (docs/작업규칙.md)
-def heavy = ['assets/pokeserver/font/pretendard.ttf', 'assets/pokeserver/sounds/bgm/**']
+def heavy = ['assets/pokeserver/font/pretendard.ttf', 'assets/pokeserver/sounds/bgm/**', 'assets/pokeserver/textures/gui/tutorial/**']   // 4.8.0 튜토리얼 화면 사진 2MB도 (버전마다 다시 받던 것)
 jar { exclude heavy }
 def assetsJar = tasks.register('assetsJar', Jar) {
     archiveBaseName = 'pokeserver-assets'
