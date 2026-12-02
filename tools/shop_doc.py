@@ -35,7 +35,8 @@ def names():
     for ns in ('cobblemon', 'mega_showdown'):
         b = R.read(f'assets/{ns}/lang/ko_kr.json')
         if b: ko.update(json.loads(b))
-    ko.update(json.loads((MOD_RES / 'assets/pokeserver/lang/ko_kr.json').read_text(encoding='utf-8')))   # 우리 번역 (새 메가스톤 등)
+    for p in sorted(MOD_RES.glob('assets/*/lang/ko_kr.json')):   # 우리 모드가 덮어쓰는 번역 (메가스톤 고침·왕관 등, 게임과 같게)
+        ko.update(json.loads(p.read_text(encoding='utf-8')))
     return ko
 
 

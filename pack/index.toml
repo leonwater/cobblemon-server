@@ -26,7 +26,7 @@ hash = "d610d16929a9487d0765afa4ea2410403a054eb7e034e0403eb1fa02ff550e06"
 
 [[files]]
 file = "config/pokeserver/mods.json"
-hash = "68f554618717111db9ca84b6db6b493edaf2e8f4f00088bb0c7565c89cdef62b"
+hash = "9d59ec48d8358acbb2daa75d9ab5557a60a63ad8851fe160b949d6f2257705a4"
 
 [[files]]
 file = "config/pokeserver/reset.json"
@@ -34,7 +34,7 @@ hash = "a344cbc4e4e69b4c507e5e616dd95d9414263eb1958c79d4d9c12629c63ef8fe"
 
 [[files]]
 file = "config/pokeserver/shop.json"
-hash = "81dd343bc712ea8990035c4fe40da302f06a09c589500dbe77a882654940ac87"
+hash = "b142d1fe3f723afe50e1fcf98b8561a17fb307fe37d60c7ee579330ece138624"
 
 [[files]]
 file = "config/rctmod-server.toml"
@@ -110,13 +110,18 @@ hash = "238b3ceb4214a682480ce00eefae5d34efa299ff6ff667e4b2f2ed503c6e76ee"
 metafile = true
 
 [[files]]
+file = "mods/only-bottle-caps.pw.toml"
+hash = "54dd5fe4300d3362565cb234f1365b3fe018f03f3a03ce7af1f39f29207cebcc"
+metafile = true
+
+[[files]]
 file = "mods/owo-lib.pw.toml"
 hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.12.0.jar"
-hash = "cfc888d1b04327067ecd8e1b17b150552665d54b9025c31b1068bbff776d2504"
+file = "mods/pokeserver-4.13.0.jar"
+hash = "fcadf9c4e2d4af7f3a8a33bb81d4ea83f3b2c5a4a23bda75ec7c6a82c1f66caf"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"

@@ -197,7 +197,12 @@ def base_categories(megas, zs, shards):
             # 개체값 사탕 (Cobblemon 1.8 하이퍼 트레이닝: 그 능력 개체값 +1 / 내림 사탕은 -1)
             *[e(C + c + '_candy', 5000, 7) for c in ('health', 'mighty', 'tough', 'smart', 'courage', 'quick')],
             *[e(C + c + '_candy', 1000, 7) for c in ('sickly', 'weak', 'brittle', 'numb', 'coward', 'slow')],
-            e(C + 'ability_patch', 50000, 8)]),
+            e(C + 'ability_patch', 50000, 8),
+            # 4.13.0 왕관 (Only Bottle Caps): 개체값 사탕(+1, 5,000원)으로 평균 16칸 올리는 값(약 80,000원)보다 싸게, 특성패치(50,000원)보다 조금 아래.
+            # 금왕관은 은왕관 6개(6칸 모두 31) 값의 2/3. 낚시 보물로도 나와서(은 약 70번·금 약 270번 낚시에 1개) 파는 값은 낮게: 낚시 수입이 물고기만큼 더해지는 정도
+            *[e('obc:bottle_cap_' + s, 40000, 8, sell=300) for s in ('hp', 'attack', 'defence', 'special_attack', 'special_defence', 'speed')],
+            e('obc:bottle_cap_gold', 160000, 8, sell=1500),
+            sell_only('obc:bottle_cap', 300)]),   # 낚시로 나오는 은왕관 (민트 잎 8개로 능력치 왕관이 됨)
         ('기믹', MS + 'mega_bracelet', [   # 8. 매일 이 중 5개만 살 수 있음 (판매는 늘)
             *[wild(MS + z, 10000 if z in TYPE_Z else 15000, 2, daily='gimmick') for z in zs],
             *[wild(MS + m, 50000 if m in LEGEND_MEGA else 30000, 4, daily='gimmick') for m in megas],
