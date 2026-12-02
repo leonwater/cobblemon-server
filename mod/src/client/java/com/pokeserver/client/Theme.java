@@ -20,7 +20,8 @@ public final class Theme {
     public static final int SUBTEXT = 0xFFA8B0BE;
     public static final int GOLD = 0xFFF0C040;
     public static final int SHADOW = 0x70000000;
-    /** 4.3.0: Pretendard Medium (SIL OFL) 10 — 게임 전체 기본 글꼴(9)과 같은 글꼴, 우리 화면은 한 단계 크게.
+    /** 4.9.0: 마인크래프트 기본 글꼴 (galmuri.json = minecraft:default 참조). 4.3.0~4.8.2의 Pretendard(TTF)는 Windows에서
+     *  두 글꼴이 동시에 읽혀 FreeType가 충돌, 로딩이 멈춰서 되돌림.
      *  이름(id)은 예전 갈무리9 그대로: 이미 월드에 놓인 글자 표시(text_display)가 이 id를 씀 (월드를 다시 안 지어도 바뀌게). */
     public static final ResourceLocation FONT = ResourceLocation.fromNamespaceAndPath("pokeserver", "galmuri");
 

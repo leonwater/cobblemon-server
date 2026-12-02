@@ -1,6 +1,5 @@
 {
   "providers": [
-    {"type": "ttf", "file": "pokeserver:pretendard.ttf", "size": 10.0, "oversample": 4.0, "shift": [0.0, 0.0]},
     {"type": "reference", "id": "minecraft:default"}
   ]
 }
