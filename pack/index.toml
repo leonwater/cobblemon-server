@@ -26,7 +26,7 @@ hash = "d610d16929a9487d0765afa4ea2410403a054eb7e034e0403eb1fa02ff550e06"
 
 [[files]]
 file = "config/pokeserver/mods.json"
-hash = "f88b348078e30853725be36b021e677819173232c99b56aca518eabca8de6eb1"
+hash = "68f554618717111db9ca84b6db6b493edaf2e8f4f00088bb0c7565c89cdef62b"
 
 [[files]]
 file = "config/pokeserver/reset.json"
@@ -38,7 +38,7 @@ hash = "81dd343bc712ea8990035c4fe40da302f06a09c589500dbe77a882654940ac87"
 
 [[files]]
 file = "config/rctmod-server.toml"
-hash = "455dfd8b606b4b50fe2502cc16ccbf6d15816ee3570367b666e4377847f7e671"
+hash = "4cc97ca11c5f5941245390a23c4a56d547b748f445cf340003d9913587a445b8"
 
 [[files]]
 file = "config/xaerohud.txt"
@@ -60,6 +60,11 @@ hash = "14f64df0e72502d7f3a375eb92061c904dc68f8f415e7591a6345ccc12cfaba2"
 metafile = true
 
 [[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "446c173c87b7908daee86b0dee89c6b628c77beb7a0bc091ff5252b7c0062080"
+metafile = true
+
+[[files]]
 file = "mods/cobblemon-extended-battle-ui.pw.toml"
 hash = "e3cfbaf6edbf48a5f2e210a21ac19e689f1e1e8aaf0e27f419d5cc60a13b363e"
 metafile = true
@@ -72,6 +77,11 @@ metafile = true
 [[files]]
 file = "mods/cobblemon.pw.toml"
 hash = "7b456ba44d7ffde560f6a98edb9012fe17a8e47a74ff3701ec9026c07d5b2c62"
+metafile = true
+
+[[files]]
+file = "mods/cobbreeding.pw.toml"
+hash = "1f99171b8e23441d463e890f02b7f6c023043a66f73db5d630fb491e1621742d"
 metafile = true
 
 [[files]]
@@ -105,8 +115,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.11.0.jar"
-hash = "f317f1badaff92a0ebc676e780d32a1e205d39e942682012a245b37ed51552b9"
+file = "mods/pokeserver-4.12.0.jar"
+hash = "cfc888d1b04327067ecd8e1b17b150552665d54b9025c31b1068bbff776d2504"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"

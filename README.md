@@ -230,6 +230,10 @@ NPC는 Cobblemon NPC 하나로 통일합니다 (대화·회복·배틀 파티를
 cd pack && packwiz modrinth add <모드 이름> && packwiz refresh
 ```
 
+- 클라이언트에도 까는 모드면 실제 클라이언트 mods 폴더로 `python3 tools/allowed_mods.py <폴더>`를 다시 돌려 `pack/config/pokeserver/mods.json`을 갱신 (안 하면 접속이 막힘).
+- 다른 모드의 한국어(없거나 틀린 것)는 `mod/src/main/resources/assets/<모드id>/lang/ko_kr.json`에 넣으면 덮어씀 (지금: 확장 배틀 UI, Mega Showdown 이름 고침, Cobbreeding 4.12.0).
+- 4.12.0 Cobbreeding(+Cloth Config): 목장 블록에서 포켓몬 알. 설정은 서버가 처음 켤 때 만드는 `config/cobbreeding/main.json` 기본값.
+
 ## 테스트
 
 `tests/all.sh` 하나로 두 테스트를 동시에 돌립니다 (약 1분 20초). 데이터팩이 바뀌지 않았으면 지어 둔 월드를 재사용합니다.

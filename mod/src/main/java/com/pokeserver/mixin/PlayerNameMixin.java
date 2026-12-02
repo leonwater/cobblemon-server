@@ -14,6 +14,8 @@ abstract class PlayerNameMixin {
     @Inject(method = "getDisplayName", at = @At("RETURN"), cancellable = true)
     private void pokeserver$shownName(CallbackInfoReturnable<Component> cir) {
         Component n = Nicknames.SHOWN.get(((Player) (Object) this).getUUID());
+        if (n == null && (Object) this instanceof net.minecraft.server.level.ServerPlayer sp && sp.server != null)
+            n = Component.literal(Nicknames.shown(sp));   // 4.12.0 접속 순간(1초마다 채우는 SHOWN에 아직 없음)의 "들어왔습니다" 문구도 닉네임으로
         if (n != null) cir.setReturnValue(n);
     }
 }

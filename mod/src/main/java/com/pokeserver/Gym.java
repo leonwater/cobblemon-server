@@ -43,7 +43,7 @@ final class Gym {
         if (obj == null) return "";
         for (ServerPlayer o : me.server.getPlayerList().getPlayers()) {
             var s = sb.getPlayerScoreInfo(o, obj);
-            if (o != me && s != null && s.value() == n) return o.getGameProfile().getName();
+            if (o != me && s != null && s.value() == n) return Nicknames.nick(o);
         }
         return "";
     }
@@ -66,16 +66,25 @@ final class Gym {
         Menu.run(p, "function poke:gym/try/" + n);
     }
 
-    /** 4. 1초마다: 도전 점수(poke.gym)가 남았는데 배틀 중도 아니고 경기장·사천왕 본부에도 없으면 도전을 끝냄.
-     *  도전 중 접속이 끊기거나 서버가 꺼지면 승패 처리가 안 돌아 점수가 남고, 어디서든 "도전 중엔 이동할 수 없어요"로 막혔음. */
+    /** 4. 1초마다: 도전 점수(poke.gym)가 남았는데 배틀 중이 아니면 정리.
+     *  - 자기 경기장(n번: x 3000+50(n-1) ~ +30, 사천왕 x 3500~3550, tools/build_world.py ARENA_X·E4) 밖이면 바로: 접속 끊김·서버 꺼짐 등으로 승패 처리가 안 돌아 점수가 남은 것
+     *  - 4.12.0 경기장 안이어도 3분 동안 배틀을 안 하면 로비로: 아무도 안 싸우는데 "누가 도전 중"으로 막히던 것 */
+    static final java.util.Map<java.util.UUID, Integer> IDLE = new java.util.HashMap<>();
+    static final int IDLE_LIMIT = 180;
+
     static void unstick(net.minecraft.server.MinecraftServer server) {
+        IDLE.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (score(p) <= 0 || p.getTags().contains("poke.battling")) continue;
-            String at = Nicknames.place(p);
-            if (at.equals("경기장") || at.equals("사천왕 본부") || at.equals("명예의 전당")) continue;
-            Menu.run(p, "function poke:gym/release");
-            p.displayClientMessage(net.minecraft.network.chat.Component.literal("끝나지 않은 체육관 도전을 정리했어요. 다시 도전할 수 있어요.")
-                    .withStyle(net.minecraft.ChatFormatting.YELLOW), false);
+            int n = score(p);
+            if (n <= 0 || p.getTags().contains("poke.battling")) { IDLE.remove(p.getUUID()); continue; }
+            double x = p.getX(), x0 = n == 9 ? 3500 : 3000 + 50 * (n - 1), x1 = n == 9 ? 3550 : x0 + 30;
+            boolean inside = p.level().dimension().location().toString().equals("poke:town") && x >= x0 - 1 && x <= x1 + 1;
+            int idle = IDLE.merge(p.getUUID(), 1, Integer::sum);
+            if (inside && idle < IDLE_LIMIT) continue;
+            IDLE.remove(p.getUUID());
+            Menu.run(p, inside ? "function poke:gym/leave" : "function poke:gym/release");
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal(inside ? "3분 동안 배틀을 시작하지 않아 도전을 끝냈어요. 다시 도전할 수 있어요."
+                    : "끝나지 않은 체육관 도전을 정리했어요. 다시 도전할 수 있어요.").withStyle(net.minecraft.ChatFormatting.YELLOW), false);
         }
     }
 }

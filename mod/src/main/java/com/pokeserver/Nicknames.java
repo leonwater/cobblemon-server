@@ -37,7 +37,7 @@ public final class Nicknames {
         return n != null ? n : p.getGameProfile().getName();
     }
 
-    static String shown(ServerPlayer p) {
+    public static String shown(ServerPlayer p) {
         String t = Titles.shown(p);
         return (t.isEmpty() ? "" : t + "§r ") + nick(p);
     }
@@ -89,7 +89,7 @@ public final class Nicknames {
     }
 
     /** 닉네임 또는 마인크래프트 이름으로 접속 중인 플레이어 찾기. */
-    static ServerPlayer find(MinecraftServer server, String name) {
+    public static ServerPlayer find(MinecraftServer server, String name) {
         for (ServerPlayer p : server.getPlayerList().getPlayers())
             if (nick(p).equalsIgnoreCase(name.trim()) || p.getGameProfile().getName().equalsIgnoreCase(name.trim())) return p;
         return null;

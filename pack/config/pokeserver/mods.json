@@ -3,8 +3,10 @@
  "allowed": [
   "accessories",
   "architectury",
+  "cloth-config",
   "cobblemon",
   "cobblemonextendedbattleui",
+  "cobbreeding",
   "fabric-api",
   "fabric-language-kotlin",
   "fabricloader",

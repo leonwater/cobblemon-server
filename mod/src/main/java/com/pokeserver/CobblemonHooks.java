@@ -65,12 +65,14 @@ public final class CobblemonHooks {
             return Unit.INSTANCE;
         });
         // 레벨 제한(RCT): 제한에 닿으면 경험치·레벨이 더 안 오름 (넘칠 경험치는 제한 레벨까지만), 사탕도 못 씀 (안 닳게)
-        CobblemonEvents.EXPERIENCE_GAINED_EVENT_PRE.subscribe(Priority.NORMAL, e -> {
+        // 4.12.0 맨 마지막(LOWEST)에 적용하고 음수는 0으로: RCT(allowOverLeveling=false일 때)가 자기 기록의 제한으로 "제한까지 남은 경험치"를 넣는데,
+        // 포켓몬이 그 제한보다 높으면 음수가 되고 코블몬은 그대로 더해 경험치가 줄었음 (파티 창 경험치 막대가 위로 넘치던 것)
+        CobblemonEvents.EXPERIENCE_GAINED_EVENT_PRE.subscribe(Priority.LOWEST, e -> {
             var mon = e.getPokemon();
+            fixExperience(mon);
             int cap = mon.getOwnerPlayer() == null ? 0 : levelCap(mon.getOwnerPlayer());
-            if (cap <= 0) return Unit.INSTANCE;
-            if (mon.getLevel() >= cap) e.cancel();
-            else e.setExperience(Math.min(e.getExperience(), mon.getExperienceToLevel(cap)));
+            if (cap > 0 && mon.getLevel() >= cap) e.cancel();
+            else e.setExperience(Math.max(0, cap > 0 ? Math.min(e.getExperience(), mon.getExperienceToLevel(cap)) : e.getExperience()));
             return Unit.INSTANCE;
         });
         CobblemonEvents.EXPERIENCE_CANDY_USE_PRE.subscribe(Priority.NORMAL, e -> {
@@ -440,11 +442,9 @@ public final class CobblemonHooks {
         return java.util.List.of(own, seen, com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getImplemented().size());
     }
 
-    /** 다이맥스 장소 제한을 푸는 배틀: 플레이어끼리, 또는 체육관·사천왕 도전 중(점수 poke.gym 1~9)의 NPC 배틀. */
+    /** 다이맥스 장소 제한(파워 스팟)을 푸는 배틀: 4.12.0부터 모든 배틀 (야생 포함). 배지 잠금은 GimmickLockMixin이 따로 봄. */
     public static boolean dynamaxAnywhere(net.minecraft.server.level.ServerPlayer p) {
-        var battle = com.cobblemon.mod.common.battles.BattleRegistry.INSTANCE.getBattleByParticipatingPlayer(p);
-        if (battle == null) return false;
-        return battle.isPvP() || inGym(p);
+        return com.cobblemon.mod.common.battles.BattleRegistry.INSTANCE.getBattleByParticipatingPlayer(p) != null;
     }
 
     /** 체육관·사천왕 경기장 안 (poke.gym 1~9). */
@@ -538,6 +538,12 @@ public final class CobblemonHooks {
         } catch (ReflectiveOperationException | RuntimeException ex) {
             PokeServer.LOG.warn("RCT 배지 기록 맞추기 실패: {}", ex.toString());
         }
+    }
+
+    /** 4.12.0 위 음수 경험치로 레벨 시작값보다 줄어든 경험치를 그 레벨 시작값으로 되돌림 (레벨은 그대로). */
+    static void fixExperience(com.cobblemon.mod.common.pokemon.Pokemon mon) {
+        int min = mon.getExperienceGroup().getExperience(mon.getLevel());
+        if (mon.getLevel() > 1 && mon.getExperience() < min) mon.setExperienceAndUpdateLevel(min);
     }
 
     /** 지금 들어가 있는 경기장 번호 (1~8 체육관, 9 사천왕, 0 없음). */

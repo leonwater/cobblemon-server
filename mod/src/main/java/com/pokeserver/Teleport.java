@@ -54,6 +54,10 @@ final class Teleport {
                 .then(Commands.argument("player", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).suggests(Nicknames::suggest).executes(c -> force(c, false))));
         for (String name : new String[]{"강제부르기", "ftpa"}) d.register(Commands.literal(name).requires(s -> s.hasPermission(2))
                 .then(Commands.argument("player", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).suggests(Nicknames::suggest).executes(c -> force(c, true))));
+        // 4.12.0 바닐라 /tp(OP 전용 그대로)에 닉네임 칸 추가: 한글 닉네임은 바닐라 대상 칸이 못 읽어 치는 동안 빨간 오류가 떴음 (실행은 TpAliasMixin이 아이디로 바꿔 됐지만 안 되는 줄 앎).
+        // 이미 있는 tp 노드에 합쳐지고 권한(OP)은 바닐라 것이 그대로. 좌표·대상 형태는 바닐라 칸이 먼저 맞으면 그쪽으로 감
+        d.register(Commands.literal("tp").then(Commands.argument("player", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                .suggests(Nicknames::suggest).executes(c -> force(c, false))));
         for (String name : new String[]{"수락", "accept"}) d.register(Commands.literal(name).executes(c -> answer(c, true)));
         for (String name : new String[]{"거절", "deny"}) d.register(Commands.literal(name).executes(c -> answer(c, false)));
     }
