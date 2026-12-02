@@ -102,11 +102,12 @@ public final class Net {
         public static final Type<MenuOpen> TYPE = id("menu_open");
         public static final StreamCodec<RegistryFriendlyByteBuf, MenuOpen> CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_LONG, MenuOpen::balance, ByteBufCodecs.stringUtf8(4096), MenuOpen::notice,
-                ByteBufCodecs.BOOL, MenuOpen::tutorialDone, ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(4)), MenuOpen::stats, MenuOpen::new);
+                ByteBufCodecs.BOOL, MenuOpen::tutorialDone, ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(5)), MenuOpen::stats, MenuOpen::new);
         public int caught() { return stats.get(0); }
         public int seen() { return stats.get(1); }
         public int total() { return stats.get(2); }
         public int badges() { return stats.get(3); }
+        public int cap() { return stats.size() > 4 ? stats.get(4) : -1; }
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 

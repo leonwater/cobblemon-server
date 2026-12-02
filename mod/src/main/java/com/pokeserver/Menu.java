@@ -45,6 +45,7 @@ final class Menu {
             case "open" -> {
                 var st = new java.util.ArrayList<>(net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.dex(p) : java.util.List.of(0, 0, 0));
                 st.add(Nicknames.badges(p));
+                st.add(net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.levelCap(p) : -1);   // 4.10.0 레벨 제한도 서버 값 (운영자가 올린 값 포함)
                 ServerPlayNetworking.send(p, new Net.MenuOpen(Money.get(p), notice, p.getTags().contains("poke.tutorial_done"), st));
             }
             // 휴지통: 넣은 아이템은 창을 닫으면 사라짐 (돌려주지 않음)
@@ -75,6 +76,7 @@ final class Menu {
                 String key = a.substring(5);
                 // 광장·체육관은 항상 같은 자리, 농장·야생은 마지막 위치 (처음이면 농장 입구·광장)
                 boolean last = key.equals("farm") || key.equals("wild") || key.equals("nether") || key.equals("end");   // 4.5.0 지옥·엔더도 마지막 위치
+                p.resetFallDistance();   // 4.10.0 같은 차원 안 워프(광장↔야생)도 떨어지던 거리로 죽지 않게
                 run(p, (last ? "function poke:warp/go {key:\"" : "function poke:warp/fixed {key:\"") + key + "\"}");
             }
             default -> { }

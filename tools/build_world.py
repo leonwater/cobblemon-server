@@ -761,7 +761,7 @@ def bounds(farm_box):
     town_boxes = ' '.join(inside(b) for b in [GYM_PLAY] + arenas())
     fx1, fz1, fx2, fz2 = farm_box
     return ['# 자동 생성: tools/build_world.py. 마을·농장·튜토리얼 방 밖으로 나가거나 떨어지면 되돌림',
-            f'{who} if dimension poke:town {town_boxes} run function poke:home',
+            f'{who} if dimension poke:town {town_boxes} run function poke:town_out',
             f'{who} if dimension poke:farm {inside((fx1, fx2, fz1, fz2))} run function poke:util/tp with storage poke:config farm',
             f'{who} if dimension poke:hub if entity @s[y=-100,dy=155] run function poke:util/tp with storage poke:config tutorial']
 

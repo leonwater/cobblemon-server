@@ -48,24 +48,12 @@ public class MenuScreen extends Screen {
     private String pressed = "";
     private long pressedAt;
     private float k = 1;
-    private final int cap = minecraftCap();
+    private final int cap;   // 레벨 제한 (서버가 계산해 보냄, 없으면 -1)
 
     public MenuScreen(Net.MenuOpen p) {
         super(Component.literal("메인 메뉴"));
         balance = p.balance(); notice = p.notice(); tutorialDone = p.tutorialDone();
-        caught = p.caught(); seen = p.seen(); total = p.total(); badges = p.badges();
-    }
-
-    /** 포켓몬 레벨 제한 (관장 모드 RCT가 클라이언트에 보내 주는 값). 없으면 -1. */
-    static int minecraftCap() {
-        try {
-            var p = net.minecraft.client.Minecraft.getInstance().player;
-            Object st = Class.forName("com.gitlab.srcmc.rctmod.api.data.sync.PlayerState")
-                    .getMethod("get", net.minecraft.world.entity.player.Player.class).invoke(null, p);
-            return (int) st.getClass().getMethod("getLevelCap").invoke(st);
-        } catch (ReflectiveOperationException | RuntimeException ex) {
-            return -1;
-        }
+        caught = p.caught(); seen = p.seen(); total = p.total(); badges = p.badges(); cap = p.cap();
     }
 
     /** GUI가 640×360보다 작으면(전체 화면 자동 크기) 전체를 줄여 그림 → 어느 크기에서나 같은 배치. */

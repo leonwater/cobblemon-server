@@ -1,6 +1,7 @@
 package com.pokeserver;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.fabricmc.loader.api.FabricLoader;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -43,6 +44,9 @@ public class PokeServer implements ModInitializer {
             Nicknames.join();
             ModCheck.joined(h.player);
         });
+        // 4.10.0 차원을 옮기면 떨어지던 거리를 지움: 마인크래프트 tp는 낙하 거리를 그대로 두고 도착하자마자 땅에 닿은 걸로 쳐서,
+        // 떨어지는 중(점프 포함)에 워프하면 도착지에서 낙하 피해로 죽고 광장에서 부활했음 ("농장으로 갔는데 광장" 버그)
+        net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((p, from, to) -> p.resetFallDistance());
         // 4.8.0 야생·지옥·엔더·농장에서 죽고 부활하면 그곳 마지막 위치를 지움 → 다음 워프는 처음 자리 (죽은 자리 근처로 다시 가 또 죽던 것)
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((old, now, alive) -> {
             var d = old.level().dimension().location();
@@ -96,6 +100,8 @@ public class PokeServer implements ModInitializer {
             // 데이터팩 league/pads가 봄: 배틀 중이면 포기 발판이 안 먹음
             if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.tagBattling(server); CobblemonHooks.ACTION_SPEED.set(1); /* 안전장치: 연출 중 예외로 못 되돌려도 다음 틱엔 1배 */ if (server.getTickCount() % 2 == 0) CobblemonHooks.holdBattlePokemon(server); }
             if (server.getTickCount() % 100 == 0) { Farms.refreshLabels(server); Farms.forceLoad(server); }   // 농장 짓기(build/farm_run)가 forceload remove all을 하므로 다시 걺
+            if (server.getTickCount() % 200 == 0 && FabricLoader.getInstance().isModLoaded("cobblemon"))   // 4.10.0 배지 받은 뒤 RCT 기록 맞추기 (10초마다)
+                for (ServerPlayer p : server.getPlayerList().getPlayers()) CobblemonHooks.syncRctBadges(p);
             if (server.getTickCount() % 20 == 0) { Teleport.tick(server); ModCheck.tick(server); Nicknames.tick(server); Plaza.modes(server); Gym.unstick(server); }
             if (server.getTickCount() % 200 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.reapply(server);
             if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { Arena.tick(server); Arena.turnTimer(server); CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); }
@@ -317,6 +323,19 @@ public class PokeServer implements ModInitializer {
                             c.getSource().sendSuccess(() -> Component.literal("농장 " + n + " 주인 → " + Nicknames.nick(t)), true);
                             return 1;
                         })))))
+                // 4.10.0 레벨 제한 올려 주기: RCT 값보다 낮지 않게 (0이면 해제). 관장 진행·배지는 그대로
+                .then(Commands.literal("levelcap").then(Commands.argument("targets", EntityArgument.players())
+                        .then(Commands.argument("level", IntegerArgumentType.integer(0, 100)).executes(c -> {
+                            int lv = IntegerArgumentType.getInteger(c, "level");
+                            var data = ServerData.get(c.getSource().getServer());
+                            for (ServerPlayer t : EntityArgument.getPlayers(c, "targets")) {
+                                if (lv == 0) data.capFloor.remove(t.getUUID()); else data.capFloor.put(t.getUUID(), lv);
+                                int now = FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.levelCap(t) : lv;
+                                c.getSource().sendSuccess(() -> Component.literal(Nicknames.nick(t) + " 레벨 제한: " + (lv == 0 ? "운영자 설정 해제" : "최소 Lv. " + lv) + " → 지금 Lv. " + now), true);
+                            }
+                            data.setDirty();
+                            return 1;
+                        }))))
                 // 한 사람 정보 보기: 돈·배지·땅·포켓몬
                 .then(Commands.literal("info").then(Commands.argument("target", EntityArgument.player()).executes(c -> {
                     ServerPlayer t = EntityArgument.getPlayer(c, "target");
@@ -324,7 +343,7 @@ public class PokeServer implements ModInitializer {
                     ServerData.get(t.server).plotOwners.forEach((k, o) -> { if (o.id().equals(t.getUUID())) plots.add(k); });
                     String mons = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.summary(t) : "";
                     c.getSource().sendSuccess(() -> Component.literal("── " + Nicknames.nick(t) + " (" + t.getGameProfile().getName() + ") ──\n잔액 " + Money.fmt(Money.get(t))
-                            + " · 배지 " + Nicknames.badges(t) + "개 · 농장 " + (plots.isEmpty() ? "없음" : plots + "번") + mons), false);
+                            + " · 배지 " + Nicknames.badges(t) + "개" + (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon") ? " · 레벨 제한 " + CobblemonHooks.levelCap(t) : "") + " · 농장 " + (plots.isEmpty() ? "없음" : plots + "번") + mons), false);
                     return 1;
                 })))
                 .then(Commands.literal("unclaim").then(Commands.argument("plot", IntegerArgumentType.integer(1)).executes(c -> {

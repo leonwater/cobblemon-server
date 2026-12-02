@@ -17,6 +17,7 @@ public class ServerData extends SavedData {
     public final Map<String, String> npcSkins = new HashMap<>();   // NPC 태그 → 플레이어 이름 또는 URL
     public final Map<UUID, Integer> deedsBought = new HashMap<>();  // 플레이어별로 산 땅 문서 수 (살수록 비싸짐)
     public final Map<UUID, String> nicks = new HashMap<>();         // 8. 튜토리얼에서 정한 닉네임
+    public final Map<UUID, Integer> capFloor = new HashMap<>();     // 4.10.0 운영자가 올려 준 레벨 제한 (RCT 값보다 낮으면 이 값)
     /** 칭호용 기록: earned(번 돈) spent(상점에서 쓴 돈) pvp(플레이어 배틀 승) legend(전설 포획) title(고른 칭호) got(얻은 칭호 목록). */
     public final Map<UUID, CompoundTag> stats = new HashMap<>();
     /** 1. 전설 자동 출현(1시간마다)은 운영자가 /pokeserver legend 를 처음 친 뒤부터. */
@@ -49,6 +50,8 @@ public class ServerData extends SavedData {
         for (String k : nicks.getAllKeys()) d.nicks.put(UUID.fromString(k), nicks.getString(k));
         CompoundTag stats = tag.getCompound("stats");
         for (String k : stats.getAllKeys()) d.stats.put(UUID.fromString(k), stats.getCompound(k));
+        CompoundTag caps = tag.getCompound("capFloor");
+        for (String k : caps.getAllKeys()) d.capFloor.put(UUID.fromString(k), caps.getInt(k));
         d.legendsOn = tag.getBoolean("legendsOn");
         return d;
     }
@@ -64,6 +67,9 @@ public class ServerData extends SavedData {
         });
         tag.put("plots", plots);
         tag.putBoolean("legendsOn", legendsOn);
+        CompoundTag caps = new CompoundTag();
+        capFloor.forEach((k, v) -> caps.putInt(k.toString(), v));
+        tag.put("capFloor", caps);
         CompoundTag money = new CompoundTag();
         this.money.forEach((id, n) -> money.putLong(id.toString(), n));
         tag.put("money", money);

@@ -21,7 +21,7 @@ function poke:bounds
 function poke:league/pads
 execute unless data storage poke:state {leaders:1} if entity @a run function poke:league/spawn_tick
 # 농장의 "광장으로" 발판
-execute in poke:farm as @a[x=-1,y=-59,z=-8,dx=2,dy=1,dz=2] run function poke:home
+execute in poke:farm as @a[x=-1,y=-59,z=-8,dx=2,dy=1,dz=2] run function poke:farm_pad
 # 8. 농장·야생의 마지막 위치를 1초마다 기억
 scoreboard players add #t poke.timer 1
 # 4. 포켓몬 외 몬스터·동물 제거는 1초마다 (모든 엔티티를 훑어서 매 틱은 비쌈). track이 타이머를 0으로 돌리므로 먼저

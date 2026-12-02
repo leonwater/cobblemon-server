@@ -504,7 +504,7 @@ public final class CobblemonHooks {
 
     static boolean inGym(net.minecraft.server.level.ServerPlayer p) { return gymNo(p) > 0; }
 
-    /** RCT 레벨 제한 (모드가 없거나 못 읽으면 0 = 제한 없음). RCT는 빌드 의존성이 아니라 리플렉션으로 읽음 (클라이언트 MenuScreen.minecraftCap과 같은 방식). */
+    /** RCT 레벨 제한 (모드가 없거나 못 읽으면 0 = 제한 없음). RCT는 빌드 의존성이 아니라 리플렉션으로 읽음 (4.10.0부터 메뉴 표시도 이 값을 서버가 보냄). */
     static int levelCap(net.minecraft.server.level.ServerPlayer p) {
         try {
             Object mod = Class.forName("com.gitlab.srcmc.rctmod.api.RCTMod").getMethod("getInstance").invoke(null);
@@ -513,6 +513,30 @@ public final class CobblemonHooks {
             return (int) data.getClass().getMethod("getLevelCap").invoke(data);
         } catch (ReflectiveOperationException | RuntimeException ex) {
             return 0;
+        }
+    }
+
+    /** 4.10.0 배지 순서대로의 관장 RCT 트레이너 id (tools/build_league.py GYMS 순서와 같아야 함). */
+    static final String[] LEADERS = {"leader_brock_019e", "leader_lt_surge_01a0", "leader_blaine_01a3", "leader_koga_01a2",
+            "leader_sabrina_01a4", "leader_giovanni_015e", "leader_erika_01a1", "leader_misty_019f"};
+
+    /** 4.10.0 배지(poke.badgeN 태그)는 있는데 RCT에 그 관장을 이긴 기록이 없으면 채움 → 레벨 제한이 배지대로 오름.
+     *  배지는 우리 모드가 주고 레벨 제한은 RCT 기록으로 정해져서, RCT 기록만 빠진 사람은 배지가 있어도 제한이 안 풀렸음. */
+    static void syncRctBadges(ServerPlayer p) {
+        try {
+            Object mod = Class.forName("com.gitlab.srcmc.rctmod.api.RCTMod").getMethod("getInstance").invoke(null);
+            Object tm = mod.getClass().getMethod("getTrainerManager").invoke(mod);
+            Object data = tm.getClass().getMethod("getData", net.minecraft.world.entity.player.Player.class).invoke(tm, p);
+            var add = data.getClass().getMethod("addProgressDefeat", String.class);
+            boolean changed = false;
+            for (int i = 0; i < LEADERS.length; i++)
+                if (p.getTags().contains("poke.badge" + (i + 1)) && (boolean) add.invoke(data, LEADERS[i])) {
+                    changed = true;
+                    PokeServer.LOG.info("{}: 배지 {} 있는데 RCT 기록이 없어 채움 ({})", p.getGameProfile().getName(), i + 1, LEADERS[i]);
+                }
+            if (changed) data.getClass().getMethod("sync").invoke(data);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            PokeServer.LOG.warn("RCT 배지 기록 맞추기 실패: {}", ex.toString());
         }
     }
 

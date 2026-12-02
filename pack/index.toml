@@ -105,8 +105,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.9.0.jar"
-hash = "e6a418522b6a16d880305bfa2612e38bc593c4ea207c1dbf5e63aa09c81c2bab"
+file = "mods/pokeserver-4.10.0.jar"
+hash = "88a21d53b3b3f05bb4661b2b4a75457de7b1c07ece261fd9401b7cc0485d0ed5"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -391,7 +391,7 @@ hash = "52c2ed17c3706b42ce3d8905fd6b635e1d9de34d3009e1ccd888368ad0789856"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/bounds.mcfunction"
-hash = "08bd83e821f06cd86a23600fac89b640ef3b066659323489dcc9a40984fffd60"
+hash = "b9537736878849a72fc1a19a3ff6a3048ba1af44aa45bc1f0b8364d91ed57511"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/farm.mcfunction"
@@ -560,6 +560,10 @@ hash = "ac9940ca582315123b06339e5ee89318d427aa873ff3517157c6fec99d6e7ae0"
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/e4/win.mcfunction"
 hash = "4e13ba7c134e928270f5847e1775a3899c0c308346383eb4649afb199d7a2617"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/farm_pad.mcfunction"
+hash = "2df9b5a8535af8fc64846a1a4d10ef83b054dbfbdb3d4f762e4783fe34f7d69b"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/award/1.mcfunction"
@@ -859,7 +863,11 @@ hash = "b91d268fe51451d723799623f35d2c968aa94091c29eab03afafbada224df240"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/tick.mcfunction"
-hash = "1d8c055f21d0c4d4438fb35063874217012205647ded1520f1089fa1e0ae9771"
+hash = "f9f11007c01f51659c71a0fc4a98cbf753861e6cf2d83608ac528b19bf954336"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/town_out.mcfunction"
+hash = "e302ac8f98f5ce74dc25a0d8599c7409661610bec036ee171ab2dbf17adbdbe0"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/tutorial/finish.mcfunction"
@@ -876,6 +884,10 @@ hash = "e89a22b3bd5a0f2b7bfc946baf05dc750bd59f71016b02cdef378476fb6650fe"
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/util/tp.mcfunction"
 hash = "208f1eb986c9d5ec8e3874da03709b3b419225b79c3652c514db87ca1b291448"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/warp/farm_reset.mcfunction"
+hash = "5a03b46f0978050bf2f80567cba27d9c1ca2a980421681b3d0e385f85d8dc5a9"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/first_end.mcfunction"
@@ -919,7 +931,7 @@ hash = "941d8e1c861a3592fe3cd992954524b593d9961c98055f05b090c25abd1bd21f"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/last_farm.mcfunction"
-hash = "cf6e42d4db8e74ba27d6382983099ae953ae372040e981e11e5dec4df47b4bc9"
+hash = "cb30fd4e44fa3f5d6c7b8d51bffc50bfa7bdeb81c8ee77008432d4ddaeac2413"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/last_nether.mcfunction"
@@ -935,7 +947,7 @@ hash = "965668b85a6dbb98b6b10727d4946f46949378dc01e5343d209ce85d8b61f280"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/save_here.mcfunction"
-hash = "0edbca5e7d12f7bb821b7bce0be538fec717c8046b0d9beaa7fd443818868829"
+hash = "5be34418e495b8a5cb2a4b97a06464590d8668a4b59ea7e8f6f85d63f17af0bd"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/save_m.mcfunction"
