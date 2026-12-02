@@ -118,7 +118,23 @@ public final class Shop {
     static List<Category> cats(ServerPlayer p) {
         String s = opened.get(p.getUUID());
         return data.categories().stream().filter(c -> s == null || s.equals(c.shop()))
-                .map(c -> new Category(c.name(), c.icon(), c.shop(), c.items().stream().map(e -> today(e, p.server)).toList())).toList();
+                .map(c -> new Category(c.name(), c.icon(), c.shop(), c.items().stream().map(e -> today(priced(e, p.server), p.server)).toList())).toList();
+    }
+
+    /** 4.11.0 운영자가 게임 안에서 바꾼 가격(/pokeserver price)을 덮어씀. 화면과 실제 거래가 모두 이 목록(cats)을 씀. */
+    static Entry priced(Entry e, net.minecraft.server.MinecraftServer server) {
+        long[] o = ServerData.get(server).shopPrices.get(e.item());
+        return o == null ? e : new Entry(e.item(), o[0] >= 0 ? o[0] : e.buy(), o[1] >= 0 ? o[1] : e.sell(), e.badges(), e.daily());
+    }
+
+    /** shop.json의 원래 항목 (없으면 null). */
+    static Entry original(String item) {
+        for (var c : data.categories()) for (var e : c.items()) if (e.item().equals(item)) return e;
+        return null;
+    }
+
+    static java.util.List<String> itemIds() {
+        return data.categories().stream().flatMap(c -> c.items().stream()).map(Entry::item).toList();
     }
 
     /** 3. 땅 문서는 한 사람이 살수록 비싸짐: 기본 가격 × (산 개수 + 1). 다른 사람과는 따로 셈. */

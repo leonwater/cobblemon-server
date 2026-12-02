@@ -3,6 +3,7 @@ package com.pokeserver;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.loader.api.FabricLoader;
 import com.mojang.brigadier.arguments.LongArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.api.ModInitializer;
@@ -323,6 +324,26 @@ public class PokeServer implements ModInitializer {
                             c.getSource().sendSuccess(() -> Component.literal("농장 " + n + " 주인 → " + Nicknames.nick(t)), true);
                             return 1;
                         })))))
+                // 4.11.0 상점 가격 바꾸기 (월드 데이터에 저장, 서버를 다시 켜도 유지): price buy|sell <금액> <물품 id> / reset <물품 id> / list
+                .then(Commands.literal("price")
+                        .then(priceCmd("buy", 0)).then(priceCmd("sell", 1))
+                        .then(Commands.literal("reset").then(Commands.argument("item", StringArgumentType.greedyString()).suggests(PokeServer::shopItems).executes(c -> {
+                            String item = StringArgumentType.getString(c, "item");
+                            var data = ServerData.get(c.getSource().getServer());
+                            boolean had = data.shopPrices.remove(item) != null;
+                            data.setDirty();
+                            c.getSource().sendSuccess(() -> Component.literal(item + (had ? " 가격을 원래대로 (shop.json)" : ": 바꾼 가격이 없음")), true);
+                            return 1;
+                        })))
+                        .then(Commands.literal("list").executes(c -> {
+                            var data = ServerData.get(c.getSource().getServer());
+                            var sb = new StringBuilder("바꾼 상점 가격 " + data.shopPrices.size() + "개");
+                            data.shopPrices.forEach((k, v) -> { var o = Shop.original(k);
+                                sb.append("\n").append(k).append(": 구매 ").append(v[0] >= 0 ? Money.fmt(v[0]) : "원래") .append(o != null && v[0] >= 0 ? " (원래 " + Money.fmt(o.buy()) + ")" : "")
+                                  .append(" · 판매 ").append(v[1] >= 0 ? Money.fmt(v[1]) : "원래").append(o != null && v[1] >= 0 ? " (원래 " + Money.fmt(o.sell()) + ")" : ""); });
+                            c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                            return 1;
+                        })))
                 // 4.10.0 레벨 제한 올려 주기: RCT 값보다 낮지 않게 (0이면 해제). 관장 진행·배지는 그대로
                 .then(Commands.literal("levelcap").then(Commands.argument("targets", EntityArgument.players())
                         .then(Commands.argument("level", IntegerArgumentType.integer(0, 100)).executes(c -> {
@@ -355,5 +376,28 @@ public class PokeServer implements ModInitializer {
                     c.getSource().sendSuccess(() -> Component.literal("농장 " + n + (had ? " 주인 해제" : ": 주인 없음")), true);
                     return had ? 1 : 0;
                 })));
+    }
+
+    /** 4.11.0 /pokeserver price buy|sell <금액> <물품 id> (0 = 그 거래를 막음). which: 0 구매가, 1 판매가. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> priceCmd(String name, int which) {
+        return Commands.literal(name).then(Commands.argument("amount", LongArgumentType.longArg(0))
+                .then(Commands.argument("item", StringArgumentType.greedyString()).suggests(PokeServer::shopItems).executes(c -> {
+                    String item = StringArgumentType.getString(c, "item");
+                    long n = LongArgumentType.getLong(c, "amount");
+                    var o = Shop.original(item);
+                    if (o == null) { c.getSource().sendFailure(Component.literal("상점에 없는 물품: " + item + " (탭으로 고르기)")); return 0; }
+                    var data = ServerData.get(c.getSource().getServer());
+                    long[] v = data.shopPrices.computeIfAbsent(item, k -> new long[]{-1, -1});
+                    v[which] = n;
+                    data.setDirty();
+                    c.getSource().sendSuccess(() -> Component.literal(item + (which == 0 ? " 구매가 " : " 판매가 ") + Money.fmt(n)
+                            + " (원래 " + Money.fmt(which == 0 ? o.buy() : o.sell()) + ")" + (n == 0 ? " → " + (which == 0 ? "살 수 없음" : "팔 수 없음") : "")), true);
+                    return 1;
+                })));
+    }
+
+    private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> shopItems(
+            com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c, com.mojang.brigadier.suggestion.SuggestionsBuilder b) {
+        return net.minecraft.commands.SharedSuggestionProvider.suggest(Shop.itemIds(), b);
     }
 }
