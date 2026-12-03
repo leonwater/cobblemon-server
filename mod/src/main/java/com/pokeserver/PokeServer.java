@@ -109,7 +109,7 @@ public class PokeServer implements ModInitializer {
             if (server.getTickCount() % 20 == 0) { Teleport.tick(server); ModCheck.tick(server); Nicknames.tick(server); Plaza.modes(server); Gym.unstick(server); }
             if (server.getTickCount() % 200 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.reapply(server);
             if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { Arena.tick(server); Arena.turnTimer(server); CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); }
-            if (server.getTickCount() % CobblemonHooks.LEGEND_TICKS == 0 && ServerData.get(server).legendsOn && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.spawnLegend(server);
+            if (ServerData.get(server).legendsOn && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.legendTick(server);
         });
         // 상인(poke.merchant) → 상점, 체육관 안내원(poke.gymguide) → 도전 목록, 오박사(poke.tutor) → 튜토리얼 설명 창 (Cobblemon NPC 스크립트 대신 직접 처리)
         net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
@@ -272,15 +272,14 @@ public class PokeServer implements ModInitializer {
                     targets.forEach(p -> ServerPlayNetworking.send(p, Net.TutorialOpen.of(p)));
                     return targets.size();
                 })))
-                .then(Commands.literal("legend").executes(c -> {   // 1. 전설 출현을 지금 한 번 + 이때부터 1시간마다 자동 (처음엔 꺼져 있음)
-                    var data = ServerData.get(c.getSource().getServer());
-                    boolean first = !data.legendsOn;
+                .then(Commands.literal("legend").executes(c -> {   // 1. 전설 자동 출현 켜기: 명령 친 때부터 1시간 뒤 첫 출현, 이후 1시간마다 (4.15.1, 처음엔 꺼져 있음)
+                    var server = c.getSource().getServer();
+                    var data = ServerData.get(server);
                     data.legendsOn = true;
                     data.setDirty();
-                    String s = CobblemonHooks.spawnLegend(c.getSource().getServer());
-                    c.getSource().sendSuccess(() -> Component.literal((s == null ? "전설 출현: 맞는 플레이어·전설 없음" : "전설 출현: " + s)
-                            + (first ? " (지금부터 1시간마다 자동 출현)" : "")), true);
-                    return s == null ? 0 : 1;
+                    CobblemonHooks.nextLegend = server.getTickCount() + CobblemonHooks.LEGEND_TICKS;   // 다시 치면 타이머도 지금부터 다시
+                    c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 켬: 1시간 뒤 첫 출현, 이후 1시간마다"), true);
+                    return 1;
                 }).then(Commands.literal("stop").executes(c -> {   // 자동 출현 다시 끄기
                     var data = ServerData.get(c.getSource().getServer());
                     data.legendsOn = false;
