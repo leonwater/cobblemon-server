@@ -381,16 +381,29 @@ public final class CobblemonHooks {
     }
 
     /** 데이터팩이 저장한 야생 첫 스폰(storage poke:state wildspawn) 근처인가. */
-    /** 6. 1시간마다(서버가 켜져 있는 동안) 야생 맵의 무작위 플레이어 근처에, 그 바이옴에 출현 설정이 있는 전설·환상 포켓몬 하나.
+    /** 6. 1시간마다(서버가 켜져 있는 동안) 50% 확률(2번 연속 안 나오면 다음엔 꼭)로 야생 맵의 무작위 플레이어 근처에, 그 바이옴에 출현 설정이 있는 전설·환상 포켓몬 하나 (등급 가중치는 legendWeight).
      *  초보 구역(첫 스폰 근처)엔 안 나옴. 그 시각에 야생에 (초보 구역 밖) 아무도 없으면 이번은 건너뛰고 다음 시각에. */
     static void legendTick(MinecraftServer server) {
         int now = server.getTickCount();
         if (PokeServer.nextLegend < 0) PokeServer.nextLegend = now + PokeServer.LEGEND_TICKS;
         if (now < PokeServer.nextLegend) return;
         PokeServer.nextLegend = now + PokeServer.LEGEND_TICKS;
-        spawnLegend(server);
+        // 4.17.0 확률 + 보정: LEGEND_PITY번 연속 안 나왔으면 이번엔 꼭 시도. 안 나오면(확률 실패·야생에 사람 없음) 공지
+        boolean roll = PokeServer.legendMiss >= PokeServer.LEGEND_PITY || server.overworld().getRandom().nextDouble() < PokeServer.LEGEND_CHANCE;
+        if (roll && spawnLegend(server) != null) { PokeServer.legendMiss = 0; return; }
+        PokeServer.legendMiss++;
+        String why = roll ? "전설의 포켓몬이 나타나려 했지만 야생(초보 구역 밖)에 아무도 없었다..." : "이번 시간에는 전설의 포켓몬이 나타나지 않았다...";
+        server.getPlayerList().broadcastSystemMessage(Component.literal("✦ " + why + (PokeServer.legendMiss >= PokeServer.LEGEND_PITY ? " (1시간 뒤엔 꼭 나타남)" : " (1시간 뒤 다시)")).withStyle(ChatFormatting.GRAY), false);
+        PokeServer.LOG.info("전설 안 나옴: {} (연속 {}번)", roll ? "대상 없음" : "확률", PokeServer.legendMiss);
     }
     static java.util.List<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail> legends;
+    static final java.util.Map<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail, com.cobblemon.mod.common.pokemon.Species> legendOf = new java.util.HashMap<>();
+
+    /** 4.17.0 전설 등급 가중치(종마다 한 번): 종족값 660 이상(그란돈·아르세우스 등) 1, 환상 2, 나머지 전설 6 → 약 7% / 12% / 81% */
+    static int legendWeight(com.cobblemon.mod.common.pokemon.Species sp) {
+        int bst = sp.getBaseStats().values().stream().mapToInt(Integer::intValue).sum();
+        return bst >= 660 ? 1 : sp.getLabels().contains("mythical") ? 2 : 6;
+    }
 
     static String spawnLegend(MinecraftServer server) {
         if (legends == null) {
@@ -400,7 +413,7 @@ public final class CobblemonHooks {
                 String name = pd.getPokemon().getSpecies();
                 var sp = name.contains(":") ? com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByIdentifier(net.minecraft.resources.ResourceLocation.parse(name))
                         : com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByName(name);
-                if (sp != null && (sp.getLabels().contains("legendary") || sp.getLabels().contains("mythical"))) legends.add(pd);
+                if (sp != null && (sp.getLabels().contains("legendary") || sp.getLabels().contains("mythical"))) { legends.add(pd); legendOf.put(pd, sp); }
             }
             PokeServer.LOG.info("전설·환상 출현 설정 {}개", legends.size());
         }
@@ -417,7 +430,12 @@ public final class CobblemonHooks {
                 return withBiome.isEmpty() || withBiome.stream().anyMatch(c -> c.getBiomes().stream().anyMatch(b -> b.fits(biome)));
             }).toList();
             if (fit.isEmpty()) continue;
-            var d = fit.get(level.getRandom().nextInt(fit.size()));
+            // 종을 등급 가중치로 고르고(설정이 여러 개인 종이 더 자주 나오지 않게), 그 종의 맞는 설정 중 하나
+            var bySpecies = fit.stream().collect(java.util.stream.Collectors.groupingBy(legendOf::get, java.util.LinkedHashMap::new, java.util.stream.Collectors.toList()));
+            int r = level.getRandom().nextInt(bySpecies.keySet().stream().mapToInt(CobblemonHooks::legendWeight).sum());
+            var same = fit;
+            for (var e : bySpecies.entrySet()) if ((r -= legendWeight(e.getKey())) < 0) { same = e.getValue(); break; }
+            var d = same.get(level.getRandom().nextInt(same.size()));
             var props = d.getPokemon().copy();
             var range = d.getLevelRange();
             if (props.getLevel() == null) props.setLevel(range != null ? range.getFirst() + level.getRandom().nextInt(range.getLast() - range.getFirst() + 1) : 70);
