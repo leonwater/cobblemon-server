@@ -27,9 +27,13 @@ def wild(item, buy, badges=0, daily=None):
     return e(item, buy, badges, sell=buy // WILD_SELL, daily=daily)
 
 
+# 손으로 하는 작물 판매가: 4.14.0 2배 → 4.14.2 밀·당근·감자·비트 8원 (낚시 1시간과 밀 농사 1시간이 비슷하게)
+CROP_SELL = {M + 'wheat': 8, M + 'carrot': 8, M + 'potato': 8, M + 'beetroot': 8, M + 'apple': 10, M + 'sweet_berries': 6}
+
+
 def crop(item, buy):
-    """작물: 판매가 = 구매가 ÷ 4 × CROP_X (4.14.0)."""
-    return e(item, buy, sell=tidy(buy // 4 * CROP_X))
+    """작물: 판매가 = CROP_SELL."""
+    return e(item, buy, sell=CROP_SELL[item])
 
 
 def berry(item, buy, badges=0):
@@ -95,11 +99,11 @@ def build_category():
         *[e(M + s, 10) for s in ('mossy_cobblestone', 'mossy_stone_bricks', 'cracked_stone_bricks', 'chiseled_stone_bricks')],
         e(M + 'red_sand', 3), *[e(M + s, 15) for s in ('sandstone', 'cut_sandstone', 'smooth_sandstone', 'red_sandstone',
                                                          'cut_red_sandstone', 'smooth_red_sandstone')],
-        e(M + 'packed_mud', 8), e(M + 'mud_bricks', 8), e(M + 'moss_block', 10), e(M + 'snow_block', 5), e(M + 'hay_block', 200),
+        e(M + 'packed_mud', 8), e(M + 'mud_bricks', 8), e(M + 'moss_block', 10), e(M + 'snow_block', 5), e(M + 'hay_block', 200, sell=80),   # 4.14.2 밀 9개(72원)보다 비싸게
         e(M + 'glass_pane', 4),
         *[e(M + s, 200) for s in ('quartz_bricks', 'quartz_pillar', 'smooth_quartz', 'chiseled_quartz_block')],
         e(M + 'prismarine', 30), e(M + 'prismarine_bricks', 60), e(M + 'dark_prismarine', 60),
-        e(M + 'copper_block', 300, sell=50), e(M + 'cut_copper', 300, sell=50),   # 4.14.0 구리 5원 × 9 + 조금
+        e(M + 'copper_block', 300, sell=50), e(M + 'cut_copper', 300, sell=20),   # 4.14.2 구리 블록 1개 → 깎인 구리 4개라 낮게   # 4.14.0 구리 5원 × 9 + 조금
         *[e(M + c + '_concrete', 15) for c in COLORS if c != 'white'],
         *[e(M + c + '_wool', 15) for c in COLORS if c != 'white'],
         *[e(M + c + '_terracotta', 15) for c in COLORS],
@@ -131,8 +135,8 @@ CRAFTED = {
 CROP_X = 2
 # 값은 상점 줄의 판매가와 같아야 함 (crop(): 구매가 ÷ 4 × CROP_X를 10원 단위 반올림, 사과 14 → 10)
 # 4.14.1 옵저버·피스톤으로 24시간 자동 농장이 되는 사탕수수·호박·수박·코코아는 올리지 않음 (구매가 ÷ 4 그대로)
-BASE_SELL = {M + 'wheat': 10, M + 'cocoa_beans': 5, M + 'egg': 2, M + 'pumpkin': 15, M + 'sugar_cane': 7,
-             M + 'potato': 10, M + 'beetroot': 10, M + 'carrot': 10, M + 'gold_nugget': 60 / 9, M + 'apple': 10,
+BASE_SELL = {M + 'wheat': 8, M + 'cocoa_beans': 5, M + 'egg': 2, M + 'pumpkin': 15, M + 'sugar_cane': 7,
+             M + 'potato': 8, M + 'beetroot': 8, M + 'carrot': 8, M + 'gold_nugget': 60 / 9, M + 'apple': 10,
              M + 'gold_ingot': 60, M + 'melon_slice': 2}
 
 
@@ -236,7 +240,7 @@ def base_categories(megas, zs, shards):
             e(M + 'cocoa_beans', 20), crop(M + 'sweet_berries', 15),
             # 4. 농장 물품으로 만든 것 (판매만): 재료를 그냥 파는 것보다 비싸게, 재료를 사서 만들어 팔면 손해 (CRAFTED 검사)
             *[sell_only(M + i, p) for i, p in CRAFTED_SELL.items()],
-            *[sell_only(C + c + '_apricorn', 5) for c in ('red', 'yellow', 'green', 'blue', 'pink', 'black', 'white')],
+            *[sell_only(C + c + '_apricorn', 8) for c in ('red', 'yellow', 'green', 'blue', 'pink', 'black', 'white')],
             sell_only(M + 'egg', 2), sell_only(M + 'honeycomb', 10), sell_only(M + 'honey_bottle', 15)]),
         ('광물', M + 'diamond', [
             e(M + 'coal', 30), e(M + 'copper_ingot', 25, sell=5), e(M + 'iron_ingot', 120), e(M + 'gold_ingot', 240), e(M + 'redstone', 30),
@@ -292,7 +296,7 @@ def sell_rule(i):
     if i.startswith(('x_', 'dire_hit', 'guard_spec')) or i in ('heal_powder', 'energy_root', 'revival_herb', 'remedy', 'fine_remedy',
                                                                'superb_remedy', 'medicinal_brew', 'berry_juice', 'moomoo_milk'):
         return '회복', 100
-    if i.endswith('_berry'): return '도구', 50 if i[:-6] in RARE_BERRY else 10   # 4.14.0 열매 판매가 절반
+    if i.endswith('_berry'): return '도구', 50 if i[:-6] in RARE_BERRY else 15   # 4.14.0 열매 판매가 절반, 4.14.2 가장 싼 열매 41종은 15원
     stone = next((st for st in ('fire', 'water', 'thunder', 'leaf', 'moon', 'sun', 'shiny', 'dusk', 'dawn', 'ice') if f'{st}_stone' in i), None)
     if stone and i.endswith('_ore'): return '성장', 3000 // WILD_SELL     # 캐면 돌 1개
     if stone and i.endswith('_block'): return '성장', 9 * 3000 // WILD_SELL   # 진화의 돌 9개
@@ -434,7 +438,7 @@ NO_TIDY = {M + 'sugar_cane', M + 'pumpkin', M + 'melon_slice', M + 'cocoa_beans'
 def round_prices(cats):
     for _, _, xs in cats:
         for x in xs:
-            if x['item'] in NO_TIDY:
+            if x['item'] in NO_TIDY or x['item'].endswith('_berry') and x['buy'] == 0 and x['sell'] == 15:   # 4.14.2 가장 싼 열매 15원은 그대로
                 continue
             x['buy'], x['sell'] = tidy(x['buy']), tidy(x['sell'])
             if x['item'] in CRAFTED and x['sell'] >= 10:   # 농장 가공품은 재료를 그냥 판 값보다 비싸야 해서 올림
