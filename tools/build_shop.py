@@ -29,7 +29,7 @@ def wild(item, buy, badges=0, daily=None):
 
 def crop(item, buy):
     """작물: 판매가 = 구매가 ÷ 4 × CROP_X (4.14.0)."""
-    return e(item, buy, sell=buy // 4 * CROP_X)
+    return e(item, buy, sell=tidy(buy // 4 * CROP_X))
 
 
 def berry(item, buy, badges=0):
@@ -72,6 +72,7 @@ def categories():
         if cat in by: by[cat].extend(xs)                         # 기존 분류는 끝에 붙임 (앞쪽 순서가 안 바뀌게)
     cats = cats + [build_category()]   # '기타'(판매만 되는 코블몬 물품)는 2.6.0에서 뺌: 배지 8개여도 살 게 없는 분류
     cap_crafted(cats)
+    round_prices(cats)
     return cats
 
 
@@ -98,7 +99,7 @@ def build_category():
         e(M + 'glass_pane', 4),
         *[e(M + s, 200) for s in ('quartz_bricks', 'quartz_pillar', 'smooth_quartz', 'chiseled_quartz_block')],
         e(M + 'prismarine', 30), e(M + 'prismarine_bricks', 60), e(M + 'dark_prismarine', 60),
-        e(M + 'copper_block', 250, sell=50), e(M + 'cut_copper', 250, sell=50),   # 4.14.0 구리 5원 × 9 + 조금
+        e(M + 'copper_block', 300, sell=50), e(M + 'cut_copper', 300, sell=50),   # 4.14.0 구리 5원 × 9 + 조금
         *[e(M + c + '_concrete', 15) for c in COLORS if c != 'white'],
         *[e(M + c + '_wool', 15) for c in COLORS if c != 'white'],
         *[e(M + c + '_terracotta', 15) for c in COLORS],
@@ -128,9 +129,10 @@ CRAFTED = {
 #   (재료가 단순하면 그냥 파는 것과 큰 차이 없고, 여러 가지를 모아 만들수록 더 받음)
 # 4.14.0 작물 판매가 2배 (구매가 ÷ 4 × CROP_X): 열매 농사와 차이를 줄임
 CROP_X = 2
-BASE_SELL = {M + 'wheat': 5 * CROP_X, M + 'cocoa_beans': 5 * CROP_X, M + 'egg': 2, M + 'pumpkin': 15 * CROP_X, M + 'sugar_cane': 7 * CROP_X,
-             M + 'potato': 5 * CROP_X, M + 'beetroot': 5 * CROP_X, M + 'carrot': 5 * CROP_X, M + 'gold_nugget': 60 / 9, M + 'apple': 7 * CROP_X,
-             M + 'gold_ingot': 60, M + 'melon_slice': 2 * CROP_X}
+# 값은 crop()이 만드는 판매가와 같아야 함 (구매가 ÷ 4 × CROP_X를 10원 단위 반올림: 사탕수수·사과 14 → 10)
+BASE_SELL = {M + 'wheat': 10, M + 'cocoa_beans': 10, M + 'egg': 2, M + 'pumpkin': 30, M + 'sugar_cane': 10,
+             M + 'potato': 10, M + 'beetroot': 10, M + 'carrot': 10, M + 'gold_nugget': 60 / 9, M + 'apple': 10,
+             M + 'gold_ingot': 60, M + 'melon_slice': 4}
 
 
 def crafted_sell():
@@ -214,10 +216,11 @@ def base_categories(megas, zs, shards):
             *[e(C + c + '_candy', 1000, 7) for c in ('sickly', 'weak', 'brittle', 'numb', 'coward', 'slow')],
             e(C + 'ability_patch', 50000, 8),
             # 4.13.0 왕관 (Only Bottle Caps): 개체값 사탕(+1, 5,000원)으로 평균 16칸 올리는 값(약 80,000원)보다 싸게, 특성패치(50,000원)보다 조금 아래.
-            # 금왕관은 은왕관 6개(6칸 모두 31) 값의 2/3. 낚시 보물로도 나와서(은 약 70번·금 약 270번 낚시에 1개) 파는 값은 낮게: 낚시 수입이 물고기만큼 더해지는 정도
-            *[e('obc:bottle_cap_' + s, 40000, 8, sell=300) for s in ('hp', 'attack', 'defence', 'special_attack', 'special_defence', 'speed')],
-            e('obc:bottle_cap_gold', 160000, 8, sell=1500),
-            sell_only('obc:bottle_cap', 300)]),   # 낚시로 나오는 은왕관 (민트 잎 8개로 능력치 왕관이 됨)
+            # 금왕관은 은왕관 6개(6칸 모두 31) 값의 2/3. 4.14.0 파는 값 은 3,000·금 12,000: 낚시 보물(은 약 70번·금 약 270번에 1개)이 뜨면 확실한 보상,
+            # 낚시 1시간이 밀 농사 1시간과 비슷 (금은 은보다 약 4배 드물어 값도 4배)
+            *[e('obc:bottle_cap_' + s, 40000, 8, sell=3000) for s in ('hp', 'attack', 'defence', 'special_attack', 'special_defence', 'speed')],
+            e('obc:bottle_cap_gold', 160000, 8, sell=12000),
+            sell_only('obc:bottle_cap', 3000)]),   # 낚시로 나오는 은왕관 (민트 잎 8개로 능력치 왕관이 됨)
         ('기믹', MS + 'mega_bracelet', [   # 8. 매일 이 중 5개만 살 수 있음 (판매는 늘)
             *[wild(MS + z, 10000 if z in TYPE_Z else 15000, 2, daily='gimmick') for z in zs],
             *[wild(MS + m, 50000 if m in LEGEND_MEGA else 30000, 4, daily='gimmick') for m in megas],
@@ -250,8 +253,9 @@ def base_categories(megas, zs, shards):
                                                ('rabbit_hide', 3), ('arrow', 1))],
             *[sell_only(M + i, p) for i, p in (('beef', 6), ('porkchop', 6), ('chicken', 5), ('mutton', 5))]]),
         ('낚시', M + 'cod', [   # 3.4.0: 낚싯대로 낚은 물고기 (판매만)
-            *[sell_only(M + i, p * 2) for i, p in (('cod', 5), ('salmon', 8), ('tropical_fish', 10), ('pufferfish', 10),
-                                                   ('cooked_cod', 7), ('cooked_salmon', 10))]]),   # 4.14.0 2배   # 4.8.0 구운 생선도 (바닐라 물고기는 날것 4종 + 구운 것 2종이 전부)
+            # 4.14.0 2배 (10원 단위): 날것 10·20·20·20, 구운 것은 날것보다 한 단위 위
+            *[sell_only(M + i, p) for i, p in (('cod', 10), ('salmon', 20), ('tropical_fish', 20), ('pufferfish', 20),
+                                               ('cooked_cod', 20), ('cooked_salmon', 30))]]),   # 4.8.0 구운 생선도 (바닐라 물고기는 날것 4종 + 구운 것 2종이 전부)
     ]
 
 
@@ -414,6 +418,24 @@ def cap_once(items, sell, recipes, value):
             x['sell'] = sell[x['item']] = CAPPED[x['item']][1]
             changed = True
     return changed
+
+
+
+def tidy(v):
+    """4.14.0 가격 자리 맞추기: 1,000원 이상 100원 단위, 10~999원 10원 단위 (반올림), 10원 미만은 그대로."""
+    return v if v < 10 else int(v / 10 + 0.5) * 10 if v < 1000 else int(v / 100 + 0.5) * 100
+
+
+def round_prices(cats):
+    for _, _, xs in cats:
+        for x in xs:
+            x['buy'], x['sell'] = tidy(x['buy']), tidy(x['sell'])
+            if x['item'] in CRAFTED and x['sell'] >= 10:   # 농장 가공품은 재료를 그냥 판 값보다 비싸야 해서 올림
+                x['sell'] = -(-x['sell'] // 10) * 10 if x['sell'] < 1000 else -(-x['sell'] // 100) * 100
+                mats = sum(BASE_SELL.get(m, 0) * n for m, n in CRAFTED[x['item']].items())
+                while x['sell'] <= mats: x['sell'] += 10
+            if x['buy'] and x['sell'] >= x['buy']:   # 반올림으로 사고팔기 값이 같아지면 판매가를 한 단위 내림
+                x['sell'] = x['buy'] - (100 if x['buy'] > 1000 else 10 if x['buy'] > 10 else 1)
 
 
 CAPPED = {}   # 물품 → (원래 판매가, 낮춘 판매가): 확인용 출력
