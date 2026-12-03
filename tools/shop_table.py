@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = Path.home() / '.gradle/caches/fabric-loom/assets'   # 마인크래프트 한국어 (gradle runClient 한 번 하면 생김)
 DAILY_N = 5   # Shop.java DAILY_N
+EXTRA = {'pokeserver:farm_deed': '농장 땅 문서 (살수록 비싸짐)'}   # 번역 파일에 없는 우리 물품 (Farms.java가 이름을 붙임)
 
 
 def names():
@@ -26,6 +27,7 @@ def names():
 def name(ko, item):
     if '#' in item:   # 기술머신#기술
         return ko.get('cobblemon.move.' + item.split('#')[1], item.split('#')[1])
+    if item in EXTRA: return EXTRA[item]
     ns, p = item.split(':')
     return ko.get(f'item.{ns}.{p}') or ko.get(f'block.{ns}.{p}') or item
 
