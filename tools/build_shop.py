@@ -27,6 +27,16 @@ def wild(item, buy, badges=0, daily=None):
     return e(item, buy, badges, sell=buy // WILD_SELL, daily=daily)
 
 
+def crop(item, buy):
+    """작물: 판매가 = 구매가 ÷ 4 × CROP_X (4.14.0)."""
+    return e(item, buy, sell=buy // 4 * CROP_X)
+
+
+def berry(item, buy, badges=0):
+    """4.14.0 열매: 판매가 = 구매가 ÷ 8 (나무 한 그루가 25~30분마다 다시 열려, ÷ 4면 농사 수입이 작물의 수십 배였음)."""
+    return e(item, buy, badges, sell=buy // 8)
+
+
 def sell_only(item, sell):
     return {'item': item, 'buy': 0, 'sell': sell}
 
@@ -60,7 +70,9 @@ def categories():
     by = {n: xs for n, _, xs in cats}
     for cat, xs in extra.items():
         if cat in by: by[cat].extend(xs)                         # 기존 분류는 끝에 붙임 (앞쪽 순서가 안 바뀌게)
-    return cats + [build_category()]   # '기타'(판매만 되는 코블몬 물품)는 2.6.0에서 뺌: 배지 8개여도 살 게 없는 분류
+    cats = cats + [build_category()]   # '기타'(판매만 되는 코블몬 물품)는 2.6.0에서 뺌: 배지 8개여도 살 게 없는 분류
+    cap_crafted(cats)
+    return cats
 
 
 COLORS = ['white', 'light_gray', 'gray', 'black', 'brown', 'red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'light_blue', 'blue',
@@ -86,7 +98,7 @@ def build_category():
         e(M + 'glass_pane', 4),
         *[e(M + s, 200) for s in ('quartz_bricks', 'quartz_pillar', 'smooth_quartz', 'chiseled_quartz_block')],
         e(M + 'prismarine', 30), e(M + 'prismarine_bricks', 60), e(M + 'dark_prismarine', 60),
-        e(M + 'copper_block', 250), e(M + 'cut_copper', 250),
+        e(M + 'copper_block', 250, sell=50), e(M + 'cut_copper', 250, sell=50),   # 4.14.0 구리 5원 × 9 + 조금
         *[e(M + c + '_concrete', 15) for c in COLORS if c != 'white'],
         *[e(M + c + '_wool', 15) for c in COLORS if c != 'white'],
         *[e(M + c + '_terracotta', 15) for c in COLORS],
@@ -114,8 +126,11 @@ CRAFTED = {
 }
 # 판매가 = 재료 판매가 합 × (1.1 + 0.15 × (재료 종류 - 1)), 올림: 재료 1종 +10%, 2종 +25%, 3종 +40%, 4종 +55%
 #   (재료가 단순하면 그냥 파는 것과 큰 차이 없고, 여러 가지를 모아 만들수록 더 받음)
-BASE_SELL = {M + 'wheat': 5, M + 'cocoa_beans': 5, M + 'egg': 2, M + 'pumpkin': 15, M + 'sugar_cane': 7, M + 'potato': 5, M + 'beetroot': 5,
-             M + 'carrot': 5, M + 'gold_nugget': 60 / 9, M + 'apple': 7, M + 'gold_ingot': 60, M + 'melon_slice': 2}
+# 4.14.0 작물 판매가 2배 (구매가 ÷ 4 × CROP_X): 열매 농사와 차이를 줄임
+CROP_X = 2
+BASE_SELL = {M + 'wheat': 5 * CROP_X, M + 'cocoa_beans': 5 * CROP_X, M + 'egg': 2, M + 'pumpkin': 15 * CROP_X, M + 'sugar_cane': 7 * CROP_X,
+             M + 'potato': 5 * CROP_X, M + 'beetroot': 5 * CROP_X, M + 'carrot': 5 * CROP_X, M + 'gold_nugget': 60 / 9, M + 'apple': 7 * CROP_X,
+             M + 'gold_ingot': 60, M + 'melon_slice': 2 * CROP_X}
 
 
 def crafted_sell():
@@ -167,8 +182,8 @@ def base_categories(megas, zs, shards):
             e(C + 'technical_machine#' + m, TM_PRICE, sell=TM_SELL, daily='tm') for m in tm_moves()]),
         ('도구', C + 'leftovers', [
             # 배지 1: 배틀용 열매 (지니면 알아서 먹음)
-            *[e(C + b + '_berry', 200, 1) for b in ('oran', 'cheri', 'chesto', 'pecha', 'rawst', 'aspear', 'persim')],
-            e(C + 'sitrus_berry', 500, 2), e(C + 'lum_berry', 800, 3), e(C + 'leppa_berry', 500, 3),
+            *[berry(C + b + '_berry', 200, 1) for b in ('oran', 'cheri', 'chesto', 'pecha', 'rawst', 'aspear', 'persim')],
+            berry(C + 'sitrus_berry', 500, 2), berry(C + 'lum_berry', 800, 3), berry(C + 'leppa_berry', 500, 3),
             # 배지 2: 타입 강화 도구 (원작 상점 판매), 3~4: 날씨 바위·허브 등 보조, 5: 실전 기본, 6: 구애 시리즈·생명의구슬
             *[e(C + i, 3000, 2) for i in ('charcoal_stick', 'mystic_water', 'magnet', 'miracle_seed', 'never_melt_ice', 'black_belt',
                                           'poison_barb', 'soft_sand', 'sharp_beak', 'twisted_spoon', 'silver_powder', 'hard_stone',
@@ -187,7 +202,7 @@ def base_categories(megas, zs, shards):
             # 노력치: 날개(+1) 배지 2, 비타민(+10)·내리는 열매(-10) 배지 3, 경단(+10)·리셋 경단 배지 4
             *[e(C + f + '_feather', 300, 2) for f in ('health', 'muscle', 'resist', 'genius', 'clever', 'swift')],
             *[e(C + v, 10000, 3) for v in ('hp_up', 'protein', 'iron', 'calcium', 'zinc', 'carbos')],
-            *[e(C + b + '_berry', 1000, 3) for b in ('pomeg', 'kelpsy', 'qualot', 'hondew', 'grepa', 'tamato')],
+            *[berry(C + b + '_berry', 1000, 3) for b in ('pomeg', 'kelpsy', 'qualot', 'hondew', 'grepa', 'tamato')],
             *[e(C + f + '_mochi', 5000, 4) for f in ('health', 'muscle', 'resist', 'genius', 'clever', 'swift')], e(C + 'fresh_start_mochi', 8000, 4),
             *[e(C + p, 3000, 4) for p in ('power_weight', 'power_bracer', 'power_belt', 'power_lens', 'power_band', 'power_anklet')],
             e(C + 'ability_capsule', 10000, 5),
@@ -211,16 +226,16 @@ def base_categories(megas, zs, shards):
 
         ('작물', M + 'wheat', [   # ── 마인크래프트 상인 ── (판매 분류: 작물 / 광물 / 건축 / 잡화)
             # 씨앗은 사기만 (판매 목록에서 뺌, 당근·감자처럼 작물 자체가 심는 것은 그대로)
-            e('pokeserver:farm_deed', 50000, sell=0), e(M + 'wheat_seeds', 10, sell=0), e(M + 'carrot', 20), e(M + 'potato', 20),
-            e(M + 'beetroot_seeds', 10, sell=0), e(M + 'pumpkin_seeds', 30, sell=0), e(M + 'melon_seeds', 30, sell=0), e(M + 'sugar_cane', 30), e(M + 'bone_meal', 15),
-            e(M + 'wheat', 20), e(M + 'pumpkin', 60), e(M + 'melon_slice', 10), e(M + 'beetroot', 20), e(M + 'apple', 30),
-            e(M + 'cocoa_beans', 20), e(M + 'sweet_berries', 15),
+            e('pokeserver:farm_deed', 50000, sell=0), e(M + 'wheat_seeds', 10, sell=0), crop(M + 'carrot', 20), crop(M + 'potato', 20),
+            e(M + 'beetroot_seeds', 10, sell=0), e(M + 'pumpkin_seeds', 30, sell=0), e(M + 'melon_seeds', 30, sell=0), crop(M + 'sugar_cane', 30), e(M + 'bone_meal', 15),
+            crop(M + 'wheat', 20), crop(M + 'pumpkin', 60), crop(M + 'melon_slice', 10), crop(M + 'beetroot', 20), crop(M + 'apple', 30),
+            crop(M + 'cocoa_beans', 20), crop(M + 'sweet_berries', 15),
             # 4. 농장 물품으로 만든 것 (판매만): 재료를 그냥 파는 것보다 비싸게, 재료를 사서 만들어 팔면 손해 (CRAFTED 검사)
             *[sell_only(M + i, p) for i, p in CRAFTED_SELL.items()],
-            *[sell_only(C + c + '_apricorn', 10) for c in ('red', 'yellow', 'green', 'blue', 'pink', 'black', 'white')],
+            *[sell_only(C + c + '_apricorn', 5) for c in ('red', 'yellow', 'green', 'blue', 'pink', 'black', 'white')],
             sell_only(M + 'egg', 2), sell_only(M + 'honeycomb', 10), sell_only(M + 'honey_bottle', 15)]),
         ('광물', M + 'diamond', [
-            e(M + 'coal', 30), e(M + 'copper_ingot', 25), e(M + 'iron_ingot', 120), e(M + 'gold_ingot', 240), e(M + 'redstone', 30),
+            e(M + 'coal', 30), e(M + 'copper_ingot', 25, sell=5), e(M + 'iron_ingot', 120), e(M + 'gold_ingot', 240), e(M + 'redstone', 30),
             e(M + 'lapis_lazuli', 45), e(M + 'quartz', 45), e(M + 'emerald', 400), e(M + 'diamond', 1200), e(M + 'netherite_ingot', 20000),
             sell_only(M + 'amethyst_shard', 10),   # 광물 원석(raw_*)은 판매 안 함 (녹여서 주괴로)
             sell_only(M + 'iron_nugget', 3), sell_only(M + 'gold_nugget', 6), sell_only(M + 'obsidian', 20), sell_only(M + 'flint', 2),
@@ -235,8 +250,8 @@ def base_categories(megas, zs, shards):
                                                ('rabbit_hide', 3), ('arrow', 1))],
             *[sell_only(M + i, p) for i, p in (('beef', 6), ('porkchop', 6), ('chicken', 5), ('mutton', 5))]]),
         ('낚시', M + 'cod', [   # 3.4.0: 낚싯대로 낚은 물고기 (판매만)
-            *[sell_only(M + i, p) for i, p in (('cod', 5), ('salmon', 8), ('tropical_fish', 10), ('pufferfish', 10),
-                                               ('cooked_cod', 7), ('cooked_salmon', 10))]]),   # 4.8.0 구운 생선도 (바닐라 물고기는 날것 4종 + 구운 것 2종이 전부)
+            *[sell_only(M + i, p * 2) for i, p in (('cod', 5), ('salmon', 8), ('tropical_fish', 10), ('pufferfish', 10),
+                                                   ('cooked_cod', 7), ('cooked_salmon', 10))]]),   # 4.14.0 2배   # 4.8.0 구운 생선도 (바닐라 물고기는 날것 4종 + 구운 것 2종이 전부)
     ]
 
 
@@ -272,7 +287,7 @@ def sell_rule(i):
     if i.startswith(('x_', 'dire_hit', 'guard_spec')) or i in ('heal_powder', 'energy_root', 'revival_herb', 'remedy', 'fine_remedy',
                                                                'superb_remedy', 'medicinal_brew', 'berry_juice', 'moomoo_milk'):
         return '회복', 100
-    if i.endswith('_berry'): return '도구', 100 if i[:-6] in RARE_BERRY else 20
+    if i.endswith('_berry'): return '도구', 50 if i[:-6] in RARE_BERRY else 10   # 4.14.0 열매 판매가 절반
     stone = next((st for st in ('fire', 'water', 'thunder', 'leaf', 'moon', 'sun', 'shiny', 'dusk', 'dawn', 'ice') if f'{st}_stone' in i), None)
     if stone and i.endswith('_ore'): return '성장', 3000 // WILD_SELL     # 캐면 돌 1개
     if stone and i.endswith('_block'): return '성장', 9 * 3000 // WILD_SELL   # 진화의 돌 9개
@@ -307,6 +322,101 @@ RECIPES = {
     C + 'poke_rod': {M + 'fishing_rod': 1, C + 'poke_ball': 1},
 }
 
+
+# 4.14.0 제작품 판매가 상한 = 재료 값 합 × CRAFT_X (코블몬·Mega Showdown 조합법). 판매가를 일괄 "구매가 ÷ 4"로 정해서,
+# 싼 재료로 만들어 비싸게 파는 길이 있었음 (예: 딱딱한돌 750원, 엘릭서 750원). 재료 값 = 상점 판매가, 상점에 없으면 아래 입수 난이도 값.
+CRAFT_X = 3
+# 상점에서 안 파는 재료의 값 (이 서버 기준 입수 난이도). 몬스터·동물이 없어 몹 전리품은 포켓몬 전리품으로만, 위더·드래곤 없음
+MAT_VALUE = {
+    M + 'glass_bottle': 2, M + 'potion': 2, M + 'bowl': 1, M + 'stick': 1, M + 'charcoal': 5, M + 'dried_kelp': 2, M + 'glow_lichen': 2,
+    M + 'pink_petals': 2, M + 'glow_berries': 3, M + 'wheat_seeds': 1, M + 'oak_button': 1, M + 'red_dye': 3, M + 'chiseled_sandstone': 15,
+    M + 'dripstone_block': 5, M + 'ice': 5, M + 'packed_ice': 20, M + 'blue_ice': 60, M + 'magma_block': 10, M + 'sculk': 10,
+    M + 'tinted_glass': 45, M + 'sea_lantern': 50, M + 'note_block': 10, M + 'redstone_lamp': 40, M + 'piston': 40,
+    M + 'iron_trapdoor': 120, M + 'minecart': 150, M + 'shield': 40, M + 'iron_helmet': 150, M + 'golden_helmet': 300,
+    M + 'leather_boots': 40, M + 'leather_chestplate': 80, M + 'glowstone_dust': 10, M + 'brick': 5, M + 'milk_bucket': 50,
+    # 몹 전리품 (포켓몬에게서만): 상점 판매가보다 얻기 어려움
+    M + 'blaze_powder': 20, M + 'fermented_spider_eye': 15, M + 'rabbit_foot': 50, M + 'turtle_scute': 50, M + 'armadillo_scute': 50,
+    M + 'glow_ink_sac': 30, M + 'nautilus_shell': 100, M + 'shulker_shell': 300, M + 'echo_shard': 200, M + 'dragon_breath': 1000,
+    M + 'nether_star': 20000,
+    # 코블몬 재료 (야생에서 캐거나 줍는 것)
+    C + 'tumblestone': 10, C + 'sky_tumblestone': 10, C + 'black_tumblestone': 10, C + 'pep_up_flower': 10, C + 'galarica_nuts': 20,
+    C + 'hearty_grains': 5, C + 'vivichoke': 10, C + 'medicinal_leek': 5,
+}
+# 공용 태그 → 대표 물품 (태그 안에서 가장 싼 것)
+TAG_ITEM = {
+    'c:ingots/iron': M + 'iron_ingot', 'c:ingots/gold': M + 'gold_ingot', 'c:ingots/copper': M + 'copper_ingot', 'c:ingots/netherite': M + 'netherite_ingot',
+    'minecraft:wool': M + 'white_wool', 'c:concretes': M + 'white_concrete', 'c:strings': M + 'string', 'c:gems/diamond': M + 'diamond',
+    'c:gems/amethyst': M + 'amethyst_shard', 'c:gems/quartz': M + 'quartz', 'c:gems/lapis': M + 'lapis_lazuli', 'c:gems/prismarine': M + 'prismarine_shard',
+    'c:dusts/redstone': M + 'redstone', 'c:dusts/glowstone': M + 'glowstone_dust', 'c:leathers': M + 'leather', 'c:slime_balls': M + 'slime_ball',
+    'c:bones': M + 'bone', 'c:feathers': M + 'feather', 'c:rods/blaze': M + 'blaze_rod', 'c:gunpowders': M + 'gunpowder', 'c:nuggets/gold': M + 'gold_nugget',
+    'c:nuggets/iron': M + 'iron_nugget', 'c:seeds': M + 'wheat_seeds', 'c:raw_materials/gold': M + 'gold_ingot', 'c:bricks/normal': M + 'brick',
+    'c:drinks/milk': M + 'milk_bucket', 'c:storage_blocks/iron': M + 'iron_block', 'c:dyes/red': M + 'red_dye', 'c:buckets/empty': M + 'bucket',
+    'c:fertilizers': M + 'bone_meal', 'c:tools/shield': M + 'shield', 'minecraft:buttons': M + 'oak_button',
+}
+
+
+def cap_crafted(cats):
+    """만들 수 있는 코블몬·Mega Showdown 물품의 판매가를 (가장 싼 조합법의 재료 값 × CRAFT_X)로 낮춤. 재료 값을 알 수 없으면 그대로."""
+    items = [x for _, _, xs in cats for x in xs]
+    sell = {x['item']: x['sell'] for x in items}
+    off = {p.parent.name + ':' + p.stem for p in (ROOT / 'pack/world/datapacks/pokeserver/data').glob('*/recipe/*.json')}   # 우리 데이터팩이 막거나 바꾼 조합법
+    tags, recipes = {}, []
+    for jar in [next((ROOT / 'tools/.jarcache').glob('Cobblemon-*.jar')), next((ROOT / 'tools/.jarcache').glob('mega_showdown-*.jar'))]:
+        with zipfile.ZipFile(jar) as z:
+            for n in z.namelist():
+                if not n.endswith('.json') or not n.startswith('data/'):
+                    continue
+                ns, kind = n.split('/')[1], n.split('/')[2]
+                if kind == 'tags' and n.split('/')[3] == 'item':
+                    tags[ns + ':' + n.split('/item/', 1)[1][:-5]] = [v if isinstance(v, str) else v['id'] for v in json.loads(z.read(n))['values']]
+                elif kind == 'recipe' and ns + ':' + n.split('/')[-1][:-5] not in off:
+                    recipes.append(json.loads(z.read(n)))
+
+    def value(x):   # 재료 값, 모르면 None
+        if isinstance(x, list):
+            vs = [v for v in map(value, x) if v is not None]
+            return min(vs) if vs else None
+        if isinstance(x, dict):
+            return value('#' + x['tag']) if 'tag' in x else value(x.get('item') or x.get('id'))
+        if not isinstance(x, str):
+            return None
+        if x.startswith('#'):
+            t = x[1:]
+            return value(TAG_ITEM[t]) if t in TAG_ITEM else value(tags[t]) if t in tags else None
+        if sell.get(x):
+            return sell[x]
+        return MAT_VALUE.get(x)
+
+    CAPPED.clear()
+    for _ in range(10):   # 낮춘 값이 다른 조합법의 재료 값이 되므로 (포인트업 → 비타민) 더 안 바뀔 때까지
+        if not cap_once(items, sell, recipes, value):
+            break
+
+
+def cap_once(items, sell, recipes, value):
+    cost = {}
+    for d in recipes:
+        r = d.get('result')
+        out = (r.get('id') or r.get('item')) if isinstance(r, dict) else r
+        if not isinstance(out, str) or not sell.get(out):
+            continue
+        ins = d.get('ingredients') or ([d['key'][ch] for row in d['pattern'] for ch in row if ch != ' '] if 'key' in d else None) \
+            or ([d['bottle'], d['input']] if 'bottle' in d else None) or ([d['ingredient']] if 'ingredient' in d else [])
+        vs = [value(i) for i in ins]
+        if not ins or any(v is None for v in vs):
+            continue
+        c = sum(vs) / (r.get('count', 1) if isinstance(r, dict) else 1)
+        cost[out] = min(cost.get(out, c), c)
+    changed = False
+    for x in items:
+        if x['item'] in cost and x['sell'] > max(1, int(cost[x['item']] * CRAFT_X)):
+            CAPPED[x['item']] = (CAPPED.get(x['item'], (x['sell'],))[0], max(1, int(cost[x['item']] * CRAFT_X)))
+            x['sell'] = sell[x['item']] = CAPPED[x['item']][1]
+            changed = True
+    return changed
+
+
+CAPPED = {}   # 물품 → (원래 판매가, 낮춘 판매가): 확인용 출력
 
 def check(cats):
     known = set()

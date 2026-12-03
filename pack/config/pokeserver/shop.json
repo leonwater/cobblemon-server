@@ -8,118 +8,118 @@
         {
           "item": "cobblemon:poke_ball",
           "buy": 200,
-          "sell": 50
+          "sell": 18
         },
         {
           "item": "cobblemon:premier_ball",
           "buy": 300,
-          "sell": 75
+          "sell": 18
         },
         {
           "item": "cobblemon:heal_ball",
           "buy": 300,
-          "sell": 75
+          "sell": 18
         },
         {
           "item": "cobblemon:great_ball",
           "buy": 600,
-          "sell": 150,
+          "sell": 37,
           "badges": 1
         },
         {
           "item": "cobblemon:nest_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 1
         },
         {
           "item": "cobblemon:net_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 1
         },
         {
           "item": "cobblemon:dive_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 2
         },
         {
           "item": "cobblemon:repeat_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 60,
           "badges": 2
         },
         {
           "item": "cobblemon:ultra_ball",
           "buy": 800,
-          "sell": 200,
+          "sell": 60,
           "badges": 3
         },
         {
           "item": "cobblemon:dusk_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 60,
           "badges": 3
         },
         {
           "item": "cobblemon:luxury_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 60,
           "badges": 4
         },
         {
           "item": "cobblemon:level_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 5
         },
         {
           "item": "cobblemon:lure_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 5
         },
         {
           "item": "cobblemon:heavy_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 5
         },
         {
           "item": "cobblemon:moon_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 5
         },
         {
           "item": "cobblemon:love_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 60,
           "badges": 5
         },
         {
           "item": "cobblemon:friend_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 5
         },
         {
           "item": "cobblemon:fast_ball",
           "buy": 1000,
-          "sell": 250,
+          "sell": 37,
           "badges": 5
         },
         {
           "item": "cobblemon:timer_ball",
           "buy": 1500,
-          "sell": 375,
+          "sell": 60,
           "badges": 8
         },
         {
           "item": "cobblemon:quick_ball",
           "buy": 1500,
-          "sell": 375,
+          "sell": 60,
           "badges": 8
         },
         {
@@ -135,17 +135,17 @@
         {
           "item": "cobblemon:ancient_azure_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_citrine_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_feather_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_gigaton_ball",
@@ -155,17 +155,17 @@
         {
           "item": "cobblemon:ancient_great_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 45
         },
         {
           "item": "cobblemon:ancient_heavy_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_ivory_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_jet_ball",
@@ -175,22 +175,22 @@
         {
           "item": "cobblemon:ancient_leaden_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 45
         },
         {
           "item": "cobblemon:ancient_poke_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_roseate_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_slate_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_ultra_ball",
@@ -200,17 +200,17 @@
         {
           "item": "cobblemon:ancient_verdant_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 26
         },
         {
           "item": "cobblemon:ancient_wing_ball",
           "buy": 0,
-          "sell": 50
+          "sell": 45
         },
         {
           "item": "cobblemon:azure_ball",
           "buy": 0,
-          "sell": 200
+          "sell": 18
         },
         {
           "item": "cobblemon:beast_ball",
@@ -220,7 +220,7 @@
         {
           "item": "cobblemon:citrine_ball",
           "buy": 0,
-          "sell": 200
+          "sell": 18
         },
         {
           "item": "cobblemon:dream_ball",
@@ -235,32 +235,32 @@
         {
           "item": "cobblemon:park_ball",
           "buy": 0,
-          "sell": 200
+          "sell": 37
         },
         {
           "item": "cobblemon:roseate_ball",
           "buy": 0,
-          "sell": 200
+          "sell": 18
         },
         {
           "item": "cobblemon:safari_ball",
           "buy": 0,
-          "sell": 200
+          "sell": 18
         },
         {
           "item": "cobblemon:slate_ball",
           "buy": 0,
-          "sell": 200
+          "sell": 18
         },
         {
           "item": "cobblemon:sport_ball",
           "buy": 0,
-          "sell": 200
+          "sell": 37
         },
         {
           "item": "cobblemon:verdant_ball",
           "buy": 0,
-          "sell": 200
+          "sell": 18
         }
       ]
     },
@@ -302,13 +302,13 @@
         {
           "item": "cobblemon:super_potion",
           "buy": 700,
-          "sell": 175,
+          "sell": 93,
           "badges": 1
         },
         {
           "item": "cobblemon:revive",
           "buy": 2000,
-          "sell": 500,
+          "sell": 345,
           "badges": 2
         },
         {
@@ -320,19 +320,19 @@
         {
           "item": "cobblemon:hyper_potion",
           "buy": 1500,
-          "sell": 375,
+          "sell": 249,
           "badges": 3
         },
         {
           "item": "cobblemon:ether",
           "buy": 1200,
-          "sell": 300,
+          "sell": 249,
           "badges": 3
         },
         {
           "item": "cobblemon:elixir",
           "buy": 3000,
-          "sell": 750,
+          "sell": 93,
           "badges": 4
         },
         {
@@ -362,13 +362,13 @@
         {
           "item": "cobblemon:max_elixir",
           "buy": 4500,
-          "sell": 1125,
+          "sell": 309,
           "badges": 7
         },
         {
           "item": "cobblemon:berry_juice",
           "buy": 0,
-          "sell": 100
+          "sell": 63
         },
         {
           "item": "cobblemon:dire_hit",
@@ -388,7 +388,7 @@
         {
           "item": "cobblemon:guard_spec",
           "buy": 0,
-          "sell": 100
+          "sell": 48
         },
         {
           "item": "cobblemon:heal_powder",
@@ -398,7 +398,7 @@
         {
           "item": "cobblemon:medicinal_brew",
           "buy": 0,
-          "sell": 100
+          "sell": 21
         },
         {
           "item": "cobblemon:moomoo_milk",
@@ -423,32 +423,32 @@
         {
           "item": "cobblemon:x_accuracy",
           "buy": 0,
-          "sell": 100
+          "sell": 48
         },
         {
           "item": "cobblemon:x_attack",
           "buy": 0,
-          "sell": 100
+          "sell": 48
         },
         {
           "item": "cobblemon:x_defence",
           "buy": 0,
-          "sell": 100
+          "sell": 48
         },
         {
           "item": "cobblemon:x_special_attack",
           "buy": 0,
-          "sell": 100
+          "sell": 48
         },
         {
           "item": "cobblemon:x_special_defence",
           "buy": 0,
-          "sell": 100
+          "sell": 48
         },
         {
           "item": "cobblemon:x_speed",
           "buy": 0,
-          "sell": 100
+          "sell": 48
         }
       ]
     },
@@ -460,7 +460,7 @@
         {
           "item": "cobblemon:exp_candy_xs",
           "buy": 300,
-          "sell": 75
+          "sell": 60
         },
         {
           "item": "cobblemon:exp_candy_s",
@@ -481,7 +481,7 @@
         {
           "item": "cobblemon:exp_share",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 936,
           "badges": 1
         },
         {
@@ -517,13 +517,13 @@
         {
           "item": "cobblemon:blank_tm",
           "buy": 1000,
-          "sell": 250,
+          "sell": 33,
           "badges": 2
         },
         {
           "item": "cobblemon:tm_machine",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 366,
           "badges": 2
         },
         {
@@ -571,19 +571,19 @@
         {
           "item": "cobblemon:link_cable",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 186,
           "badges": 4
         },
         {
           "item": "cobblemon:metal_coat",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 633,
           "badges": 4
         },
         {
           "item": "cobblemon:kings_rock",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 612,
           "badges": 4
         },
         {
@@ -595,19 +595,19 @@
         {
           "item": "cobblemon:upgrade",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 261,
           "badges": 4
         },
         {
           "item": "cobblemon:dubious_disc",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 579,
           "badges": 4
         },
         {
           "item": "cobblemon:protector",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 360,
           "badges": 4
         },
         {
@@ -619,13 +619,13 @@
         {
           "item": "cobblemon:magmarizer",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 450,
           "badges": 4
         },
         {
           "item": "cobblemon:reaper_cloth",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 357,
           "badges": 4
         },
         {
@@ -661,13 +661,13 @@
         {
           "item": "cobblemon:sachet",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 123,
           "badges": 4
         },
         {
           "item": "cobblemon:whipped_dream",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 261,
           "badges": 4
         },
         {
@@ -685,13 +685,13 @@
         {
           "item": "cobblemon:pp_up",
           "buy": 9800,
-          "sell": 2450,
+          "sell": 93,
           "badges": 3
         },
         {
           "item": "cobblemon:pp_max",
           "buy": 20000,
-          "sell": 5000,
+          "sell": 579,
           "badges": 7
         },
         {
@@ -2910,103 +2910,103 @@
         {
           "item": "cobblemon:oran_berry",
           "buy": 200,
-          "sell": 50,
+          "sell": 25,
           "badges": 1
         },
         {
           "item": "cobblemon:cheri_berry",
           "buy": 200,
-          "sell": 50,
+          "sell": 25,
           "badges": 1
         },
         {
           "item": "cobblemon:chesto_berry",
           "buy": 200,
-          "sell": 50,
+          "sell": 25,
           "badges": 1
         },
         {
           "item": "cobblemon:pecha_berry",
           "buy": 200,
-          "sell": 50,
+          "sell": 25,
           "badges": 1
         },
         {
           "item": "cobblemon:rawst_berry",
           "buy": 200,
-          "sell": 50,
+          "sell": 25,
           "badges": 1
         },
         {
           "item": "cobblemon:aspear_berry",
           "buy": 200,
-          "sell": 50,
+          "sell": 25,
           "badges": 1
         },
         {
           "item": "cobblemon:persim_berry",
           "buy": 200,
-          "sell": 50,
+          "sell": 25,
           "badges": 1
         },
         {
           "item": "cobblemon:sitrus_berry",
           "buy": 500,
-          "sell": 125,
+          "sell": 62,
           "badges": 2
         },
         {
           "item": "cobblemon:lum_berry",
           "buy": 800,
-          "sell": 200,
+          "sell": 100,
           "badges": 3
         },
         {
           "item": "cobblemon:leppa_berry",
           "buy": 500,
-          "sell": 125,
+          "sell": 62,
           "badges": 3
         },
         {
           "item": "cobblemon:charcoal_stick",
           "buy": 3000,
-          "sell": 750,
+          "sell": 90,
           "badges": 2
         },
         {
           "item": "cobblemon:mystic_water",
           "buy": 3000,
-          "sell": 750,
+          "sell": 120,
           "badges": 2
         },
         {
           "item": "cobblemon:magnet",
           "buy": 3000,
-          "sell": 750,
+          "sell": 474,
           "badges": 2
         },
         {
           "item": "cobblemon:miracle_seed",
           "buy": 3000,
-          "sell": 750,
+          "sell": 72,
           "badges": 2
         },
         {
           "item": "cobblemon:never_melt_ice",
           "buy": 3000,
-          "sell": 750,
+          "sell": 150,
           "badges": 2
         },
         {
           "item": "cobblemon:black_belt",
           "buy": 3000,
-          "sell": 750,
+          "sell": 84,
           "badges": 2
         },
         {
           "item": "cobblemon:poison_barb",
           "buy": 3000,
-          "sell": 750,
+          "sell": 240,
           "badges": 2
         },
         {
@@ -3018,13 +3018,13 @@
         {
           "item": "cobblemon:sharp_beak",
           "buy": 3000,
-          "sell": 750,
+          "sell": 105,
           "badges": 2
         },
         {
           "item": "cobblemon:twisted_spoon",
           "buy": 3000,
-          "sell": 750,
+          "sell": 159,
           "badges": 2
         },
         {
@@ -3036,7 +3036,7 @@
         {
           "item": "cobblemon:hard_stone",
           "buy": 3000,
-          "sell": 750,
+          "sell": 84,
           "badges": 2
         },
         {
@@ -3054,19 +3054,19 @@
         {
           "item": "cobblemon:black_glasses",
           "buy": 3000,
-          "sell": 750,
+          "sell": 510,
           "badges": 2
         },
         {
           "item": "cobblemon:silk_scarf",
           "buy": 3000,
-          "sell": 750,
+          "sell": 132,
           "badges": 2
         },
         {
           "item": "cobblemon:fairy_feather",
           "buy": 3000,
-          "sell": 750,
+          "sell": 132,
           "badges": 2
         },
         {
@@ -3078,13 +3078,13 @@
         {
           "item": "cobblemon:scope_lens",
           "buy": 4000,
-          "sell": 1000,
+          "sell": 780,
           "badges": 3
         },
         {
           "item": "cobblemon:shell_bell",
           "buy": 4000,
-          "sell": 1000,
+          "sell": 405,
           "badges": 3
         },
         {
@@ -3108,67 +3108,67 @@
         {
           "item": "cobblemon:wide_lens",
           "buy": 4000,
-          "sell": 1000,
+          "sell": 240,
           "badges": 3
         },
         {
           "item": "cobblemon:zoom_lens",
           "buy": 4000,
-          "sell": 1000,
+          "sell": 615,
           "badges": 3
         },
         {
           "item": "cobblemon:heat_rock",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 342,
           "badges": 4
         },
         {
           "item": "cobblemon:damp_rock",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 342,
           "badges": 4
         },
         {
           "item": "cobblemon:icy_rock",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 342,
           "badges": 4
         },
         {
           "item": "cobblemon:smooth_rock",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 342,
           "badges": 4
         },
         {
           "item": "cobblemon:light_clay",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 462,
           "badges": 4
         },
         {
           "item": "cobblemon:focus_band",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 270,
           "badges": 4
         },
         {
           "item": "cobblemon:muscle_band",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 522,
           "badges": 4
         },
         {
           "item": "cobblemon:wise_glasses",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 282,
           "badges": 4
         },
         {
           "item": "cobblemon:expert_belt",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 372,
           "badges": 4
         },
         {
@@ -3180,13 +3180,13 @@
         {
           "item": "cobblemon:flame_orb",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 870,
           "badges": 4
         },
         {
           "item": "cobblemon:binding_band",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 90,
           "badges": 4
         },
         {
@@ -3198,7 +3198,7 @@
         {
           "item": "cobblemon:eject_button",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 540,
           "badges": 4
         },
         {
@@ -3210,7 +3210,7 @@
         {
           "item": "cobblemon:throat_spray",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 300,
           "badges": 4
         },
         {
@@ -3222,7 +3222,7 @@
         {
           "item": "cobblemon:room_service",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 585,
           "badges": 4
         },
         {
@@ -3252,31 +3252,31 @@
         {
           "item": "cobblemon:rocky_helmet",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 2316,
           "badges": 5
         },
         {
           "item": "cobblemon:focus_sash",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 330,
           "badges": 5
         },
         {
           "item": "cobblemon:eviolite",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 870,
           "badges": 5
         },
         {
           "item": "cobblemon:assault_vest",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 2850,
           "badges": 5
         },
         {
           "item": "cobblemon:heavy_duty_boots",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 540,
           "badges": 5
         },
         {
@@ -3288,67 +3288,67 @@
         {
           "item": "cobblemon:covert_cloak",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 345,
           "badges": 5
         },
         {
           "item": "cobblemon:clear_amulet",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 2220,
           "badges": 5
         },
         {
           "item": "cobblemon:safety_goggles",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 540,
           "badges": 5
         },
         {
           "item": "cobblemon:protective_pads",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 225,
           "badges": 5
         },
         {
           "item": "cobblemon:utility_umbrella",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 123,
           "badges": 5
         },
         {
           "item": "cobblemon:punching_glove",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 405,
           "badges": 5
         },
         {
           "item": "cobblemon:air_balloon",
           "buy": 15000,
-          "sell": 3750,
+          "sell": 102,
           "badges": 5
         },
         {
           "item": "cobblemon:choice_band",
           "buy": 25000,
-          "sell": 6250,
+          "sell": 1806,
           "badges": 6
         },
         {
           "item": "cobblemon:choice_specs",
           "buy": 25000,
-          "sell": 6250,
+          "sell": 1608,
           "badges": 6
         },
         {
           "item": "cobblemon:choice_scarf",
           "buy": 25000,
-          "sell": 6250,
+          "sell": 3123,
           "badges": 6
         },
         {
           "item": "cobblemon:life_orb",
           "buy": 25000,
-          "sell": 6250,
+          "sell": 4638,
           "badges": 6
         },
         {
@@ -3454,12 +3454,12 @@
         {
           "item": "cobblemon:aguav_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:apicot_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:auspicious_armor",
@@ -3469,12 +3469,12 @@
         {
           "item": "cobblemon:babiri_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:belue_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:big_root",
@@ -3489,32 +3489,32 @@
         {
           "item": "cobblemon:bluk_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:bright_powder",
           "buy": 0,
-          "sell": 1000
+          "sell": 6
         },
         {
           "item": "cobblemon:candied_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:cell_battery",
           "buy": 0,
-          "sell": 1000
+          "sell": 126
         },
         {
           "item": "cobblemon:charti_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:chilan_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:chipped_pot",
@@ -3524,7 +3524,7 @@
         {
           "item": "cobblemon:chople_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:cleanse_tag",
@@ -3534,42 +3534,42 @@
         {
           "item": "cobblemon:coba_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:colbur_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:cornn_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:cracked_pot",
           "buy": 0,
-          "sell": 1000
+          "sell": 567
         },
         {
           "item": "cobblemon:custap_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:destiny_knot",
           "buy": 0,
-          "sell": 1000
+          "sell": 222
         },
         {
           "item": "cobblemon:durin_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:eggant_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:eject_pack",
@@ -3584,12 +3584,12 @@
         {
           "item": "cobblemon:enigma_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:figy_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:float_stone",
@@ -3599,17 +3599,17 @@
         {
           "item": "cobblemon:galarica_cuff",
           "buy": 0,
-          "sell": 1000
+          "sell": 252
         },
         {
           "item": "cobblemon:galarica_wreath",
           "buy": 0,
-          "sell": 1000
+          "sell": 480
         },
         {
           "item": "cobblemon:ganlon_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:grassy_seed",
@@ -3619,42 +3619,42 @@
         {
           "item": "cobblemon:haban_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:hopo_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:iapapa_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:iron_ball",
           "buy": 0,
-          "sell": 1000
+          "sell": 900
         },
         {
           "item": "cobblemon:jaboca_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:kasib_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:kebia_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:kee_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:lagging_tail",
@@ -3664,32 +3664,32 @@
         {
           "item": "cobblemon:lansat_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:liechi_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:light_ball",
           "buy": 0,
-          "sell": 1000
+          "sell": 816
         },
         {
           "item": "cobblemon:luminous_moss",
           "buy": 0,
-          "sell": 1000
+          "sell": 18
         },
         {
           "item": "cobblemon:mago_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:magost_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:malicious_armor",
@@ -3699,7 +3699,7 @@
         {
           "item": "cobblemon:maranga_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:masterpiece_teacup",
@@ -3709,7 +3709,7 @@
         {
           "item": "cobblemon:metal_alloy",
           "buy": 0,
-          "sell": 1000
+          "sell": 810
         },
         {
           "item": "cobblemon:metal_powder",
@@ -3719,12 +3719,12 @@
         {
           "item": "cobblemon:metronome",
           "buy": 0,
-          "sell": 1000
+          "sell": 489
         },
         {
           "item": "cobblemon:micle_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:mirror_herb",
@@ -3739,17 +3739,17 @@
         {
           "item": "cobblemon:nanab_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:nomel_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:occa_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:oval_stone",
@@ -3759,27 +3759,27 @@
         {
           "item": "cobblemon:pamtre_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:passho_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:payapa_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:petaya_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:pinap_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:psychic_seed",
@@ -3794,32 +3794,32 @@
         {
           "item": "cobblemon:rabuta_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:razz_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:rindo_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:roseli_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:rowap_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:salac_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:scroll_of_darkness",
@@ -3844,27 +3844,27 @@
         {
           "item": "cobblemon:shuca_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:smoke_ball",
           "buy": 0,
-          "sell": 1000
+          "sell": 810
         },
         {
           "item": "cobblemon:soothe_bell",
           "buy": 0,
-          "sell": 1000
+          "sell": 297
         },
         {
           "item": "cobblemon:spelon_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:starf_berry",
           "buy": 0,
-          "sell": 100
+          "sell": 50
         },
         {
           "item": "cobblemon:sticky_barb",
@@ -3884,7 +3884,7 @@
         {
           "item": "cobblemon:tanga_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:tart_apple",
@@ -3894,37 +3894,37 @@
         {
           "item": "cobblemon:touga_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:unremarkable_teacup",
           "buy": 0,
-          "sell": 1000
+          "sell": 75
         },
         {
           "item": "cobblemon:wacan_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:watmel_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:wepear_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:wiki_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         },
         {
           "item": "cobblemon:yache_berry",
           "buy": 0,
-          "sell": 20
+          "sell": 10
         }
       ]
     },
@@ -3936,151 +3936,151 @@
         {
           "item": "cobblemon:health_feather",
           "buy": 300,
-          "sell": 75,
+          "sell": 29,
           "badges": 2
         },
         {
           "item": "cobblemon:muscle_feather",
           "buy": 300,
-          "sell": 75,
+          "sell": 29,
           "badges": 2
         },
         {
           "item": "cobblemon:resist_feather",
           "buy": 300,
-          "sell": 75,
+          "sell": 29,
           "badges": 2
         },
         {
           "item": "cobblemon:genius_feather",
           "buy": 300,
-          "sell": 75,
+          "sell": 29,
           "badges": 2
         },
         {
           "item": "cobblemon:clever_feather",
           "buy": 300,
-          "sell": 75,
+          "sell": 29,
           "badges": 2
         },
         {
           "item": "cobblemon:swift_feather",
           "buy": 300,
-          "sell": 75,
+          "sell": 29,
           "badges": 2
         },
         {
           "item": "cobblemon:hp_up",
           "buy": 10000,
-          "sell": 2500,
+          "sell": 654,
           "badges": 3
         },
         {
           "item": "cobblemon:protein",
           "buy": 10000,
-          "sell": 2500,
+          "sell": 654,
           "badges": 3
         },
         {
           "item": "cobblemon:iron",
           "buy": 10000,
-          "sell": 2500,
+          "sell": 654,
           "badges": 3
         },
         {
           "item": "cobblemon:calcium",
           "buy": 10000,
-          "sell": 2500,
+          "sell": 654,
           "badges": 3
         },
         {
           "item": "cobblemon:zinc",
           "buy": 10000,
-          "sell": 2500,
+          "sell": 654,
           "badges": 3
         },
         {
           "item": "cobblemon:carbos",
           "buy": 10000,
-          "sell": 2500,
+          "sell": 654,
           "badges": 3
         },
         {
           "item": "cobblemon:pomeg_berry",
           "buy": 1000,
-          "sell": 250,
+          "sell": 125,
           "badges": 3
         },
         {
           "item": "cobblemon:kelpsy_berry",
           "buy": 1000,
-          "sell": 250,
+          "sell": 125,
           "badges": 3
         },
         {
           "item": "cobblemon:qualot_berry",
           "buy": 1000,
-          "sell": 250,
+          "sell": 125,
           "badges": 3
         },
         {
           "item": "cobblemon:hondew_berry",
           "buy": 1000,
-          "sell": 250,
+          "sell": 125,
           "badges": 3
         },
         {
           "item": "cobblemon:grepa_berry",
           "buy": 1000,
-          "sell": 250,
+          "sell": 125,
           "badges": 3
         },
         {
           "item": "cobblemon:tamato_berry",
           "buy": 1000,
-          "sell": 250,
+          "sell": 125,
           "badges": 3
         },
         {
           "item": "cobblemon:health_mochi",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 145,
           "badges": 4
         },
         {
           "item": "cobblemon:muscle_mochi",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 145,
           "badges": 4
         },
         {
           "item": "cobblemon:resist_mochi",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 145,
           "badges": 4
         },
         {
           "item": "cobblemon:genius_mochi",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 145,
           "badges": 4
         },
         {
           "item": "cobblemon:clever_mochi",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 145,
           "badges": 4
         },
         {
           "item": "cobblemon:swift_mochi",
           "buy": 5000,
-          "sell": 1250,
+          "sell": 145,
           "badges": 4
         },
         {
           "item": "cobblemon:fresh_start_mochi",
           "buy": 8000,
-          "sell": 2000,
+          "sell": 70,
           "badges": 4
         },
         {
@@ -5296,119 +5296,119 @@
         {
           "item": "mega_showdown:bug_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:dark_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:dragon_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:electric_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:fairy_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:fighting_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:fire_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:flying_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:ghost_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:grass_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:ground_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:ice_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:normal_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:poison_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:psychic_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:rock_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
         {
           "item": "mega_showdown:steel_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         },
@@ -5422,7 +5422,7 @@
         {
           "item": "mega_showdown:water_tera_shard",
           "buy": 500,
-          "sell": 125,
+          "sell": 30,
           "badges": 8,
           "daily": "gimmick"
         }
@@ -5446,12 +5446,12 @@
         {
           "item": "minecraft:carrot",
           "buy": 20,
-          "sell": 5
+          "sell": 10
         },
         {
           "item": "minecraft:potato",
           "buy": 20,
-          "sell": 5
+          "sell": 10
         },
         {
           "item": "minecraft:beetroot_seeds",
@@ -5471,7 +5471,7 @@
         {
           "item": "minecraft:sugar_cane",
           "buy": 30,
-          "sell": 7
+          "sell": 14
         },
         {
           "item": "minecraft:bone_meal",
@@ -5481,122 +5481,122 @@
         {
           "item": "minecraft:wheat",
           "buy": 20,
-          "sell": 5
+          "sell": 10
         },
         {
           "item": "minecraft:pumpkin",
           "buy": 60,
-          "sell": 15
+          "sell": 30
         },
         {
           "item": "minecraft:melon_slice",
           "buy": 10,
-          "sell": 2
+          "sell": 4
         },
         {
           "item": "minecraft:beetroot",
           "buy": 20,
-          "sell": 5
+          "sell": 10
         },
         {
           "item": "minecraft:apple",
           "buy": 30,
-          "sell": 7
+          "sell": 14
         },
         {
           "item": "minecraft:cocoa_beans",
           "buy": 20,
-          "sell": 5
+          "sell": 10
         },
         {
           "item": "minecraft:sweet_berries",
           "buy": 15,
-          "sell": 3
+          "sell": 6
         },
         {
           "item": "minecraft:sugar",
           "buy": 0,
-          "sell": 8
+          "sell": 16
         },
         {
           "item": "minecraft:bread",
           "buy": 0,
-          "sell": 17
+          "sell": 33
         },
         {
           "item": "minecraft:cookie",
           "buy": 0,
-          "sell": 3
+          "sell": 5
         },
         {
           "item": "minecraft:cake",
           "buy": 0,
-          "sell": 52
+          "sell": 100
         },
         {
           "item": "minecraft:pumpkin_pie",
           "buy": 0,
-          "sell": 35
+          "sell": 68
         },
         {
           "item": "minecraft:baked_potato",
           "buy": 0,
-          "sell": 6
+          "sell": 11
         },
         {
           "item": "minecraft:beetroot_soup",
           "buy": 0,
-          "sell": 38
+          "sell": 75
         },
         {
           "item": "minecraft:golden_carrot",
           "buy": 0,
-          "sell": 73
+          "sell": 80
         },
         {
           "item": "minecraft:golden_apple",
           "buy": 0,
-          "sell": 609
+          "sell": 618
         },
         {
           "item": "minecraft:melon",
           "buy": 0,
-          "sell": 20
+          "sell": 40
         },
         {
           "item": "cobblemon:red_apricorn",
           "buy": 0,
-          "sell": 10
+          "sell": 5
         },
         {
           "item": "cobblemon:yellow_apricorn",
           "buy": 0,
-          "sell": 10
+          "sell": 5
         },
         {
           "item": "cobblemon:green_apricorn",
           "buy": 0,
-          "sell": 10
+          "sell": 5
         },
         {
           "item": "cobblemon:blue_apricorn",
           "buy": 0,
-          "sell": 10
+          "sell": 5
         },
         {
           "item": "cobblemon:pink_apricorn",
           "buy": 0,
-          "sell": 10
+          "sell": 5
         },
         {
           "item": "cobblemon:black_apricorn",
           "buy": 0,
-          "sell": 10
+          "sell": 5
         },
         {
           "item": "cobblemon:white_apricorn",
           "buy": 0,
-          "sell": 10
+          "sell": 5
         },
         {
           "item": "minecraft:egg",
@@ -5628,7 +5628,7 @@
         {
           "item": "minecraft:copper_ingot",
           "buy": 25,
-          "sell": 6
+          "sell": 5
         },
         {
           "item": "minecraft:iron_ingot",
@@ -5872,32 +5872,32 @@
         {
           "item": "minecraft:cod",
           "buy": 0,
-          "sell": 5
+          "sell": 10
         },
         {
           "item": "minecraft:salmon",
           "buy": 0,
-          "sell": 8
+          "sell": 16
         },
         {
           "item": "minecraft:tropical_fish",
           "buy": 0,
-          "sell": 10
+          "sell": 20
         },
         {
           "item": "minecraft:pufferfish",
           "buy": 0,
-          "sell": 10
+          "sell": 20
         },
         {
           "item": "minecraft:cooked_cod",
           "buy": 0,
-          "sell": 7
+          "sell": 14
         },
         {
           "item": "minecraft:cooked_salmon",
           "buy": 0,
-          "sell": 10
+          "sell": 20
         }
       ]
     },
@@ -6264,12 +6264,12 @@
         {
           "item": "minecraft:copper_block",
           "buy": 250,
-          "sell": 62
+          "sell": 50
         },
         {
           "item": "minecraft:cut_copper",
           "buy": 250,
-          "sell": 62
+          "sell": 50
         },
         {
           "item": "minecraft:light_gray_concrete",
