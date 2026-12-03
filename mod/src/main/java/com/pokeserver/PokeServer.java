@@ -22,6 +22,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class PokeServer implements ModInitializer {
+    /** 전설 자동 출현 간격(1시간)과 다음 출현 틱 (4.15.1: 마지막 출현·명령 1시간 뒤, -1 = 서버 켠 뒤 처음). Cobblemon 없는 시험 서버에서도 읽히게 여기 둠 */
+    static final int LEGEND_TICKS = 72000;
+    static int nextLegend = -1;
+
     public static final String ID = "pokeserver";
     public static final Logger LOG = LoggerFactory.getLogger(ID);
 
@@ -277,10 +281,26 @@ public class PokeServer implements ModInitializer {
                     var data = ServerData.get(server);
                     data.legendsOn = true;
                     data.setDirty();
-                    CobblemonHooks.nextLegend = server.getTickCount() + CobblemonHooks.LEGEND_TICKS;   // 다시 치면 타이머도 지금부터 다시
+                    nextLegend = server.getTickCount() + LEGEND_TICKS;   // 다시 치면 타이머도 지금부터 다시
                     c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 켬: 1시간 뒤 첫 출현, 이후 1시간마다"), true);
                     return 1;
-                }).then(Commands.literal("stop").executes(c -> {   // 자동 출현 다시 끄기
+                }).then(Commands.literal("now").executes(c -> {   // 4.16.0 지금 바로 한 마리 + 자동 출현 켜고 이때부터 1시간마다 (연달아 안 나오게)
+                    var server = c.getSource().getServer();
+                    String s = FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.spawnLegend(server) : null;
+                    var data = ServerData.get(server);
+                    data.legendsOn = true;
+                    data.setDirty();
+                    nextLegend = server.getTickCount() + LEGEND_TICKS;
+                    c.getSource().sendSuccess(() -> Component.literal((s == null ? "전설 출현 실패: 야생(초보 구역 밖)에 있는 사람이 없거나 맞는 전설이 없음" : "전설 출현: " + s)
+                            + " (다음 자동 출현은 1시간 뒤, 이후 1시간마다)"), true);
+                    return s == null ? 0 : 1;
+                })).then(Commands.literal("time").executes(c -> {   // 4.16.0 다음 자동 출현까지 남은 시간
+                    var server = c.getSource().getServer();
+                    if (!ServerData.get(server).legendsOn) { c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 꺼짐 (켜려면 /pokeserver legend)"), false); return 0; }
+                    int left = Math.max(0, (nextLegend < 0 ? LEGEND_TICKS : nextLegend - server.getTickCount()) / 20);
+                    c.getSource().sendSuccess(() -> Component.literal(String.format("다음 전설 출현까지 %d분 %d초 (서버가 느리면 조금 늦어질 수 있음)", left / 60, left % 60)), false);
+                    return left;
+                })).then(Commands.literal("stop").executes(c -> {   // 자동 출현 다시 끄기
                     var data = ServerData.get(c.getSource().getServer());
                     data.legendsOn = false;
                     data.setDirty();

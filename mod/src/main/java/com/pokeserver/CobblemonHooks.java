@@ -383,15 +383,11 @@ public final class CobblemonHooks {
     /** 데이터팩이 저장한 야생 첫 스폰(storage poke:state wildspawn) 근처인가. */
     /** 6. 1시간마다(서버가 켜져 있는 동안) 야생 맵의 무작위 플레이어 근처에, 그 바이옴에 출현 설정이 있는 전설·환상 포켓몬 하나.
      *  초보 구역(첫 스폰 근처)엔 안 나옴. 그 시각에 야생에 (초보 구역 밖) 아무도 없으면 이번은 건너뛰고 다음 시각에. */
-    static final int LEGEND_TICKS = 72000;
-    /** 4.15.1: 다음 자동 출현 틱. 마지막 출현(명령 포함) 1시간 뒤 (예전엔 서버 켠 시각 기준 정각이라 명령 직후 또 나오기도 함). -1 = 서버 켠 뒤 처음 */
-    static int nextLegend = -1;
-
     static void legendTick(MinecraftServer server) {
         int now = server.getTickCount();
-        if (nextLegend < 0) nextLegend = now + LEGEND_TICKS;
-        if (now < nextLegend) return;
-        nextLegend = now + LEGEND_TICKS;
+        if (PokeServer.nextLegend < 0) PokeServer.nextLegend = now + PokeServer.LEGEND_TICKS;
+        if (now < PokeServer.nextLegend) return;
+        PokeServer.nextLegend = now + PokeServer.LEGEND_TICKS;
         spawnLegend(server);
     }
     static java.util.List<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail> legends;

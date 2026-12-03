@@ -449,5 +449,16 @@ const within = (p, ms) => Promise.race([p, sleep(ms).then(() => 'timeout')]).cat
   M2.quit()
   console.log('> 모드팩 밖 모드 접속 막기')
 
+  // 4.16.0 전설 명령: 켜면 1시간 뒤 첫 출현(남은 시간 60분), 끄면 꺼짐. 바로 소환은 Cobblemon이 없어 실패 안내만
+  await cmd('pokeserver legend stop')
+  assert.match(await cmd('pokeserver legend time'), /꺼짐/, '자동 출현이 꺼져 있으면 꺼짐 안내')
+  assert.match(await cmd('pokeserver legend'), /1시간 뒤 첫 출현/, '켜면 바로 안 나오고 1시간 타이머')
+  assert.match(await cmd('pokeserver legend time'), /(59|60)분/, '켠 직후 남은 시간 약 60분')
+  await cmd('pokeserver legend stop')
+  assert.match(await cmd('pokeserver legend now'), /전설 출현 실패/, '소환할 수 없으면 실패 안내')
+  assert.match(await cmd('pokeserver legend time'), /(59|60)분/, '바로 소환해도 자동 출현이 켜지고 그때부터 1시간')
+  await cmd('pokeserver legend stop')
+  console.log('> 전설 명령 (켜기·남은 시간·바로 소환·끄기)')
+
   console.log('ALL PASS'); A.quit(); B.quit(); await rc.end(); process.exit(0)
 })().catch(e => { console.error('FAIL', e.message); process.exit(1) })
