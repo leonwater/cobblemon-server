@@ -667,7 +667,7 @@
         {
           "item": "cobblemon:whipped_dream",
           "buy": 5000,
-          "sell": 250,
+          "sell": 240,
           "badges": 4
         },
         {
@@ -5471,7 +5471,7 @@
         {
           "item": "minecraft:sugar_cane",
           "buy": 30,
-          "sell": 10
+          "sell": 7
         },
         {
           "item": "minecraft:bone_meal",
@@ -5486,12 +5486,12 @@
         {
           "item": "minecraft:pumpkin",
           "buy": 60,
-          "sell": 30
+          "sell": 15
         },
         {
           "item": "minecraft:melon_slice",
           "buy": 10,
-          "sell": 4
+          "sell": 2
         },
         {
           "item": "minecraft:beetroot",
@@ -5506,7 +5506,7 @@
         {
           "item": "minecraft:cocoa_beans",
           "buy": 20,
-          "sell": 10
+          "sell": 5
         },
         {
           "item": "minecraft:sweet_berries",
@@ -5516,7 +5516,7 @@
         {
           "item": "minecraft:sugar",
           "buy": 0,
-          "sell": 20
+          "sell": 8
         },
         {
           "item": "minecraft:bread",
@@ -5526,7 +5526,7 @@
         {
           "item": "minecraft:cookie",
           "buy": 0,
-          "sell": 5
+          "sell": 4
         },
         {
           "item": "minecraft:cake",
@@ -5536,7 +5536,7 @@
         {
           "item": "minecraft:pumpkin_pie",
           "buy": 0,
-          "sell": 60
+          "sell": 40
         },
         {
           "item": "minecraft:baked_potato",
@@ -5561,7 +5561,7 @@
         {
           "item": "minecraft:melon",
           "buy": 0,
-          "sell": 40
+          "sell": 20
         },
         {
           "item": "cobblemon:red_apricorn",

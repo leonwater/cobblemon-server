@@ -129,10 +129,11 @@ CRAFTED = {
 #   (재료가 단순하면 그냥 파는 것과 큰 차이 없고, 여러 가지를 모아 만들수록 더 받음)
 # 4.14.0 작물 판매가 2배 (구매가 ÷ 4 × CROP_X): 열매 농사와 차이를 줄임
 CROP_X = 2
-# 값은 crop()이 만드는 판매가와 같아야 함 (구매가 ÷ 4 × CROP_X를 10원 단위 반올림: 사탕수수·사과 14 → 10)
-BASE_SELL = {M + 'wheat': 10, M + 'cocoa_beans': 10, M + 'egg': 2, M + 'pumpkin': 30, M + 'sugar_cane': 10,
+# 값은 상점 줄의 판매가와 같아야 함 (crop(): 구매가 ÷ 4 × CROP_X를 10원 단위 반올림, 사과 14 → 10)
+# 4.14.1 옵저버·피스톤으로 24시간 자동 농장이 되는 사탕수수·호박·수박·코코아는 올리지 않음 (구매가 ÷ 4 그대로)
+BASE_SELL = {M + 'wheat': 10, M + 'cocoa_beans': 5, M + 'egg': 2, M + 'pumpkin': 15, M + 'sugar_cane': 7,
              M + 'potato': 10, M + 'beetroot': 10, M + 'carrot': 10, M + 'gold_nugget': 60 / 9, M + 'apple': 10,
-             M + 'gold_ingot': 60, M + 'melon_slice': 4}
+             M + 'gold_ingot': 60, M + 'melon_slice': 2}
 
 
 def crafted_sell():
@@ -230,9 +231,9 @@ def base_categories(megas, zs, shards):
         ('작물', M + 'wheat', [   # ── 마인크래프트 상인 ── (판매 분류: 작물 / 광물 / 건축 / 잡화)
             # 씨앗은 사기만 (판매 목록에서 뺌, 당근·감자처럼 작물 자체가 심는 것은 그대로)
             e('pokeserver:farm_deed', 50000, sell=0), e(M + 'wheat_seeds', 10, sell=0), crop(M + 'carrot', 20), crop(M + 'potato', 20),
-            e(M + 'beetroot_seeds', 10, sell=0), e(M + 'pumpkin_seeds', 30, sell=0), e(M + 'melon_seeds', 30, sell=0), crop(M + 'sugar_cane', 30), e(M + 'bone_meal', 15),
-            crop(M + 'wheat', 20), crop(M + 'pumpkin', 60), crop(M + 'melon_slice', 10), crop(M + 'beetroot', 20), crop(M + 'apple', 30),
-            crop(M + 'cocoa_beans', 20), crop(M + 'sweet_berries', 15),
+            e(M + 'beetroot_seeds', 10, sell=0), e(M + 'pumpkin_seeds', 30, sell=0), e(M + 'melon_seeds', 30, sell=0), e(M + 'sugar_cane', 30), e(M + 'bone_meal', 15),
+            crop(M + 'wheat', 20), e(M + 'pumpkin', 60), e(M + 'melon_slice', 10), crop(M + 'beetroot', 20), crop(M + 'apple', 30),
+            e(M + 'cocoa_beans', 20), crop(M + 'sweet_berries', 15),
             # 4. 농장 물품으로 만든 것 (판매만): 재료를 그냥 파는 것보다 비싸게, 재료를 사서 만들어 팔면 손해 (CRAFTED 검사)
             *[sell_only(M + i, p) for i, p in CRAFTED_SELL.items()],
             *[sell_only(C + c + '_apricorn', 5) for c in ('red', 'yellow', 'green', 'blue', 'pink', 'black', 'white')],
@@ -426,9 +427,15 @@ def tidy(v):
     return v if v < 10 else int(v / 10 + 0.5) * 10 if v < 1000 else int(v / 100 + 0.5) * 100
 
 
+# 4.14.1 자동 농장 작물은 어제(4.13.0) 값 그대로 (호박 15원도 반올림 안 함)
+NO_TIDY = {M + 'sugar_cane', M + 'pumpkin', M + 'melon_slice', M + 'cocoa_beans'}
+
+
 def round_prices(cats):
     for _, _, xs in cats:
         for x in xs:
+            if x['item'] in NO_TIDY:
+                continue
             x['buy'], x['sell'] = tidy(x['buy']), tidy(x['sell'])
             if x['item'] in CRAFTED and x['sell'] >= 10:   # 농장 가공품은 재료를 그냥 판 값보다 비싸야 해서 올림
                 x['sell'] = -(-x['sell'] // 10) * 10 if x['sell'] < 1000 else -(-x['sell'] // 100) * 100
