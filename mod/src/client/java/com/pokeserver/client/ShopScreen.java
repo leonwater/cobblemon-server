@@ -132,7 +132,7 @@ public class ShopScreen extends Screen {
         }
         g.disableScissor();
         if (shown.isEmpty()) g.drawCenteredString(font, Theme.t(sell ? "판매할 수 있는 상품이 없습니다" : "살 수 있는 상품이 없습니다 (판매 탭에서 팔 수 있어요)"), (SIDE + width) / 2, height / 2, Theme.SUBTEXT);
-        g.drawCenteredString(font, Theme.t(Theme.fit(font, (sell ? "" : "배지 " + badges + "개 · 배지를 모으면 상품이 늘어나요  ·  ") + "클릭: 수량 고르기  ·  ESC: 닫기", width - SIDE - 16)),
+        g.drawCenteredString(font, Theme.t(Theme.fit(font, (sell ? "" : "배지 " + Math.min(badges, 8) + "개 · 배지를 모으면 상품이 늘어나요  ·  ") + "클릭: 수량 고르기  ·  ESC: 닫기", width - SIDE - 16)),
                 (SIDE + width) / 2, height - 13, Theme.SUBTEXT);
         if (modal == null) tooltip(g, hovered, mx, my);
         else modal(g, mx, my);
@@ -295,7 +295,7 @@ public class ShopScreen extends Screen {
         g.drawString(font, Theme.t("x1"), cardW() - 16, 34, Theme.SUBTEXT);
         g.drawCenteredString(font, Theme.t(Theme.fit(font, e.item().contains("#") ? Component.translatable("cobblemon.move." + e.item().substring(e.item().indexOf('#') + 1)).getString() : nameOf(e.item()), cardW() - 8)), cardW() / 2, 49, Theme.TEXT);
         // 상태 띠: 판매 탭은 보유 수량, 구매 탭은 잔액 부족만
-        String badge = locked ? "배지 " + e.badges() + "개 필요" : sell != ShopScreen.sell ? (sell ? "판매만 가능" : "구매만 가능")
+        String badge = locked ? (e.badges() >= 9 ? "사천왕 클리어 필요" : "배지 " + e.badges() + "개 필요") : sell != ShopScreen.sell ? (sell ? "판매만 가능" : "구매만 가능")
                 : sell ? (have == 0 ? "보유 아이템 없음" : "보유 " + have + "개") : (blocked ? "잔액 부족" : null);
         if (badge != null) {
             g.fill(4, 60, cardW() - 4, 71, locked ? 0xFF5A4A72 : sell != ShopScreen.sell ? 0xFF2F5F8A : sell && have > 0 ? GREEN : RED);

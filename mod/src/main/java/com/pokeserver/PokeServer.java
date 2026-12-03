@@ -107,7 +107,10 @@ public class PokeServer implements ModInitializer {
             ItemCleaner.tick(server);
             // 데이터팩 warp/save_here가 봄: 광장 안이면 G 메뉴 "야생" 위치로 저장 안 함. 매 틱 갱신 → 광장에 도착한 바로 다음 틱부터 막힘 (거리 계산만이라 가벼움)
             for (var p : server.getPlayerList().getPlayers())
+            {
                 if (Plaza.protects(p.level(), p.blockPosition())) p.addTag("poke.in_plaza"); else p.removeTag("poke.in_plaza");
+                if (Titles.op(p) == 1) p.addTag("poke.op"); else p.removeTag("poke.op");   // 4.18.0 데이터팩 gym/try가 봄: 운영자는 순서·재도전 검사 없이 입장
+            }
             // 데이터팩 league/pads가 봄: 배틀 중이면 포기 발판이 안 먹음
             if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.tagBattling(server); CobblemonHooks.ACTION_SPEED.set(1); /* 안전장치: 연출 중 예외로 못 되돌려도 다음 틱엔 1배 */ if (server.getTickCount() % 2 == 0) CobblemonHooks.holdBattlePokemon(server); }
             if (server.getTickCount() % 100 == 0) { Farms.refreshLabels(server); Farms.forceLoad(server); }   // 농장 짓기(build/farm_run)가 forceload remove all을 하므로 다시 걺
@@ -358,18 +361,68 @@ public class PokeServer implements ModInitializer {
                             var data = ServerData.get(c.getSource().getServer());
                             boolean had = data.shopPrices.remove(item) != null;
                             data.setDirty();
+                            Shop.export(c.getSource().getServer());
                             c.getSource().sendSuccess(() -> Component.literal(item + (had ? " 가격을 원래대로 (shop.json)" : ": 바꾼 가격이 없음")), true);
                             return 1;
                         })))
                         .then(Commands.literal("list").executes(c -> {
-                            var data = ServerData.get(c.getSource().getServer());
-                            var sb = new StringBuilder("바꾼 상점 가격 " + data.shopPrices.size() + "개");
-                            data.shopPrices.forEach((k, v) -> { var o = Shop.original(k);
-                                sb.append("\n").append(k).append(": 구매 ").append(v[0] >= 0 ? Money.fmt(v[0]) : "원래") .append(o != null && v[0] >= 0 ? " (원래 " + Money.fmt(o.buy()) + ")" : "")
-                                  .append(" · 판매 ").append(v[1] >= 0 ? Money.fmt(v[1]) : "원래").append(o != null && v[1] >= 0 ? " (원래 " + Money.fmt(o.sell()) + ")" : ""); });
+                            var server = c.getSource().getServer();
+                            var data = ServerData.get(server);
+                            var sb = new StringBuilder("바꾼 상점 가격 " + data.shopPrices.size() + "개 (전체 목록 파일: config/pokeserver/shop_changes.json)");
+                            data.shopPrices.forEach((k, v) -> { var o = Shop.find(server, k);
+                                sb.append("\n").append(k).append(": 구매 ").append(v[0] >= 0 ? Money.fmt(v[0]) : "원래").append(o != null && v[0] >= 0 ? " (원래 " + Money.fmt(o.buy()) + ")" : "")
+                                  .append(" · 판매 ").append(v[1] >= 0 ? Money.fmt(v[1]) : "원래").append(o != null && v[1] >= 0 ? " (원래 " + Money.fmt(o.sell()) + ")" : "");
+                                // 4.18.0 코드(shop.json)와 어긋난 것 표시: 업데이트로 물품이 빠졌거나 원래 가격이 바뀜
+                                if (o == null) sb.append("\n  ⚠ 업데이트로 상점에서 빠진 물품 → price reset 으로 지우기");
+                                else if (v[2] >= 0 && (o.buy() != v[2] || o.sell() != v[3])) sb.append("\n  ⚠ 업데이트로 원래 가격이 바뀜 (바꿀 때 구매 " + Money.fmt(v[2]) + "·판매 " + Money.fmt(v[3])
+                                        + " → 지금 " + Money.fmt(o.buy()) + "·" + Money.fmt(o.sell()) + "): 바꾼 값을 그대로 쓸지 확인");
+                                else if (!Shop.fair(v[0] >= 0 ? v[0] : o.buy(), v[1] >= 0 ? v[1] : o.sell())) sb.append("\n  ⚠ 판매가가 구매가 이상 (사서 되팔면 이득) → 고치기");
+                            });
                             c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
                             return 1;
                         })))
+                // 4.18.0 상점에 물품 넣기 (월드 데이터에 저장): shop add <물품 id> <구매가> <판매가> <배지 0~9, 9 = 사천왕 클리어> <분류> / remove <물품 id> / list
+                .then(Commands.literal("shop")
+                        .then(Commands.literal("add").then(Commands.argument("item", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggestResource(net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet(), b))
+                                .then(Commands.argument("buy", LongArgumentType.longArg(0)).then(Commands.argument("sell", LongArgumentType.longArg(0))
+                                .then(Commands.argument("badges", IntegerArgumentType.integer(0, 9)).then(Commands.argument("category", StringArgumentType.greedyString())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Shop.data.categories().stream().map(Shop.Category::name), b))
+                                        .executes(PokeServer::shopAdd)))))))
+                        .then(Commands.literal("remove").then(Commands.argument("item", StringArgumentType.greedyString())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(ServerData.get(c.getSource().getServer()).shopAdded.keySet(), b)).executes(c -> {
+                                    String item = StringArgumentType.getString(c, "item");
+                                    var data = ServerData.get(c.getSource().getServer());
+                                    boolean had = data.shopAdded.remove(item) != null;
+                                    data.setDirty();
+                                    Shop.export(c.getSource().getServer());
+                                    c.getSource().sendSuccess(() -> Component.literal(item + (had ? " 상점에서 뺌" : ": 명령으로 넣은 물품이 아님 (shop.json 물품은 price buy|sell 0 으로 막기)")), true);
+                                    return had ? 1 : 0;
+                                })))
+                        .then(Commands.literal("list").executes(c -> {
+                            var data = ServerData.get(c.getSource().getServer());
+                            var sb = new StringBuilder("명령으로 넣은 상점 물품 " + data.shopAdded.size() + "개");
+                            data.shopAdded.forEach((k, a) -> sb.append("\n").append(k).append(": ").append(a.cat()).append(" · 구매 ").append(Money.fmt(a.buy()))
+                                    .append(" · 판매 ").append(Money.fmt(a.sell())).append(a.badges() >= 9 ? " · 사천왕 클리어" : a.badges() > 0 ? " · 배지 " + a.badges() : "")
+                                    .append(Shop.original(k) != null ? "\n  ⚠ 업데이트로 상점(shop.json)에 들어감 → shop remove 로 지우기" : Shop.data.categories().stream().noneMatch(x -> x.name().equals(a.cat())) ? "\n  ⚠ 분류가 없어져 안 보임 → 다시 넣기" : ""));
+                            c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                            return 1;
+                        })))
+                // 4.18.0 운영자가 칭호를 만들어 줌 (한 사람에 하나, 바로 붙음): title give <플레이어> <이름> (&6 같은 색 코드 가능) / take <플레이어>
+                .then(Commands.literal("title")
+                        .then(Commands.literal("give").then(Commands.argument("target", EntityArgument.player()).then(Commands.argument("name", StringArgumentType.greedyString()).executes(c -> {
+                            ServerPlayer t = EntityArgument.getPlayer(c, "target");
+                            String shown = Titles.give(t, StringArgumentType.getString(c, "name"));
+                            if (shown == null) { c.getSource().sendFailure(Component.literal("칭호 이름을 1~16자로 적어 주세요.")); return 0; }
+                            c.getSource().sendSuccess(() -> Component.literal(Nicknames.nick(t) + "에게 칭호 " + shown + "§r 를 줬습니다."), true);
+                            return 1;
+                        }))))
+                        .then(Commands.literal("take").then(Commands.argument("target", EntityArgument.player()).executes(c -> {
+                            ServerPlayer t = EntityArgument.getPlayer(c, "target");
+                            boolean had = Titles.take(t);
+                            c.getSource().sendSuccess(() -> Component.literal(Nicknames.nick(t) + (had ? " 운영자 칭호를 지웠습니다." : ": 운영자가 준 칭호가 없음")), true);
+                            return had ? 1 : 0;
+                        }))))
                 // 4.10.0 레벨 제한 올려 주기: RCT 값보다 낮지 않게 (0이면 해제). 관장 진행·배지는 그대로
                 .then(Commands.literal("levelcap").then(Commands.argument("targets", EntityArgument.players())
                         .then(Commands.argument("level", IntegerArgumentType.integer(0, 100)).executes(c -> {
@@ -410,20 +463,49 @@ public class PokeServer implements ModInitializer {
                 .then(Commands.argument("item", StringArgumentType.greedyString()).suggests(PokeServer::shopItems).executes(c -> {
                     String item = StringArgumentType.getString(c, "item");
                     long n = LongArgumentType.getLong(c, "amount");
-                    var o = Shop.original(item);
+                    var server = c.getSource().getServer();
+                    var o = Shop.find(server, item);
                     if (o == null) { c.getSource().sendFailure(Component.literal("상점에 없는 물품: " + item + " (탭으로 고르기)")); return 0; }
-                    var data = ServerData.get(c.getSource().getServer());
-                    long[] v = data.shopPrices.computeIfAbsent(item, k -> new long[]{-1, -1});
-                    v[which] = n;
+                    var data = ServerData.get(server);
+                    long[] v = data.shopPrices.getOrDefault(item, new long[]{-1, -1, -1, -1}).clone();
+                    v[which] = n == (which == 0 ? o.buy() : o.sell()) ? -1 : n;   // 원래 값과 같으면 바꾼 것 없음
+                    long buy = v[0] >= 0 ? v[0] : o.buy(), sell = v[1] >= 0 ? v[1] : o.sell();
+                    // 4.18.0 tools/build_shop.py와 같은 규칙: 판매가 ≥ 구매가면 사서 되팔아 돈이 불어남
+                    if (!Shop.fair(buy, sell)) { c.getSource().sendFailure(Component.literal("판매가(" + Money.fmt(sell) + ")가 구매가(" + Money.fmt(buy) + ") 이상이면 사서 되팔아 돈을 벌 수 있어요. 판매가를 먼저 낮추거나 구매가를 0으로 막아 주세요.")); return 0; }
+                    v[2] = o.buy(); v[3] = o.sell();   // 바꿀 때의 원래 가격: 업데이트로 원래 가격이 바뀌면 price list가 알려 줌
+                    if (v[0] < 0 && v[1] < 0) data.shopPrices.remove(item); else data.shopPrices.put(item, v);
                     data.setDirty();
+                    Shop.export(server);
                     c.getSource().sendSuccess(() -> Component.literal(item + (which == 0 ? " 구매가 " : " 판매가 ") + Money.fmt(n)
                             + " (원래 " + Money.fmt(which == 0 ? o.buy() : o.sell()) + ")" + (n == 0 ? " → " + (which == 0 ? "살 수 없음" : "팔 수 없음") : "")), true);
                     return 1;
                 })));
     }
 
+    /** 4.18.0 /pokeserver shop add: 없는 아이템·이미 있는 물품·없는 분류·되팔아 이득인 가격은 거절. */
+    private static int shopAdd(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c) {
+        var server = c.getSource().getServer();
+        String item = net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "item").toString(), cat = StringArgumentType.getString(c, "category").trim();
+        long buy = LongArgumentType.getLong(c, "buy"), sell = LongArgumentType.getLong(c, "sell");
+        int badges = IntegerArgumentType.getInteger(c, "badges");
+        String why = Shop.stack(item).isEmpty() ? "없는 아이템: " + item
+                : Shop.original(item) != null ? "이미 상점에 있는 물품이에요. 가격은 /pokeserver price buy|sell 로 바꿔 주세요."
+                : Shop.data.categories().stream().noneMatch(x -> x.name().equals(cat)) ? "없는 분류: " + cat + " (탭으로 고르기)"
+                : buy == 0 && sell == 0 ? "구매가·판매가가 모두 0이면 상점에 보이지 않아요."
+                : !Shop.fair(buy, sell) ? "판매가가 구매가 이상이면 사서 되팔아 돈을 벌 수 있어요." : null;
+        if (why != null) { c.getSource().sendFailure(Component.literal(why)); return 0; }
+        var data = ServerData.get(server);
+        data.shopAdded.put(item, new ServerData.Added(cat, buy, sell, badges));
+        data.shopPrices.remove(item);   // 예전에 바꾼 가격이 남아 덮어쓰지 않게
+        data.setDirty();
+        Shop.export(server);
+        c.getSource().sendSuccess(() -> Component.literal(cat + " 분류에 " + item + " 넣음: 구매 " + Money.fmt(buy) + " · 판매 " + Money.fmt(sell)
+                + (badges >= 9 ? " · 사천왕 클리어 뒤" : badges > 0 ? " · 배지 " + badges + "개" : "") + " (상점을 다시 열면 보임)"), true);
+        return 1;
+    }
+
     private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> shopItems(
             com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c, com.mojang.brigadier.suggestion.SuggestionsBuilder b) {
-        return net.minecraft.commands.SharedSuggestionProvider.suggest(Shop.itemIds(), b);
+        return net.minecraft.commands.SharedSuggestionProvider.suggest(Shop.itemIds(c.getSource().getServer()), b);
     }
 }

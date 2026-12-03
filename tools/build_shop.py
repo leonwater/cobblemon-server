@@ -231,6 +231,15 @@ def base_categories(megas, zs, shards):
             *[wild(MS + m, 50000 if m in LEGEND_MEGA else 30000, 4, daily='gimmick') for m in megas],
             e(MS + 'dynamax_candy', 3000, 6, daily='gimmick'), wild(MS + 'max_mushroom', 10000, 6, daily='gimmick'),
             *[e(MS + s, 500, 8, daily='gimmick') for s in shards]]),
+        # 4.18.0 전설 도구 (폼 체인지·전용 도구): 사천왕을 모두 이긴 뒤에만 삼 (badges 9 = 사천왕 클리어, Shop.level). 파는 값은 야생 물품처럼 1/20
+        ('전설', MS + 'red_orb', [
+            *[wild(MS + t + '_plate', 30000, 9) for t in ('flame', 'splash', 'zap', 'meadow', 'icicle', 'fist', 'toxic', 'earth', 'sky',
+                                                         'mind', 'insect', 'stone', 'spooky', 'draco', 'dread', 'iron', 'pixie', 'legend')],
+            *[wild(MS + t + '_memory', 20000, 9) for t in TYPES if t != 'normal'],
+            *[wild(MS + d + '_drive', 20000, 9) for d in ('burn', 'chill', 'douse', 'shock')],
+            *[wild(MS + o, 50000, 9) for o in ('adamant_orb', 'lustrous_orb', 'griseous_orb', 'hearthflame_mask', 'wellspring_mask', 'cornerstone_mask')],
+            *[wild(MS + o, 100000, 9) for o in ('red_orb', 'blue_orb', 'adamant_crystal', 'lustrous_globe', 'griseous_core', 'rusted_sword',
+                                                'rusted_shield', 'prison_bottle', 'reveal_glass', 'dna_splicer', 'n_solarizer', 'n_lunarizer', 'reins_of_unity')]]),
 
         ('작물', M + 'wheat', [   # ── 마인크래프트 상인 ── (판매 분류: 작물 / 광물 / 건축 / 잡화)
             # 씨앗은 사기만 (판매 목록에서 뺌, 당근·감자처럼 작물 자체가 심는 것은 그대로)
@@ -491,7 +500,7 @@ def check(cats):
 if __name__ == '__main__':
     cats = categories()
     check(cats)
-    POKE = {'볼', '회복', '성장', '도구', '능력치', '기믹', '기술머신'}   # 코블몬 상인(포켓몬 상점)
+    POKE = {'볼', '회복', '성장', '도구', '능력치', '기믹', '기술머신', '전설'}   # 코블몬 상인(포켓몬 상점)
     MC = {'작물', '광물', '잡화', '낚시', '건축'}                                 # 마인크래프트 상인(생활 상점)
     assert {n for n, _, _ in cats} == POKE | MC and not POKE & MC, f'분류가 어느 상점인지 정해야 함: {[n for n, _, _ in cats]}'
     assert all(len(n.split()) == 1 for n, _, _ in cats), '분류 이름은 한 단어'

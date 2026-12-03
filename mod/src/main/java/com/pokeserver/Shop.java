@@ -111,14 +111,18 @@ public final class Shop {
 
     static void open(ServerPlayer p, String shop) {
         opened.put(p.getUUID(), shop);
-        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Net.ShopOpen(jsonFor(p), Money.get(p), badges(p)));
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Net.ShopOpen(jsonFor(p), Money.get(p), level(p)));
     }
 
     /** 이 사람이 지금 보는 분류 (클라이언트가 보내는 분류 번호도 이 목록 기준). */
     static List<Category> cats(ServerPlayer p) {
         String s = opened.get(p.getUUID());
+        var added = ServerData.get(p.server).shopAdded;
         return data.categories().stream().filter(c -> s == null || s.equals(c.shop()))
-                .map(c -> new Category(c.name(), c.icon(), c.shop(), c.items().stream().map(e -> today(priced(e, p.server), p.server)).toList())).toList();
+                .map(c -> new Category(c.name(), c.icon(), c.shop(), java.util.stream.Stream.concat(c.items().stream(),   // 4.18.0 운영자가 넣은 물품은 분류 맨 끝 (열린 화면의 번호가 안 밀리게)
+                        added.entrySet().stream().filter(a -> a.getValue().cat().equals(c.name()) && original(a.getKey()) == null)
+                                .map(a -> new Entry(a.getKey(), a.getValue().buy(), a.getValue().sell(), a.getValue().badges(), null)))
+                        .map(e -> today(priced(e, p.server), p.server)).toList())).toList();
     }
 
     /** 4.11.0 운영자가 게임 안에서 바꾼 가격(/pokeserver price)을 덮어씀. 화면과 실제 거래가 모두 이 목록(cats)을 씀. */
@@ -127,14 +131,43 @@ public final class Shop {
         return o == null ? e : new Entry(e.item(), o[0] >= 0 ? o[0] : e.buy(), o[1] >= 0 ? o[1] : e.sell(), e.badges(), e.daily());
     }
 
+    /** 4.18.0 운영자가 넣은 물품까지 포함한 원래 항목 (가격 명령이 씀, 없으면 null). */
+    static Entry find(net.minecraft.server.MinecraftServer server, String item) {
+        Entry e = original(item);
+        var a = ServerData.get(server).shopAdded.get(item);
+        return e != null || a == null ? e : new Entry(item, a.buy(), a.sell(), a.badges(), null);
+    }
+
+    /** 4.18.0 게임 안에서 바꾼 가격·넣은 물품을 파일로도 남김 (config/pokeserver/shop_changes.json): 이 파일을 개발 쪽에 주면
+     *  tools/build_shop.py(코드)에 그대로 옮겨 다음 업데이트의 shop.json과 맞춤. packwiz가 관리하지 않는 파일이라 업데이트해도 안 지워짐. */
+    static void export(net.minecraft.server.MinecraftServer server) {
+        var d = ServerData.get(server);
+        var out = new com.google.gson.JsonObject();
+        var prices = new com.google.gson.JsonObject();
+        d.shopPrices.forEach((k, v) -> { var o = new com.google.gson.JsonObject(); if (v[0] >= 0) o.addProperty("buy", v[0]); if (v[1] >= 0) o.addProperty("sell", v[1]); prices.add(k, o); });
+        var added = new com.google.gson.JsonObject();
+        d.shopAdded.forEach((k, a) -> added.add(k, GSON.toJsonTree(a)));
+        out.add("prices", prices);
+        out.add("added", added);
+        try {
+            Files.writeString(FabricLoader.getInstance().getConfigDir().resolve("pokeserver/shop_changes.json"), new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(out));
+        } catch (java.io.IOException ex) {
+            PokeServer.LOG.warn("상점 변경 파일을 못 씀: {}", ex.toString());
+        }
+    }
+
+    /** 4.18.0 되팔아 이득이 없는지 (tools/build_shop.py check()와 같은 규칙): 살 수 있으면 판매가 < 구매가. */
+    static boolean fair(long buy, long sell) { return buy == 0 || sell < buy; }
+
     /** shop.json의 원래 항목 (없으면 null). */
     static Entry original(String item) {
         for (var c : data.categories()) for (var e : c.items()) if (e.item().equals(item)) return e;
         return null;
     }
 
-    static java.util.List<String> itemIds() {
-        return data.categories().stream().flatMap(c -> c.items().stream()).map(Entry::item).toList();
+    static java.util.List<String> itemIds(net.minecraft.server.MinecraftServer server) {
+        return java.util.stream.Stream.concat(data.categories().stream().flatMap(c -> c.items().stream()).map(Entry::item),
+                ServerData.get(server).shopAdded.keySet().stream()).toList();
     }
 
     /** 3. 땅 문서는 한 사람이 살수록 비싸짐: 기본 가격 × (산 개수 + 1). 다른 사람과는 따로 셈. */
@@ -149,6 +182,12 @@ public final class Shop {
     }
 
     static boolean isDeedEntry(Entry e) { return "pokeserver:farm_deed".equals(e.item()) && e.buy() > 0; }
+
+    /** 4.18.0 상점에서 쓰는 단계: 배지 수, 사천왕을 깼으면 9 ("badges": 9 = 사천왕 클리어 뒤 상품). 운영자는 모든 상품. */
+    static int level(ServerPlayer p) {
+        if (Titles.op(p) == 1) return 9;
+        return badges(p) + (p.getTags().contains("poke.e4clear") ? 1 : 0);
+    }
 
     /** 모은 배지 수 (태그 poke.badge1~8). */
     public static int badges(net.minecraft.world.entity.player.Player p) {
@@ -167,7 +206,7 @@ public final class Shop {
         ItemStack proto = stack(e.item());
         if (proto.isEmpty()) return;
         if (!sell) {
-            if (e.buy() <= 0 || e.badges() > badges(p)) return;
+            if (e.buy() <= 0 || e.badges() > level(p)) return;
             long total = 0;
             for (int k = 0; k < qty; k++) total += isDeedEntry(e) ? deedPrice(p, e.buy(), k) : e.buy();
             if (!Money.take(p, total)) {

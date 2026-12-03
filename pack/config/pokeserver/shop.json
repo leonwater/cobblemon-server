@@ -5429,6 +5429,361 @@
       ]
     },
     {
+      "name": "전설",
+      "icon": "mega_showdown:red_orb",
+      "shop": "poke",
+      "items": [
+        {
+          "item": "mega_showdown:flame_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:splash_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:zap_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:meadow_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:icicle_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:fist_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:toxic_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:earth_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:sky_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:mind_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:insect_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:stone_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:spooky_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:draco_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:dread_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:iron_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:pixie_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:legend_plate",
+          "buy": 30000,
+          "sell": 1500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:fire_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:water_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:electric_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:grass_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:ice_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:fighting_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:poison_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:ground_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:flying_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:psychic_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:bug_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:rock_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:ghost_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:dragon_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:dark_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:steel_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:fairy_memory",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:burn_drive",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:chill_drive",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:douse_drive",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:shock_drive",
+          "buy": 20000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:adamant_orb",
+          "buy": 50000,
+          "sell": 870,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:lustrous_orb",
+          "buy": 50000,
+          "sell": 870,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:griseous_orb",
+          "buy": 50000,
+          "sell": 870,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:hearthflame_mask",
+          "buy": 50000,
+          "sell": 2500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:wellspring_mask",
+          "buy": 50000,
+          "sell": 2500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:cornerstone_mask",
+          "buy": 50000,
+          "sell": 2500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:red_orb",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:blue_orb",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:adamant_crystal",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:lustrous_globe",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:griseous_core",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:rusted_sword",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:rusted_shield",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:prison_bottle",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:reveal_glass",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:dna_splicer",
+          "buy": 100000,
+          "sell": 5000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:n_solarizer",
+          "buy": 100000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:n_lunarizer",
+          "buy": 100000,
+          "sell": 1000,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:reins_of_unity",
+          "buy": 100000,
+          "sell": 210,
+          "badges": 9
+        }
+      ]
+    },
+    {
       "name": "작물",
       "icon": "minecraft:wheat",
       "shop": "mc",

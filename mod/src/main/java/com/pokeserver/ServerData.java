@@ -17,7 +17,9 @@ public class ServerData extends SavedData {
     public final Map<String, String> npcSkins = new HashMap<>();   // NPC 태그 → 플레이어 이름 또는 URL
     public final Map<UUID, Integer> deedsBought = new HashMap<>();  // 플레이어별로 산 땅 문서 수 (살수록 비싸짐)
     public final Map<UUID, String> nicks = new HashMap<>();         // 8. 튜토리얼에서 정한 닉네임
-    public final Map<String, long[]> shopPrices = new HashMap<>();   // 4.11.0 운영자가 바꾼 상점 가격: 물품 id → {구매가, 판매가} (-1 = 원래대로)
+    public final Map<String, long[]> shopPrices = new HashMap<>();   // 4.11.0 운영자가 바꾼 상점 가격: 물품 id → {구매가, 판매가, 바꿀 때의 원래 구매가, 원래 판매가} (-1 = 원래대로 / 모름)
+    public record Added(String cat, long buy, long sell, int badges) {}
+    public final Map<String, Added> shopAdded = new java.util.LinkedHashMap<>();   // 4.18.0 운영자가 상점에 넣은 물품: 물품 id → 분류·가격
     public final Map<UUID, Integer> capFloor = new HashMap<>();     // 4.10.0 운영자가 올려 준 레벨 제한 (RCT 값보다 낮으면 이 값)
     /** 칭호용 기록: earned(번 돈) spent(상점에서 쓴 돈) pvp(플레이어 배틀 승) legend(전설 포획) title(고른 칭호) got(얻은 칭호 목록). */
     public final Map<UUID, CompoundTag> stats = new HashMap<>();
@@ -52,7 +54,16 @@ public class ServerData extends SavedData {
         CompoundTag stats = tag.getCompound("stats");
         for (String k : stats.getAllKeys()) d.stats.put(UUID.fromString(k), stats.getCompound(k));
         CompoundTag prices = tag.getCompound("shopPrices");
-        for (String k : prices.getAllKeys()) d.shopPrices.put(k, prices.getCompound(k).contains("buy") ? new long[]{prices.getCompound(k).getLong("buy"), prices.getCompound(k).getLong("sell")} : new long[]{-1, -1});
+        for (String k : prices.getAllKeys()) {
+            CompoundTag t = prices.getCompound(k);
+            d.shopPrices.put(k, new long[]{t.contains("buy") ? t.getLong("buy") : -1, t.contains("sell") ? t.getLong("sell") : -1,
+                    t.contains("origBuy") ? t.getLong("origBuy") : -1, t.contains("origSell") ? t.getLong("origSell") : -1});   // 4.17 이전 기록은 원래 가격을 모름
+        }
+        CompoundTag added = tag.getCompound("shopAdded");
+        for (String k : added.getAllKeys()) {
+            CompoundTag t = added.getCompound(k);
+            d.shopAdded.put(k, new Added(t.getString("cat"), t.getLong("buy"), t.getLong("sell"), t.getInt("badges")));
+        }
         CompoundTag caps = tag.getCompound("capFloor");
         for (String k : caps.getAllKeys()) d.capFloor.put(UUID.fromString(k), caps.getInt(k));
         d.legendsOn = tag.getBoolean("legendsOn");
@@ -71,8 +82,11 @@ public class ServerData extends SavedData {
         tag.put("plots", plots);
         tag.putBoolean("legendsOn", legendsOn);
         CompoundTag prices = new CompoundTag();
-        shopPrices.forEach((k, v) -> { CompoundTag t = new CompoundTag(); t.putLong("buy", v[0]); t.putLong("sell", v[1]); prices.put(k, t); });
+        shopPrices.forEach((k, v) -> { CompoundTag t = new CompoundTag(); t.putLong("buy", v[0]); t.putLong("sell", v[1]); t.putLong("origBuy", v[2]); t.putLong("origSell", v[3]); prices.put(k, t); });
         tag.put("shopPrices", prices);
+        CompoundTag added = new CompoundTag();
+        shopAdded.forEach((k, a) -> { CompoundTag t = new CompoundTag(); t.putString("cat", a.cat()); t.putLong("buy", a.buy()); t.putLong("sell", a.sell()); t.putInt("badges", a.badges()); added.put(k, t); });
+        tag.put("shopAdded", added);
         CompoundTag caps = new CompoundTag();
         capFloor.forEach((k, v) -> caps.putInt(k.toString(), v));
         tag.put("capFloor", caps);

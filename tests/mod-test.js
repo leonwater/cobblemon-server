@@ -460,5 +460,23 @@ const within = (p, ms) => Promise.race([p, sleep(ms).then(() => 'timeout')]).cat
   await cmd('pokeserver legend stop')
   console.log('> 전설 명령 (켜기·남은 시간·바로 소환·끄기)')
 
+  // 4.18.0 상점 가격 규칙·물품 넣기·운영자 칭호
+  assert.match(await cmd('pokeserver price sell 5000 minecraft:diamond'), /되팔아/, '판매가가 구매가 이상이면 거절')
+  assert.match(await cmd('pokeserver price sell 200 minecraft:diamond'), /판매가 200/, '정상 판매가는 바뀜')
+  assert.match(await cmd('pokeserver price list'), /minecraft:diamond: 구매 원래 · 판매 200/, '바꾼 가격 목록')
+  await cmd('pokeserver price reset minecraft:diamond')
+  assert.match(await cmd('pokeserver shop add minecraft:iron_block 100 10 0 광물'), /이미 상점에/, '이미 있는 물품은 price로')
+  assert.match(await cmd('pokeserver shop add minecraft:sponge 100 200 0 광물'), /되팔아/, '되팔아 이득이면 거절')
+  assert.match(await cmd('pokeserver shop add minecraft:sponge 100 10 0 없는분류'), /없는 분류/, '없는 분류 거절')
+  assert.match(await cmd('pokeserver shop add minecraft:sponge 100 10 9 광물'), /넣음.*사천왕 클리어 뒤/, '물품 넣기 (사천왕 클리어 뒤)')
+  assert.match(await cmd('pokeserver price buy 150 minecraft:sponge'), /구매가 150/, '넣은 물품도 가격 바꾸기')
+  assert.match(await cmd('pokeserver shop list'), /minecraft:sponge: 광물 · 구매 100/, '넣은 물품 목록')
+  assert.match(await cmd('pokeserver shop remove minecraft:sponge'), /상점에서 뺌/, '넣은 물품 빼기')
+  await cmd('pokeserver price reset minecraft:sponge')
+  assert.match(await cmd('pokeserver title give A &6명예 트레이너'), /칭호 §6\[명예 트레이너\]/, '운영자 칭호 주기 (& 색 코드)')
+  assert.match(await cmd('pokeserver title give A '), /1~16자|Incorrect|Unknown/, '빈 칭호 거절')
+  assert.match(await cmd('pokeserver title take A'), /지웠습니다/, '운영자 칭호 지우기')
+  console.log('> 상점 가격 규칙·물품 넣기·운영자 칭호')
+
   console.log('ALL PASS'); A.quit(); B.quit(); await rc.end(); process.exit(0)
 })().catch(e => { console.error('FAIL', e.message); process.exit(1) })

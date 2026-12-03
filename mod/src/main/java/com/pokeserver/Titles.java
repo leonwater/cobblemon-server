@@ -125,6 +125,7 @@ public final class Titles {
     static String shown(ServerPlayer p) {
         String pick = stat(p).getString("title");
         if (pick.equals("none")) return "";
+        if (pick.equals("custom") && !stat(p).getString("custom").isEmpty()) return stat(p).getString("custom");
         Title best = null;
         for (Title t : BY_RANK) {
             if (!t.has(p)) continue;
@@ -192,12 +193,39 @@ public final class Titles {
         String now = shown(p);
         List<String> rows = new ArrayList<>();
         rows.add("none\t§7[표시 안 함]\t칭호 숨기기\t1\t" + (now.isEmpty() ? 1 : 0) + "\t0");
+        String custom = stat(p).getString("custom");
+        if (!custom.isEmpty()) rows.add("custom\t" + custom + "\t운영자가 만들어 준 칭호\t1\t" + (custom.equals(now) ? 1 : 0) + "\t0");
         for (Title t : ALL) rows.add(t.id() + "\t" + t.shown() + "\t" + t.hint() + "\t" + (t.has(p) ? 1 : 0) + "\t" + (t.shown().equals(now) ? 1 : 0) + "\t" + t.group());
         return String.join("\n", rows);
     }
 
+    /** 4.18.0 운영자가 만든 칭호를 줌 (한 사람에 하나, 바로 붙음). "&6이름"처럼 & 색 코드 가능, 없으면 노랑. 이름이 비거나 16자를 넘으면 null. */
+    static String give(ServerPlayer p, String name) {
+        String raw = name.replaceAll("[\\t\\n§\\[\\]]", "").trim();   // 칭호 창 목록이 탭·줄바꿈으로 나뉨
+        String color = raw.matches("^&[0-9a-fk-or].*") ? "§" + raw.charAt(1) : "§e";
+        String text = raw.replaceAll("&[0-9a-fk-or]", "").trim();
+        if (text.isEmpty() || text.length() > 16) return null;
+        String shown = color + "[" + text + "]";
+        var st = ServerData.get(p.server).stats(p.getUUID());
+        st.putString("custom", shown);
+        st.putString("title", "custom");
+        ServerData.get(p.server).setDirty();
+        p.sendSystemMessage(Component.literal("운영자가 칭호를 만들어 줬어요: ").withStyle(ChatFormatting.GOLD).append(Component.literal(shown))
+                .append(Component.literal("  (G 메뉴 → 칭호에서 바꿀 수 있어요)").withStyle(ChatFormatting.GRAY)));
+        return shown;
+    }
+
+    static boolean take(ServerPlayer p) {
+        var st = ServerData.get(p.server).stats(p.getUUID());
+        if (st.getString("custom").isEmpty()) return false;
+        st.remove("custom");
+        if (st.getString("title").equals("custom")) st.remove("title");
+        ServerData.get(p.server).setDirty();
+        return true;
+    }
+
     static void pick(ServerPlayer p, String id) {
-        if (!id.equals("none") && ALL.stream().noneMatch(t -> t.id().equals(id) && t.has(p))) return;
+        if (!id.equals("none") && !(id.equals("custom") && !stat(p).getString("custom").isEmpty()) && ALL.stream().noneMatch(t -> t.id().equals(id) && t.has(p))) return;
         ServerData.get(p.server).stats(p.getUUID()).putString("title", id);
     }
 }

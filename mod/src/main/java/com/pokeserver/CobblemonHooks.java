@@ -393,7 +393,7 @@ public final class CobblemonHooks {
         if (roll && spawnLegend(server) != null) { PokeServer.legendMiss = 0; return; }
         PokeServer.legendMiss++;
         String why = roll ? "전설의 포켓몬이 나타나려 했지만 야생(초보 구역 밖)에 아무도 없었다..." : "이번 시간에는 전설의 포켓몬이 나타나지 않았다...";
-        server.getPlayerList().broadcastSystemMessage(Component.literal("✦ " + why + (PokeServer.legendMiss >= PokeServer.LEGEND_PITY ? " (1시간 뒤엔 꼭 나타남)" : " (1시간 뒤 다시)")).withStyle(ChatFormatting.GRAY), false);
+        server.getPlayerList().broadcastSystemMessage(Component.literal("✦ " + why).withStyle(ChatFormatting.GRAY), false);
         PokeServer.LOG.info("전설 안 나옴: {} (연속 {}번)", roll ? "대상 없음" : "확률", PokeServer.legendMiss);
     }
     static java.util.List<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail> legends;
@@ -546,7 +546,10 @@ public final class CobblemonHooks {
 
     /** 4.10.0 배지(poke.badgeN 태그)는 있는데 RCT에 그 관장을 이긴 기록이 없으면 채움 → 레벨 제한이 배지대로 오름.
      *  배지는 우리 모드가 주고 레벨 제한은 RCT 기록으로 정해져서, RCT 기록만 빠진 사람은 배지가 있어도 제한이 안 풀렸음. */
-    static void syncRctBadges(ServerPlayer p) {
+    static void syncRctBadges(ServerPlayer p) { syncRctBadges(p, 0); }
+
+    /** upTo: 배지가 없어도 1~upTo번 관장은 이긴 걸로 기록 (4.18.0 운영자가 아무 체육관이나 들어갈 때). */
+    static void syncRctBadges(ServerPlayer p, int upTo) {
         try {
             Object mod = Class.forName("com.gitlab.srcmc.rctmod.api.RCTMod").getMethod("getInstance").invoke(null);
             Object tm = mod.getClass().getMethod("getTrainerManager").invoke(mod);
@@ -554,7 +557,7 @@ public final class CobblemonHooks {
             var add = data.getClass().getMethod("addProgressDefeat", String.class);
             boolean changed = false;
             for (int i = 0; i < LEADERS.length; i++)
-                if (p.getTags().contains("poke.badge" + (i + 1)) && (boolean) add.invoke(data, LEADERS[i])) {
+                if ((i < upTo || p.getTags().contains("poke.badge" + (i + 1))) && (boolean) add.invoke(data, LEADERS[i])) {
                     changed = true;
                     PokeServer.LOG.info("{}: 배지 {} 있는데 RCT 기록이 없어 채움 ({})", p.getGameProfile().getName(), i + 1, LEADERS[i]);
                 }

@@ -203,7 +203,7 @@ function render() {
     c.tabIndex = 0; c.setAttribute('role', 'button');
     const im = el('img'); im.src = D.icons[e.item]; im.alt = '';
     c.append(el('div', 'well'), im, el('div', 't x1', '', 'x1'), el('div', 't c nm', '', D.names[e.item]));
-    const band = locked ? [`배지 ${e.badges}개 필요`, '#5a4a72'] : !st.sell && e.daily ? ['매일 5개만 등장', '#2f5f8a'] : st.sell ? [have ? `보유 ${have}개` : '보유 아이템 없음', have ? 'var(--green)' : 'var(--red)'] : st.money < p ? ['잔액 부족', 'var(--red)'] : null;
+    const band = locked ? [e.badges >= 9 ? '사천왕 클리어 필요' : `배지 ${e.badges}개 필요`, '#5a4a72'] : !st.sell && e.daily ? ['매일 5개만 등장', '#2f5f8a'] : st.sell ? [have ? `보유 ${have}개` : '보유 아이템 없음', have ? 'var(--green)' : 'var(--red)'] : st.money < p ? ['잔액 부족', 'var(--red)'] : null;
     if (band) c.append(el('div', 't c band', `background:${band[1]}`, band[0]));
     c.append(el('div', 't c lb', '', st.sell ? '판매가' : '구매가'), el('div', 't c pr', '', fmt(p)));
     c.onmouseenter = ev => tip(e, locked, ev); c.onmousemove = ev => moveTip(ev); c.onmouseleave = () => tip(null);
@@ -212,7 +212,7 @@ function render() {
     inner.append(c);
   });
   if (!list.length) S.append(el('div', 't empty', '', st.sell ? '판매할 수 있는 상품이 없습니다' : '살 수 있는 상품이 없습니다 (판매 탭에서 팔 수 있어요)'));
-  S.append(el('div', 't hint', '', (st.sell ? '' : `배지 ${st.badges}개 · 배지를 모으면 상품이 늘어나요  ·  `) + '클릭: 수량 고르기  ·  ESC: 닫기'));
+  S.append(el('div', 't hint', '', (st.sell ? '' : `배지 ${Math.min(st.badges, 8)}개 · 배지를 모으면 상품이 늘어나요  ·  `) + '클릭: 수량 고르기  ·  ESC: 닫기'));
   if (st.modal) modal(S);
   panelInfo(); save();
 }
@@ -225,7 +225,7 @@ function tip(e, locked, ev) {
   tipEl.append(el('div', 't', e.item === 'pokeserver:farm_deed' ? 'color:var(--gold)' : '', D.names[e.item]));
   if (e.item === 'pokeserver:farm_deed') tipEl.append(el('div', 't', 'color:#aaa', '농장의 빈 땅을 우클릭하면'), el('div', 't', 'color:#aaa', '내 땅으로 등록할 수 있습니다'));
   const extra = [];   // 문서용 덧붙임 (게임 설명창엔 없음)
-  if (e.buy) extra.push(`구매 ${fmt(e.buy)}원${e.badges ? ` · 배지 ${e.badges}개부터` : ''}${e.daily ? ' · 이 분류에서 매일 5개만 랜덤으로 살 수 있음' : ''}`); else extra.push('판매 전용');
+  if (e.buy) extra.push(`구매 ${fmt(e.buy)}원${e.badges >= 9 ? ' · 사천왕을 모두 이긴 뒤부터' : e.badges ? ` · 배지 ${e.badges}개부터` : ''}${e.daily ? ' · 이 분류에서 매일 5개만 랜덤으로 살 수 있음' : ''}`); else extra.push('판매 전용');
   if (e.sell) extra.push(`판매 ${fmt(e.sell)}원`);
   if (isDeed(e)) extra.push('살 때마다 값이 오름 (기본가 × 산 장수+1)');
   extra.forEach(s => tipEl.append(el('div', 't', 'color:#5555ff', s)));
@@ -278,14 +278,14 @@ function panelInfo() {
   $('#shopSeg').replaceChildren(...shops.map(([k, n]) => { const b = el('button', '', '', n); b.setAttribute('aria-pressed', st.shop === k); b.onclick = () => { st.shop = k; st.q = ''; render(); }; return b; }));
   const cs = cats();
   $('#shopNote').innerHTML = (st.shop === 'poke' ? '포켓몬 센터 옆 <b>포켓몬 상인</b>' : '광장 상점가 <b>생활 상인</b>') + ` · 분류 ${cs.length}개: ${cs.map(c => c.name).join('·')}`;
-  $('#badgeSeg').replaceChildren(...Array.from({ length: 9 }, (_, n) => {
-    const b = el('button'); b.setAttribute('aria-pressed', st.badges === n); b.append(el('span', '', '', n + '개'), el('small', '', '', n ? D.league[n - 1].leader.replace('관장 ', '') : '처음'));
-    b.title = n ? `${n}번째 체육관 ${D.league[n - 1].leader} · ${D.league[n - 1].badge}까지` : '배지 없음';
+  $('#badgeSeg').replaceChildren(...Array.from({ length: 10 }, (_, n) => {   // 9 = 사천왕 클리어 (전설 도구)
+    const b = el('button'); b.setAttribute('aria-pressed', st.badges === n); b.append(el('span', '', '', n === 9 ? '★' : n + '개'), el('small', '', '', n === 9 ? '사천왕' : n ? D.league[n - 1].leader.replace('관장 ', '') : '처음'));
+    b.title = n === 9 ? '사천왕을 모두 이긴 뒤' : n ? `${n}번째 체육관 ${D.league[n - 1].leader} · ${D.league[n - 1].badge}까지` : '배지 없음';
     b.onclick = () => { st.badges = n; render(); }; return b;
   }));
   const all = cs.flatMap(c => c.items).filter(e => e.buy > 0), open = all.filter(e => (e.badges || 0) <= st.badges);
   const next = all.filter(e => (e.badges || 0) === st.badges + 1).length;
-  $('#badgeNote').innerHTML = `이 상점에서 지금 살 수 있는 상품 <b>${open.length}</b> / ${all.length}개` + (st.badges < 8 ? ` · 배지 하나 더 모으면 <b>${next}</b>개 더` : ' · 모두 해금');
+  $('#badgeNote').innerHTML = `이 상점에서 지금 살 수 있는 상품 <b>${open.length}</b> / ${all.length}개` + (st.badges < 8 ? ` · 배지 하나 더 모으면 <b>${next}</b>개 더` : st.badges === 8 && next ? ` · 사천왕을 모두 이기면 <b>${next}</b>개 더` : ' · 모두 해금');
   $('#money').value = fmt(st.money);
   $('#showLocked').checked = st.locked;
   const sellN = D.categories.flatMap(c => c.items).filter(e => e.sell > 0).length;

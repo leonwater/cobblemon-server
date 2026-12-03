@@ -23,6 +23,7 @@ final class Gym {
 
     /** n(1~8 체육관, 9 사천왕)의 상태: cleared(클리어), open(도전 가능), null(아직 못 감 → 목록에 안 보임). */
     static String status(ServerPlayer p, int n) {
+        if (Titles.op(p) == 1) return "open";   // 4.18.0 운영자: 모든 체육관·사천왕 (순서·재도전 무시, 데이터팩 gym/try도 poke.op 태그면 통과)
         var t = p.getTags();
         if (t.contains(n == 9 ? "poke.e4clear" : "poke.badge" + n)) return "cleared";
         return n == 1 || t.contains("poke.badge" + (n - 1)) ? "open" : null;
@@ -63,6 +64,8 @@ final class Gym {
     /** 클라이언트가 고른 체육관: 다시 확인 후 입장 함수 실행 (순서·혼자·재도전 검사는 함수에서 한 번 더). */
     static void pick(ServerPlayer p, int n) {
         if (n < 1 || n > 9 || !"open".equals(status(p, n))) return;
+        // 운영자가 순서를 건너뛰면 RCT가 "앞 체육관 배지를 먼저" 하고 배틀을 막으므로 앞 관장들을 이긴 걸로 기록 (운영자 레벨 제한만 오름)
+        if (Titles.op(p) == 1 && FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.syncRctBadges(p, n - 1);
         Menu.run(p, "function poke:gym/try/" + n);
     }
 

@@ -34,7 +34,7 @@ hash = "a344cbc4e4e69b4c507e5e616dd95d9414263eb1958c79d4d9c12629c63ef8fe"
 
 [[files]]
 file = "config/pokeserver/shop.json"
-hash = "bed1d1f00adee36da84e750e550dc6a4869aeb6cc4d6d88724ab1daffad070e7"
+hash = "644b78b000fe28810d29615a82b2ec0e6a9550c6db0b4151379f33cc32ffc244"
 
 [[files]]
 file = "config/rctmod-server.toml"
@@ -120,8 +120,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.17.1.jar"
-hash = "c2d03b1610f0d4fd27fb437dc95d22a913bda28b18ea2c52ee87a5f889196fd3"
+file = "mods/pokeserver-4.18.0.jar"
+hash = "b429a77768752cdcbe882361e9eee0802bb42197ef106ff0b3389d539307c2df"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -666,39 +666,39 @@ hash = "4a4c304029b917015e0c88e28cc6a7f207317943fe88470ae393711c21d55ebb"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/1.mcfunction"
-hash = "744ef9fc970304012c675420f3442fcdcdc8ed0a53437d5fae133860c921c347"
+hash = "eb7ebf1ef394807b58616cb43078b4651d9fe3d0f9103c8f29e3db192f07fb36"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/2.mcfunction"
-hash = "48b6675a46894da24e2a2e8981e9ddcc25e3f1a9c3cec38b63c01854c0b43fd6"
+hash = "40769ec6b58de7d3531f4cb2274f736a7d2e046c8afdcda81727f7d35fbf8e3d"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/3.mcfunction"
-hash = "11ccb49f7b7e81eadf62320a81f08794931e4981b70ac7dee59c992c94bd43c8"
+hash = "fe9acd340d7b7fe741b5ea764b6844c801821736313ef2e7937da982c0c9676c"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/4.mcfunction"
-hash = "39ecacb78449e20538460b399d9773edb625f7356ebe94c3421b34d9105e0dd1"
+hash = "7b128e3f1d044c77131f4d380a835a1a9d8bfdd955669f9f929fb94ce516e72b"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/5.mcfunction"
-hash = "c345b20e7fb65cef5c18040b5db6b9d5318b3d3dd3a215627c1ca2c610fb1533"
+hash = "49aa30e9da4d75e0e71e719bb008cf135ec5bf30a635d70f807c97fe24a2cf5e"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/6.mcfunction"
-hash = "d963722d39723d8acd29a7476ed4af4ceecdf532243a675aee260924fae6ff34"
+hash = "e664c71c072f40d67dedfb606067046936381cf85653d2d922270c5e3b4f8632"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/7.mcfunction"
-hash = "55647b91e9f8b060ee8e686f4e57811d40d78014b92de4c6f194c1208206b68c"
+hash = "1d160b691fc9bc4b79629edb1e97db6d523f534b1cccfc7d2ac07bfad2845631"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/8.mcfunction"
-hash = "79dafa2c53bc7dd0c9faa84020cfd292d563bf46b8f413049756146858201899"
+hash = "b06913f2c741647f6d2f512d09c9156ec0a580a8c5d477bf7f6a38cade75ed6c"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/9.mcfunction"
-hash = "2da4bc4c434ea369b9585bc49925b7942dc92d6c59e8bfe528bab8185f173e5d"
+hash = "b6e03b2110de81f89d85f274cc1db01f2926fd13ddf1e0f24ddd570aa2895917"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/win.mcfunction"
@@ -934,7 +934,7 @@ hash = "de69c458b5a0f12406df032d15a071529f4392c399a8880dd7d012aefb2c492e"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/go.mcfunction"
-hash = "7b3920e5ce767c9a623e211f4e39953a98c924b20c3dca246b256ff49ce7bc78"
+hash = "26e18562ceb31a279926bb08d90aa019d61d95a87ee00c65698050f8f08ed6a5"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/go_m.mcfunction"
@@ -961,8 +961,12 @@ file = "world/datapacks/pokeserver/data/poke/function/warp/save.mcfunction"
 hash = "965668b85a6dbb98b6b10727d4946f46949378dc01e5343d209ce85d8b61f280"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/function/warp/save_air.mcfunction"
+hash = "7ae703e4c594ed7208dac9a5d1233e78db1b2ab0d3c8545aafa694c45c07dcd6"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/save_here.mcfunction"
-hash = "5be34418e495b8a5cb2a4b97a06464590d8668a4b59ea7e8f6f85d63f17af0bd"
+hash = "989f08c36d442caac19a916a945acf0bffa8dbd7e9ce8e0f2de08e93dfb537d5"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/warp/save_m.mcfunction"
@@ -1038,7 +1042,7 @@ hash = "f31ca89ae73413e704ab629d360567fb11665c77687288ade14ec6c4e5428811"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/predicate/on_ground.json"
-hash = "12887e59c01139d64926db88570a2b17ff4cb8ff655fe28cac41bb93175180b6"
+hash = "37139a8458e0be02b3a985e80cc5535c8263faec17a733bdd2e9e4aeb392834d"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/spawn_pool_world/extra.json"

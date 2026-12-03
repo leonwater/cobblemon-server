@@ -416,13 +416,13 @@ def functions():
     for n, (tid, name, typ, badge, color, _) in enumerate(GYMS, 1):
         g = W.gym_geom(n)
         fn(f'gym/deny/{n}.mcfunction', ['$tellraw @s {"text":"$(msg)","color":"red"}'])
-        need = [] if n == 1 else [f'execute unless entity @s[tag=poke.badge{n - 1}] run return run function poke:gym/deny/{n} '
+        need = [] if n == 1 else [f'execute unless entity @s[tag=poke.badge{n - 1}] unless entity @s[tag=poke.op] run return run function poke:gym/deny/{n} '
                                   f'{{msg:"{n - 1}번 체육관 배지를 먼저 얻어야 도전할 수 있어요."}}']
         fn(f'gym/try/{n}.mcfunction', [
             f'# {n}번 체육관 도전 (체육관 안내원 화면에서 고름): 순서·재도전·혼자만 도전 확인 후 경기장으로',
             'execute if score @s poke.gym matches 1.. run return 0',
             f'execute unless entity @s[tag=poke.tutorial_done] run return run function poke:gym/deny/{n} {{msg:"튜토리얼을 먼저 끝내 주세요."}}',
-            f'execute if entity @s[tag=poke.badge{n}] run return run function poke:gym/deny/{n} {{msg:"이미 이긴 체육관이에요. 다시 도전할 수 없어요."}}',
+            f'execute if entity @s[tag=poke.badge{n}] unless entity @s[tag=poke.op] run return run function poke:gym/deny/{n} {{msg:"이미 이긴 체육관이에요. 다시 도전할 수 없어요."}}',   # 4.18.0 운영자(poke.op, 모드가 붙임)는 순서·재도전 무시
             *need,
             *COOLDOWN(n),
             f'execute if entity @a[scores={{poke.gym={n}}}] run return run function poke:gym/deny/{n} {{msg:"다른 도전자가 관장과 싸우는 중이에요. 잠시 후 다시 와 주세요."}}',
@@ -451,8 +451,8 @@ def functions():
     fn('gym/try/9.mcfunction', [
         '# 사천왕 도전: 배지 8개, 이미 클리어했으면 불가, 한 번에 한 명',
         'execute if score @s poke.gym matches 1.. run return 0',
-        'execute if entity @s[tag=poke.e4clear] run return run function poke:gym/deny/9 {msg:"이미 사천왕을 모두 이겼어요. 다시 도전할 수 없어요."}',
-        'execute unless entity @s[tag=poke.badge8] run return run function poke:gym/deny/9 {msg:"배지 8개를 모두 모아야 사천왕에 도전할 수 있어요."}',
+        'execute if entity @s[tag=poke.e4clear] unless entity @s[tag=poke.op] run return run function poke:gym/deny/9 {msg:"이미 사천왕을 모두 이겼어요. 다시 도전할 수 없어요."}',
+        'execute unless entity @s[tag=poke.badge8] unless entity @s[tag=poke.op] run return run function poke:gym/deny/9 {msg:"배지 8개를 모두 모아야 사천왕에 도전할 수 있어요."}',
         *COOLDOWN(9),
         'execute if entity @a[scores={poke.gym=9}] run return run function poke:gym/deny/9 {msg:"다른 도전자가 사천왕에 도전 중이에요. 잠시 후 다시 와 주세요."}',
         'execute if entity @s[tag=poke.e4tried] run tag @s add poke.e4retry', 'tag @s add poke.e4tried',   # 두 번째 도전부터 표시
