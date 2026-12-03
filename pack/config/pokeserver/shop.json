@@ -5780,6 +5780,24 @@
           "buy": 100000,
           "sell": 210,
           "badges": 9
+        },
+        {
+          "item": "mega_showdown:zygarde_cell",
+          "buy": 5000,
+          "sell": 250,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:zygarde_core",
+          "buy": 50000,
+          "sell": 2500,
+          "badges": 9
+        },
+        {
+          "item": "mega_showdown:zygarde_cube",
+          "buy": 25000,
+          "sell": 6300,
+          "badges": 9
         }
       ]
     },

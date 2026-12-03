@@ -239,7 +239,10 @@ def base_categories(megas, zs, shards):
             *[wild(MS + d + '_drive', 20000, 9) for d in ('burn', 'chill', 'douse', 'shock')],
             *[wild(MS + o, 50000, 9) for o in ('adamant_orb', 'lustrous_orb', 'griseous_orb', 'hearthflame_mask', 'wellspring_mask', 'cornerstone_mask')],
             *[wild(MS + o, 100000, 9) for o in ('red_orb', 'blue_orb', 'adamant_crystal', 'lustrous_globe', 'griseous_core', 'rusted_sword',
-                                                'rusted_shield', 'prison_bottle', 'reveal_glass', 'dna_splicer', 'n_solarizer', 'n_lunarizer', 'reins_of_unity')]]),
+                                                'rusted_shield', 'prison_bottle', 'reveal_glass', 'dna_splicer', 'n_solarizer', 'n_lunarizer', 'reins_of_unity')],
+            # 4.18.3 지가르데: 큐브에 셀·코어를 모아 지가르데 머신에 넣으면 지가르데 조립 (셀 9+코어 1 = 10%, 셀 49+코어 1 = 50%, 셀 95+코어 5 = 스웜체인지)
+            # → 10% 한 마리 = 9×5,000 + 50,000 = 95,000원 (큰금강옥 등 상위 전설 도구 100,000원과 비슷). 큐브는 네더라이트(20,000원)로 만들어 그보다 조금 비싸게
+            wild(MS + 'zygarde_cell', 5000, 9), wild(MS + 'zygarde_core', 50000, 9), e(MS + 'zygarde_cube', 25000, 9)]),
 
         ('작물', M + 'wheat', [   # ── 마인크래프트 상인 ── (판매 분류: 작물 / 광물 / 건축 / 잡화)
             # 씨앗은 사기만 (판매 목록에서 뺌, 당근·감자처럼 작물 자체가 심는 것은 그대로)
