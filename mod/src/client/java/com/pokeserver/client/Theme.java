@@ -24,6 +24,8 @@ public final class Theme {
      *  두 글꼴이 동시에 읽혀 FreeType가 충돌, 로딩이 멈춰서 되돌림.
      *  이름(id)은 예전 갈무리9 그대로: 이미 월드에 놓인 글자 표시(text_display)가 이 id를 씀 (월드를 다시 안 지어도 바뀌게). */
     public static final ResourceLocation FONT = ResourceLocation.fromNamespaceAndPath("pokeserver", "galmuri");
+    /** 4.15.0: 이 글꼴만 기본 글자의 1.25배 (FontScaleMixin). 예전 갈무리9(폭 약 1.3배·높이 약 1.6배)와 기본 글꼴의 중간. */
+    public static final float SCALE = 1.25f;
 
     /** 우리 화면의 글자는 모두 이 글꼴로. */
     public static Component t(String s) {

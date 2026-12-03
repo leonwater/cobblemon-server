@@ -301,8 +301,8 @@ public class ShopScreen extends Screen {
             g.fill(4, 60, cardW() - 4, 71, locked ? 0xFF5A4A72 : sell != ShopScreen.sell ? 0xFF2F5F8A : sell && have > 0 ? GREEN : RED);
             g.drawCenteredString(font, Theme.t(Theme.fit(font, badge, cardW() - 8)), cardW() / 2, 62, Theme.TEXT);
         }
-        g.drawCenteredString(font, Theme.t(sell ? "판매가" : "구매가"), cardW() / 2, 75, Theme.SUBTEXT);
-        g.drawCenteredString(font, Theme.t(Theme.money(font, price, "", cardW() - 8)), cardW() / 2, 86, blocked ? Theme.SUBTEXT : Theme.GOLD);
+        g.drawCenteredString(font, Theme.t(sell ? "판매가" : "구매가"), cardW() / 2, 74, Theme.SUBTEXT);
+        g.drawCenteredString(font, Theme.t(Theme.money(font, price, "", cardW() - 8)), cardW() / 2, 87, blocked ? Theme.SUBTEXT : Theme.GOLD);
         g.pose().popPose();
     }
 
