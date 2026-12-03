@@ -107,15 +107,14 @@ public class PokeServer implements ModInitializer {
             ItemCleaner.tick(server);
             // 데이터팩 warp/save_here가 봄: 광장 안이면 G 메뉴 "야생" 위치로 저장 안 함. 매 틱 갱신 → 광장에 도착한 바로 다음 틱부터 막힘 (거리 계산만이라 가벼움)
             for (var p : server.getPlayerList().getPlayers())
-            {
                 if (Plaza.protects(p.level(), p.blockPosition())) p.addTag("poke.in_plaza"); else p.removeTag("poke.in_plaza");
-                if (Titles.op(p) == 1) p.addTag("poke.op"); else p.removeTag("poke.op");   // 4.18.0 데이터팩 gym/try가 봄: 운영자는 순서·재도전 검사 없이 입장
-            }
             // 데이터팩 league/pads가 봄: 배틀 중이면 포기 발판이 안 먹음
             if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.tagBattling(server); CobblemonHooks.ACTION_SPEED.set(1); /* 안전장치: 연출 중 예외로 못 되돌려도 다음 틱엔 1배 */ if (server.getTickCount() % 2 == 0) CobblemonHooks.holdBattlePokemon(server); }
             if (server.getTickCount() % 100 == 0) { Farms.refreshLabels(server); Farms.forceLoad(server); }   // 농장 짓기(build/farm_run)가 forceload remove all을 하므로 다시 걺
             if (server.getTickCount() % 200 == 0 && FabricLoader.getInstance().isModLoaded("cobblemon"))   // 4.10.0 배지 받은 뒤 RCT 기록 맞추기 (10초마다)
                 for (ServerPlayer p : server.getPlayerList().getPlayers()) { CobblemonHooks.syncRctBadges(p); com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage().getParty(p).forEach(CobblemonHooks::fixExperience); }
+            if (server.getTickCount() % 20 == 0)   // 4.18.0 데이터팩 gym/try가 봄: 운영자는 순서·재도전 검사 없이 입장 (운영자 여부는 거의 안 바뀌어 1초마다)
+                for (var p : server.getPlayerList().getPlayers()) if (Titles.op(p) == 1) p.addTag("poke.op"); else p.removeTag("poke.op");
             if (server.getTickCount() % 20 == 0) { Teleport.tick(server); ModCheck.tick(server); Nicknames.tick(server); Plaza.modes(server); Gym.unstick(server); }
             if (server.getTickCount() % 200 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.reapply(server);
             if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { Arena.tick(server); Arena.turnTimer(server); CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); }
