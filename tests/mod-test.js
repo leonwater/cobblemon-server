@@ -134,20 +134,20 @@ const within = (p, ms) => Promise.race([p, sleep(ms).then(() => 'timeout')]).cat
   assert.match(await cmd('clear A minecraft:paper 0'), /No items/, '잔액 부족: 문서 안 받음')
   trade(true, FARM, SEED, 10); await sleep(350)                                      // 5. 씨앗은 판매 목록에서 빠짐
   assert.equal(await bal('A'), 840, '씨앗은 판매 안 됨')
-  await cmd('give A minecraft:carrot 10'); trade(true, FARM, CARROT, 10); await sleep(350)   // 당근 10개 판매 = +50 (구매가 ÷ 4)
-  assert.equal(await bal('A'), 890, '판매: 잔액 증가')
+  await cmd('give A minecraft:carrot 10'); trade(true, FARM, CARROT, 10); await sleep(350)   // 당근 10개 판매 = +100 (4.14.0 작물 판매 2배: 10원)
+  assert.equal(await bal('A'), 940, '판매: 잔액 증가')
   assert.match(await cmd('clear A minecraft:carrot 0'), /No items/, '판매: 아이템 빠짐')
   trade(true, ORE, COAL, 1); await sleep(350)                                       // 석탄 없음
-  assert.equal(await bal('A'), 890, '없는 아이템은 판매 안 됨')
+  assert.equal(await bal('A'), 940, '없는 아이템은 판매 안 됨')
   for (const bad of [[false, 99, 0, 1], [false, FARM, 999, 1], [false, FARM, SEED, 0], [false, FARM, SEED, 100], [true, MISC, SHEARS, 1], [false, MISC, SHEARS, 1]]) trade(...bad)
   await sleep(350)                                                             // 마지막(가위 300원)만 정상 구매 (가위 판매는 막힘: 도구는 사기만)
-  assert.equal(await bal('A'), 590, '잘못된 요청은 무시 (마지막 가위 구매 300원만 처리)')
+  assert.equal(await bal('A'), 640, '잘못된 요청은 무시 (마지막 가위 구매 300원만 처리)')
   await cmd('execute as A run pay B 100')
-  assert.equal(await bal('A'), 490); assert.equal(await bal('B'), 100, '송금')
+  assert.equal(await bal('A'), 540); assert.equal(await bal('B'), 100, '송금')
   await cmd('execute as A run pay B 99999')
-  assert.equal(await bal('A'), 490, '잔액보다 큰 송금은 안 됨')
+  assert.equal(await bal('A'), 540, '잔액보다 큰 송금은 안 됨')
   await cmd('execute as A run pay B -5')
-  assert.equal(await bal('A'), 490, '음수 송금 불가'); assert.equal(await bal('B'), 100)
+  assert.equal(await bal('A'), 540, '음수 송금 불가'); assert.equal(await bal('B'), 100)
 
   // ── 5. 메인 메뉴 (G키) 서버 동작 ──
   const menus = []
