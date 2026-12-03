@@ -297,7 +297,7 @@ public class PokeServer implements ModInitializer {
                     data.legendsOn = true;
                     data.setDirty();
                     nextLegend = server.getTickCount() + LEGEND_TICKS;
-                    c.getSource().sendSuccess(() -> Component.literal((s == null ? "전설 출현 실패: 야생(초보 구역 밖)에 있는 사람이 없거나 맞는 전설이 없음" : "전설 출현: " + s)
+                    c.getSource().sendSuccess(() -> Component.literal((s == null ? "전설 출현 실패: 야생(초보 구역 밖)·지옥·엔더에 있는 사람이 없음" : "전설 출현: " + s)
                             + " (다음 자동 출현은 1시간 뒤, 이후 1시간마다)"), true);
                     return s == null ? 0 : 1;
                 })).then(Commands.literal("time").executes(c -> {   // 4.16.0 다음 자동 출현까지 남은 시간

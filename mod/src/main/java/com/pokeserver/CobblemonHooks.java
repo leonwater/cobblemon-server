@@ -381,8 +381,8 @@ public final class CobblemonHooks {
     }
 
     /** 데이터팩이 저장한 야생 첫 스폰(storage poke:state wildspawn) 근처인가. */
-    /** 6. 1시간마다(서버가 켜져 있는 동안) 50% 확률(2번 연속 안 나오면 다음엔 꼭)로 야생 맵의 무작위 플레이어 근처에, 그 바이옴에 출현 설정이 있는 전설·환상 포켓몬 하나 (등급 가중치는 legendWeight).
-     *  초보 구역(첫 스폰 근처)엔 안 나옴. 그 시각에 야생에 (초보 구역 밖) 아무도 없으면 이번은 건너뛰고 다음 시각에. */
+    /** 6. 1시간마다(서버가 켜져 있는 동안) 50% 확률(2번 연속 안 나오면 다음엔 꼭)로 야생·지옥·엔더의 무작위 플레이어 근처에, 그 차원에 맞는 전설·환상 포켓몬 하나 (종은 등급 가중치 legendWeight, 배틀 전용 폼 제외).
+     *  초보 구역(첫 스폰 근처)엔 안 나옴. 그 시각에 셋 다 아무도 없으면 이번은 건너뛰고 다음 시각에. */
     static void legendTick(MinecraftServer server) {
         int now = server.getTickCount();
         if (PokeServer.nextLegend < 0) PokeServer.nextLegend = now + PokeServer.LEGEND_TICKS;
@@ -392,49 +392,75 @@ public final class CobblemonHooks {
         boolean roll = PokeServer.legendMiss >= PokeServer.LEGEND_PITY || server.overworld().getRandom().nextDouble() < PokeServer.LEGEND_CHANCE;
         if (roll && spawnLegend(server) != null) { PokeServer.legendMiss = 0; return; }
         PokeServer.legendMiss++;
-        String why = roll ? "전설의 포켓몬이 나타나려 했지만 야생(초보 구역 밖)에 아무도 없었다..." : "이번 시간에는 전설의 포켓몬이 나타나지 않았다...";
+        String why = roll ? "전설의 포켓몬이 나타나려 했지만 야생(초보 구역 밖)·지옥·엔더에 아무도 없었다..." : "이번 시간에는 전설의 포켓몬이 나타나지 않았다...";
         server.getPlayerList().broadcastSystemMessage(Component.literal("✦ " + why).withStyle(ChatFormatting.GRAY), false);
         PokeServer.LOG.info("전설 안 나옴: {} (연속 {}번)", roll ? "대상 없음" : "확률", PokeServer.legendMiss);
     }
-    static java.util.List<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail> legends;
-    static final java.util.Map<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail, com.cobblemon.mod.common.pokemon.Species> legendOf = new java.util.HashMap<>();
+    /** 4.18.2 차원(야생·지옥·엔더) → 그 차원에 나올 수 있는 종 → 그 차원 바이옴에 맞는 출현 설정들 (처음 소환 때 한 번 만듦). */
+    static java.util.Map<String, java.util.Map<com.cobblemon.mod.common.pokemon.Species, java.util.List<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail>>> legends;
+    static final java.util.List<String> LEGEND_DIMS = java.util.List.of("poke:wild", "poke:nether", "poke:end");
+    /** 4.18.2 배틀 전용 폼(지가르데 코어·퍼펙트 등)은 배틀이 안 걸리고 못 잡음. Cobblemon 1.8.4엔 battleOnly 값이 없어 종 데이터에서 뽑은 aspect로 거름 */
+    static final Set<String> BATTLE_ONLY = Set.of("core-percent", "complete-percent", "mega", "mega_x", "mega_y", "primal", "eternamax", "ultra-fusion", "crowned", "active-mode", "terastal-form", "stellar-form");
 
-    /** 4.17.0 전설 등급 가중치(종마다 한 번): 종족값 660 이상(그란돈·아르세우스 등) 1, 환상 2, 나머지 전설 6 → 약 7% / 12% / 81% */
+    /** 4.17.0 전설 등급 가중치(종마다 한 번): 종족값 660 이상(그란돈·아르세우스 등) 1, 환상 2, 나머지 전설 6 */
     static int legendWeight(com.cobblemon.mod.common.pokemon.Species sp) {
         int bst = sp.getBaseStats().values().stream().mapToInt(Integer::intValue).sum();
         return bst >= 660 ? 1 : sp.getLabels().contains("mythical") ? 2 : 6;
     }
 
-    static String spawnLegend(MinecraftServer server) {
-        if (legends == null) {
-            legends = new java.util.ArrayList<>();
-            for (var d : com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools.WORLD_SPAWN_POOL.getDetails()) {
-                if (!(d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail pd) || pd.getPokemon().getSpecies() == null) continue;
-                String name = pd.getPokemon().getSpecies();
-                var sp = name.contains(":") ? com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByIdentifier(net.minecraft.resources.ResourceLocation.parse(name))
-                        : com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByName(name);
-                if (sp != null && (sp.getLabels().contains("legendary") || sp.getLabels().contains("mythical"))) { legends.add(pd); legendOf.put(pd, sp); }
-            }
-            PokeServer.LOG.info("전설·환상 출현 설정 {}개", legends.size());
+    /** 출현 설정의 바이옴 조건 중 하나가 이 바이옴에 맞나 (바이옴 조건이 없는 설정은 false: 야생에서 따로 넣음) */
+    static boolean fitsBiome(com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail d, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome) {
+        return d.getConditions().stream().anyMatch(c -> c.getBiomes() != null && c.getBiomes().stream().anyMatch(b -> b.fits(biome)));
+    }
+
+    static void buildLegends(MinecraftServer server) {
+        var bySpecies = new java.util.LinkedHashMap<com.cobblemon.mod.common.pokemon.Species, java.util.List<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail>>();
+        for (var d : com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools.WORLD_SPAWN_POOL.getDetails()) {
+            if (!(d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail pd) || pd.getPokemon().getSpecies() == null) continue;
+            String name = pd.getPokemon().getSpecies();
+            var sp = name.contains(":") ? com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByIdentifier(net.minecraft.resources.ResourceLocation.parse(name))
+                    : com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByName(name);
+            if (sp == null || !(sp.getLabels().contains("legendary") || sp.getLabels().contains("mythical"))) continue;
+            if (pd.getPokemon().create().getForm().getAspects().stream().anyMatch(BATTLE_ONLY::contains)) { PokeServer.LOG.info("전설 출현에서 뺌(배틀 전용 폼): {}", pd.getPokemon().getOriginalString()); continue; }
+            bySpecies.computeIfAbsent(sp, k -> new java.util.ArrayList<>()).add(pd);
         }
+        legends = new java.util.HashMap<>();
+        var placed = new HashSet<com.cobblemon.mod.common.pokemon.Species>();
+        for (String dim : LEGEND_DIMS) {
+            var level = server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(dim)));
+            var pool = new java.util.LinkedHashMap<com.cobblemon.mod.common.pokemon.Species, java.util.List<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail>>();
+            if (level != null) {
+                var biomes = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+                bySpecies.forEach((sp, ds) -> {
+                    var fit = ds.stream().filter(d -> biomes.stream().anyMatch(b -> fitsBiome(d, b))).toList();
+                    if (!fit.isEmpty()) { pool.put(sp, fit); placed.add(sp); }
+                });
+            }
+            legends.put(dim, pool);
+        }
+        // 어느 차원 바이옴에도 안 맞는 종(바이옴 조건 없음·모드 바이옴 전용)은 야생에서 (모든 전설이 나올 수 있게)
+        bySpecies.forEach((sp, ds) -> { if (!placed.contains(sp)) legends.get("poke:wild").put(sp, ds); });
+        legends.forEach((dim, pool) -> PokeServer.LOG.info("전설 출현 {}: {}종, 가중치 합 {}: {}", dim, pool.size(), pool.keySet().stream().mapToInt(CobblemonHooks::legendWeight).sum(),
+                pool.keySet().stream().map(sp -> sp.getName() + "(" + legendWeight(sp) + ")").toList()));
+    }
+
+    static String spawnLegend(MinecraftServer server) {
+        if (legends == null) buildLegends(server);
         var players = new java.util.ArrayList<>(server.getPlayerList().getPlayers().stream()
-                .filter(p -> p.level().dimension().location().toString().equals("poke:wild") && !p.isSpectator()
-                        && !nearFirstSpawn(server, p.blockPosition())).toList());
-        java.util.Collections.shuffle(players);
+                .filter(p -> !p.isSpectator() && !legends.getOrDefault(p.level().dimension().location().toString(), java.util.Map.of()).isEmpty()
+                        && !(p.level().dimension().location().toString().equals("poke:wild") && nearFirstSpawn(server, p.blockPosition()))).toList());
+        java.util.Collections.shuffle(players);   // 야생(초보 구역 밖)·지옥·엔더에 있는 사람 중 무작위 한 명
         for (var p : players) {
             var level = p.serverLevel();
+            boolean wild = level.dimension().location().toString().equals("poke:wild");
+            var pool = legends.get(level.dimension().location().toString());
             var biome = level.getBiome(p.blockPosition());
-            // 바이옴 조건이 있는 설정은 그중 하나가 맞아야 함 (프리셋이 바이옴 없는 조건을 덧붙여도 무시). 바이옴 조건이 아예 없으면 어디서나
-            var fit = legends.stream().filter(d -> {
-                var withBiome = d.getConditions().stream().filter(c -> c.getBiomes() != null && !c.getBiomes().isEmpty()).toList();
-                return withBiome.isEmpty() || withBiome.stream().anyMatch(c -> c.getBiomes().stream().anyMatch(b -> b.fits(biome)));
-            }).toList();
-            if (fit.isEmpty()) continue;
-            // 종을 등급 가중치로 고르고(설정이 여러 개인 종이 더 자주 나오지 않게), 그 종의 맞는 설정 중 하나
-            var bySpecies = fit.stream().collect(java.util.stream.Collectors.groupingBy(legendOf::get, java.util.LinkedHashMap::new, java.util.stream.Collectors.toList()));
-            int r = level.getRandom().nextInt(bySpecies.keySet().stream().mapToInt(CobblemonHooks::legendWeight).sum());
-            var same = fit;
-            for (var e : bySpecies.entrySet()) if ((r -= legendWeight(e.getKey())) < 0) { same = e.getValue(); break; }
+            // 4.18.2 종은 등급 가중치로 그 차원 목록에서 (4.18.2 지옥·엔더 전용 전설은 그 차원에서만). 그 종 설정 중 지금 바이옴에 맞는 게 있으면 그것, 없으면 아무거나
+            int r = level.getRandom().nextInt(pool.keySet().stream().mapToInt(CobblemonHooks::legendWeight).sum());
+            var all = pool.values().iterator().next();
+            for (var e : pool.entrySet()) if ((r -= legendWeight(e.getKey())) < 0) { all = e.getValue(); break; }
+            var fit = all.stream().filter(d -> fitsBiome(d, biome)).toList();
+            var same = fit.isEmpty() ? all : fit;
             var d = same.get(level.getRandom().nextInt(same.size()));
             var props = d.getPokemon().copy();
             var range = d.getLevelRange();
@@ -442,8 +468,11 @@ public final class CobblemonHooks {
             var mon = props.createEntity(level);
             double a = level.getRandom().nextDouble() * Math.PI * 2;
             int x = (int) (p.getX() + Math.cos(a) * 16), z = (int) (p.getZ() + Math.sin(a) * 16);
-            if (nearFirstSpawn(server, new net.minecraft.core.BlockPos(x, 0, z))) continue;   // 6. 나올 자리도 초보 구역이면 안 됨
-            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (wild && nearFirstSpawn(server, new net.minecraft.core.BlockPos(x, 0, z))) continue;   // 6. 나올 자리도 초보 구역이면 안 됨
+            // 지옥은 천장, 엔더는 허공이라 높이 지도 대신 플레이어 높이 근처에서 발 디딜 곳을 찾음 (없으면 플레이어 자리)
+            int y = wild ? level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : Integer.MIN_VALUE;
+            if (y <= level.getMinBuildHeight()) y = groundNear(level, x, p.getBlockY(), z);   // 4.18.2 야생도 높이 지도가 아직 없으면(세계 바닥) 같은 방법으로
+            if (y == Integer.MIN_VALUE) { x = p.getBlockX(); y = p.getBlockY(); z = p.getBlockZ(); }
             mon.moveTo(x + .5, y, z + .5, level.getRandom().nextFloat() * 360, 0);
             level.addFreshEntity(mon);
             var name = mon.getPokemon().getSpecies().getTranslatedName();
@@ -453,6 +482,15 @@ public final class CobblemonHooks {
             return d.getPokemon().getSpecies();
         }
         return null;
+    }
+
+    /** (x, z)에서 y0 위 8칸 ~ 아래 24칸 중 발밑이 단단하고 두 칸이 비어 있는 높이, 없으면 Integer.MIN_VALUE. */
+    static int groundNear(net.minecraft.server.level.ServerLevel level, int x, int y0, int z) {
+        for (int y = y0 + 8; y > y0 - 24; y--) {
+            var pos = new net.minecraft.core.BlockPos(x, y, z);
+            if (level.getBlockState(pos).isAir() && level.getBlockState(pos.above()).isAir() && !level.getBlockState(pos.below()).getCollisionShape(level, pos.below()).isEmpty()) return y;
+        }
+        return Integer.MIN_VALUE;
     }
 
     /** 메뉴 카드: 잡은 종, 마주친 종(잡은 것 포함), 전체 종. */
