@@ -465,7 +465,7 @@ def functions():
         nxt += [f'execute if score @s poke.e4 matches {k} run {tp(e["inside"][k])}',
                 f'execute if score @s poke.e4 matches {k} run title @s subtitle {{"text":"{k + 1}번째: {ELITE[k][1]} ({ELITE[k][2]})","color":"white"}}',
                 f'execute if score @s poke.e4 matches {k} run title @s title {{"text":"다음 방으로","color":"gold"}}',
-                f'execute if score @s poke.e4 matches {k} run tellraw @a [{{"text":"[리그] ","color":"gold"}},{{"selector":"@s"}},{{"text":"님이 사천왕 {k}번째({ELITE[k - 1][1]}){josa(ELITE[k - 1][1])} 클리어하였습니다!","color":"yellow"}}]']
+                f'execute if score @s poke.e4 matches {k} run tellraw @a [{{"text":"[리그] ","color":"gold"}},{{"selector":"@s"}},{{"text":"님이 사천왕 {k}번째를 클리어하였습니다!","color":"yellow"}}]']   # 4.18.9 누가 다음 사천왕인지 미리 알리지 않게 이름은 뺌
     fn('e4/win.mcfunction', ['# 사천왕 한 명을 이기면 다음 방, 네 명 모두 이기면 클리어',
                              'scoreboard players add @s poke.e4 1',
                              'execute if score @s poke.e4 matches 4.. run return run function poke:e4/clear', *nxt])
