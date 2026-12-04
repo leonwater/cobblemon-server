@@ -263,6 +263,10 @@ def base_categories(megas, zs, shards):
             *[sell_only(M + b, p) for b, p in MINERAL_BLOCKS.items()]]),
         ('잡화', M + 'bucket', [   # 도구는 사기만 (판매 목록에서 뺌). 철 곡괭이는 튜토리얼 기본 물품이라 철 도구(곡괭이·도끼·삽·괭이)는 상점에 없음
             *[e(M + i, p, sell=0) for i, p in (('shears', 300), ('fishing_rod', 150), ('bucket', 400))],
+            # 4.18.7 셜커 상자: 인벤토리를 늘리는 유일한 방법 (셜커·엔더맨·블레이즈를 막아 껍데기·엔더 상자를 못 만듦). 관장 1~2번 상금쯤, 배지 없이 누구나
+            e(M + 'shulker_box', 10000),
+            # 4.18.7 위더 장미: 영원의 꽃 플라엣테 출현 조건(근처에 심기)·시든 왕관 재료. 위더 스켈레톤을 막아 다른 길이 없음. 플라엣테(Lv 40~60)를 잡을 때쯤인 배지 4개
+            e(M + 'wither_rose', 4000, 4),
             # 7. 나무·돌·석탄 같은 기본 재료로 바로 만드는 생활용 설치물(문·사다리·제작대·화로·횃불·랜턴·상자·책장)은 상점에서 뺌
             *[sell_only(M + i, p) for i, p in (('rotten_flesh', 2), ('bone', 5), ('string', 5), ('spider_eye', 5), ('gunpowder', 10),
                                                ('ender_pearl', 30), ('slime_ball', 10), ('leather', 10), ('feather', 3), ('ink_sac', 5),

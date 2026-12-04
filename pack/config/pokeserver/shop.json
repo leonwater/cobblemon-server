@@ -6135,6 +6135,17 @@
           "sell": 0
         },
         {
+          "item": "minecraft:shulker_box",
+          "buy": 10000,
+          "sell": 2500
+        },
+        {
+          "item": "minecraft:wither_rose",
+          "buy": 4000,
+          "sell": 1000,
+          "badges": 4
+        },
+        {
           "item": "minecraft:rotten_flesh",
           "buy": 0,
           "sell": 2
