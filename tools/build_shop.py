@@ -229,7 +229,7 @@ def base_categories(megas, zs, shards):
         ('기믹', MS + 'mega_bracelet', [   # 8. 매일 이 중 5개만 살 수 있음 (판매는 늘)
             *[wild(MS + z, 10000 if z in TYPE_Z else 15000, 2, daily='gimmick') for z in zs],
             *[wild(MS + m, 50000 if m in LEGEND_MEGA else 30000, 4, daily='gimmick') for m in megas],
-            e(MS + 'dynamax_candy', 3000, 6, daily='gimmick'), wild(MS + 'max_mushroom', 10000, 6, daily='gimmick'),
+            e(MS + 'dynamax_candy', 3000, 6, daily='gimmick'), wild(MS + 'max_mushroom', 10000, 6),   # 4.18.5 다이버섯은 하루 목록과 상관없이 늘 삼
             *[e(MS + s, 500, 8, daily='gimmick') for s in shards]]),
         # 4.18.0 전설 도구 (폼 체인지·전용 도구): 사천왕을 모두 이긴 뒤에만 삼 (badges 9 = 사천왕 클리어, Shop.level). 파는 값은 야생 물품처럼 1/20
         ('전설', MS + 'red_orb', [

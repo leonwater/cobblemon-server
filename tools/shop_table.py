@@ -40,10 +40,12 @@ def main():
     for c in shop['categories']:
         by = defaultdict(lambda: defaultdict(list))   # 배지 → 값 → 이름들
         daily = set()
-        for e in c['items']:
-            if e['buy'] <= 0: continue
-            by[e.get('badges', 0)][e['buy']].append(name(ko, e['item']))
+        items = [e for e in c['items'] if e['buy'] > 0]
+        for e in items:
             if e.get('daily'): daily.add(e.get('badges', 0))
+        for e in items:   # 하루 목록 줄에 섞인 '늘 파는' 상품은 따로 표시 (4.18.5 다이버섯)
+            always = e.get('badges', 0) in daily and not e.get('daily')
+            by[e.get('badges', 0)][e['buy']].append(name(ko, e['item']) + (' (하루 목록과 상관없이 늘 삼)' if always else ''))
         for i, b in enumerate(sorted(by)):
             cell = ' · '.join(f"**{v:,}원** {', '.join(n)}" for v, n in sorted(by[b].items()))
             if b in daily: cell = f'(이 분류는 하루마다 {DAILY_N}개만 살 수 있음) ' + cell

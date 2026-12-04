@@ -5290,8 +5290,7 @@
           "item": "mega_showdown:max_mushroom",
           "buy": 10000,
           "sell": 500,
-          "badges": 6,
-          "daily": "gimmick"
+          "badges": 6
         },
         {
           "item": "mega_showdown:bug_tera_shard",
