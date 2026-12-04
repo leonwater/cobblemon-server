@@ -120,8 +120,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.18.8.jar"
-hash = "6116bc8fa3e6b875c3a6148d6be4dfca62896072a613c7bf3f4ddd517b19e8e7"
+file = "mods/pokeserver-4.18.9.jar"
+hash = "b0af049579cd2c5fdf22cafe86eac19b5dc022520c6a5f275dc793ecf98b2349"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -574,7 +574,7 @@ hash = "ac9940ca582315123b06339e5ee89318d427aa873ff3517157c6fec99d6e7ae0"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/e4/win.mcfunction"
-hash = "4e13ba7c134e928270f5847e1775a3899c0c308346383eb4649afb199d7a2617"
+hash = "d124d3f977b97e454bd41c09c09e9787d2dc58c72e5c1cc796f32bc86e062daf"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/farm_pad.mcfunction"

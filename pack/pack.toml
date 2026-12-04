@@ -1,12 +1,12 @@
 name = "잡켓몬 서버"
 author = "admin"
-version = "4.18.8"
+version = "4.18.9"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "88fad49de56676b5271ad8a0e572b10245598b9675b3d5df2ad4048fd386e1da"
+hash = "b65e35a2a4bd70e74687b14e113f5d9bc999bb6a64f303fa4730044dbaf57f01"
 
 [versions]
 fabric = "0.20.1"
