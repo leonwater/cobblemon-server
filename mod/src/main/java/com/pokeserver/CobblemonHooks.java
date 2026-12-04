@@ -488,6 +488,63 @@ public final class CobblemonHooks {
         }
     }
 
+    static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestSpecies(com.mojang.brigadier.suggestion.SuggestionsBuilder b) {
+        return net.minecraft.commands.SharedSuggestionProvider.suggest(com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getImplemented().stream()
+                .map(sp -> sp.getResourceIdentifier().getPath()), b);
+    }
+
+    /** 4.18.6 /pokeserver spawnchance 종: 코블몬 /checkspawn과 같은 방법으로 지금 자리의 출현 설정별 확률을 그룹마다 구해
+     *  (그룹 비율 × 그룹 안 비율)로 그 종의 확률을 보여 줌. 서버가 나중에 거르는 규칙(전설 자연 출현 없음·초보 구역·광장)은 아래 줄로 따로 알림. */
+    static int spawnChance(net.minecraft.commands.CommandSourceStack src, String id) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var p = src.getPlayerOrException();
+        var species = com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(id.toLowerCase(java.util.Locale.ROOT));
+        if (species == null) { src.sendSuccess(() -> Component.literal("그런 포켓몬이 없어요: " + id).withStyle(ChatFormatting.RED), false); return 0; }
+        var level = p.serverLevel();
+        var cfg = com.cobblemon.mod.common.Cobblemon.INSTANCE.getConfig();
+        var spawner = com.cobblemon.mod.common.util.PlayerExtensionsKt.getSpawner(p);
+        int d = cfg.getSpawningZoneDiameter(), h = cfg.getSpawningZoneHeight();
+        var input = new com.cobblemon.mod.common.api.spawning.spawner.SpawningZoneInput(new com.cobblemon.mod.common.api.spawning.SpawnCause(spawner, p), level,
+                net.minecraft.util.Mth.ceil(p.getX() - d / 2f), net.minecraft.util.Mth.ceil(p.getY() - h / 2f), net.minecraft.util.Mth.ceil(p.getZ() - d / 2f), d, h, d);
+        var zone = com.cobblemon.mod.common.Cobblemon.INSTANCE.getSpawningZoneGenerator().generate(spawner, input);
+        var positions = com.cobblemon.mod.common.Cobblemon.INSTANCE.getAreaSpawnablePositionResolver().resolve(spawner,
+                com.cobblemon.mod.common.api.spawning.position.calculators.SpawnablePositionCalculator.Companion.getPrioritizedAreaCalculators(), zone);
+        var buckets = com.cobblemon.mod.common.api.spawning.BestSpawner.INSTANCE.getConfig().getWorldBuckets();
+        float sum = 0; for (float w : buckets.values()) sum += w;
+        var rows = new java.util.LinkedHashMap<String, Double>();   // "설정 (그룹)" → 전체 확률 %
+        var herds = new java.util.LinkedHashMap<String, double[]>();   // 무리 출현: "무리 id (그룹)" → {무리가 나올 확률 %, 무리 한 마리가 이 종일 비율}
+        for (var b : buckets.entrySet())
+            for (var e : spawner.getSelector().getProbabilities(spawner, b.getKey(), positions).entrySet()) {
+                double pct = (double) b.getValue() / sum * e.getValue();
+                if (e.getKey() instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail pd && isSpecies(species, pd.getPokemon()))
+                    rows.merge(pd.getPokemon().getOriginalString() + " (" + b.getKey() + ")", pct, Double::sum);
+                else if (e.getKey() instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonHerdSpawnDetail hd) {
+                    double all = 0, mine = 0;
+                    for (var m : hd.getHerdablePokemon()) { all += m.getWeight(); if (isSpecies(species, m.getPokemon())) mine += m.getWeight(); }
+                    if (mine > 0) herds.merge(hd.getId() + " (" + b.getKey() + ")", new double[]{pct, mine / all}, (x, y) -> new double[]{x[0] + y[0], x[1]});
+                }
+            }
+        var name = species.getTranslatedName().copy().withStyle(ChatFormatting.YELLOW);
+        var biome = level.getBiome(p.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("?");
+        src.sendSuccess(() -> Component.literal("── ").append(name).append(Component.literal(" 출현 확률 (지금 자리, 바이옴 " + biome + ")")), false);
+        if (rows.isEmpty() && herds.isEmpty()) src.sendSuccess(() -> Component.literal("  여기서는 안 나옴 (바이옴·시간·날씨·높이·주변 블록 조건이 안 맞음)").withStyle(ChatFormatting.GRAY), false);
+        for (var r : rows.entrySet()) src.sendSuccess(() -> Component.literal(String.format("  %s: %.4f%%", r.getKey(), r.getValue())), false);
+        double total = rows.values().stream().mapToDouble(Double::doubleValue).sum();
+        if (rows.size() > 1) src.sendSuccess(() -> Component.literal(String.format("  합계: %.4f%%", total)).withStyle(ChatFormatting.GOLD), false);
+        for (var hr : herds.entrySet()) src.sendSuccess(() -> Component.literal(String.format("  무리 %s: 무리가 나올 확률 %.4f%%, 무리 한 마리가 이 종일 비율 %.0f%%", hr.getKey(), hr.getValue()[0], hr.getValue()[1] * 100)), false);
+        // 서버 규칙 (ENTITY_SPAWN에서 거르는 것)
+        var labels = species.getLabels();
+        if (labels.contains("legendary") || labels.contains("mythical"))
+            src.sendSuccess(() -> Component.literal("  ※ 전설·환상: 자연 출현은 서버가 막음. 1시간마다 자동 소환으로만 나옴").withStyle(ChatFormatting.RED), false);
+        else if (level.dimension().location().toString().equals("poke:wild") && nearFirstSpawn(p.getServer(), p.blockPosition()))
+            src.sendSuccess(() -> Component.literal("  ※ 초보 구역: 15레벨로 깎이고, 종족값 300 넘는 종·그 레벨에 아직 진화 못 했을 종은 안 나옴").withStyle(ChatFormatting.GRAY), false);
+        src.sendSuccess(() -> Component.literal("  (한 번 출현할 때 이 포켓몬일 확률. 그룹 비율 × 그룹 안 비율, 코블몬 /checkspawn과 같은 계산)").withStyle(ChatFormatting.DARK_GRAY), false);
+        return rows.isEmpty() && herds.isEmpty() ? 0 : 1;
+    }
+
+    static boolean isSpecies(com.cobblemon.mod.common.pokemon.Species species, com.cobblemon.mod.common.api.pokemon.PokemonProperties props) {
+        return species.getName().equalsIgnoreCase(String.valueOf(props.getSpecies()).replaceFirst("^cobblemon:", ""));
+    }
+
     /** (x, z)에서 y0 위 8칸 ~ 아래 24칸 중 발밑이 단단하고 두 칸이 비어 있는 높이, 없으면 Integer.MIN_VALUE. */
     static int groundNear(net.minecraft.server.level.ServerLevel level, int x, int y0, int z) {
         for (int y = y0 + 8; y > y0 - 24; y--) {

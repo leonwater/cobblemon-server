@@ -281,6 +281,10 @@ public class PokeServer implements ModInitializer {
                     targets.forEach(p -> ServerPlayNetworking.send(p, Net.TutorialOpen.of(p)));
                     return targets.size();
                 })))
+                .then(Commands.literal("spawnchance").then(Commands.argument("species", StringArgumentType.word())   // 4.18.6 지금 선 자리에서 한 종의 출현 확률
+                        .suggests((c, b) -> FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.suggestSpecies(b) : b.buildFuture())
+                        .executes(c -> FabricLoader.getInstance().isModLoaded("cobblemon")
+                                ? CobblemonHooks.spawnChance(c.getSource(), StringArgumentType.getString(c, "species")) : 0)))
                 .then(Commands.literal("legend").executes(c -> {   // 1. 전설 자동 출현 켜기: 명령 친 때부터 1시간 뒤 첫 출현, 이후 1시간마다 (4.15.1, 처음엔 꺼져 있음)
                     var server = c.getSource().getServer();
                     var data = ServerData.get(server);
