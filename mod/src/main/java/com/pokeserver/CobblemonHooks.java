@@ -449,8 +449,9 @@ public final class CobblemonHooks {
         var players = new java.util.ArrayList<>(server.getPlayerList().getPlayers().stream()
                 .filter(p -> !p.isSpectator() && !legends.getOrDefault(p.level().dimension().location().toString(), java.util.Map.of()).isEmpty()
                         && !(p.level().dimension().location().toString().equals("poke:wild") && nearFirstSpawn(server, p.blockPosition()))).toList());
-        java.util.Collections.shuffle(players);   // 야생(초보 구역 밖)·지옥·엔더에 있는 사람 중 무작위 한 명
-        for (var p : players) {
+        if (players.isEmpty()) return null;
+        {   // 야생(초보 구역 밖)·지옥·엔더에 있는 사람 모두 같은 확률로 한 명 (4.18.4 건너뛰기 없음)
+            var p = players.get(server.overworld().getRandom().nextInt(players.size()));
             var level = p.serverLevel();
             boolean wild = level.dimension().location().toString().equals("poke:wild");
             var pool = legends.get(level.dimension().location().toString());
@@ -468,7 +469,11 @@ public final class CobblemonHooks {
             var mon = props.createEntity(level);
             double a = level.getRandom().nextDouble() * Math.PI * 2;
             int x = (int) (p.getX() + Math.cos(a) * 16), z = (int) (p.getZ() + Math.sin(a) * 16);
-            if (wild && nearFirstSpawn(server, new net.minecraft.core.BlockPos(x, 0, z))) continue;   // 6. 나올 자리도 초보 구역이면 안 됨
+            if (wild && nearFirstSpawn(server, new net.minecraft.core.BlockPos(x, 0, z))) {   // 6. 나올 자리가 초보 구역이면 첫 스폰 반대쪽으로 (그 사람은 구역 밖이라 16칸 더 밖은 항상 구역 밖)
+                var s = server.getCommandStorage().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("poke", "state")).getCompound("wildspawn");
+                a = Math.atan2(p.getZ() - s.getDouble("z"), p.getX() - s.getDouble("x"));
+                x = (int) (p.getX() + Math.cos(a) * 16); z = (int) (p.getZ() + Math.sin(a) * 16);
+            }
             // 지옥은 천장, 엔더는 허공이라 높이 지도 대신 플레이어 높이 근처에서 발 디딜 곳을 찾음 (없으면 플레이어 자리)
             int y = wild ? level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : Integer.MIN_VALUE;
             if (y <= level.getMinBuildHeight()) y = groundNear(level, x, p.getBlockY(), z);   // 4.18.2 야생도 높이 지도가 아직 없으면(세계 바닥) 같은 방법으로
@@ -481,7 +486,6 @@ public final class CobblemonHooks {
             PokeServer.LOG.info("전설 출현: {} Lv{} → {} ({} {} {})", d.getPokemon().getSpecies(), mon.getPokemon().getLevel(), p.getGameProfile().getName(), x, y, z);
             return d.getPokemon().getSpecies();
         }
-        return null;
     }
 
     /** (x, z)에서 y0 위 8칸 ~ 아래 24칸 중 발밑이 단단하고 두 칸이 비어 있는 높이, 없으면 Integer.MIN_VALUE. */
