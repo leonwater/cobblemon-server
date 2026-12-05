@@ -140,7 +140,7 @@ public class PokeServer implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, env) -> {
             dispatcher.register(admin());
             Teleport.register(dispatcher);
-            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.registerSpectate(dispatcher);
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.registerSpectate(dispatcher); CobblemonHooks.registerSpawnInfo(dispatcher); }
             // 4·5. 명령어는 한국어·영어 둘 다 (같은 일)
             for (String name : new String[]{"money", "돈"}) dispatcher.register(Commands.literal(name).executes(PokeServer::balance));
             for (String name : new String[]{"spawn", "광장"}) dispatcher.register(Commands.literal(name).executes(c -> {

@@ -28,7 +28,7 @@ public final class BiomeFix {
     private BiomeFix() {}
 
     /** 3 = 4.21.0 마인크래프트 기후값으로 판단. 1·2(4.19.0·4.20.0)로 고친 청크는 원래대로 되돌린 뒤 다시 맞춤. */
-    static final int VERSION = 3;
+    static final int VERSION = 4;
     static final AttachmentType<Integer> DONE = AttachmentRegistry.createPersistent(ResourceLocation.fromNamespaceAndPath("pokeserver", "biomefix"), Codec.INT);
     /** 바꾸기 전(원래) 바이옴 (되돌리기용): 바꾼 4x4칸마다 "칸번호:시작qy:바이옴*개수,바이옴*개수..." (아래에서 위로) */
     static final AttachmentType<List<String>> ORIG = AttachmentRegistry.createPersistent(ResourceLocation.fromNamespaceAndPath("pokeserver", "biomefix_orig"), Codec.STRING.listOf());
@@ -81,7 +81,6 @@ public final class BiomeFix {
 
     /** 칸 바이옴(cur)과 바닐라가 고를 바이옴(v)의 지형 종류를 비교해, 다르면 같은 계열에서 맞는 바이옴. 같으면 null(그대로: 드문 바이옴도 맞는 지형에선 그대로) */
     static String decide(String cur, String v) {
-        if (CAVE.contains(cur)) return null;   // 동굴 바이옴은 땅 위로 드러나도 그대로
         Shape c = shape(cur), k = shape(v);
         boolean water = c == Shape.DEEP || c == Shape.OCEAN || c == Shape.RIVER;
         String[] t = BY_FAMILY[family(cur)];
@@ -252,7 +251,12 @@ public final class BiomeFix {
             String vv = v[k];
             // 호수(청크 대부분이 물이거나 깊이 8칸 이상): 바닐라는 땅 바이옴으로 부르지만 강으로. 작은 연못은 그대로 둘레 바이옴 (혼자 깊은 웅덩이는 아래 다듬기에서 둘레를 따름)
             if (lake(lakeCols, water[k]) && !isWater(shape(vv))) vv = "river";
-            String toName = decide(before[k], vv);
+            String toName;
+            if (CAVE.contains(before[k])) {   // 동굴 바이옴은 마른 땅 위로 드러나면 그대로, 물 위면 바닐라 물 모양대로 (바다·강·해변)
+                Shape s = water[k] == 0 ? Shape.LAND : shape(vv);
+                int slot = s == Shape.DEEP ? 0 : s == Shape.OCEAN ? 1 : s == Shape.RIVER ? 2 : s == Shape.COAST ? 3 : -1;
+                toName = slot < 0 ? null : BY_FAMILY[family(before[k])][slot];
+            } else toName = decide(before[k], vv);
             target[k] = toName == null ? null : pick(reg, curH[k], before[k], toName, m.set(bx + (k / 4) * 4 + 2, Math.max(floor[k], sea) + 1, bz + (k % 4) * 4 + 2));
             after[k] = target[k] == null ? before[k] : target[k].unwrapKey().get().location().getPath();
         }
@@ -261,10 +265,10 @@ public final class BiomeFix {
         for (int k = 0; k < 16; k++) {
             String same = null; boolean uniform = true;
             for (int n : neighbors(k)) { if (same == null) same = after[n]; else if (!same.equals(after[n])) uniform = false; }
-            if (!uniform || same.equals(after[k]) || CAVE.contains(before[k])) continue;
+            if (!uniform || same.equals(after[k]) || CAVE.contains(before[k]) && water[k] == 0) continue;
             if (same.equals(before[k])) { target[k] = null; smooth[k] = same; continue; }
             var h = reg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(same)));
-            if (h.isPresent() && !colder(curH[k].value(), h.get().value(), m.set(bx + (k / 4) * 4 + 2, Math.max(floor[k], sea) + 1, bz + (k % 4) * 4 + 2))) { target[k] = h.get(); smooth[k] = same; }
+            if (h.isPresent() && (frozenLand(before[k], same) || !colder(curH[k].value(), h.get().value(), m.set(bx + (k / 4) * 4 + 2, Math.max(floor[k], sea) + 1, bz + (k % 4) * 4 + 2)))) { target[k] = h.get(); smooth[k] = same; }
         }
         after = smooth;
         boolean any = false;
@@ -303,6 +307,9 @@ public final class BiomeFix {
         return orig;
     }
 
+    /** 얼어붙은 계열끼리 땅으로 (얼어붙은 바다 → 눈 덮인 평원 등): 눈 안전장치 예외. 빙산이 있는 땅이 평원으로 뜨지 않게. 눈이 안 오던 자리엔 눈이 쌓이기 시작함 */
+    static boolean frozenLand(String cur, String to) { return family(cur) == 0 && family(to) == 0 && !isWater(shape(to)); }
+
     static final int LAKE_DEPTH = 3, LAKE_COLS = 12;
     static boolean lake(int lakeCols, int water) { return water >= 8 || lakeCols >= LAKE_COLS && water >= LAKE_DEPTH; }
     static boolean isWater(Shape s) { return s == Shape.DEEP || s == Shape.OCEAN || s == Shape.RIVER; }
@@ -317,7 +324,8 @@ public final class BiomeFix {
     /** 바꿀 바이옴 (눈 안전장치 통과). 더 추워지면 같은 자리의 보통 계열로 (예: 눈 안 오는 깊고 얼어붙은 바다가 땅이면 평원). 안 되면 null */
     static Holder<Biome> pick(net.minecraft.core.Registry<Biome> reg, Holder<Biome> curH, String cur, String toName, BlockPos pos) {
         var h = reg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(toName)));
-        if (h.isPresent() && colder(curH.value(), h.get().value(), pos)) {
+        if (h.isPresent() && !frozenLand(cur, toName) && colder(curH.value(), h.get().value(), pos)) {
+            if (family(cur) == 0 && family(toName) == 0 && shape(toName) != Shape.RIVER) return null;   // 얼어붙은 바다는 그대로 (바다가 얼기 시작하지 않게)
             int slot = java.util.Arrays.asList(BY_FAMILY[family(cur)]).indexOf(toName);
             h = slot < 0 ? java.util.Optional.empty() : reg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(BY_FAMILY[2][slot])));
         }

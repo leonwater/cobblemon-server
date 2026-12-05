@@ -588,6 +588,226 @@ public final class CobblemonHooks {
         return rows.isEmpty() && herds.isEmpty() ? 0 : 1;
     }
 
+    /** 4.22.0 /출현 종 (/spawninfo): 누구나. 그 종이 나오는 곳(차원·바이옴)·조건·확률만 본인에게만 보여 줌 (다른 글 없음).
+     *  확률은 바이옴마다 (그룹 비율 × 이 설정 가중치 ÷ 그 바이옴에 맞는 같은 그룹·같은 자리 종류 설정의 가중치 합)이라 시간·날씨·주변 블록은 뺀 대략값.
+     *  전설·환상은 자연 출현을 막으니 1시간 소환 기준 (legendTick: 50%, 2번 연속 실패하면 다음엔 꼭 → 오래 보면 시간당 4/7). */
+    static void registerSpawnInfo(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> d) {
+        for (String name : new String[]{"출현", "spawninfo"}) d.register(net.minecraft.commands.Commands.literal(name)
+                .then(net.minecraft.commands.Commands.argument("species", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(koNames().keySet(), b))
+                        .executes(c -> spawnInfo(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "species")))));
+    }
+
+    static java.util.Map<String, String> KO;   // 한국어 이름(띄어쓰기 없이) → 종 id
+    static java.util.Map<String, String> koNames() {
+        if (KO != null) return KO;
+        var m = new java.util.TreeMap<String, String>();
+        try {
+            var path = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("cobblemon").flatMap(c -> c.findPath("assets/cobblemon/lang/ko_kr.json"));
+            if (path.isPresent()) for (var e : com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(path.get())).getAsJsonObject().entrySet()) {
+                String k = e.getKey();
+                if (!k.startsWith("cobblemon.species.") || !k.endsWith(".name")) continue;
+                String id = k.substring(18, k.length() - 5);
+                if (com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(id) != null) m.putIfAbsent(e.getValue().getAsString().replace(" ", ""), id);
+            }
+        } catch (Exception ex) { PokeServer.LOG.warn("포켓몬 한국어 이름 읽기 실패", ex); }
+        return KO = m;
+    }
+
+    static final java.util.Map<String, String> DIM_KO = java.util.Map.of("poke:wild", "야생", "poke:nether", "지옥", "poke:end", "엔더");
+    static final java.util.Map<String, String> TIME_KO = java.util.Map.of("day", "낮", "night", "밤", "dawn", "새벽", "dusk", "해질녘", "morning", "아침",
+            "noon", "한낮", "afternoon", "오후", "midnight", "한밤", "twilight", "새벽·해질녘");
+    static final java.util.Map<String, String> TYPE_KO = java.util.Map.of("grounded", "땅 위", "submerged", "물속", "surface", "물 위", "seafloor", "물 바닥", "fishing", "낚시", "lavafloor", "용암 바닥");
+    static final java.util.Map<String, String> STRUCT_KO = java.util.Map.ofEntries(java.util.Map.entry("village", "마을"), java.util.Map.entry("ruined_portal", "폐허가 된 차원문"),
+            java.util.Map.entry("stronghold", "요새"), java.util.Map.entry("mineshaft", "폐광"), java.util.Map.entry("ancient_city", "고대 도시"), java.util.Map.entry("shipwreck", "난파선"),
+            java.util.Map.entry("ocean_ruin", "해저 폐허"), java.util.Map.entry("desert_pyramid", "사막 피라미드"), java.util.Map.entry("jungle_pyramid", "정글 사원"), java.util.Map.entry("igloo", "이글루"),
+            java.util.Map.entry("pillager_outpost", "약탈자 전초기지"), java.util.Map.entry("mansion", "삼림 대저택"), java.util.Map.entry("trial_chambers", "시련의 회당"), java.util.Map.entry("trail_ruins", "오솔길 폐허"),
+            java.util.Map.entry("bastion_remnant", "보루 잔해"), java.util.Map.entry("fortress", "네더 요새"), java.util.Map.entry("end_city", "엔드 시티"), java.util.Map.entry("swamp_hut", "늪지 오두막"),
+            java.util.Map.entry("ocean_monument", "해저 유적"), java.util.Map.entry("monument", "해저 유적"));
+    static java.util.Map<String, java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>> DIM_BIOMES;
+    static java.util.Map<String, Double> WSUM;   // "그룹|자리 종류|바이옴" → 가중치 합
+
+    static boolean fits(com.cobblemon.mod.common.api.spawning.detail.SpawnDetail d, com.cobblemon.mod.common.api.spawning.condition.SpawningCondition<?> c, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> b) {
+        if (d.getAnticonditions().stream().anyMatch(a -> a.getBiomes() != null && a.getBiomes().stream().anyMatch(x -> x.fits(b)))) return false;
+        return c == null || c.getBiomes() == null || c.getBiomes().isEmpty() || c.getBiomes().stream().anyMatch(x -> x.fits(b));
+    }
+
+    /** 출현 설정이 우리 차원(야생·지옥·엔더)에 나올 수 있나: 차원 조건이 있으면 그 안에 우리 차원이 있어야 함 */
+    static boolean dimOk(com.cobblemon.mod.common.api.spawning.condition.SpawningCondition<?> c, String dim) {
+        return c == null || c.getDimensions() == null || c.getDimensions().isEmpty() || c.getDimensions().stream().anyMatch(x -> x.toString().equals(dim));
+    }
+
+    static void spawnTables(MinecraftServer server) {
+        if (WSUM != null) return;
+        DIM_BIOMES = new java.util.LinkedHashMap<>();
+        for (String dim : LEGEND_DIMS) {
+            var level = server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(dim)));
+            if (level != null) DIM_BIOMES.put(dim, level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes().stream()
+                    .sorted(java.util.Comparator.comparing(h -> h.unwrapKey().map(k -> k.location().toString()).orElse(""))).toList());
+        }
+        var w = new java.util.HashMap<String, Double>();
+        for (var d : com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools.WORLD_SPAWN_POOL.getDetails()) {
+            String type = d.getSpawnablePositionType().getName();
+            var conds = d.getConditions().isEmpty() ? java.util.Collections.<com.cobblemon.mod.common.api.spawning.condition.SpawningCondition<?>>singletonList(null) : d.getConditions();
+            for (var e : DIM_BIOMES.entrySet()) for (var b : e.getValue())
+                if (conds.stream().anyMatch(c -> dimOk(c, e.getKey()) && fits(d, c, b)))
+                    w.merge(d.getBucket() + "|" + type + "|" + b.unwrapKey().map(k -> k.location().toString()).orElse(""), (double) d.getWeight(), Double::sum);
+        }
+        WSUM = w;
+    }
+
+    static int spawnInfo(ServerPlayer p, String input) {
+        String key = input.replace(" ", "");
+        String id = koNames().getOrDefault(key, key.toLowerCase(java.util.Locale.ROOT));
+        var sp = id.matches("[a-z0-9_.-]+") ? com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(id) : null;   // 다른 글자는 id로 못 씀 (예외)
+        if (sp == null) { p.sendSystemMessage(Component.literal("그런 포켓몬이 없어요: " + input).withStyle(ChatFormatting.RED)); return 0; }
+        var lines = spawnLines(p.server, sp);
+        lines.forEach(p::sendSystemMessage);
+        return 1;
+    }
+
+    static Component label(String name) { return Component.literal(name + " ").withStyle(ChatFormatting.GOLD); }
+
+    static String pct(double v) { return v >= 1 ? String.format("%.1f", v) : v <= 0 ? "0" : new java.math.BigDecimal(v).round(new java.math.MathContext(2)).stripTrailingZeros().toPlainString(); }   // 1% 아래는 유효숫자 두 자리
+
+    static java.util.List<Component> spawnLines(MinecraftServer server, com.cobblemon.mod.common.pokemon.Species sp) {
+        spawnTables(server);
+        var out = new java.util.ArrayList<Component>();
+        var labels = sp.getLabels();
+        if (labels.contains("legendary") || labels.contains("mythical")) {
+            if (legends == null) buildLegends(server);
+            for (String dim : LEGEND_DIMS) {
+                var pool = legends.getOrDefault(dim, java.util.Map.of());
+                if (!pool.containsKey(sp)) continue;
+                double share = (double) legendWeight(sp) / pool.keySet().stream().mapToInt(CobblemonHooks::legendWeight).sum();
+                out.add(label("장소").copy().append(Component.literal(DIM_KO.get(dim) + " 어디든" + (dim.equals("poke:wild") ? " (초보 구역 밖)" : ""))));
+                out.add(label("조건").copy().append(Component.literal("1시간마다, 야생·지옥·엔더에 있는 접속자 중 무작위 1명 근처 (그 사람이 " + DIM_KO.get(dim) + "에 있을 때)")));
+                out.add(label("확률").copy().append(Component.literal("1시간마다 약 " + pct(400.0 / 7 * share) + "% (전설 출현 약 57% × 이 종 " + pct(100 * share) + "%)")));
+            }
+            if (out.isEmpty()) out.add(label("장소").copy().append(Component.literal("없음")));
+            return out;
+        }
+        var buckets = com.cobblemon.mod.common.api.spawning.BestSpawner.INSTANCE.getConfig().getWorldBuckets();
+        float bsum = 0; for (float f : buckets.values()) bsum += f;
+        boolean safeOut = bst(sp.getStandardForm()) > SAFE_BST || evolveLevel(sp.getStandardForm()) > SAFE_LEVEL;
+        record Row(java.util.Map<String, java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>> where, Component cond, java.util.Map<String, Double> prob) {}
+        var rows = new java.util.LinkedHashMap<String, Row>();
+        for (var d : com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools.WORLD_SPAWN_POOL.getDetails()) {
+            double frac;
+            if (d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail pd && isSpecies(sp, pd.getPokemon())) frac = 1;
+            else if (d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonHerdSpawnDetail hd) {
+                double all = 0, mine = 0;
+                for (var m : hd.getHerdablePokemon()) { all += m.getWeight(); if (isSpecies(sp, m.getPokemon())) mine += m.getWeight(); }
+                if (mine == 0) continue;
+                frac = mine / all;
+            } else continue;
+            String type = d.getSpawnablePositionType().getName();
+            double share = buckets.getOrDefault(d.getBucket(), 0f) / bsum;
+            var conds = d.getConditions().isEmpty() ? java.util.Collections.<com.cobblemon.mod.common.api.spawning.condition.SpawningCondition<?>>singletonList(null) : d.getConditions();
+            for (var c : conds) {
+                var where = new java.util.LinkedHashMap<String, java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>>();
+                var prob = new java.util.HashMap<String, Double>();
+                for (var e : DIM_BIOMES.entrySet()) {
+                    if (!dimOk(c, e.getKey())) continue;
+                    var fit = e.getValue().stream().filter(b -> fits(d, c, b)).toList();
+                    if (fit.isEmpty()) continue;
+                    where.put(e.getKey(), fit);
+                    for (var b : fit) {
+                        String id = b.unwrapKey().map(k -> k.location().toString()).orElse("");
+                        prob.put(id, 100 * share * d.getWeight() / WSUM.getOrDefault(d.getBucket() + "|" + type + "|" + id, (double) d.getWeight()) * frac);
+                    }
+                }
+                if (where.isEmpty()) continue;
+                var cond = condText(type, c, d);
+                if (safeOut && where.containsKey("poke:wild")) cond.append(Component.literal(" · 야생은 초보 구역 밖"));
+                String k = where.toString() + "|" + cond.getString();
+                var row = rows.computeIfAbsent(k, x -> new Row(where, cond, new java.util.HashMap<>()));
+                prob.forEach((b, v) -> row.prob().merge(b, v, Double::sum));
+            }
+        }
+        if (rows.isEmpty()) { out.add(label("장소").copy().append(Component.literal("없음"))); return out; }
+        for (var r : rows.values()) {
+            var loc = label("장소").copy();
+            boolean first = true;
+            for (var e : r.where().entrySet()) {
+                if (!first) loc.append(Component.literal(" / "));
+                first = false;
+                loc.append(Component.literal(DIM_KO.get(e.getKey()) + ": ").withStyle(ChatFormatting.AQUA));
+                for (int i = 0; i < e.getValue().size(); i++) {
+                    if (i > 0) loc.append(Component.literal(", "));
+                    var id = e.getValue().get(i).unwrapKey().get().location();
+                    loc.append(Component.translatable("biome." + id.getNamespace() + "." + id.getPath()));
+                }
+            }
+            out.add(loc);
+            out.add(label("조건").copy().append(r.cond()));
+            double lo = r.prob().values().stream().mapToDouble(Double::doubleValue).min().orElse(0), hi = r.prob().values().stream().mapToDouble(Double::doubleValue).max().orElse(0);
+            out.add(label("확률").copy().append(Component.literal("약 " + (pct(lo).equals(pct(hi)) ? pct(hi) : pct(lo) + "~" + pct(hi)) + "% (출현 1번당)")));
+        }
+        return out;
+    }
+
+    static Component regName(com.cobblemon.mod.common.api.conditional.RegistryLikeCondition<?> r, boolean block) {
+        if (r instanceof com.cobblemon.mod.common.api.conditional.RegistryLikeIdentifierCondition<?> i)
+            return block ? net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(i.getIdentifier()).getName() : net.minecraft.core.registries.BuiltInRegistries.ITEM.get(i.getIdentifier()).getDescription();
+        if (r instanceof com.cobblemon.mod.common.api.conditional.RegistryLikeTagCondition<?> t) return Component.literal("#" + t.getTag().location().getPath());
+        return Component.literal(String.valueOf(r));
+    }
+
+    static String range(String what, Number lo, Number hi, Number min, Number max) {
+        if (lo != null && min != null && lo.doubleValue() <= min.doubleValue()) lo = null;
+        if (hi != null && max != null && hi.doubleValue() >= max.doubleValue()) hi = null;
+        if (lo == null && hi == null) return null;
+        String a = lo == null ? null : String.valueOf(lo.intValue()), b = hi == null ? null : String.valueOf(hi.intValue());
+        return what + " " + (a != null && b != null ? a + "~" + b : a != null ? a + " 이상" : b + " 이하");
+    }
+
+    /** 자리 종류·시간·날씨·하늘·높이·밝기·구조물·주변 블록·물 깊이·낚시 조건을 한 줄로 */
+    static net.minecraft.network.chat.MutableComponent condText(String type, com.cobblemon.mod.common.api.spawning.condition.SpawningCondition<?> c, com.cobblemon.mod.common.api.spawning.detail.SpawnDetail d) {
+        var parts = new java.util.ArrayList<Component>();
+        parts.add(Component.literal(TYPE_KO.getOrDefault(type, type)));
+        if (c != null) {
+            if (c.getTimeRange() != null) {
+                String t = "특정 시간";
+                for (var e : com.cobblemon.mod.common.api.spawning.TimeRange.Companion.getTimeRanges().entrySet()) if (e.getValue().equals(c.getTimeRange())) { t = TIME_KO.getOrDefault(e.getKey(), e.getKey()); break; }
+                parts.add(Component.literal(t));
+            }
+            if (c.isRaining() != null) parts.add(Component.literal(c.isRaining() ? "비 올 때" : "비 안 올 때"));
+            if (c.isThundering() != null) parts.add(Component.literal(c.isThundering() ? "천둥 칠 때" : "천둥 안 칠 때"));
+            if (c.getCanSeeSky() != null) parts.add(Component.literal(c.getCanSeeSky() ? "하늘이 보이는 곳" : "하늘이 안 보이는 곳"));
+            if (c.getMoonPhase() != null) parts.add(Component.literal("특정 달 모양"));
+            if (Boolean.TRUE.equals(c.isSlimeChunk())) parts.add(Component.literal("슬라임 청크"));
+            for (String r : new String[]{range("높이", c.getMinY(), c.getMaxY(), null, null), range("밝기", c.getMinLight(), c.getMaxLight(), 0, 15), c.getMinSkyLight() != null && c.getMinSkyLight() >= 8 && (c.getMaxSkyLight() == null || c.getMaxSkyLight() >= 15) ? "바깥" : range("하늘빛", c.getMinSkyLight(), c.getMaxSkyLight(), 0, 15)})
+                if (r != null) parts.add(Component.literal(r));
+            if (c.getStructures() != null && !c.getStructures().isEmpty())
+                parts.add(Component.literal("구조물: " + String.join(", ", c.getStructures().stream().map(e -> e.map(id -> id.getPath(), tag -> tag.location().getPath())).map(n -> STRUCT_KO.getOrDefault(n.replaceAll("_(plains|desert|savanna|snowy|taiga|cold|warm|jungle|swamp|mountain|nether|ocean|standard)$", ""), n)).distinct().toList())));
+            if (c instanceof com.cobblemon.mod.common.api.spawning.condition.AreaTypeSpawningCondition<?> a && a.getNeededNearbyBlocks() != null && !a.getNeededNearbyBlocks().isEmpty()) {
+                var m = Component.literal("근처에 ");
+                for (int i = 0; i < a.getNeededNearbyBlocks().size(); i++) { if (i > 0) m.append(Component.literal(" 또는 ")); m.append(regName(a.getNeededNearbyBlocks().get(i), true)); }
+                parts.add(m);
+            }
+            if (c instanceof com.cobblemon.mod.common.api.spawning.condition.SubmergedTypeSpawningCondition<?> s) {
+                String r = range("물 깊이", s.getMinDepth(), s.getMaxDepth(), null, null);
+                if (r != null) parts.add(Component.literal(r));
+                if (s.getFluid() != null) parts.add(Component.literal("액체: ").append(regName(s.getFluid(), false)));
+            }
+            if (c instanceof com.cobblemon.mod.common.api.spawning.condition.FishingSpawningCondition f) {
+                if (f.getRod() != null) parts.add(Component.literal("낚싯대: ").append(regName(f.getRod(), false)));
+                if (f.getBait() != null) parts.add(Component.literal("미끼: ").append(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(f.getBait()).getDescription()));
+                String r = range("루어", f.getMinLureLevel(), f.getMaxLureLevel(), 0, null);
+                if (r != null) parts.add(Component.literal(r));
+                if (f.getNeededNearbyBlocks() != null && !f.getNeededNearbyBlocks().isEmpty()) {
+                    var m = Component.literal("근처에 ");
+                    for (int i = 0; i < f.getNeededNearbyBlocks().size(); i++) { if (i > 0) m.append(Component.literal(" 또는 ")); m.append(regName(f.getNeededNearbyBlocks().get(i), true)); }
+                    parts.add(m);
+                }
+            }
+        }
+        var out = Component.literal("");
+        for (int i = 0; i < parts.size(); i++) { if (i > 0) out.append(Component.literal(" · ")); out.append(parts.get(i)); }
+        return out;
+    }
+
     static boolean isSpecies(com.cobblemon.mod.common.pokemon.Species species, com.cobblemon.mod.common.api.pokemon.PokemonProperties props) {
         return species.getName().equalsIgnoreCase(String.valueOf(props.getSpecies()).replaceFirst("^cobblemon:", ""));
     }
