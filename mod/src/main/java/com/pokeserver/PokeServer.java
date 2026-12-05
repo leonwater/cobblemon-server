@@ -284,7 +284,8 @@ public class PokeServer implements ModInitializer {
                     targets.forEach(p -> ServerPlayNetworking.send(p, Net.TutorialOpen.of(p)));
                     return targets.size();
                 })))
-                .then(Commands.literal("biomefix").executes(c -> BiomeFix.report(c.getSource()))   // 4.19.0 야생 바이옴 맞추기 보고 · off(원래대로) · on
+                .then(Commands.literal("biomefix").executes(c -> BiomeFix.report(c.getSource()))
+                        .then(Commands.literal("sim").then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(256, 40000)).executes(c -> BiomeFix.sim(c.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "radius")))))   // 4.19.0 야생 바이옴 맞추기 보고 · off(원래대로) · on
                         .then(Commands.literal("off").executes(c -> BiomeFix.setOff(c.getSource(), true)))
                         .then(Commands.literal("on").executes(c -> BiomeFix.setOff(c.getSource(), false))))
                 .then(Commands.literal("spawnchance").then(Commands.argument("species", StringArgumentType.word())   // 4.18.6 지금 선 자리에서 한 종의 출현 확률
