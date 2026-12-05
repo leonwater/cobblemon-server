@@ -27,26 +27,65 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class BiomeFix {
     private BiomeFix() {}
 
-    static final int VERSION = 1, DEEP = 8, DEEP_OCEAN = 25;
+    /** 2 = 4.20.0 땅·땅, 바다·바다(높이·깊이)까지 맞춤. 1(4.19.0)로 고친 청크는 원래대로 되돌린 뒤 다시 맞춤. */
+    static final int VERSION = 2, DEEP = 8, SHALLOW_MAX = 18, DEEP_MIN = 26, WATER_CAP = 40, LOW = 100, HIGH = 120, SHORE = 10;
     static final AttachmentType<Integer> DONE = AttachmentRegistry.createPersistent(ResourceLocation.fromNamespaceAndPath("pokeserver", "biomefix"), Codec.INT);
-    /** 바꾸기 전 바이옴 (되돌리기용): 바꾼 4x4칸마다 "칸번호:시작qy:바이옴*개수,바이옴*개수..." (아래에서 위로) */
+    /** 바꾸기 전(원래) 바이옴 (되돌리기용): 바꾼 4x4칸마다 "칸번호:시작qy:바이옴*개수,바이옴*개수..." (아래에서 위로) */
     static final AttachmentType<List<String>> ORIG = AttachmentRegistry.createPersistent(ResourceLocation.fromNamespaceAndPath("pokeserver", "biomefix_orig"), Codec.STRING.listOf());
 
-    /** 땅인데 바다·강 바이옴 → 땅 바이옴 (온도를 맞춰 눈·비가 새로 생기지 않게). */
-    static final Map<String, String> TO_LAND = Map.ofEntries(
-            Map.entry("frozen_ocean", "snowy_plains"), Map.entry("deep_frozen_ocean", "snowy_plains"), Map.entry("frozen_river", "snowy_plains"),
-            Map.entry("cold_ocean", "taiga"), Map.entry("deep_cold_ocean", "taiga"),
-            Map.entry("ocean", "plains"), Map.entry("deep_ocean", "plains"), Map.entry("river", "plains"),
-            Map.entry("lukewarm_ocean", "beach"), Map.entry("deep_lukewarm_ocean", "beach"), Map.entry("warm_ocean", "beach"));
-    /** 넓은 바다인데 땅 바이옴 → 바다 바이옴 [얕은, 깊은]. 목록에 없는 땅 바이옴은 보통 바다. */
+    /** 바다·강 바이옴 (땅이면 지면 블록으로 고름) */
+    static final java.util.Set<String> WATERY = java.util.Set.of("ocean", "deep_ocean", "cold_ocean", "deep_cold_ocean", "lukewarm_ocean", "deep_lukewarm_ocean",
+            "warm_ocean", "frozen_ocean", "deep_frozen_ocean", "river", "frozen_river");
+    /** 동굴 바이옴: 지표면에선 지면 블록으로 고름 (땅속은 그대로) */
+    static final java.util.Set<String> CAVE = java.util.Set.of("deep_dark", "dripstone_caves", "lush_caves");
+    /** 해변류: 바다에서 SHORE칸 넘게 높으면 지면 블록으로 고름 */
+    static final java.util.Set<String> SHORES = java.util.Set.of("beach", "snowy_beach", "stony_shore");
+    /** 낮은 땅 바이옴인데 산(HIGH 이상) → 같은 계열의 산 바이옴. 숲·타이가·정글·사막·늪은 언덕에도 나오는 바이옴이라 그대로. */
+    static final Map<String, String[]> UP = Map.of(
+            "plains", new String[]{"meadow"}, "sunflower_plains", new String[]{"meadow"},
+            "snowy_plains", new String[]{"snowy_slopes"}, "ice_spikes", new String[]{"snowy_slopes"}, "snowy_taiga", new String[]{"grove"},
+            "savanna", new String[]{"savanna_plateau"}, "badlands", new String[]{"wooded_badlands"});
+    /** 산 바이옴인데 낮은 땅(LOW 미만) → 같은 계열의 낮은 땅 바이옴 */
+    static final Map<String, String[]> DOWN = Map.of(
+            "meadow", new String[]{"plains"}, "snowy_slopes", new String[]{"snowy_plains"}, "grove", new String[]{"snowy_taiga"},
+            "frozen_peaks", new String[]{"snowy_plains"}, "jagged_peaks", new String[]{"snowy_plains"}, "stony_peaks", new String[]{"windswept_hills"},
+            "savanna_plateau", new String[]{"savanna"}, "windswept_savanna", new String[]{"savanna"}, "wooded_badlands", new String[]{"badlands"});
+    /** 바다 깊이 맞춤 */
+    static final Map<String, String> TO_DEEP = Map.of("ocean", "deep_ocean", "cold_ocean", "deep_cold_ocean", "lukewarm_ocean", "deep_lukewarm_ocean", "frozen_ocean", "deep_frozen_ocean");
+    static final Map<String, String> TO_SHALLOW = Map.of("deep_ocean", "ocean", "deep_cold_ocean", "cold_ocean", "deep_lukewarm_ocean", "lukewarm_ocean", "deep_frozen_ocean", "frozen_ocean");
+    /** 넓은 바다인데 땅·동굴·강 바이옴 → 바다 [얕은, 깊은]. 목록에 없으면 보통 바다. */
     static final String[] FROZEN = {"frozen_ocean", "deep_frozen_ocean"}, COLD = {"cold_ocean", "deep_cold_ocean"},
             WARM = {"warm_ocean", "warm_ocean"}, LUKEWARM = {"lukewarm_ocean", "deep_lukewarm_ocean"}, NORMAL = {"ocean", "deep_ocean"};
     static final Map<String, String[]> TO_SEA = new HashMap<>();
     static {
-        for (String b : new String[]{"snowy_plains", "ice_spikes", "snowy_taiga", "snowy_slopes", "frozen_peaks", "jagged_peaks", "grove", "snowy_beach"}) TO_SEA.put(b, FROZEN);
+        for (String b : new String[]{"snowy_plains", "ice_spikes", "snowy_taiga", "snowy_slopes", "frozen_peaks", "jagged_peaks", "grove", "snowy_beach", "frozen_river"}) TO_SEA.put(b, FROZEN);
         for (String b : new String[]{"taiga", "old_growth_pine_taiga", "old_growth_spruce_taiga", "windswept_hills", "windswept_gravelly_hills", "windswept_forest", "stony_shore", "stony_peaks"}) TO_SEA.put(b, COLD);
         for (String b : new String[]{"desert", "badlands", "eroded_badlands", "wooded_badlands", "savanna", "savanna_plateau", "windswept_savanna"}) TO_SEA.put(b, WARM);
         for (String b : new String[]{"jungle", "sparse_jungle", "bamboo_jungle", "mangrove_swamp", "beach"}) TO_SEA.put(b, LUKEWARM);
+    }
+
+    /** 바다·강·동굴 칸의 땅, 높은 해변: 실제 지면 블록과 높이로 후보 (앞에서부터, 눈 안전장치를 통과하는 첫 번째) */
+    static String[] bySurface(BlockState g, int ground, int sea) {
+        boolean high = ground >= (LOW + HIGH) / 2, shore = ground <= sea + 4;
+        if (g.is(Blocks.MYCELIUM)) return new String[]{"mushroom_fields"};
+        if (g.is(Blocks.MUD) || g.is(Blocks.MUDDY_MANGROVE_ROOTS)) return new String[]{"mangrove_swamp", "swamp"};
+        if (g.is(Blocks.RED_SAND) || g.is(net.minecraft.tags.BlockTags.TERRACOTTA)) return high ? new String[]{"wooded_badlands", "badlands"} : new String[]{"badlands"};
+        if (g.is(Blocks.SNOW_BLOCK) || g.is(Blocks.POWDER_SNOW)) return high ? new String[]{"snowy_slopes", "frozen_peaks"} : new String[]{"snowy_plains", "snowy_beach"};
+        if (g.is(net.minecraft.tags.BlockTags.SAND) || g.is(Blocks.SANDSTONE)) return shore ? new String[]{"beach", "snowy_beach", "desert"} : new String[]{"desert", "snowy_plains"};
+        if (g.is(Blocks.STONE) || g.is(Blocks.GRAVEL) || g.is(Blocks.ANDESITE) || g.is(Blocks.GRANITE) || g.is(Blocks.DIORITE) || g.is(Blocks.CALCITE)
+                || g.is(Blocks.TUFF) || g.is(Blocks.DEEPSLATE) || g.is(Blocks.COBBLESTONE))
+            return high ? new String[]{"stony_peaks", "windswept_gravelly_hills", "frozen_peaks"} : shore ? new String[]{"stony_shore", "snowy_beach"} : new String[]{"windswept_hills", "snowy_slopes"};
+        return high ? new String[]{"meadow", "windswept_hills", "snowy_slopes"} : new String[]{"plains", "snowy_plains", "taiga"};   // 풀·흙 등
+    }
+
+    /** 눈 안전장치: 이 자리(높이 반영 기온)에서 눈이 쌓이는지·물이 어는지가 두 바이옴에서 같은가. 다르면 그 후보는 안 씀 (블록이 바뀌면 안 되니). */
+    static boolean sameSnow(Biome a, Biome b, BlockPos p) {
+        for (int dy : new int[]{-4, 0, 4, 12}) {
+            var q = p.above(dy);
+            boolean ca = a.coldEnoughToSnow(q), cb = b.coldEnoughToSnow(q);
+            if (ca != cb || (ca && a.hasPrecipitation() != b.hasPrecipitation())) return false;
+        }
+        return true;
     }
 
     /** 바꾼 4x4칸 기록 (운영자 보고용, 서버를 끄면 사라짐): x, z, 원래, 바뀐 바이옴. */
@@ -54,8 +93,8 @@ public final class BiomeFix {
     static final List<Change> LOG = new ArrayList<>();
     static final int LOG_MAX = 200_000;
     static long calls, changedChunks, restored, nanos, maxNanos;
-    /** 검사한 청크의 4x4칸마다 고친 뒤 지표 바이옴 (바이옴이 아예 사라진 게 없는지 보기용) */
-    static final Map<String, Integer> SURFACE = new HashMap<>();
+    /** 검사한 4x4칸 수: "L:바이옴"(땅)·"W:바이옴"(물)·"U:바이옴"(겉면만 바뀐 칸의 땅속 동굴) → 칸 수, 고치기 전(BEFORE)과 뒤(AFTER). 출현 가능 넓이 비교용 */
+    static final Map<String, Integer> BEFORE = new HashMap<>(), AFTER = new HashMap<>();
     static final List<LevelChunk> RESEND = new ArrayList<>();
 
     /** 처음에 불러야 함: 표시(DONE) 종류가 청크를 디스크에서 읽기 전에 등록돼 있어야 저장된 표시가 사라지지 않음. */
@@ -76,6 +115,7 @@ public final class BiomeFix {
         }
         if (done != null && done >= VERSION) return;
         long t0 = System.nanoTime();
+        if (done != null) { restore(level, chunk); chunk.removeAttached(ORIG); }   // 예전 판(4.19.0)으로 고친 청크: 원래대로 되돌린 뒤 다시 (기록은 늘 원래 바이옴)
         var orig = fix(level, chunk);
         if (orig != null) { changedChunks++; RESEND.add(chunk); chunk.setAttached(ORIG, orig); }
         chunk.setAttached(DONE, VERSION);
@@ -153,8 +193,11 @@ public final class BiomeFix {
         RESEND.clear();
     }
 
-    static boolean cover(BlockState s) {
-        return s.is(Blocks.ICE) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.BLUE_ICE) || s.is(Blocks.FROSTED_ICE) || s.is(Blocks.SNOW);
+    /** 지면 찾을 때 건너뛰는 것: 덮인 눈·얼음, 나무 기둥, 큰 버섯, 대나무, 선인장 */
+    static boolean skip(BlockState s) {
+        return s.is(Blocks.ICE) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.BLUE_ICE) || s.is(Blocks.FROSTED_ICE) || s.is(Blocks.SNOW)
+                || s.is(net.minecraft.tags.BlockTags.LOGS) || s.is(Blocks.MUSHROOM_STEM) || s.is(Blocks.BROWN_MUSHROOM_BLOCK) || s.is(Blocks.RED_MUSHROOM_BLOCK)
+                || s.is(Blocks.BAMBOO) || s.is(Blocks.CACTUS);
     }
 
     /** @return 바꾼 칸의 원래 바이옴 기록 (ORIG 형식), 바꾼 칸이 없으면 null */
@@ -168,22 +211,41 @@ public final class BiomeFix {
         var m = new BlockPos.MutableBlockPos();
         for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
             int x = bx + i * 4 + 2, z = bz + j * 4 + 2;
-            int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z), y = top;
-            while (y > min && cover(chunk.getBlockState(m.set(x, y, z)))) y--;
+            // 진짜 지면: 잎 빼고, 나무 기둥·큰 버섯·대나무·선인장도 빼고, 위에 덮인 눈·얼음도 빼고
+            int y = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            while (y > min && skip(chunk.getBlockState(m.set(x, y, z)))) y--;
             int waterTop = y, water = 0;
-            while (y > min && water < DEEP_OCEAN && chunk.getBlockState(m.set(x, y, z)).getFluidState().is(FluidTags.WATER)) { water++; y--; }
-            boolean land = water == 0 && top >= sea, ocean = water >= DEEP && waterTop >= sea - 3 && waterTop <= sea;
-            var cur = chunk.getNoiseBiome(x >> 2, Math.min(top, sea) >> 2, z >> 2).unwrapKey().map(k -> k.location().getPath()).orElse("");
-            if (!land && !ocean) { SURFACE.merge(cur, 1, Integer::sum); continue; }
-            // 바다: 이미 바다·강 바이옴이면 그대로, 땅 바이옴이면 온도에 맞는 바다 (목록에 없으면 보통 바다)
-            String to = land ? TO_LAND.get(cur) : cur.isEmpty() || TO_LAND.containsKey(cur) ? null : TO_SEA.getOrDefault(cur, NORMAL)[water >= DEEP_OCEAN ? 1 : 0];
-            var h = to == null || to.equals(cur) ? java.util.Optional.<Holder.Reference<Biome>>empty() : reg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(to)));
-            SURFACE.merge(h.isPresent() ? to : cur, 1, Integer::sum);
-            if (h.isEmpty()) continue;
-            target[i * 4 + j] = h.get();
-            fromQy[i * 4 + j] = ((land ? top : y) - (land ? 16 : 8)) >> 2;   // 땅속 깊은 곳(동굴 바이옴)은 그대로
+            while (y > min && water < WATER_CAP && chunk.getBlockState(m.set(x, y, z)).getFluidState().is(FluidTags.WATER)) { water++; y--; }
+            int ground = y;   // 물이 있으면 물 바닥
+            boolean land = water == 0 && ground >= sea, ocean = water >= DEEP && waterTop >= sea - 3 && waterTop <= sea;
+            var curH = chunk.getNoiseBiome(x >> 2, Math.min(Math.max(ground, waterTop), sea) >> 2, z >> 2);
+            var cur = curH.unwrapKey().map(k -> k.location().getPath()).orElse("");
+            String cat = land ? "L:" : water > 0 ? "W:" : "O:";
+            String[] cand = null;
+            if (land) {
+                if (WATERY.contains(cur) || CAVE.contains(cur) || SHORES.contains(cur) && ground >= sea + SHORE) cand = bySurface(chunk.getBlockState(m.set(x, ground, z)), ground, sea);
+                else if (ground >= HIGH) cand = UP.get(cur);
+                else if (ground < LOW) cand = DOWN.get(cur);
+            } else if (ocean) {
+                boolean deep = water >= DEEP_MIN, shallow = water < SHALLOW_MAX;
+                if (TO_DEEP.containsKey(cur) || TO_SHALLOW.containsKey(cur) || cur.equals("warm_ocean")) {
+                    String t = deep ? TO_DEEP.get(cur) : shallow ? TO_SHALLOW.get(cur) : null;
+                    if (t != null) cand = new String[]{t};
+                } else if (!cur.isEmpty()) cand = new String[]{TO_SEA.getOrDefault(cur.equals("river") ? "" : cur, NORMAL)[deep ? 1 : 0]};
+            }
+            Holder<Biome> to = null;
+            if (cand != null) for (String c : cand) {
+                var h = reg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(c)));
+                if (h.isPresent() && !c.equals(cur) && sameSnow(curH.value(), h.get().value(), m.set(x, land ? ground + 1 : waterTop + 1, z))) { to = h.get(); break; }
+            }
+            BEFORE.merge(cat + cur, 1, Integer::sum);
+            AFTER.merge(cat + (to == null ? cur : to.unwrapKey().get().location().getPath()), 1, Integer::sum);
+            if (to != null && CAVE.contains(cur)) AFTER.merge("U:" + cur, 1, Integer::sum);   // 동굴 바이옴은 땅속(겉면 16칸 아래)에 그대로 남음
+            if (to == null) continue;
+            target[i * 4 + j] = to;
+            fromQy[i * 4 + j] = (ground - (land ? 16 : 8)) >> 2;   // 땅속 깊은 곳(동굴 바이옴)은 그대로
             any = true;
-            if (LOG.size() < LOG_MAX) LOG.add(new Change(x, z, cur, to));
+            if (LOG.size() < LOG_MAX) LOG.add(new Change(x, z, cur, to.unwrapKey().get().location().getPath()));
         }
         if (!any) return null;
         int qx0 = bx >> 2, qz0 = bz >> 2, qyMax = (chunk.getMaxBuildHeight() >> 2) - 1;
@@ -244,21 +306,15 @@ public final class BiomeFix {
                     .map(e -> e.getKey() + " " + e.getValue() + "칸(예 " + sample.get(e.getKey()).x() + " " + sample.get(e.getKey()).z() + ")").collect(java.util.stream.Collectors.joining(", "));
             lines.add(String.format("x %d~%d, z %d~%d  (%d칸, 약 %d블록²)  %s", x0, x1, z0, z1, g.size(), g.size() * 16, top));
         }
-        var biomes = new java.util.ArrayList<>(SURFACE.entrySet());
-        biomes.sort((a, b) -> b.getValue() - a.getValue());
+        // 바이옴별 넓이 (같은 곳을 고치기 전·후): 땅+물 합. 바뀐 게 큰 순서로
+        var names = new java.util.TreeSet<String>();
+        for (var k : BEFORE.keySet()) names.add(k.substring(2));
+        for (var k : AFTER.keySet()) names.add(k.substring(2));
+        java.util.function.BiFunction<Map<String, Integer>, String, Integer> area = (t, b) -> t.getOrDefault("L:" + b, 0) + t.getOrDefault("W:" + b, 0) + t.getOrDefault("O:" + b, 0);
         lines.add("");
-        lines.add("고친 뒤 지표 바이옴 (4x4칸 수): " + biomes.stream().map(e -> e.getKey() + " " + e.getValue()).collect(java.util.stream.Collectors.joining(", ")));
-        var wild = Plaza.wild(src.getServer());
-        if (wild != null) {
-            var missing = wild.getChunkSource().getGenerator().getBiomeSource().possibleBiomes().stream()
-                    .map(b -> b.unwrapKey().map(k -> k.location().getPath()).orElse("?")).filter(b -> !SURFACE.containsKey(b)).toList();
-            lines.add("검사한 곳 지표에 없는 바이옴 (동굴 바이옴은 땅속에 있음): " + missing);
-        }
-        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) {   // 얼어붙은 바다는 얼음판·빙산 위(땅 위 출현 자리)가 그대로 남음 (얼음 덮인 바다는 안 바꿈)
-            var noGround = new java.util.HashSet<>(TO_LAND.keySet());
-            noGround.removeAll(java.util.List.of(FROZEN));
-            lines.addAll(CobblemonHooks.biomeFixLost(src.getServer(), noGround));
-        }
+        lines.add("바이옴 넓이 (4x4칸, 고치기 전→후): " + names.stream().sorted((a, b) -> Math.abs(area.apply(AFTER, b) - area.apply(BEFORE, b)) - Math.abs(area.apply(AFTER, a) - area.apply(BEFORE, a)))
+                .map(b -> b + " " + area.apply(BEFORE, b) + "→" + area.apply(AFTER, b)).collect(java.util.stream.Collectors.joining(", ")));
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) lines.addAll(CobblemonHooks.biomeFixSpecies(src.getServer(), BEFORE, AFTER));
         try { java.nio.file.Files.write(src.getServer().getServerDirectory().resolve("biomefix_report.txt"), lines); } catch (java.io.IOException e) { PokeServer.LOG.warn("biomefix 보고서 저장 실패", e); }
         String stat = String.format("바이옴 맞추기 %s: 청크 %d개 검사, %d개 고침, %d개 되돌림, 4x4칸 %d곳, 덩어리 %d개. 청크당 평균 %.1fµs·최대 %.1fµs",
                 ServerData.get(src.getServer()).biomeFixOff ? "꺼짐" : "켜짐", calls, changedChunks, restored, LOG.size(), groups.size(), calls == 0 ? 0 : nanos / 1000.0 / calls, maxNanos / 1000.0);

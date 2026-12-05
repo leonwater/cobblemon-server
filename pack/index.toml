@@ -120,8 +120,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.19.0.jar"
-hash = "abf7040ebd48f03a667e894041bbe871c6408fb4818ffccbc518560bb0ccd4e3"
+file = "mods/pokeserver-4.20.0.jar"
+hash = "cb4fa2cbedb50374f2fa66a6216b7aef322f89a56db4377e057ffa177c3ec95a"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
