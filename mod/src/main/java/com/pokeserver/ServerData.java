@@ -25,6 +25,8 @@ public class ServerData extends SavedData {
     public final Map<UUID, CompoundTag> stats = new HashMap<>();
     /** 1. 전설 자동 출현(1시간마다)은 운영자가 /pokeserver legend 를 처음 친 뒤부터. */
     public boolean legendsOn;
+    /** 4.19.0 /pokeserver biomefix off: 야생 바이옴 맞추기를 끄고 고쳤던 청크를 원래 바이옴으로 되돌림 (불러올 때마다). */
+    public boolean biomeFixOff;
 
     public CompoundTag stats(UUID id) {
         setDirty();
@@ -67,6 +69,7 @@ public class ServerData extends SavedData {
         CompoundTag caps = tag.getCompound("capFloor");
         for (String k : caps.getAllKeys()) d.capFloor.put(UUID.fromString(k), caps.getInt(k));
         d.legendsOn = tag.getBoolean("legendsOn");
+        d.biomeFixOff = tag.getBoolean("biomeFixOff");
         return d;
     }
 
@@ -81,6 +84,7 @@ public class ServerData extends SavedData {
         });
         tag.put("plots", plots);
         tag.putBoolean("legendsOn", legendsOn);
+        tag.putBoolean("biomeFixOff", biomeFixOff);
         CompoundTag prices = new CompoundTag();
         shopPrices.forEach((k, v) -> { CompoundTag t = new CompoundTag(); t.putLong("buy", v[0]); t.putLong("sell", v[1]); t.putLong("origBuy", v[2]); t.putLong("origSell", v[3]); prices.put(k, t); });
         tag.put("shopPrices", prices);

@@ -29,6 +29,8 @@ public final class BiomeFix {
 
     static final int VERSION = 1, DEEP = 8, DEEP_OCEAN = 25;
     static final AttachmentType<Integer> DONE = AttachmentRegistry.createPersistent(ResourceLocation.fromNamespaceAndPath("pokeserver", "biomefix"), Codec.INT);
+    /** 바꾸기 전 바이옴 (되돌리기용): 바꾼 4x4칸마다 "칸번호:시작qy:바이옴*개수,바이옴*개수..." (아래에서 위로) */
+    static final AttachmentType<List<String>> ORIG = AttachmentRegistry.createPersistent(ResourceLocation.fromNamespaceAndPath("pokeserver", "biomefix_orig"), Codec.STRING.listOf());
 
     /** 땅인데 바다·강 바이옴 → 땅 바이옴 (온도를 맞춰 눈·비가 새로 생기지 않게). */
     static final Map<String, String> TO_LAND = Map.ofEntries(
@@ -51,7 +53,7 @@ public final class BiomeFix {
     record Change(int x, int z, String from, String to) {}
     static final List<Change> LOG = new ArrayList<>();
     static final int LOG_MAX = 200_000;
-    static long calls, changedChunks, nanos, maxNanos;
+    static long calls, changedChunks, restored, nanos, maxNanos;
     /** 검사한 청크의 4x4칸마다 고친 뒤 지표 바이옴 (바이옴이 아예 사라진 게 없는지 보기용) */
     static final Map<String, Integer> SURFACE = new HashMap<>();
     static final List<LevelChunk> RESEND = new ArrayList<>();
@@ -64,13 +66,79 @@ public final class BiomeFix {
     static void onLoad(ServerLevel level, LevelChunk chunk) {
         if (!level.dimension().location().toString().equals(Plaza.DIM)) return;
         Integer done = chunk.getAttached(DONE);
+        if (ServerData.get(level.getServer()).biomeFixOff) {   // 꺼짐: 고쳤던 청크면 원래대로, 표시를 지움 (다시 켜면 그때 지형을 보고 새로 고침)
+            if (done == null) return;
+            if (restore(level, chunk)) { restored++; RESEND.add(chunk); }
+            chunk.removeAttached(DONE);
+            chunk.removeAttached(ORIG);
+            chunk.setUnsaved(true);
+            return;
+        }
         if (done != null && done >= VERSION) return;
         long t0 = System.nanoTime();
-        if (fix(level, chunk)) { changedChunks++; RESEND.add(chunk); }
+        var orig = fix(level, chunk);
+        if (orig != null) { changedChunks++; RESEND.add(chunk); chunk.setAttached(ORIG, orig); }
         chunk.setAttached(DONE, VERSION);
         chunk.setUnsaved(true);
         long dt = System.nanoTime() - t0;
         calls++; nanos += dt; maxNanos = Math.max(maxNanos, dt);
+    }
+
+    /** /pokeserver biomefix on|off: 저장하고, 지금 불러와 있는 야생 청크(사람 주변)에 바로 적용. */
+    static int setOff(net.minecraft.commands.CommandSourceStack src, boolean off) {
+        var server = src.getServer();
+        var data = ServerData.get(server);
+        data.biomeFixOff = off;
+        data.setDirty();
+        var level = Plaza.wild(server);
+        int n = 0;
+        if (level != null) {
+            int r = server.getPlayerList().getViewDistance() + 1;
+            var seen = new java.util.HashSet<Long>();
+            for (var p : level.players()) {
+                var cp = p.chunkPosition();
+                for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+                    var c = level.getChunkSource().getChunkNow(cp.x + dx, cp.z + dz);
+                    if (c != null && seen.add(c.getPos().toLong())) { onLoad(level, c); n++; }
+                }
+            }
+            for (long k : level.getForcedChunks()) {   // forceload로 늘 불러와 있는 청크 (광장 등)
+                var c = level.getChunkSource().getChunkNow(net.minecraft.world.level.ChunkPos.getX(k), net.minecraft.world.level.ChunkPos.getZ(k));
+                if (c != null && seen.add(k)) { onLoad(level, c); n++; }
+            }
+        }
+        int checked = n;
+        src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(off
+                ? "바이옴 맞추기 끔: 고쳤던 곳은 불러올 때마다 원래 바이옴으로 돌아감 (지금 불러온 청크 " + checked + "개 바로 처리, 블록·상자는 그대로)"
+                : "바이옴 맞추기 켬: 처음 불러오는 청크부터 다시 맞춤 (지금 불러온 청크 " + checked + "개 바로 처리)"), true);
+        return 1;
+    }
+
+    /** 저장해 둔 원래 바이옴으로 되돌림. @return 되돌린 칸이 있으면 true */
+    static boolean restore(ServerLevel level, LevelChunk chunk) {
+        var orig = chunk.getAttached(ORIG);
+        if (orig == null || orig.isEmpty()) return false;
+        var reg = level.registryAccess().registryOrThrow(Registries.BIOME);
+        @SuppressWarnings("unchecked") List<Holder<Biome>>[] col = new List[16];
+        int[] fromQy = new int[16];
+        for (String e : orig) {
+            String[] a = e.split(":", 3);
+            int k = Integer.parseInt(a[0]);
+            fromQy[k] = Integer.parseInt(a[1]);
+            col[k] = new ArrayList<>();
+            for (String run : a[2].split(",")) {
+                int star = run.lastIndexOf('*');
+                var h = reg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.parse(run.substring(0, star))));
+                if (h.isEmpty()) { PokeServer.LOG.warn("바이옴 되돌리기: 모르는 바이옴 {} ({})", run, chunk.getPos()); return false; }
+                for (int i = Integer.parseInt(run.substring(star + 1)); i > 0; i--) col[k].add(h.get());
+            }
+        }
+        int qx0 = chunk.getPos().getMinBlockX() >> 2, qz0 = chunk.getPos().getMinBlockZ() >> 2;
+        chunk.fillBiomesFromNoise((qx, qy, qz, sampler) -> {
+            int k = (qx - qx0) * 4 + (qz - qz0), i = qy - fromQy[k];
+            return col[k] != null && i >= 0 && i < col[k].size() ? col[k].get(i) : chunk.getNoiseBiome(qx, qy, qz);
+        }, level.getChunkSource().randomState().sampler());
+        return true;
     }
 
     /** 틱 끝에: 바뀐 청크를 보고 있는 사람에게 바이옴을 다시 보냄 (/fillbiome과 같음). */
@@ -89,8 +157,8 @@ public final class BiomeFix {
         return s.is(Blocks.ICE) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.BLUE_ICE) || s.is(Blocks.FROSTED_ICE) || s.is(Blocks.SNOW);
     }
 
-    /** @return 바꾼 칸이 있으면 true */
-    static boolean fix(ServerLevel level, LevelChunk chunk) {
+    /** @return 바꾼 칸의 원래 바이옴 기록 (ORIG 형식), 바꾼 칸이 없으면 null */
+    static List<String> fix(ServerLevel level, LevelChunk chunk) {
         int sea = level.getSeaLevel(), min = chunk.getMinBuildHeight();
         var reg = level.registryAccess().registryOrThrow(Registries.BIOME);
         int bx = chunk.getPos().getMinBlockX(), bz = chunk.getPos().getMinBlockZ();
@@ -117,13 +185,27 @@ public final class BiomeFix {
             any = true;
             if (LOG.size() < LOG_MAX) LOG.add(new Change(x, z, cur, to));
         }
-        if (!any) return false;
-        int qx0 = bx >> 2, qz0 = bz >> 2;
+        if (!any) return null;
+        int qx0 = bx >> 2, qz0 = bz >> 2, qyMax = (chunk.getMaxBuildHeight() >> 2) - 1;
+        List<String> orig = new ArrayList<>();
+        for (int k = 0; k < 16; k++) {
+            if (target[k] == null) continue;
+            fromQy[k] = Math.max(fromQy[k], min >> 2);
+            var sb = new StringBuilder().append(k).append(':').append(fromQy[k]).append(':');
+            String last = null; int cnt = 0;
+            for (int qy = fromQy[k]; qy <= qyMax; qy++) {
+                String b = chunk.getNoiseBiome(qx0 + k / 4, qy, qz0 + k % 4).unwrapKey().map(x -> x.location().toString()).orElse("minecraft:plains");
+                if (b.equals(last)) { cnt++; continue; }
+                if (last != null) sb.append(last).append('*').append(cnt).append(',');
+                last = b; cnt = 1;
+            }
+            orig.add(sb.append(last).append('*').append(cnt).toString());
+        }
         chunk.fillBiomesFromNoise((qx, qy, qz, sampler) -> {
             int k = (qx - qx0) * 4 + (qz - qz0);
             return target[k] != null && qy >= fromQy[k] ? target[k] : chunk.getNoiseBiome(qx, qy, qz);
         }, level.getChunkSource().randomState().sampler());
-        return true;
+        return orig;
     }
 
     /** /pokeserver biomefix: 지금까지 바꾼 곳을 덩어리(붙어 있는 청크)로 묶어 큰 순서로. 전체 목록은 서버 폴더 biomefix_report.txt. */
@@ -178,8 +260,8 @@ public final class BiomeFix {
             lines.addAll(CobblemonHooks.biomeFixLost(src.getServer(), noGround));
         }
         try { java.nio.file.Files.write(src.getServer().getServerDirectory().resolve("biomefix_report.txt"), lines); } catch (java.io.IOException e) { PokeServer.LOG.warn("biomefix 보고서 저장 실패", e); }
-        String stat = String.format("바이옴 맞추기: 청크 %d개 검사, %d개 고침, 4x4칸 %d곳, 덩어리 %d개. 청크당 평균 %.1fµs·최대 %.1fµs",
-                calls, changedChunks, LOG.size(), groups.size(), calls == 0 ? 0 : nanos / 1000.0 / calls, maxNanos / 1000.0);
+        String stat = String.format("바이옴 맞추기 %s: 청크 %d개 검사, %d개 고침, %d개 되돌림, 4x4칸 %d곳, 덩어리 %d개. 청크당 평균 %.1fµs·최대 %.1fµs",
+                ServerData.get(src.getServer()).biomeFixOff ? "꺼짐" : "켜짐", calls, changedChunks, restored, LOG.size(), groups.size(), calls == 0 ? 0 : nanos / 1000.0 / calls, maxNanos / 1000.0);
         src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(stat), false);
         for (int i = groups.size(); i < lines.size(); i++) { String l = lines.get(i); src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(l), false); }
         for (int i = 0; i < Math.min(15, groups.size()); i++) { String l = lines.get(i); src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(l), false); }
