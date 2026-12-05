@@ -93,7 +93,7 @@ public class PokeServer implements ModInitializer {
                 () -> Shop.trade(ctx.player(), t.sell(), t.category(), t.item(), t.qty())));
 
         // 4.19.0 야생 바이옴을 지형에 맞춤 (청크를 처음 불러올 때 한 번)
-        net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(BiomeFix::onLoad);
+        BiomeFix.init();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             Farms.load(); Shop.load(); Menu.load(); Gym.load(); ModCheck.load(); Plaza.start(server);
             // 3. 렉 줄이기: server.properties가 기본값(10)이면 보이는 거리 8·처리 거리 6 (직접 바꿔 두었으면 그대로)

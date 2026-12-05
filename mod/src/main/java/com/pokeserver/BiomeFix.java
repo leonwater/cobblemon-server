@@ -52,7 +52,14 @@ public final class BiomeFix {
     static final List<Change> LOG = new ArrayList<>();
     static final int LOG_MAX = 200_000;
     static long calls, changedChunks, nanos, maxNanos;
+    /** 검사한 청크의 4x4칸마다 고친 뒤 지표 바이옴 (바이옴이 아예 사라진 게 없는지 보기용) */
+    static final Map<String, Integer> SURFACE = new HashMap<>();
     static final List<LevelChunk> RESEND = new ArrayList<>();
+
+    /** 처음에 불러야 함: 표시(DONE) 종류가 청크를 디스크에서 읽기 전에 등록돼 있어야 저장된 표시가 사라지지 않음. */
+    static void init() {
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(BiomeFix::onLoad);
+    }
 
     static void onLoad(ServerLevel level, LevelChunk chunk) {
         if (!level.dimension().location().toString().equals(Plaza.DIM)) return;
@@ -98,12 +105,12 @@ public final class BiomeFix {
             int waterTop = y, water = 0;
             while (y > min && water < DEEP_OCEAN && chunk.getBlockState(m.set(x, y, z)).getFluidState().is(FluidTags.WATER)) { water++; y--; }
             boolean land = water == 0 && top >= sea, ocean = water >= DEEP && waterTop >= sea - 3 && waterTop <= sea;
-            if (!land && !ocean) continue;
             var cur = chunk.getNoiseBiome(x >> 2, Math.min(top, sea) >> 2, z >> 2).unwrapKey().map(k -> k.location().getPath()).orElse("");
+            if (!land && !ocean) { SURFACE.merge(cur, 1, Integer::sum); continue; }
             // 바다: 이미 바다·강 바이옴이면 그대로, 땅 바이옴이면 온도에 맞는 바다 (목록에 없으면 보통 바다)
             String to = land ? TO_LAND.get(cur) : cur.isEmpty() || TO_LAND.containsKey(cur) ? null : TO_SEA.getOrDefault(cur, NORMAL)[water >= DEEP_OCEAN ? 1 : 0];
-            if (to == null || to.equals(cur)) continue;
-            var h = reg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(to)));
+            var h = to == null || to.equals(cur) ? java.util.Optional.<Holder.Reference<Biome>>empty() : reg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(to)));
+            SURFACE.merge(h.isPresent() ? to : cur, 1, Integer::sum);
             if (h.isEmpty()) continue;
             target[i * 4 + j] = h.get();
             fromQy[i * 4 + j] = ((land ? top : y) - (land ? 16 : 8)) >> 2;   // 땅속 깊은 곳(동굴 바이옴)은 그대로
@@ -144,16 +151,38 @@ public final class BiomeFix {
         List<String> lines = new ArrayList<>();
         for (var g : groups) {
             var kinds = new HashMap<String, Integer>();
-            for (var c : g) kinds.merge(c.from() + "→" + c.to(), 1, Integer::sum);
-            var mid = g.get(g.size() / 2);
-            String top = kinds.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(2).map(e -> e.getKey() + " " + e.getValue()).collect(java.util.stream.Collectors.joining(", "));
-            lines.add(String.format("%d %d  (%d칸, 약 %d블록²)  %s", mid.x(), mid.z(), g.size(), g.size() * 16, top));
+            var sample = new HashMap<String, Change>();   // 종류마다 실제로 바뀐 칸 하나 (가 볼 좌표)
+            int x0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, z0 = Integer.MAX_VALUE, z1 = Integer.MIN_VALUE;
+            for (var c : g) {
+                kinds.merge(c.from() + "→" + c.to(), 1, Integer::sum);
+                sample.putIfAbsent(c.from() + "→" + c.to(), c);
+                x0 = Math.min(x0, c.x()); x1 = Math.max(x1, c.x()); z0 = Math.min(z0, c.z()); z1 = Math.max(z1, c.z());
+            }
+            String top = kinds.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(3)
+                    .map(e -> e.getKey() + " " + e.getValue() + "칸(예 " + sample.get(e.getKey()).x() + " " + sample.get(e.getKey()).z() + ")").collect(java.util.stream.Collectors.joining(", "));
+            lines.add(String.format("x %d~%d, z %d~%d  (%d칸, 약 %d블록²)  %s", x0, x1, z0, z1, g.size(), g.size() * 16, top));
+        }
+        var biomes = new java.util.ArrayList<>(SURFACE.entrySet());
+        biomes.sort((a, b) -> b.getValue() - a.getValue());
+        lines.add("");
+        lines.add("고친 뒤 지표 바이옴 (4x4칸 수): " + biomes.stream().map(e -> e.getKey() + " " + e.getValue()).collect(java.util.stream.Collectors.joining(", ")));
+        var wild = Plaza.wild(src.getServer());
+        if (wild != null) {
+            var missing = wild.getChunkSource().getGenerator().getBiomeSource().possibleBiomes().stream()
+                    .map(b -> b.unwrapKey().map(k -> k.location().getPath()).orElse("?")).filter(b -> !SURFACE.containsKey(b)).toList();
+            lines.add("검사한 곳 지표에 없는 바이옴 (동굴 바이옴은 땅속에 있음): " + missing);
+        }
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) {   // 얼어붙은 바다는 얼음판·빙산 위(땅 위 출현 자리)가 그대로 남음 (얼음 덮인 바다는 안 바꿈)
+            var noGround = new java.util.HashSet<>(TO_LAND.keySet());
+            noGround.removeAll(java.util.List.of(FROZEN));
+            lines.addAll(CobblemonHooks.biomeFixLost(src.getServer(), noGround));
         }
         try { java.nio.file.Files.write(src.getServer().getServerDirectory().resolve("biomefix_report.txt"), lines); } catch (java.io.IOException e) { PokeServer.LOG.warn("biomefix 보고서 저장 실패", e); }
         String stat = String.format("바이옴 맞추기: 청크 %d개 검사, %d개 고침, 4x4칸 %d곳, 덩어리 %d개. 청크당 평균 %.1fµs·최대 %.1fµs",
                 calls, changedChunks, LOG.size(), groups.size(), calls == 0 ? 0 : nanos / 1000.0 / calls, maxNanos / 1000.0);
         src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(stat), false);
-        for (int i = 0; i < Math.min(15, lines.size()); i++) { String l = lines.get(i); src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(l), false); }
+        for (int i = groups.size(); i < lines.size(); i++) { String l = lines.get(i); src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(l), false); }
+        for (int i = 0; i < Math.min(15, groups.size()); i++) { String l = lines.get(i); src.sendSuccess(() -> net.minecraft.network.chat.Component.literal(l), false); }
         return groups.size();
     }
 }

@@ -413,6 +413,37 @@ public final class CobblemonHooks {
         return d.getConditions().stream().anyMatch(c -> c.getBiomes() != null && c.getBiomes().stream().anyMatch(b -> b.fits(biome)));
     }
 
+    /** 4.19.0 바이옴 맞추기 검사: 바다·강 바이옴의 땅이 사라지면 "바다 바이옴 + 땅 위(grounded)" 설정만 있던 종은 못 나오게 됨. 그런 종을 찾음.
+     *  야생 바이옴 53개 기준, 전에 나올 수 있던 종 중 바뀐 뒤 나올 곳이 없는 종 (전설·환상은 1시간 소환이라 뺌). */
+    static java.util.List<String> biomeFixLost(MinecraftServer server, java.util.Set<String> water) {
+        var level = Plaza.wild(server);
+        if (level == null) return java.util.List.of();
+        var all = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+        var land = all.stream().filter(b -> !water.contains(b.unwrapKey().map(k -> k.location().getPath()).orElse(""))).toList();
+        var before = new java.util.TreeSet<String>();
+        var after = new java.util.TreeSet<String>();
+        for (var d : com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools.WORLD_SPAWN_POOL.getDetails()) {
+            var names = new java.util.ArrayList<String>();
+            if (d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail pd) names.add(pd.getPokemon().getSpecies());
+            else if (d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonHerdSpawnDetail hd) for (var m : hd.getHerdablePokemon()) names.add(m.getPokemon().getSpecies());
+            else continue;
+            boolean noBiome = d.getConditions().isEmpty() || d.getConditions().stream().anyMatch(c -> c.getBiomes() == null || c.getBiomes().isEmpty());
+            java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> fits = b -> noBiome
+                    || d.getConditions().stream().anyMatch(c -> c.getBiomes() != null && c.getBiomes().stream().anyMatch(x -> x.fits(b)));
+            boolean was = all.stream().anyMatch(fits);
+            boolean now = was && (!"grounded".equals(d.getSpawnablePositionType().getName()) || land.stream().anyMatch(fits));
+            for (String n : names) {
+                if (n == null) continue;
+                var sp = com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByName(n.contains(":") ? n.substring(n.indexOf(':') + 1) : n);
+                if (sp == null || sp.getLabels().contains("legendary") || sp.getLabels().contains("mythical")) continue;
+                if (was) before.add(sp.getName());
+                if (now) after.add(sp.getName());
+            }
+        }
+        var lost = new java.util.TreeSet<>(before); lost.removeAll(after);
+        return java.util.List.of(String.format("출현 가능 종(전설 제외): 전 %d종 → 뒤 %d종. 나올 곳이 없어지는 종: %s", before.size(), after.size(), lost.isEmpty() ? "없음" : lost));
+    }
+
     static void buildLegends(MinecraftServer server) {
         var bySpecies = new java.util.LinkedHashMap<com.cobblemon.mod.common.pokemon.Species, java.util.List<com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail>>();
         for (var d : com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools.WORLD_SPAWN_POOL.getDetails()) {
