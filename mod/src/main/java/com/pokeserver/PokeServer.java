@@ -92,6 +92,8 @@ public class PokeServer implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(Net.ShopTrade.TYPE, (t, ctx) -> ctx.player().server.execute(
                 () -> Shop.trade(ctx.player(), t.sell(), t.category(), t.item(), t.qty())));
 
+        // 4.19.0 야생 바이옴을 지형에 맞춤 (청크를 처음 불러올 때 한 번)
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register(BiomeFix::onLoad);
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             Farms.load(); Shop.load(); Menu.load(); Gym.load(); ModCheck.load(); Plaza.start(server);
             // 3. 렉 줄이기: server.properties가 기본값(10)이면 보이는 거리 8·처리 거리 6 (직접 바꿔 두었으면 그대로)
@@ -104,6 +106,7 @@ public class PokeServer implements ModInitializer {
         ServerTickEvents.END_WORLD_TICK.register(level -> { if (Farms.isFarm(level)) Farms.tickEmpty(level); });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             Plaza.tick(server);
+            BiomeFix.tick(server);
             ItemCleaner.tick(server);
             // 데이터팩 warp/save_here가 봄: 광장 안이면 G 메뉴 "야생" 위치로 저장 안 함. 매 틱 갱신 → 광장에 도착한 바로 다음 틱부터 막힘 (거리 계산만이라 가벼움)
             for (var p : server.getPlayerList().getPlayers())
@@ -281,6 +284,7 @@ public class PokeServer implements ModInitializer {
                     targets.forEach(p -> ServerPlayNetworking.send(p, Net.TutorialOpen.of(p)));
                     return targets.size();
                 })))
+                .then(Commands.literal("biomefix").executes(c -> BiomeFix.report(c.getSource())))
                 .then(Commands.literal("spawnchance").then(Commands.argument("species", StringArgumentType.word())   // 4.18.6 지금 선 자리에서 한 종의 출현 확률
                         .suggests((c, b) -> FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.suggestSpecies(b) : b.buildFuture())
                         .executes(c -> FabricLoader.getInstance().isModLoaded("cobblemon")
