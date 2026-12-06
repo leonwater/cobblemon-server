@@ -862,7 +862,7 @@ hash = "1bfb65d4e67f36d6bbab0745f259f083113eadcbc11170f0c7ba4ac4a550d393"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/reward/e4.mcfunction"
-hash = "a61d734b3d807caacf03088279bc93d56e76b9e41c97bddb9ce09e2c1a0ce753"
+hash = "edd8291994bb0c42b80039ae2e1731c7d0c144c399d94e7c4324385419b84349"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/spawn_leaders.mcfunction"

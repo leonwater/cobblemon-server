@@ -36,7 +36,7 @@ def reward_table():
         cap = max(m['level'] for m in g[5]) + L.CAP
         rows.append(f"| {n} | {g[1]} ({g[2]}) | {g[3]} | {cap} | {cap * 200:,}원 | {it('cobblemon:' + L.CANDY[n - 1])} {L.CANDY_N}개 | "
                     f"{mv(L.GYM_TM[g[2]])} | {L.KEY_ITEMS[n][1] if n in L.KEY_ITEMS else '-'} |")
-    rows += ['| 사천왕 | 성호·난천·단델·레드 (4명 연속) | 명예의 전당 | 100 | 30,000원 | 이상한사탕 10개 | - | 특성패치 1개 (기믹 도구 아님) |', '']
+    rows += ['| 사천왕 | 성호·난천·단델·레드 (4명 연속) | 명예의 전당 | 100 | 30,000원 | 이상한사탕 10개 · 마스터볼 1개 | - | 특성패치 1개 (기믹 도구 아님) |', '']
     return rows
 
 

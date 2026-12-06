@@ -469,7 +469,7 @@ def functions():
     fn('e4/win.mcfunction', ['# 사천왕 한 명을 이기면 다음 방, 네 명 모두 이기면 클리어',
                              'scoreboard players add @s poke.e4 1',
                              'execute if score @s poke.e4 matches 4.. run return run function poke:e4/clear', *nxt])
-    fn('mod/reward/e4.mcfunction', ['give @s cobblemon:rare_candy 10', 'give @s cobblemon:ability_patch 1'])
+    fn('mod/reward/e4.mcfunction', ['give @s cobblemon:rare_candy 10', 'give @s cobblemon:ability_patch 1', 'give @s cobblemon:master_ball 1'])   # 4.23.0 마스터볼 추가
     fn('e4/clear.mcfunction', ['tag @s add poke.e4clear', tp(e['inside'][4]), prize(30000), 'function poke:mod/reward/e4',
                                'title @s title {"text":"사천왕 클리어!","color":"gold"}',
                                'title @s subtitle {"text":"명예의 전당에 이름을 올렸습니다","color":"yellow"}',
