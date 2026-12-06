@@ -72,6 +72,12 @@ public final class CobblemonHooks {
             fixExperience(mon);
             int cap = mon.getOwnerPlayer() == null ? 0 : levelCap(mon.getOwnerPlayer());
             if (cap > 0 && mon.getLevel() >= cap) e.cancel();
+            // 4.22.2 레벨은 제한 아래인데 쌓인 경험치로는 제한보다 높은 레벨인 경우: 코블몬은 경험치 전체로 레벨을 다시 계산해 제한을 넘겨 한꺼번에 올림
+            // → 레벨을 제한까지만 올리고 제한을 넘는 경험치는 버림 (제한에서 경험치가 멈추는 것과 같게)
+            else if (cap > 0 && mon.getExperienceGroup().getLevel(mon.getExperience()) > cap) {
+                mon.setExperienceAndUpdateLevel(mon.getExperienceGroup().getExperience(cap));
+                e.cancel();
+            }
             else e.setExperience(Math.max(0, cap > 0 ? Math.min(e.getExperience(), mon.getExperienceToLevel(cap)) : e.getExperience()));
             return Unit.INSTANCE;
         });
