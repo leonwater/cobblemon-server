@@ -3353,93 +3353,111 @@
         },
         {
           "item": "cobblemon:normal_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:fire_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:water_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:electric_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:grass_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:ice_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:fighting_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:poison_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:ground_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:flying_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:psychic_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:bug_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:rock_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:ghost_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:dragon_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:dark_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:steel_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:fairy_gem",
-          "buy": 0,
-          "sell": 20
+          "buy": 1500,
+          "sell": 20,
+          "badges": 2
         },
         {
           "item": "cobblemon:ability_shield",

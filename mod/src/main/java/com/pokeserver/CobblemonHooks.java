@@ -594,23 +594,47 @@ public final class CobblemonHooks {
     static void registerSpawnInfo(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> d) {
         for (String name : new String[]{"출현", "spawninfo"}) d.register(net.minecraft.commands.Commands.literal(name)
                 .then(net.minecraft.commands.Commands.argument("species", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
-                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(koNames().keySet(), b))
+                        .suggests((c, b) -> { koNames(); return net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(KO.keySet().stream(), FORMS.keySet().stream().filter(k -> !k.matches("[a-z0-9]+"))), b); })
                         .executes(c -> spawnInfo(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "species")))));
     }
 
     static java.util.Map<String, String> KO;   // 한국어 이름(띄어쓰기 없이) → 종 id
+    static java.util.Map<String, String[]> FORMS;   // 폼 이름(히스이조로아크, 조로아크히스이, zoroarkhisui) → {종 id, 폼 이름}
+    /** 폼 한국어 이름. "종:폼"(플라베베 무리는 "flower:폼")이 먼저, 없으면 폼 이름만. 여기 없는 폼은 영어로 찾음 (zoroark hisui) */
+    static final java.util.Map<String, String> FORM_KO = java.util.Map.ofEntries(java.util.Map.entry("Alola", "알로라"), java.util.Map.entry("Galar", "가라르"),
+            java.util.Map.entry("Hisui", "히스이"), java.util.Map.entry("Paldea", "팔데아"), java.util.Map.entry("Paldea-Combat", "팔데아컴뱃종"), java.util.Map.entry("Paldea-Blaze", "팔데아블레이즈종"),
+            java.util.Map.entry("Paldea-Aqua", "팔데아워터종"), java.util.Map.entry("Alola-Bias", "알로라 진화형"), java.util.Map.entry("Galar-Bias", "가라르 진화형"), java.util.Map.entry("Hisui-Bias", "히스이 진화형"),
+            java.util.Map.entry("Eternal", "영원의꽃"), java.util.Map.entry("Bloodmoon", "붉은보름달"), java.util.Map.entry("Galar-Zen", "가라르달마모드"),
+            java.util.Map.entry("flower:Yellow", "노란꽃"), java.util.Map.entry("flower:Orange", "주황꽃"), java.util.Map.entry("flower:Blue", "파란꽃"), java.util.Map.entry("flower:White", "하얀꽃"),
+            java.util.Map.entry("squawkabilly:Blue", "파란깃털"), java.util.Map.entry("squawkabilly:Yellow", "노란깃털"), java.util.Map.entry("squawkabilly:White", "하얀깃털"));
+    static String formKo(com.cobblemon.mod.common.pokemon.Species sp, String form) {
+        String n = sp.getName().toLowerCase(java.util.Locale.ROOT);
+        return FORM_KO.getOrDefault((n.equals("flabebe") || n.equals("floette") || n.equals("florges") ? "flower" : n) + ":" + form, FORM_KO.getOrDefault(form, form));
+    }
     static java.util.Map<String, String> koNames() {
         if (KO != null) return KO;
         var m = new java.util.TreeMap<String, String>();
+        var forms = new java.util.TreeMap<String, String[]>();
         try {
             var path = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("cobblemon").flatMap(c -> c.findPath("assets/cobblemon/lang/ko_kr.json"));
             if (path.isPresent()) for (var e : com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(path.get())).getAsJsonObject().entrySet()) {
                 String k = e.getKey();
                 if (!k.startsWith("cobblemon.species.") || !k.endsWith(".name")) continue;
                 String id = k.substring(18, k.length() - 5);
-                if (com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(id) != null) m.putIfAbsent(e.getValue().getAsString().replace(" ", ""), id);
+                var sp = com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(id);
+                if (sp == null) continue;
+                String ko = e.getValue().getAsString().replace(" ", "");
+                m.putIfAbsent(ko, id);
+                for (var f : sp.getForms()) {
+                    if (f.getName().endsWith("-Bias")) continue;   // 모습은 같고 진화만 다름: 따로 찾지 않고 결과에 표시만
+                    String[] v = {id, f.getName()};
+                    forms.putIfAbsent((id + f.getName()).toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", ""), v);
+                    String fk = formKo(sp, f.getName());
+                    if (!fk.equals(f.getName())) { forms.putIfAbsent(fk.replace(" ", "") + ko, v); forms.putIfAbsent(ko + fk.replace(" ", ""), v); }
+                }
             }
         } catch (Exception ex) { PokeServer.LOG.warn("포켓몬 한국어 이름 읽기 실패", ex); }
+        FORMS = forms;
         return KO = m;
     }
 
@@ -623,7 +647,7 @@ public final class CobblemonHooks {
             java.util.Map.entry("ocean_ruin", "해저 폐허"), java.util.Map.entry("desert_pyramid", "사막 피라미드"), java.util.Map.entry("jungle_pyramid", "정글 사원"), java.util.Map.entry("igloo", "이글루"),
             java.util.Map.entry("pillager_outpost", "약탈자 전초기지"), java.util.Map.entry("mansion", "삼림 대저택"), java.util.Map.entry("trial_chambers", "시련의 회당"), java.util.Map.entry("trail_ruins", "오솔길 폐허"),
             java.util.Map.entry("bastion_remnant", "보루 잔해"), java.util.Map.entry("fortress", "네더 요새"), java.util.Map.entry("end_city", "엔드 시티"), java.util.Map.entry("swamp_hut", "늪지 오두막"),
-            java.util.Map.entry("ocean_monument", "해저 유적"), java.util.Map.entry("monument", "해저 유적"));
+            java.util.Map.entry("ocean_monument", "해저 유적"), java.util.Map.entry("monument", "해저 유적"), java.util.Map.entry("nether_fossil", "네더 화석"));
     static java.util.Map<String, java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>> DIM_BIOMES;
     static java.util.Map<String, Double> WSUM;   // "그룹|자리 종류|바이옴" → 가중치 합
 
@@ -657,11 +681,13 @@ public final class CobblemonHooks {
     }
 
     static int spawnInfo(ServerPlayer p, String input) {
-        String key = input.replace(" ", "");
-        String id = koNames().getOrDefault(key, key.toLowerCase(java.util.Locale.ROOT));
+        String key = input.replace(" ", "").replace("영혼의꽃", "영원의꽃").replaceAll("(폼|모습|의모습)$", "");
+        String id = koNames().getOrDefault(key, key.toLowerCase(java.util.Locale.ROOT)), form = null;
+        var f = FORMS.get(FORMS.containsKey(key) ? key : key.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9가-힣]", ""));
+        if (f != null) { id = f[0]; form = f[1]; }
         var sp = id.matches("[a-z0-9_.-]+") ? com.cobblemon.mod.common.api.pokemon.PokemonSpecies.INSTANCE.getByName(id) : null;   // 다른 글자는 id로 못 씀 (예외)
         if (sp == null) { p.sendSystemMessage(Component.literal("그런 포켓몬이 없어요: " + input).withStyle(ChatFormatting.RED)); return 0; }
-        var lines = spawnLines(p.server, sp);
+        var lines = spawnLines(p.server, sp, form);
         lines.forEach(p::sendSystemMessage);
         return 1;
     }
@@ -670,7 +696,8 @@ public final class CobblemonHooks {
 
     static String pct(double v) { return v >= 1 ? String.format("%.1f", v) : v <= 0 ? "0" : new java.math.BigDecimal(v).round(new java.math.MathContext(2)).stripTrailingZeros().toPlainString(); }   // 1% 아래는 유효숫자 두 자리
 
-    static java.util.List<Component> spawnLines(MinecraftServer server, com.cobblemon.mod.common.pokemon.Species sp) {
+    /** form이 null이면 모든 폼, 아니면 그 폼만. 기본 폼이 아닌 출현은 조건 앞에 폼 이름을 붙임 */
+    static java.util.List<Component> spawnLines(MinecraftServer server, com.cobblemon.mod.common.pokemon.Species sp, String form) {
         spawnTables(server);
         var out = new java.util.ArrayList<Component>();
         var labels = sp.getLabels();
@@ -692,15 +719,18 @@ public final class CobblemonHooks {
         boolean safeOut = bst(sp.getStandardForm()) > SAFE_BST || evolveLevel(sp.getStandardForm()) > SAFE_LEVEL;
         record Row(java.util.Map<String, java.util.List<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>> where, Component cond, java.util.Map<String, Double> prob) {}
         var rows = new java.util.LinkedHashMap<String, Row>();
+        String std = sp.getStandardForm().getName();
         for (var d : com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools.WORLD_SPAWN_POOL.getDetails()) {
-            double frac;
-            if (d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail pd && isSpecies(sp, pd.getPokemon())) frac = 1;
+            var fracs = new java.util.LinkedHashMap<String, Double>();   // 폼 이름 → 이 출현에서 그 폼이 차지하는 몫
+            if (d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail pd && isSpecies(sp, pd.getPokemon())) fracs.put(pd.getPokemon().create().getForm().getName(), 1.0);
             else if (d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonHerdSpawnDetail hd) {
-                double all = 0, mine = 0;
-                for (var m : hd.getHerdablePokemon()) { all += m.getWeight(); if (isSpecies(sp, m.getPokemon())) mine += m.getWeight(); }
-                if (mine == 0) continue;
-                frac = mine / all;
-            } else continue;
+                double all = 0;
+                for (var m : hd.getHerdablePokemon()) { all += m.getWeight(); if (isSpecies(sp, m.getPokemon())) fracs.merge(m.getPokemon().create().getForm().getName(), (double) m.getWeight(), Double::sum); }
+                for (var e : fracs.entrySet()) e.setValue(e.getValue() / all);
+            }
+            if (form != null) fracs.keySet().retainAll(java.util.Set.of(form));
+            for (var fe : fracs.entrySet()) {
+            double frac = fe.getValue();
             String type = d.getSpawnablePositionType().getName();
             double share = buckets.getOrDefault(d.getBucket(), 0f) / bsum;
             var conds = d.getConditions().isEmpty() ? java.util.Collections.<com.cobblemon.mod.common.api.spawning.condition.SpawningCondition<?>>singletonList(null) : d.getConditions();
@@ -718,11 +748,12 @@ public final class CobblemonHooks {
                     }
                 }
                 if (where.isEmpty()) continue;
-                var cond = condText(type, c, d);
+                var cond = fe.getKey().equals(std) ? condText(type, c, d) : Component.literal(formKo(sp, fe.getKey()) + " 폼 · ").append(condText(type, c, d));
                 if (safeOut && where.containsKey("poke:wild")) cond.append(Component.literal(" · 야생은 초보 구역 밖"));
                 String k = where.toString() + "|" + cond.getString();
                 var row = rows.computeIfAbsent(k, x -> new Row(where, cond, new java.util.HashMap<>()));
                 prob.forEach((b, v) -> row.prob().merge(b, v, Double::sum));
+            }
             }
         }
         if (rows.isEmpty()) { out.add(label("장소").copy().append(Component.literal("없음"))); return out; }
@@ -805,6 +836,29 @@ public final class CobblemonHooks {
         }
         var out = Component.literal("");
         for (int i = 0; i < parts.size(); i++) { if (i > 0) out.append(Component.literal(" · ")); out.append(parts.get(i)); }
+        return out;
+    }
+
+    /** /checkspawn용: ENTITY_SPAWN 규칙(광장·차원, 전설·환상, 초보 구역)으로 안 나오는 출현을 빼고 남은 것끼리 원래 합계로 다시 나눔 */
+    public static java.util.Map<com.cobblemon.mod.common.api.spawning.detail.SpawnDetail, Float> naturalOnly(java.util.Map<com.cobblemon.mod.common.api.spawning.detail.SpawnDetail, Float> all, ServerLevel level, net.minecraft.core.BlockPos pos) {
+        var out = new java.util.LinkedHashMap<com.cobblemon.mod.common.api.spawning.detail.SpawnDetail, Float>();
+        if (!spawnDim(level) || Plaza.noSpawn(level, pos)) return out;
+        boolean near = level.dimension().location().toString().equals("poke:wild") && nearFirstSpawn(level.getServer(), pos);
+        java.util.function.Predicate<com.cobblemon.mod.common.api.pokemon.PokemonProperties> ok = props -> {
+            var form = props.create().getForm();
+            var labels = form.getSpecies().getLabels();
+            if (labels.contains("legendary") || labels.contains("mythical")) return false;
+            return !near || labels.stream().noneMatch(STRONG::contains) && bst(form) <= SAFE_BST && evolveLevel(form) <= SAFE_LEVEL;
+        };
+        float before = 0, after = 0;
+        for (var e : all.entrySet()) {
+            before += e.getValue();
+            var d = e.getKey();
+            boolean keep = d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail pd ? ok.test(pd.getPokemon())
+                    : !(d instanceof com.cobblemon.mod.common.api.spawning.detail.PokemonHerdSpawnDetail hd) || hd.getHerdablePokemon().stream().anyMatch(m -> ok.test(m.getPokemon()));
+            if (keep) { out.put(d, e.getValue()); after += e.getValue(); }
+        }
+        if (after > 0) { float k = before / after; out.replaceAll((d, v) -> v * k); }
         return out;
     }
 
