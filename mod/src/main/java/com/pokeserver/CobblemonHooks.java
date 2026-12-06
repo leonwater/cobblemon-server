@@ -72,7 +72,7 @@ public final class CobblemonHooks {
             fixExperience(mon);
             int cap = mon.getOwnerPlayer() == null ? 0 : levelCap(mon.getOwnerPlayer());
             if (cap > 0 && mon.getLevel() >= cap) e.cancel();
-            // 4.22.2 레벨은 제한 아래인데 쌓인 경험치로는 제한보다 높은 레벨인 경우: 코블몬은 경험치 전체로 레벨을 다시 계산해 제한을 넘겨 한꺼번에 올림
+            // 4.23.0 레벨은 제한 아래인데 쌓인 경험치로는 제한보다 높은 레벨인 경우: 코블몬은 경험치 전체로 레벨을 다시 계산해 제한을 넘겨 한꺼번에 올림
             // → 레벨을 제한까지만 올리고 제한을 넘는 경험치는 버림 (제한에서 경험치가 멈추는 것과 같게)
             else if (cap > 0 && mon.getExperienceGroup().getLevel(mon.getExperience()) > cap) {
                 mon.setExperienceAndUpdateLevel(mon.getExperienceGroup().getExperience(cap));
@@ -395,7 +395,8 @@ public final class CobblemonHooks {
         if (now < PokeServer.nextLegend) return;
         PokeServer.nextLegend = now + PokeServer.LEGEND_TICKS;
         // 4.17.0 확률 + 보정: LEGEND_PITY번 연속 안 나왔으면 이번엔 꼭 시도. 안 나오면(확률 실패·야생에 사람 없음) 공지
-        boolean roll = PokeServer.legendMiss >= PokeServer.LEGEND_PITY || server.overworld().getRandom().nextDouble() < PokeServer.LEGEND_CHANCE;
+        boolean roll = PokeServer.legendReserved || PokeServer.legendMiss >= PokeServer.LEGEND_PITY || server.overworld().getRandom().nextDouble() < PokeServer.LEGEND_CHANCE;
+        PokeServer.legendReserved = false;   // 4.23.0 예약은 한 번만
         if (roll && spawnLegend(server) != null) { PokeServer.legendMiss = 0; return; }
         PokeServer.legendMiss++;
         String why = roll ? "전설의 포켓몬이 나타나려 했지만 야생(초보 구역 밖)·지옥·엔더에 아무도 없었다..." : "이번 시간에는 전설의 포켓몬이 나타나지 않았다...";

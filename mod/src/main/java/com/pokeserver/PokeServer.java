@@ -28,6 +28,7 @@ public class PokeServer implements ModInitializer {
     static final double LEGEND_CHANCE = 0.5;
     static final int LEGEND_PITY = 2;
     static int nextLegend = -1, legendMiss = 0;
+    static boolean legendReserved;   // 4.23.0 /pokeserver legend reserve: 다음 한 번은 확률 없이 꼭 소환 시도 (서버를 다시 켜면 없어짐)
 
     public static final String ID = "pokeserver";
     public static final Logger LOG = LoggerFactory.getLogger(ID);
@@ -297,7 +298,8 @@ public class PokeServer implements ModInitializer {
                     var data = ServerData.get(server);
                     data.legendsOn = true;
                     data.setDirty();
-                    nextLegend = server.getTickCount() + LEGEND_TICKS;   // 다시 치면 타이머도 지금부터 다시
+                    nextLegend = server.getTickCount() + LEGEND_TICKS;   // 다시 치면 타이머도 지금부터 다시 (예약도 지움)
+                    legendReserved = false;
                     c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 켬: 1시간 뒤 첫 시도, 이후 1시간마다 50% 확률 (2번 연속 안 나오면 다음엔 꼭)"), true);
                     return 1;
                 }).then(Commands.literal("now").executes(c -> {   // 4.16.0 지금 바로 한 마리 + 자동 출현 켜고 이때부터 1시간마다 (연달아 안 나오게)
@@ -308,14 +310,25 @@ public class PokeServer implements ModInitializer {
                     data.legendsOn = true;
                     data.setDirty();
                     nextLegend = server.getTickCount() + LEGEND_TICKS;
+                    legendReserved = false;
                     c.getSource().sendSuccess(() -> Component.literal((s == null ? "전설 출현 실패: 야생(초보 구역 밖)·지옥·엔더에 있는 사람이 없음" : "전설 출현: " + s)
                             + " (다음 자동 출현은 1시간 뒤, 이후 1시간마다)"), true);
                     return s == null ? 0 : 1;
-                })).then(Commands.literal("time").executes(c -> {   // 4.16.0 다음 자동 출현까지 남은 시간
+                })).then(Commands.literal("reserve").then(Commands.argument("minutes", IntegerArgumentType.integer(1, 1440)).executes(c -> {   // 4.23.0 다음 한 번만 N분 뒤에 꼭 소환, 그 뒤로는 다시 1시간마다
+                    var server = c.getSource().getServer();
+                    int min = IntegerArgumentType.getInteger(c, "minutes");
+                    var data = ServerData.get(server);
+                    data.legendsOn = true;
+                    data.setDirty();
+                    nextLegend = server.getTickCount() + min * 1200;
+                    legendReserved = true;
+                    c.getSource().sendSuccess(() -> Component.literal("전설 출현 예약: " + min + "분 뒤에 꼭 나옴 (그때 야생(초보 구역 밖)·지옥·엔더에 사람이 있어야 함). 그 뒤로는 1시간마다 50% 확률"), true);
+                    return 1;
+                }))).then(Commands.literal("time").executes(c -> {   // 4.16.0 다음 자동 출현까지 남은 시간
                     var server = c.getSource().getServer();
                     if (!ServerData.get(server).legendsOn) { c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 꺼짐 (켜려면 /pokeserver legend)"), false); return 0; }
                     int left = Math.max(0, (nextLegend < 0 ? LEGEND_TICKS : nextLegend - server.getTickCount()) / 20);
-                    c.getSource().sendSuccess(() -> Component.literal(String.format("다음 전설 출현 시도까지 %d분 %d초 (50%% 확률, 지금 %d번 연속 안 나옴, 2번이면 다음엔 꼭. 서버가 느리면 조금 늦어질 수 있음)", left / 60, left % 60, legendMiss)), false);
+                    c.getSource().sendSuccess(() -> Component.literal(String.format("다음 전설 출현 시도까지 %d분 %d초 (%s, 지금 %d번 연속 안 나옴, 2번이면 다음엔 꼭. 서버가 느리면 조금 늦어질 수 있음)", left / 60, left % 60, legendReserved ? "예약: 꼭 나옴" : "50% 확률", legendMiss)), false);
                     return left;
                 })).then(Commands.literal("stop").executes(c -> {   // 자동 출현 다시 끄기
                     var data = ServerData.get(c.getSource().getServer());
