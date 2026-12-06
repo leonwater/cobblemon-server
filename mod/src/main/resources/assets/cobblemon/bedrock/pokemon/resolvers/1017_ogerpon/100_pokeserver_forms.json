@@ -1,0 +1,58 @@
+{
+ "species": "cobblemon:ogerpon",
+ "order": 100,
+ "variations": [
+  {
+   "aspects": [
+    "hearthflame-mask",
+    "embody-aspect"
+   ],
+   "poser": "cobblemon:ogerpon_firetera",
+   "model": "cobblemon:ogerpon_firetera.geo",
+   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_firetera.png",
+   "layers": [
+    {
+     "name": "glow",
+     "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_firetera_emissive.png",
+     "emissive": true
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "hearthflame-mask",
+    "embody-aspect",
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_firetera_shiny.png",
+   "model": "cobblemon:ogerpon_firetera.geo",
+   "poser": "cobblemon:ogerpon_firetera"
+  },
+  {
+   "aspects": [
+    "cornerstone-mask",
+    "embody-aspect"
+   ],
+   "poser": "cobblemon:ogerpon_rocktera",
+   "model": "cobblemon:ogerpon_rocktera.geo",
+   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_rocktera.png",
+   "layers": [
+    {
+     "name": "glow",
+     "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_rocktera_emissive.png",
+     "emissive": true
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "cornerstone-mask",
+    "embody-aspect",
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_rocktera_shiny.png",
+   "model": "cobblemon:ogerpon_rocktera.geo",
+   "poser": "cobblemon:ogerpon_rocktera"
+  }
+ ]
+}
