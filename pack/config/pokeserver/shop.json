@@ -123,6 +123,12 @@
           "badges": 8
         },
         {
+          "item": "cobblemon:master_ball",
+          "buy": 3000000,
+          "sell": 0,
+          "badges": 9
+        },
+        {
           "item": "cobblemon:poke_rod",
           "buy": 500,
           "sell": 130
@@ -226,11 +232,6 @@
           "item": "cobblemon:dream_ball",
           "buy": 0,
           "sell": 200
-        },
-        {
-          "item": "cobblemon:master_ball",
-          "buy": 0,
-          "sell": 5000
         },
         {
           "item": "cobblemon:park_ball",

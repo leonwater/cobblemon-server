@@ -168,6 +168,7 @@ def base_categories(megas, zs, shards):
             e(C + 'dive_ball', 1000, 2), e(C + 'repeat_ball', 1000, 2), e(C + 'ultra_ball', 800, 3), e(C + 'dusk_ball', 1000, 3),
             e(C + 'luxury_ball', 1000, 4), *[e(C + b, 1000, 5) for b in ('level_ball', 'lure_ball', 'heavy_ball', 'moon_ball', 'love_ball', 'friend_ball', 'fast_ball')],
             e(C + 'timer_ball', 1500, 8), e(C + 'quick_ball', 1500, 8),
+            e(C + 'master_ball', 3000000, 9, sell=0),   # 4.23.0 사천왕 클리어 뒤에만 삼, 되팔 수 없음 (사천왕 보상으로도 1개)
             e(C + 'poke_rod', 500), e(C + 'pokerod_smithing_template', 2000, sell=200)]),   # 포켓몬은 코블몬 낚싯대로만 낚임. 형판 + 낚싯대 + 볼 → 그 볼 낚싯대
         ('회복', C + 'potion', [
             e(C + 'potion', 200), e(C + 'antidote', 100), e(C + 'awakening', 100), e(C + 'ice_heal', 100),
@@ -204,7 +205,7 @@ def base_categories(megas, zs, shards):
                                            'heavy_duty_boots', 'weakness_policy', 'covert_cloak', 'clear_amulet', 'safety_goggles',
                                            'protective_pads', 'utility_umbrella', 'punching_glove', 'air_balloon')],
             *[e(C + i, 25000, 6) for i in ('choice_band', 'choice_specs', 'choice_scarf', 'life_orb')],
-            *[sell_only(C + t + '_gem', 20) for t in TYPES]]),   # 타입 주얼 (포켓몬 지닌 도구, 판매만)
+            *[e(C + t + '_gem', 1500, 2, sell=20) for t in TYPES]]),   # 타입 주얼 (포켓몬 지닌 도구). 4.22.1 배지 2부터 1,500원
         ('능력치', C + 'modest_mint', [
             # 노력치: 날개(+1) 배지 2, 비타민(+10)·내리는 열매(-10) 배지 3, 경단(+10)·리셋 경단 배지 4
             *[e(C + f + '_feather', 300, 2) for f in ('health', 'muscle', 'resist', 'genius', 'clever', 'swift')],
@@ -307,7 +308,6 @@ def obtainable_missing(have):
 def sell_rule(i):
     """(분류, 판매가). 원칙: 같은 계열의 상점 판매가(구매가÷4)에 맞추고, 상점에서 살 수 있는 재료로 만드는 것은 재료값보다 싸게."""
     if i in HELD: return '도구', 1000                            # 쇠구슬·전기구슬처럼 이름이 _ball이어도 지닌 도구
-    if i == 'master_ball': return '볼', 5000
     if i.endswith('_ball'): return '볼', 50 if i.startswith('ancient_') else 200
     if i.startswith(('x_', 'dire_hit', 'guard_spec')) or i in ('heal_powder', 'energy_root', 'revival_herb', 'remedy', 'fine_remedy',
                                                                'superb_remedy', 'medicinal_brew', 'berry_juice', 'moomoo_milk'):
