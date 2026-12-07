@@ -184,7 +184,7 @@ def base_categories(megas, zs, shards):
             e(C + 'exp_candy_l', 3000, 3), e(C + 'lucky_egg', 10000, 4),
             *[e(C + s, 5000, 4) for s in ('link_cable', 'metal_coat', 'kings_rock', 'dragon_scale', 'upgrade', 'dubious_disc', 'protector',
                                           'electirizer', 'magmarizer', 'reaper_cloth', 'prism_scale', 'razor_claw', 'razor_fang',
-                                          'deep_sea_tooth', 'deep_sea_scale', 'sachet', 'whipped_dream')],
+                                          'deep_sea_tooth', 'deep_sea_scale', 'sachet', 'whipped_dream', 'metal_alloy')],
             e(C + 'exp_candy_xl', 6000, 5), e(C + 'rare_candy', 12000, 6), e(C + 'pp_up', 9800, 3), e(C + 'pp_max', 20000, 7)]),
         ('기술머신', C + 'technical_machine', [   # 7. 코블몬 기술머신 전부 중 마인크래프트 하루마다 5개만, 배지 없이. 팔기는 언제나 (기술까지 같은 것만, Shop.matches)
             e(C + 'technical_machine#' + m, TM_PRICE, sell=TM_SELL, daily='tm') for m in tm_moves()]),
@@ -268,6 +268,8 @@ def base_categories(megas, zs, shards):
             e(M + 'shulker_box', 10000),
             # 4.18.7 위더 장미: 영원의 꽃 플라엣테 출현 조건(근처에 심기)·시든 왕관 재료. 위더 스켈레톤을 막아 다른 길이 없음. 플라엣테(Lv 40~60)를 잡을 때쯤인 배지 4개
             e(M + 'wither_rose', 4000, 4),
+            # 4.24.0 블레이즈 가루: 화염구슬·마그마부스터 등 재료. 블레이즈를 막아 막대(판매만)로밖에 못 얻음. 판매가는 재료 값(MAT_VALUE)과 같게
+            e(M + 'blaze_powder', 100, sell=20),
             # 7. 나무·돌·석탄 같은 기본 재료로 바로 만드는 생활용 설치물(문·사다리·제작대·화로·횃불·랜턴·상자·책장)은 상점에서 뺌
             *[sell_only(M + i, p) for i, p in (('rotten_flesh', 2), ('bone', 5), ('string', 5), ('spider_eye', 5), ('gunpowder', 10),
                                                ('ender_pearl', 30), ('slime_ball', 10), ('leather', 10), ('feather', 3), ('ink_sac', 5),
@@ -288,7 +290,7 @@ HELD = {'ability_shield', 'absorb_bulb', 'big_root', 'bright_powder', 'cell_batt
         'float_stone', 'iron_ball', 'lagging_tail', 'light_ball', 'luminous_moss', 'metal_powder', 'metronome', 'mirror_herb',
         'quick_powder', 'shed_shell', 'smoke_ball', 'soothe_bell', 'sticky_barb', 'electric_seed', 'grassy_seed', 'misty_seed',
         'psychic_seed', 'oval_stone', 'black_augurite', 'galarica_cuff', 'galarica_wreath', 'auspicious_armor', 'malicious_armor',
-        'scroll_of_darkness', 'scroll_of_waters', 'sweet_apple', 'tart_apple', 'syrupy_apple', 'metal_alloy', 'shell_helmet',
+        'scroll_of_darkness', 'scroll_of_waters', 'sweet_apple', 'tart_apple', 'syrupy_apple', 'shell_helmet',
         'masterpiece_teacup', 'unremarkable_teacup', 'cracked_pot', 'chipped_pot'}
 RARE_BERRY = {'enigma', 'micle', 'custap', 'jaboca', 'rowap', 'kee', 'maranga', 'starf', 'lansat', 'liechi', 'ganlon', 'salac', 'petaya', 'apicot'}
 

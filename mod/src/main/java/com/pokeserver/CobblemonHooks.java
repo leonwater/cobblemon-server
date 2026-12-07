@@ -104,7 +104,7 @@ public final class CobblemonHooks {
         // 9. 야생·플레이어 배틀은 야생(광장 마을 포함)에서만. NPC(체육관 관장 등) 배틀은 어디서나.
         // 배틀 중인 플레이어는 무적 (몹·다른 플레이어·낙하 등 모든 피해)
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) ->
-                !(victim instanceof net.minecraft.server.level.ServerPlayer p && com.cobblemon.mod.common.battles.BattleRegistry.INSTANCE.getBattleByParticipatingPlayer(p) != null));
+                !(victim instanceof net.minecraft.server.level.ServerPlayer p && inBattle(p)));
         CobblemonEvents.BATTLE_STARTED_PRE.subscribe(Priority.NORMAL, e -> {
             var b = e.getBattle();
             if (Arena.intercept(e)) return Unit.INSTANCE;   // 4.0.0 경기장 안 신청 → 준비 화면
@@ -895,6 +895,10 @@ public final class CobblemonHooks {
 
     /** 다이맥스 장소 제한(파워 스팟)을 푸는 배틀: 4.12.0부터 모든 배틀 (야생 포함). 배지 잠금은 GimmickLockMixin이 따로 봄. */
     public static boolean dynamaxAnywhere(net.minecraft.server.level.ServerPlayer p) {
+        return inBattle(p);
+    }
+
+    static boolean inBattle(net.minecraft.server.level.ServerPlayer p) {
         return com.cobblemon.mod.common.battles.BattleRegistry.INSTANCE.getBattleByParticipatingPlayer(p) != null;
     }
 
@@ -1003,7 +1007,19 @@ public final class CobblemonHooks {
     /** 지금 들어가 있는 경기장 번호 (1~8 체육관, 9 사천왕, 0 없음). */
     static void tagBattling(MinecraftServer server) {
         for (var p : server.getPlayerList().getPlayers())
-            if (com.cobblemon.mod.common.battles.BattleRegistry.INSTANCE.getBattleByParticipatingPlayer(p) != null) p.addTag("poke.battling"); else p.removeTag("poke.battling");
+            if (inBattle(p)) p.addTag("poke.battling");
+            else { p.removeTag("poke.battling"); if ((server.getTickCount() + p.getId()) % 20 == 0) clearStuckTera(p); }
+    }
+
+    /** 4.24.0 배틀 밖 파티에 남은 테라스탈 표식(Mega Showdown 'msd:tera_*'·'play_tera')을 지움. Mega Showdown은 배틀 끝에만 지워서 가끔 남는데,
+     *  남으면 테라 셰이더로 그려져 그래픽 카드에 따라 분홍·검정 무늬로 보임 (보는 사람마다 다르게 보이던 찌르호크) */
+    static void clearStuckTera(net.minecraft.server.level.ServerPlayer p) {
+        for (var mon : com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage().getParty(p))
+            for (String a : mon.getForcedAspects().stream().filter(a -> a.startsWith("msd:tera_") || a.equals("play_tera")).toList()) {
+                com.cobblemon.mod.common.pokemon.properties.UnaspectPropertyType.INSTANCE.fromString(a).apply(mon);
+                mon.getPersistentData().remove("is_tera");
+                PokeServer.LOG.info("배틀 밖에 남은 테라 표식 지움: {} {} {}", p.getGameProfile().getName(), mon.getSpecies().getName(), a);
+            }
     }
 
     static int gymNo(net.minecraft.server.level.ServerPlayer p) {
@@ -1016,7 +1032,7 @@ public final class CobblemonHooks {
     /** 배틀 중 특수 기믹 잠금 (배틀 밖은 제한 없음): 메가 = 배지 4, 다이맥스·거다이맥스 = 배지 6, 테라스탈 = 배지 8, Z기술은 제한 없음.
      *  @param gimmick ShowdownMoveset.Gimmick 이름 */
     public static boolean gimmickLocked(net.minecraft.server.level.ServerPlayer p, String gimmick) {
-        if (com.cobblemon.mod.common.battles.BattleRegistry.INSTANCE.getBattleByParticipatingPlayer(p) == null) return false;
+        if (!inBattle(p)) return false;
         int badges = Nicknames.badges(p);
         return switch (gimmick) {
             // 관장이 그 기믹을 처음 쓰기 바로 전 관장을 이기면 도구와 함께 풀림. Z기술은 제한 없음(Z링만 있으면 됨, 2번째 관장 보상)

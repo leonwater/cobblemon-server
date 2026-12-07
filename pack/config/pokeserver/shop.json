@@ -672,6 +672,12 @@
           "badges": 4
         },
         {
+          "item": "cobblemon:metal_alloy",
+          "buy": 5000,
+          "sell": 810,
+          "badges": 4
+        },
+        {
           "item": "cobblemon:exp_candy_xl",
           "buy": 6000,
           "sell": 1500,
@@ -3726,11 +3732,6 @@
           "sell": 1000
         },
         {
-          "item": "cobblemon:metal_alloy",
-          "buy": 0,
-          "sell": 810
-        },
-        {
           "item": "cobblemon:metal_powder",
           "buy": 0,
           "sell": 1000
@@ -6163,6 +6164,11 @@
           "buy": 4000,
           "sell": 1000,
           "badges": 4
+        },
+        {
+          "item": "minecraft:blaze_powder",
+          "buy": 100,
+          "sell": 20
         },
         {
           "item": "minecraft:rotten_flesh",
