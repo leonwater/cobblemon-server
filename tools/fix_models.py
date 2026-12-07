@@ -29,6 +29,14 @@ POSERS = {
 }
 
 
+# 같은 경로 자원이 여러 모드에 있을 때 게임에서 이기는 순서 (앞이 이김). 메가쇼다운 > 코블몬은 라티아스 화면으로 확인 (4.23.1)
+PRIORITY = ('mega_showdown', 'modcccwlegends', 'Cobblemon')
+
+
+def rank(jar):
+    return next((i for i, k in enumerate(PRIORITY) if jar.startswith(k)), len(PRIORITY))
+
+
 def main(mods):
     files, models, posers, kotlin, bones = set(), set(), set(), set(), {}
     resolvers = {}   # 경로 → [(jar, json)]
@@ -67,8 +75,12 @@ def main(mods):
     # 종별로: 경로마다 참조가 다 맞는 쪽(없으면 덜 깨진 쪽)을 골라 order 순으로
     species = {}
     for path, vers in resolvers.items():
-        # 덜 깨진 쪽, 같으면 변형이 많은 쪽 (Mega Showdown이 메가·거다이 변형을 더 넣은 경우)
-        best = min(vers, key=lambda jv: (sum(len(broken(v)) for v in jv[1].get('variations', [])), -len(jv[1].get('variations', []))))[1]
+        # 덜 깨진 쪽, 같으면 변형이 많은 쪽 (Mega Showdown이 메가·거다이 변형을 더 넣은 경우).
+        # 단 서로 다른 모델 파일을 가리키면 게임이 실제로 읽는 쪽(PRIORITY): 같은 경로 텍스처도 그 모드 것이 쓰여야 모델과 짝이 맞음
+        # (4.23.1 라티아스: 변형 수로 코블몬 것(latias.geo)을 골라 Mega Showdown의 latias.png(latias2.geo용)가 입혀져 깨졌음)
+        differ = len({frozenset(v['model'] for v in d.get('variations', []) if v.get('model')) for _, d in vers}) > 1
+        best = min(vers, key=lambda jv: (sum(len(broken(v)) for v in jv[1].get('variations', [])),
+                                         rank(jv[0]) if differ else -len(jv[1].get('variations', []))))[1]
         bad_any = any(broken(v) for _, d in vers for v in d.get('variations', [])) \
             or len({json.dumps(d.get('variations', []), sort_keys=True) for _, d in vers}) > 1   # 같은 경로인데 내용이 다르면 어느 쪽이 이길지 몰라 다시 씀
         sp = best['species']

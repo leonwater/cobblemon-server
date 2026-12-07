@@ -3,29 +3,19 @@
  "species": "cobblemon:xerneas",
  "variations": [
   {
-   "aspects": [],
-   "layers": [],
-   "model": "cobblemon:xerneas.geo",
+   "aspects": [
+    "neutral-mode"
+   ],
    "poser": "cobblemon:xerneas",
-   "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas.png"
+   "model": "cobblemon:xerneas_neutral.geo",
+   "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas_neutral.png"
   },
   {
    "aspects": [
-    "shiny"
+    "shiny",
+    "neutral-mode"
    ],
-   "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas_shiny.png"
-  },
-  {
-   "aspects": [
-    "alpha_eyes"
-   ],
-   "layers": [
-    {
-     "emissive": true,
-     "name": "alpha_eyes",
-     "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas_alpha.png"
-    }
-   ]
+   "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas_neutral_shiny.png"
   },
   {
    "aspects": [

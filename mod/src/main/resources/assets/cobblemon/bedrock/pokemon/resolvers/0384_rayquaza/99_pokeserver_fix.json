@@ -4,9 +4,8 @@
  "variations": [
   {
    "aspects": [],
-   "layers": [],
-   "model": "cobblemon:rayquaza.geo",
-   "poser": "cobblemon:rayquaza",
+   "poser": "cobblemon:rayquaza2",
+   "model": "cobblemon:rayquaza2.geo",
    "texture": "cobblemon:textures/pokemon/0384_rayquaza/rayquaza.png"
   },
   {
@@ -14,18 +13,6 @@
     "shiny"
    ],
    "texture": "cobblemon:textures/pokemon/0384_rayquaza/rayquaza_shiny.png"
-  },
-  {
-   "aspects": [
-    "alpha_eyes"
-   ],
-   "layers": [
-    {
-     "emissive": true,
-     "name": "alpha_eyes",
-     "texture": "cobblemon:textures/pokemon/0384_rayquaza/rayquaza_alpha.png"
-    }
-   ]
   },
   {
    "aspects": [

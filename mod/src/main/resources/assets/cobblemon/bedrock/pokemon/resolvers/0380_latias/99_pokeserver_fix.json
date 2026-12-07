@@ -4,29 +4,15 @@
  "variations": [
   {
    "aspects": [],
-   "layers": [],
-   "model": "cobblemon:latias.geo",
    "poser": "cobblemon:latias",
+   "model": "cobblemon:latias2.geo",
    "texture": "cobblemon:textures/pokemon/0380_latias/latias.png"
   },
   {
    "aspects": [
     "shiny"
    ],
-   "layers": [],
    "texture": "cobblemon:textures/pokemon/0380_latias/latias_shiny.png"
-  },
-  {
-   "aspects": [
-    "alpha_eyes"
-   ],
-   "layers": [
-    {
-     "emissive": true,
-     "name": "alpha_eyes",
-     "texture": "cobblemon:textures/pokemon/0380_latias/latias_alpha.png"
-    }
-   ]
   },
   {
    "aspects": [
