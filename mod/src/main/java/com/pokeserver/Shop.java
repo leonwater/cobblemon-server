@@ -159,10 +159,14 @@ public final class Shop {
     /** 4.18.0 되팔아 이득이 없는지 (tools/build_shop.py check()와 같은 규칙): 살 수 있으면 판매가 < 구매가. */
     static boolean fair(long buy, long sell) { return buy == 0 || sell < buy; }
 
-    /** shop.json의 원래 항목 (없으면 null). */
+    /** shop.json의 원래 항목 (없으면 null). 4.25.0 기믹 물품은 '오늘의 상점'(daily, 판매가 0)과 '기믹' 두 곳에 있어 늘 파는 쪽을 먼저. */
     static Entry original(String item) {
-        for (var c : data.categories()) for (var e : c.items()) if (e.item().equals(item)) return e;
-        return null;
+        Entry first = null;
+        for (var c : data.categories()) for (var e : c.items()) if (e.item().equals(item)) {
+            if (e.daily() == null) return e;
+            if (first == null) first = e;
+        }
+        return first;
     }
 
     static java.util.List<String> itemIds(net.minecraft.server.MinecraftServer server) {

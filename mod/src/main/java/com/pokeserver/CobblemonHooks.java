@@ -941,7 +941,7 @@ public final class CobblemonHooks {
             for (var p : server.getPlayerList().getPlayers()) {
                 Object cap = ((java.util.Optional<?>) capOf.invoke(null, p)).orElse(null);
                 if (cap == null) continue;
-                int badges = Nicknames.badges(p);
+                int badges = Titles.op(p) == 1 ? 8 : Nicknames.badges(p);   // 4.25.0 운영자는 모든 도구를 낌
                 for (Object e : (java.util.List<?>) allEquipped.invoke(cap)) {
                     var stack = (net.minecraft.world.item.ItemStack) entryStack.invoke(e);
                     Gear g = GEAR.stream().filter(x -> stack.is(x.tag())).findFirst().orElse(null);
@@ -1032,7 +1032,7 @@ public final class CobblemonHooks {
     /** 배틀 중 특수 기믹 잠금 (배틀 밖은 제한 없음): 메가 = 배지 4, 다이맥스·거다이맥스 = 배지 6, 테라스탈 = 배지 8, Z기술은 제한 없음.
      *  @param gimmick ShowdownMoveset.Gimmick 이름 */
     public static boolean gimmickLocked(net.minecraft.server.level.ServerPlayer p, String gimmick) {
-        if (!inBattle(p)) return false;
+        if (!inBattle(p) || Titles.op(p) == 1) return false;   // 4.25.0 운영자는 배지와 상관없이 모두
         int badges = Nicknames.badges(p);
         return switch (gimmick) {
             // 관장이 그 기믹을 처음 쓰기 바로 전 관장을 이기면 도구와 함께 풀림. Z기술은 제한 없음(Z링만 있으면 됨, 2번째 관장 보상)

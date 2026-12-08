@@ -227,7 +227,7 @@ def base_categories(megas, zs, shards):
             *[e('obc:bottle_cap_' + s, 40000, 8, sell=3000) for s in ('hp', 'attack', 'defence', 'special_attack', 'special_defence', 'speed')],
             e('obc:bottle_cap_gold', 160000, 8, sell=12000),
             sell_only('obc:bottle_cap', 3000)]),   # 낚시로 나오는 은왕관 (민트 잎 8개로 능력치 왕관이 됨)
-        ('기믹', MS + 'mega_bracelet', [   # 8. 매일 이 중 5개만 살 수 있음 (판매는 늘)
+        ('기믹', MS + 'mega_bracelet', [   # 4.25.0 늘 4배 값에 삼, 지금 값의 하루 5개는 '오늘의 상점'으로 (today_shop)
             *[wild(MS + z, 10000 if z in TYPE_Z else 15000, 2, daily='gimmick') for z in zs],
             *[wild(MS + m, 50000 if m in LEGEND_MEGA else 30000, 4, daily='gimmick') for m in megas],
             e(MS + 'dynamax_candy', 3000, 6, daily='gimmick'), wild(MS + 'max_mushroom', 10000, 6),   # 4.18.5 다이버섯은 하루 목록과 상관없이 늘 삼
@@ -382,6 +382,16 @@ TAG_ITEM = {
 }
 
 
+def today_shop(cats):
+    """4.25.0 daily='gimmick' 물품: '기믹'에서는 늘 4배 값에 삼 (판매가 그대로), 지금 값으로는 '오늘의 상점'에서 하루 5개만 (팔기는 '기믹'에서).
+    check() 뒤에 부름: 같은 물품이 두 분류에 있어 check의 중복·판매가 계산에서 빼야 함."""
+    i = next(k for k, (n, _, _) in enumerate(cats) if n == '기믹')
+    xs = cats[i][2]
+    today = [{**x, 'sell': 0} for x in xs if x.get('daily') == 'gimmick']
+    cats[i] = ('기믹', cats[i][1], [{k: v for k, v in x.items() if k != 'daily'} | {'buy': x['buy'] * 4} if x.get('daily') == 'gimmick' else x for x in xs])
+    cats.insert(0, ('오늘의 상점', M + 'clock', today))   # 포켓몬 상점을 열면 처음 보이는 분류
+
+
 def cap_crafted(cats):
     """만들 수 있는 코블몬·Mega Showdown 물품의 판매가를 (가장 싼 조합법의 재료 값 × CRAFT_X)로 낮춤. 재료 값을 알 수 없으면 그대로."""
     items = [x for _, _, xs in cats for x in xs]
@@ -509,10 +519,11 @@ def check(cats):
 if __name__ == '__main__':
     cats = categories()
     check(cats)
-    POKE = {'볼', '회복', '성장', '도구', '능력치', '기믹', '기술머신', '전설'}   # 코블몬 상인(포켓몬 상점)
+    today_shop(cats)
+    POKE = {'볼', '회복', '성장', '도구', '능력치', '기믹', '오늘의 상점', '기술머신', '전설'}   # 코블몬 상인(포켓몬 상점)
     MC = {'작물', '광물', '잡화', '낚시', '건축'}                                 # 마인크래프트 상인(생활 상점)
     assert {n for n, _, _ in cats} == POKE | MC and not POKE & MC, f'분류가 어느 상점인지 정해야 함: {[n for n, _, _ in cats]}'
-    assert all(len(n.split()) == 1 for n, _, _ in cats), '분류 이름은 한 단어'
+    assert all(len(n.split()) == 1 or n == '오늘의 상점' for n, _, _ in cats), '분류 이름은 한 단어'
     out = {'categories': [{'name': n, 'icon': i, 'shop': 'poke' if n in POKE else 'mc', 'items': xs} for n, i, xs in cats]}
     (ROOT / 'pack/config/pokeserver/shop.json').write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
     print({n: len(xs) for n, _, xs in cats})
