@@ -130,8 +130,9 @@ ELITE = [
 # 1순위 채택률: Smogon 사용률 통계(pkmn/smogon data/stats, 9세대 우버·OU·내셔널덱스 등)에서 그 세대 포켓몬을 사용률 순으로 (높은 티어에서 4.52% 이상이면 그 티어 점수).
 # 2순위 약점: 사용률 순으로 넣되 약점이 새로 겹치는 포켓몬은 건너뜀 (위 12마리 안에서), 못 채우면 사용률 순. 메가진화할 포켓몬이 없으면 사용률이 가장 높은 메가 가능 포켓몬으로.
 # 전설 = 세대 대표 2마리. 기술·도구·특성·성격·노력치·테라 타입도 통계에서 가장 많이 쓰는 것 (코블몬에서 못 배우는 기술은 다음 순위). 줄 끝 = 통계 형식·사용률.
+# 제외: 루브도(사용자 요청).
 GENERATIONS = [
-    ('1세대', [   # 약점 겹침: Ice 2마리, Rock 2마리
+    ('1세대', [   # 약점 겹침: Rock 2마리, Ice 2마리
         mon('mewtwo', 100, ['psystrike', 'icebeam', 'earthpower', 'nastyplot'], MS + 'mewtwonite_y', ability='pressure', nature='timid', evs={'def': 72, 'spa': 252, 'spe': 184, 'hp': 2}),   # gen9nationaldexubers Mewtwo-Mega-Y 7.3% · 메가진화
         mon('zapdos', 100, ['voltswitch', 'roost', 'hurricane', 'heatwave'], MS + 'flyinium_z', ability='static', nature='bold', evs={'hp': 250, 'def': 252, 'spd': 8}),   # gen9nationaldex Zapdos 12.9% · Z기술
         mon('ditto', 100, ['transform'], 'choice_scarf', ability='imposter', nature='impish', evs={'hp': 250, 'atk': 8, 'def': 252}),   # gen9anythinggoes Ditto 10.1%
@@ -139,12 +140,12 @@ GENERATIONS = [
         mon('muk', 100, ['knockoff', 'drainpunch', 'poisonjab', 'shadowsneak'], 'assault_vest', ability='poisontouch', nature='adamant', evs={'hp': 202, 'atk': 80, 'def': 52, 'spd': 168, 'spe': 8}, aspects=['alolan']),   # gen9ru Muk-Alola 8.6%
         mon('dragonite', 100, ['dragondance', 'earthquake', 'extremespeed', 'roost'], 'heavy_duty_boots', tera='normal', ability='multiscale', nature='adamant', evs={'atk': 252, 'spd': 4, 'spe': 252, 'hp': 2})]),   # gen9ou Dragonite 19.5% · 테라스탈
     ('2세대', [   # 약점 겹침: Electric 2마리, Rock 2마리, Dark 2마리, Ghost 2마리
-        mon('hooh', 100, ['sacredfire', 'bravebird', 'recover', 'whirlwind'], MS + 'flyinium_z', ability='regenerator', nature='impish', evs={'hp': 252, 'def': 252, 'spd': 6}),   # gen9ubers Ho-Oh 23.5% · Z기술
+        mon('hooh', 100, ['sacredfire', 'bravebird', 'recover', 'whirlwind'], 'heavy_duty_boots', tera='fairy', ability='regenerator', nature='impish', evs={'hp': 252, 'def': 252, 'spd': 6}),   # gen9ubers Ho-Oh 23.5% · 테라스탈
         mon('lugia', 100, ['toxic', 'aeroblast', 'defog', 'roost'], 'leftovers', ability='multiscale', nature='timid', evs={'hp': 252, 'spa': 4, 'spe': 252, 'def': 2}),   # gen9nationaldexubers Lugia 2.4%
-        mon('smeargle', 100, ['batonpass', 'minimize', 'spore', 'shellsmash'], 'focus_sash', ability='moody', nature='timid', evs={'hp': 252, 'spd': 4, 'spe': 252, 'def': 2}),   # gen9anythinggoes Smeargle 22.6%
         mon('scizor', 100, ['bulletpunch', 'swordsdance', 'knockoff', 'roost'], MS + 'scizorite', ability='technician', nature='adamant', evs={'hp': 6, 'atk': 252, 'spe': 252}),   # gen9nationaldex Scizor-Mega 7.5% · 메가진화
-        mon('quagsire', 100, ['recover', 'earthquake', 'toxic', 'stealthrock'], 'heavy_duty_boots', dmax=True, ability='unaware', nature='impish', evs={'hp': 252, 'def': 252, 'spe': 4, 'spd': 2}),   # gen9ru Quagsire 12.2% · 다이맥스
-        mon('slowking', 100, ['sludgebomb', 'chillyreception', 'futuresight', 'icebeam'], 'assault_vest', tera='water', ability='regenerator', nature='sassy', evs={'hp': 252, 'def': 6, 'spd': 252}, aspects=['galarian'])]),   # gen9ou Slowking-Galar 12.8% · 테라스탈
+        mon('blissey', 100, ['seismictoss', 'softboiled', 'teleport', 'thunderwave'], MS + 'fightinium_z', ability='naturalcure', nature='bold', evs={'hp': 252, 'def': 252, 'spd': 6}),   # gen9nationaldexuu Blissey 5.9% · Z기술
+        mon('quagsire', 100, ['recover', 'earthquake', 'toxic', 'stealthrock'], 'rocky_helmet', ability='unaware', nature='impish', evs={'hp': 252, 'def': 252, 'spe': 4, 'spd': 2}),   # gen9ru Quagsire 12.2%
+        mon('slowking', 100, ['sludgebomb', 'chillyreception', 'futuresight', 'icebeam'], 'assault_vest', dmax=True, ability='regenerator', nature='sassy', evs={'hp': 252, 'def': 6, 'spd': 252}, aspects=['galarian'])]),   # gen9ou Slowking-Galar 12.8% · 다이맥스
     ('3세대', [   # 약점 겹침: Grass 2마리, Ice 2마리, Ghost 2마리, Fairy 2마리
         mon('kyogre', 100, ['icebeam', 'thunder', 'originpulse', 'calmmind'], MS + 'blue_orb', ability='drizzle', nature='bold', evs={'hp': 250, 'def': 236, 'spd': 24}, aspects=['primal']),   # gen9nationaldexubers Kyogre-Primal 22.4%
         mon('groudon', 100, ['precipiceblades', 'stealthrock', 'heatcrash', 'overheat'], MS + 'red_orb', ability='drought', nature='relaxed', evs={'hp': 250, 'def': 68, 'spd': 192}, aspects=['primal']),   # gen9nationaldexubers Groudon-Primal 55.5%
@@ -166,28 +167,28 @@ GENERATIONS = [
         mon('ferrothorn', 100, ['leechseed', 'stealthrock', 'powerwhip', 'knockoff'], 'leftovers', ability='ironbarbs', nature='impish', evs={'hp': 252, 'def': 82, 'spd': 176}),   # gen9nationaldex Ferrothorn 9.4%
         mon('samurott', 100, ['ceaselessedge', 'suckerpunch', 'knockoff', 'razorshell'], 'assault_vest', dmax=True, ability='sharpness', nature='jolly', evs={'atk': 252, 'spd': 4, 'spe': 252, 'hp': 2}, aspects=['hisuian']),   # gen9ou Samurott-Hisui 11.6% · 다이맥스
         mon('excadrill', 100, ['earthquake', 'rapidspin', 'ironhead', 'swordsdance'], MS + 'excadrite', ability='moldbreaker', nature='adamant', evs={'atk': 252, 'spd': 4, 'spe': 252, 'hp': 2})]),   # gen9uu Excadrill 29.5% · 메가진화
-    ('6세대', [   # 약점 겹침: Electric 4마리, Fairy 3마리, Ice 2마리, Rock 2마리
+    ('6세대', [   # 약점 겹침: Electric 4마리, Fairy 3마리, Rock 2마리, Ice 2마리
         mon('xerneas', 100, ['moonblast', 'geomancy', 'thunder', 'aromatherapy'], 'power_herb', ability='fairyaura', nature='modest', evs={'def': 168, 'spa': 252, 'spe': 88, 'hp': 2}),   # gen8ubers Xerneas 41.7%
         mon('yveltal', 100, ['oblivionwing', 'darkpulse', 'suckerpunch', 'taunt'], 'life_orb', tera='dark', ability='darkaura', nature='naive', evs={'atk': 4, 'spa': 252, 'spe': 252, 'hp': 2}),   # gen9nationaldexubers Yveltal 36.8% · 테라스탈
         mon('aegislash', 100, ['shadowsneak', 'kingsshield', 'closecombat', 'shadowball'], MS + 'ghostium_z', ability='stancechange', nature='quiet', evs={'hp': 252, 'atk': 4, 'spa': 252, 'def': 2}),   # gen9nationaldexuu Aegislash 27.4% · Z기술
         mon('greninja', 100, ['darkpulse', 'surf', 'icebeam', 'protect'], MS + 'greninjite', ability='battlebond', nature='timid', evs={'spa': 252, 'spd': 4, 'spe': 252, 'hp': 2}),   # gen9uu Greninja 8.9% · 메가진화
         mon('talonflame', 100, ['roost', 'defog', 'uturn', 'flareblitz'], 'heavy_duty_boots', dmax=True, ability='flamebody', nature='jolly', evs={'hp': 250, 'def': 8, 'spe': 252}),   # gen9uu Talonflame 7.4% · 다이맥스
         mon('hawlucha', 100, ['acrobatics', 'swordsdance', 'closecombat', 'encore'], 'grassy_seed', ability='unburden', nature='adamant', evs={'atk': 252, 'spd': 4, 'spe': 252, 'hp': 2})]),   # gen9nationaldexuu Hawlucha 6.6%
-    ('7세대', [   # 약점 겹침: Electric 3마리, Fire 2마리, Dark 2마리, Ground 2마리, Ghost 2마리, Poison 2마리, Flying 2마리, Rock 2마리
+    ('7세대', [   # 약점 겹침: Electric 3마리, Dark 2마리, Ground 2마리, Ghost 2마리, Fire 2마리, Poison 2마리, Rock 2마리, Flying 2마리
         mon('solgaleo', 100, ['sunsteelstrike', 'earthquake', 'closecombat', 'psychicfangs'], MS + 'solganium_z', ability='fullmetalbody', nature='careful', evs={'hp': 66, 'atk': 252, 'spd': 192}),   # gen9nationaldexubers Solgaleo 0.6% · Z기술
         mon('lunala', 100, ['moongeistbeam', 'meteorbeam', 'moonblast', 'focusblast'], 'power_herb', tera='fairy', ability='shadowshield', nature='timid', evs={'spa': 252, 'spd': 4, 'spe': 252, 'hp': 2}),   # gen9ubers Lunala 24.7% · 테라스탈
         mon('primarina', 100, ['moonblast', 'psychicnoise', 'flipturn', 'surf'], 'assault_vest', ability='torrent', nature='modest', evs={'hp': 250, 'spa': 208, 'spd': 52}),   # gen9ou Primarina 5.1%
         mon('ribombee', 100, ['stickyweb', 'moonblast', 'tailwind', 'stunspore'], 'focus_sash', dmax=True, ability='shielddust', nature='timid', evs={'def': 4, 'spa': 252, 'spe': 252, 'hp': 2}),   # gen9ubers Ribombee 19.9% · 다이맥스
         mon('toxapex', 100, ['scald', 'recover', 'toxic', 'haze'], 'heavy_duty_boots', ability='regenerator', nature='bold', evs={'hp': 250, 'def': 136, 'spd': 124}),   # gen9nationaldex Toxapex 5.8%
         mon('golisopod', 100, ['firstimpression', 'liquidation', 'suckerpunch', 'leechlife'], MS + 'golisopite', ability='emergencyexit', nature='adamant', evs={'atk': 252, 'def': 88, 'spe': 168, 'hp': 2})]),   # gen9nationaldexuu Golisopod 0.6% · 메가진화
-    ('8세대', [   # 약점 겹침: Ground 3마리, Fire 2마리, Steel 2마리, Poison 2마리, Fairy 2마리
+    ('8세대', [   # 약점 겹침: Ground 3마리, Fire 2마리, Poison 2마리, Steel 2마리, Fairy 2마리
         mon('zacian', 100, ['swordsdance', 'ironhead', 'wildcharge', 'closecombat'], MS + 'rusted_sword', tera='fighting', ability='intrepidsword', nature='jolly', evs={'atk': 252, 'def': 4, 'spe': 252, 'hp': 2}, aspects=['crowned']),   # gen9nationaldexubers Zacian-Crowned 34.5% · 테라스탈
         mon('zamazenta', 100, ['bodypress', 'irondefense', 'ironhead', 'crunch'], MS + 'rusted_shield', ability='dauntlessshield', nature='impish', evs={'hp': 6, 'def': 252, 'spe': 252}, aspects=['crowned']),   # gen9anythinggoes Zamazenta-Crowned 1.7%
         mon('hatterene', 100, ['psychicnoise', 'healingwish', 'nuzzle', 'trickroom'], MS + 'psychium_z', ability='magicbounce', nature='quiet', evs={'hp': 252, 'def': 6, 'spa': 252}),   # gen9ubers Hatterene 15.0% · Z기술
         mon('grimmsnarl', 100, ['partingshot', 'reflect', 'lightscreen', 'taunt'], 'light_clay', dmax=True, gmax=True, ability='prankster', nature='careful', evs={'hp': 252, 'atk': 4, 'spd': 252, 'def': 2}),   # gen9anythinggoes Grimmsnarl 4.6% · 거다이맥스
         mon('cinderace', 100, ['pyroball', 'courtchange', 'uturn', 'willowisp'], 'heavy_duty_boots', ability='blaze', nature='jolly', evs={'atk': 252, 'spd': 4, 'spe': 252, 'hp': 2}),   # gen9ou Cinderace 12.2%
         mon('falinks', 100, ['closecombat', 'noretreat', 'throatchop', 'rockslide'], MS + 'falinksite', ability='defiant', nature='jolly', evs={'atk': 252, 'spd': 4, 'spe': 252, 'hp': 2})]),   # gen9nu Falinks 0.7% · 메가진화
-    ('9세대', [   # 약점 겹침: Ground 3마리, Fairy 2마리, Dragon 2마리, Ice 2마리, Psychic 2마리, Steel 2마리, Ghost 2마리, Water 2마리
+    ('9세대', [   # 약점 겹침: Ground 3마리, Fairy 2마리, Dragon 2마리, Psychic 2마리, Ice 2마리, Ghost 2마리, Steel 2마리, Water 2마리
         mon('koraidon', 100, ['flareblitz', 'swordsdance', 'scaleshot', 'lowkick'], MS + 'firium_z', ability='orichalcumpulse', nature='jolly', evs={'hp': 6, 'atk': 252, 'spe': 252}),   # gen9ubers Koraidon 65.8% · Z기술
         mon('miraidon', 100, ['electrodrift', 'dracometeor', 'voltswitch', 'dazzlinggleam'], 'choice_scarf', tera='fairy', ability='hadronengine', nature='timid', evs={'hp': 6, 'spa': 252, 'spe': 252}),   # gen9anythinggoes Miraidon 46.7% · 테라스탈
         mon('fluttermane', 100, ['moonblast', 'shadowball', 'powergem', 'mysticalfire'], 'life_orb', ability='protosynthesis', nature='timid', evs={'hp': 6, 'spa': 252, 'spe': 252}),   # gen9ubers Flutter Mane 8.2%
