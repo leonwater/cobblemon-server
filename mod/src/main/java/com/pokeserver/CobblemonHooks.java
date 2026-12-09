@@ -70,6 +70,7 @@ public final class CobblemonHooks {
         CobblemonEvents.EXPERIENCE_GAINED_EVENT_PRE.subscribe(Priority.LOWEST, e -> {
             var mon = e.getPokemon();
             fixExperience(mon);
+            if (e.getSource() instanceof com.cobblemon.mod.common.api.pokemon.experience.BattleExperienceSource bs && REMATCH.contains(bs.getBattle())) { e.cancel(); return Unit.INSTANCE; }
             int cap = mon.getOwnerPlayer() == null ? 0 : levelCap(mon.getOwnerPlayer());
             if (cap > 0 && mon.getLevel() >= cap) e.cancel();
             // 4.23.0 레벨은 제한 아래인데 쌓인 경험치로는 제한보다 높은 레벨인 경우: 코블몬은 경험치 전체로 레벨을 다시 계산해 제한을 넘겨 한꺼번에 올림
@@ -79,6 +80,11 @@ public final class CobblemonHooks {
                 e.cancel();
             }
             else e.setExperience(Math.max(0, cap > 0 ? Math.min(e.getExperience(), mon.getExperienceToLevel(cap)) : e.getExperience()));
+            return Unit.INSTANCE;
+        });
+        // 4.27.1 사천왕 재도전 배틀은 노력치도 안 오름
+        CobblemonEvents.EV_GAINED_EVENT_PRE.subscribe(Priority.NORMAL, e -> {
+            if (e.getSource() instanceof com.cobblemon.mod.common.api.pokemon.stats.BattleEvSource bs && REMATCH.contains(bs.getBattle())) e.cancel();
             return Unit.INSTANCE;
         });
         CobblemonEvents.EXPERIENCE_CANDY_USE_PRE.subscribe(Priority.NORMAL, e -> {
@@ -125,6 +131,8 @@ public final class CobblemonHooks {
             }
             // 체육관·사천왕: 도전자를 필드 끝 자리로 (포켓몬 위치는 holdBattlePokemon이 고정)
             if (b.isPvN()) for (var p : b.getPlayers()) if (inGym(p)) Menu.run(p, "function poke:gym/place");
+            // 4.27.1 사천왕 재도전(poke.gym 10) 배틀 표시: 경험치·노력치는 배틀이 끝날 때(도전 점수가 풀린 뒤) 주어져서 배틀로 구분
+            if (b.isPvN() && b.getPlayers().stream().anyMatch(p -> gymNo(p) == 10)) REMATCH.add(b);
             // 레벨 제한(RCT)을 넘은 포켓몬은 어떤 배틀에도 못 나감 (못 잡고 못 키우지만, 교환 등으로 들어온 경우 대비): 그 배틀 팀에서 빼고, 나갈 포켓몬이 없으면 배틀 취소
             if (!arena) for (var a : b.getActors()) if (a instanceof com.cobblemon.mod.common.battles.actor.PlayerBattleActor pa && pa.getEntity() != null) {
                 int cap = levelCap(pa.getEntity());
@@ -1021,6 +1029,10 @@ public final class CobblemonHooks {
                 PokeServer.LOG.info("배틀 밖에 남은 테라 표식 지움: {} {} {}", p.getGameProfile().getName(), mon.getSpecies().getName(), a);
             }
     }
+
+    /** 사천왕 재도전 배틀 (끝난 배틀은 GC가 지움). */
+    static final java.util.Set<com.cobblemon.mod.common.api.battles.model.PokemonBattle> REMATCH =
+            java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
 
     static int gymNo(net.minecraft.server.level.ServerPlayer p) {
         var sb = p.server.getScoreboard();
