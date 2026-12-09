@@ -126,6 +126,83 @@ ELITE = [
         mon('snorlax', 93, ['curse', 'bodyslam', 'crunch', 'rest'], 'leftovers', tera='fairy', ability='thickfat', nature='careful', evs={'hp': 12, 'def': 244, 'spd': 252}),   # gen9nu/CurseLax
         mon('charizard', 95, ['weatherball', 'solarbeam', 'focusblast', 'flamethrower'], MS + 'charizardite_y', ability='solarpower', nature='timid', evs={'def': 4, 'spa': 252, 'spe': 252})]),   # gen9pu/Sun Wallbreaker
 ]
+# 세대별 최강 트레이너 (엔트리만, 게임에는 아직 안 넣음 — main()이 쓰지 않음). 레벨 100, 개체값 31, 노력치 합 510.
+# 1순위 채택률: Smogon 사용률 통계(pkmn/smogon data/stats, 9세대 우버·OU·내셔널덱스 등)에서 그 세대 포켓몬을 사용률 순으로 (높은 티어에서 4.52% 이상이면 그 티어 점수).
+# 2순위 약점: 사용률 순으로 넣되 약점이 새로 겹치는 포켓몬은 건너뜀 (위 12마리 안에서), 못 채우면 사용률 순. 메가진화할 포켓몬이 없으면 사용률이 가장 높은 메가 가능 포켓몬으로.
+# 전설 = 세대 대표 2마리. 기술·도구·특성·성격·노력치·테라 타입도 통계에서 가장 많이 쓰는 것 (코블몬에서 못 배우는 기술은 다음 순위). 줄 끝 = 통계 형식·사용률.
+# 제외: 루브도(사용자 요청).
+GENERATIONS = [
+    ('1세대', [   # 약점 겹침: Rock 2마리, Ice 2마리
+        mon('mewtwo', 100, ['psystrike', 'icebeam', 'aurasphere', 'nastyplot'], MS + 'mewtwonite_y', ability='pressure', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9nationaldexubers Mewtwo-Mega-Y 7.3% · 메가진화
+        mon('zapdos', 100, ['voltswitch', 'roost', 'hurricane', 'heatwave'], MS + 'flyinium_z', ability='static', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9nationaldex Zapdos 12.9% · Z기술
+        mon('ditto', 100, ['transform'], 'choice_scarf', ability='imposter', nature='careful', evs={'hp': 252, 'def': 4, 'spd': 252}),   # gen9anythinggoes Ditto 10.1%
+        mon('clefable', 100, ['stealthrock', 'moonblast', 'softboiled', 'knockoff'], 'leftovers', dmax=True, ability='magicguard', nature='bold', evs={'hp': 252, 'def': 252, 'spd': 4}),   # gen9ou Clefable 6.9% · 다이맥스
+        mon('muk', 100, ['knockoff', 'drainpunch', 'poisonjab', 'shadowsneak'], 'assault_vest', ability='poisontouch', nature='adamant', evs={'hp': 252, 'atk': 252, 'spd': 4}, aspects=['alolan']),   # gen9ru Muk-Alola 8.6%
+        mon('dragonite', 100, ['dragondance', 'earthquake', 'extremespeed', 'roost'], 'heavy_duty_boots', tera='normal', ability='multiscale', nature='adamant', evs={'hp': 4, 'atk': 252, 'spe': 252})]),   # gen9ou Dragonite 19.5% · 테라스탈
+    ('2세대', [   # 약점 겹침: Electric 2마리, Rock 2마리, Dark 2마리, Ghost 2마리
+        mon('hooh', 100, ['sacredfire', 'bravebird', 'recover', 'defog'], 'heavy_duty_boots', tera='fairy', ability='regenerator', nature='impish', evs={'hp': 248, 'def': 252, 'spd': 8}),   # gen9ubers Ho-Oh 23.5% · 테라스탈
+        mon('lugia', 100, ['toxic', 'aeroblast', 'whirlwind', 'recover'], MS + 'flyinium_z', ability='multiscale', nature='timid', evs={'hp': 252, 'def': 4, 'spe': 252}),   # gen9nationaldexubers Lugia 2.4% · Z기술
+        mon('scizor', 100, ['bulletpunch', 'swordsdance', 'knockoff', 'roost'], MS + 'scizorite', ability='technician', nature='adamant', evs={'hp': 248, 'atk': 16, 'def': 244}),   # gen9nationaldex Scizor-Mega 7.5% · 메가진화
+        mon('blissey', 100, ['seismictoss', 'softboiled', 'teleport', 'thunderwave'], 'heavy_duty_boots', ability='naturalcure', nature='bold', evs={'hp': 4, 'def': 252, 'spd': 252}),   # gen9nationaldexuu Blissey 5.9%
+        mon('quagsire', 100, ['stealthrock', 'recover', 'earthquake', 'toxic'], 'rocky_helmet', ability='unaware', nature='impish', evs={'hp': 252, 'def': 252, 'spd': 4}),   # gen9ru Quagsire 12.2%
+        mon('slowking', 100, ['sludgebomb', 'flamethrower', 'futuresight', 'icebeam'], 'assault_vest', dmax=True, ability='regenerator', nature='sassy', evs={'hp': 252, 'def': 4, 'spd': 252}, aspects=['galarian'])]),   # gen9ou Slowking-Galar 12.8% · 다이맥스
+    ('3세대', [   # 약점 겹침: Grass 2마리, Ice 2마리, Ghost 2마리, Fairy 2마리
+        mon('kyogre', 100, ['icebeam', 'thunder', 'originpulse', 'calmmind'], MS + 'blue_orb', ability='drizzle', nature='bold', evs={'hp': 252, 'def': 252, 'spa': 4}, aspects=['primal']),   # gen9nationaldexubers Kyogre-Primal 22.4% · 원시회귀
+        mon('groudon', 100, ['stealthrock', 'precipiceblades', 'heatcrash', 'overheat'], MS + 'red_orb', ability='drought', nature='careful', evs={'hp': 248, 'atk': 8, 'spd': 252}, aspects=['primal']),   # gen9nationaldexubers Groudon-Primal 55.5% · 원시회귀
+        mon('gardevoir', 100, ['moonblast', 'psychicnoise', 'calmmind', 'focusblast'], MS + 'fairium_z', ability='trace', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9uu Gardevoir 9.4% · Z기술
+        mon('sableye', 100, ['knockoff', 'encore', 'recover', 'willowisp'], 'heavy_duty_boots', dmax=True, ability='prankster', nature='impish', evs={'hp': 252, 'def': 252, 'spd': 4}),   # gen9zu Sableye 3.9% · 다이맥스
+        mon('salamence', 100, ['dragondance', 'earthquake', 'roost', 'doubleedge'], MS + 'salamencite', ability='intimidate', nature='adamant', evs={'hp': 4, 'atk': 252, 'spe': 252}),   # gen9nationaldexubers Salamence-Mega 7.4% · 메가진화
+        mon('metagross', 100, ['heavyslam', 'earthquake', 'knockoff', 'bulletpunch'], 'choice_band', tera='steel', ability='clearbody', nature='adamant', evs={'hp': 4, 'atk': 252, 'spe': 252})]),   # gen9uu Metagross 8.3% · 테라스탈
+    ('4세대', [   # 약점 겹침: Fairy 3마리, Fighting 2마리, Dragon 2마리, Ice 2마리
+        mon('dialga', 100, ['stealthrock', 'dracometeor', 'earthpower', 'flashcannon'], 'life_orb', ability='pressure', nature='modest', evs={'hp': 252, 'spa': 252, 'spd': 4}),   # gen9ubers Dialga 3.1%
+        mon('palkia', 100, ['spacialrend', 'surf', 'fireblast', 'thunder'], MS + 'lustrous_orb', ability='pressure', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9ubers Palkia 1.2%
+        mon('gliscor', 100, ['protect', 'knockoff', 'spikes', 'toxicspikes'], 'toxic_orb', tera='water', ability='poisonheal', nature='impish', evs={'hp': 244, 'def': 252, 'spe': 12}),   # gen9anythinggoes Gliscor 8.8% · 테라스탈
+        mon('rotom', 100, ['voltswitch', 'hydropump', 'painsplit', 'willowisp'], MS + 'waterium_z', ability='levitate', nature='bold', evs={'hp': 252, 'def': 204, 'spe': 52}, aspects=['wash-appliance']),   # gen9nationaldexuu Rotom-Wash 26.0% · Z기술
+        mon('garchomp', 100, ['earthquake', 'scaleshot', 'swordsdance', 'firefang'], MS + 'garchompite', ability='roughskin', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252}),   # gen9nationaldex Garchomp-Mega 1.1% · 메가진화
+        mon('weavile', 100, ['knockoff', 'tripleaxel', 'swordsdance', 'iceshard'], 'heavy_duty_boots', dmax=True, ability='pickpocket', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252})]),   # gen9uu Weavile 19.6% · 다이맥스
+    ('5세대', [   # 약점 겹침: Ground 3마리, Fighting 3마리, Dragon 2마리, Fairy 2마리, Electric 2마리, Grass 2마리, Fire 2마리
+        mon('reshiram', 100, ['blueflare', 'dracometeor', 'earthpower', 'shadowball'], 'choice_specs', ability='turboblaze', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9ubers Reshiram 0.8%
+        mon('zekrom', 100, ['dragondance', 'substitute', 'boltstrike', 'outrage'], MS + 'dragonium_z', ability='teravolt', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252}),   # gen9nationaldexubers Zekrom 1.9% · Z기술
+        mon('alomomola', 100, ['flipturn', 'wish', 'protect', 'scald'], 'heavy_duty_boots', tera='fairy', ability='regenerator', nature='relaxed', evs={'hp': 252, 'def': 252, 'spd': 4}),   # gen9ubers Alomomola 6.2% · 테라스탈
+        mon('ferrothorn', 100, ['stealthrock', 'leechseed', 'powerwhip', 'knockoff'], 'leftovers', ability='ironbarbs', nature='impish', evs={'hp': 252, 'def': 84, 'spd': 172}),   # gen9nationaldex Ferrothorn 9.4%
+        mon('samurott', 100, ['ceaselessedge', 'suckerpunch', 'sacredsword', 'razorshell'], 'focus_sash', dmax=True, ability='sharpness', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252}, aspects=['hisuian']),   # gen9ou Samurott-Hisui 11.6% · 다이맥스
+        mon('excadrill', 100, ['earthquake', 'rapidspin', 'ironhead', 'swordsdance'], MS + 'excadrite', ability='moldbreaker', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252})]),   # gen9uu Excadrill 29.5% · 메가진화
+    ('6세대', [   # 약점 겹침: Electric 4마리, Fairy 3마리, Rock 2마리, Ice 2마리
+        mon('xerneas', 100, ['moonblast', 'geomancy', 'thunder', 'focusblast'], 'power_herb', ability='fairyaura', nature='modest', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen8ubers Xerneas 41.7%
+        mon('yveltal', 100, ['oblivionwing', 'darkpulse', 'suckerpunch', 'taunt'], 'heavy_duty_boots', tera='dark', ability='darkaura', nature='naive', evs={'atk': 4, 'spa': 252, 'spe': 252}),   # gen9nationaldexubers Yveltal 36.8% · 테라스탈
+        mon('aegislash', 100, ['shadowsneak', 'kingsshield', 'closecombat', 'shadowball'], MS + 'ghostium_z', ability='stancechange', nature='quiet', evs={'hp': 252, 'atk': 4, 'spa': 252}),   # gen9nationaldexuu Aegislash 27.4% · Z기술
+        mon('greninja', 100, ['darkpulse', 'hydropump', 'icebeam', 'watershuriken'], MS + 'greninjite', ability='battlebond', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9uu Greninja 8.9% · 메가진화
+        mon('talonflame', 100, ['roost', 'defog', 'uturn', 'flareblitz'], 'heavy_duty_boots', dmax=True, ability='flamebody', nature='jolly', evs={'hp': 248, 'def': 8, 'spe': 252}),   # gen9uu Talonflame 7.4% · 다이맥스
+        mon('hawlucha', 100, ['acrobatics', 'swordsdance', 'closecombat', 'skyattack'], 'power_herb', ability='unburden', nature='adamant', evs={'hp': 4, 'atk': 252, 'spe': 252})]),   # gen9nationaldexuu Hawlucha 6.6%
+    ('7세대', [   # 약점 겹침: Electric 3마리, Dark 2마리, Ground 2마리, Ghost 2마리, Fire 2마리, Poison 2마리, Rock 2마리, Flying 2마리
+        mon('solgaleo', 100, ['sunsteelstrike', 'earthquake', 'closecombat', 'morningsun'], MS + 'solganium_z', ability='fullmetalbody', nature='adamant', evs={'hp': 4, 'atk': 252, 'spe': 252}),   # gen9nationaldexubers Solgaleo 0.6% · Z기술
+        mon('lunala', 100, ['moongeistbeam', 'meteorbeam', 'moonblast', 'focusblast'], 'power_herb', tera='fairy', ability='shadowshield', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9ubers Lunala 24.7% · 테라스탈
+        mon('primarina', 100, ['moonblast', 'psychicnoise', 'flipturn', 'sparklingaria'], 'assault_vest', ability='torrent', nature='modest', evs={'hp': 252, 'spa': 204, 'spd': 52}),   # gen9ou Primarina 5.1%
+        mon('ribombee', 100, ['stickyweb', 'moonblast', 'uturn', 'stunspore'], 'focus_sash', dmax=True, ability='shielddust', nature='timid', evs={'def': 4, 'spa': 252, 'spe': 252}),   # gen9ubers Ribombee 19.9% · 다이맥스
+        mon('toxapex', 100, ['scald', 'recover', 'toxic', 'haze'], 'heavy_duty_boots', ability='regenerator', nature='bold', evs={'hp': 252, 'def': 136, 'spd': 120}),   # gen9nationaldex Toxapex 5.8%
+        mon('golisopod', 100, ['firstimpression', 'liquidation', 'suckerpunch', 'leechlife'], MS + 'golisopite', ability='emergencyexit', nature='adamant', evs={'hp': 252, 'atk': 252, 'def': 4})]),   # gen9nationaldexuu Golisopod 0.6% · 메가진화
+    ('8세대', [   # 약점 겹침: Ground 3마리, Fire 2마리, Poison 2마리, Steel 2마리, Fairy 2마리
+        mon('zacian', 100, ['swordsdance', 'ironhead', 'playrough', 'closecombat'], MS + 'rusted_sword', tera='fighting', ability='intrepidsword', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252}, aspects=['crowned']),   # gen9nationaldexubers Zacian-Crowned 34.5% · 테라스탈 (아이언헤드 = 배틀에서 거수참)
+        mon('zamazenta', 100, ['bodypress', 'irondefense', 'ironhead', 'crunch'], MS + 'rusted_shield', ability='dauntlessshield', nature='impish', evs={'hp': 252, 'def': 252, 'spe': 4}, aspects=['crowned']),   # gen9anythinggoes Zamazenta-Crowned 1.7% (아이언헤드 = 배틀에서 거수탄)
+        mon('hatterene', 100, ['calmmind', 'drainingkiss', 'psyshock', 'mysticalfire'], 'leftovers', ability='magicbounce', nature='bold', evs={'hp': 252, 'def': 252, 'spd': 4}),   # gen9ubers Hatterene 15.0%
+        mon('grimmsnarl', 100, ['partingshot', 'reflect', 'lightscreen', 'spiritbreak'], 'light_clay', dmax=True, gmax=True, ability='prankster', nature='careful', evs={'hp': 252, 'def': 4, 'spd': 252}),   # gen9anythinggoes Grimmsnarl 4.6% · 거다이맥스
+        mon('cinderace', 100, ['pyroball', 'courtchange', 'uturn', 'highjumpkick'], MS + 'firium_z', ability='libero', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252}),   # gen9ou Cinderace 12.2% · Z기술
+        mon('falinks', 100, ['closecombat', 'noretreat', 'throatchop', 'ironhead'], MS + 'falinksite', ability='defiant', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252})]),   # gen9nu Falinks 0.7% · 메가진화
+    ('9세대', [   # 약점 겹침: Ground 3마리, Fairy 2마리, Dragon 2마리, Psychic 2마리, Ice 2마리, Ghost 2마리, Steel 2마리, Water 2마리
+        mon('koraidon', 100, ['flareblitz', 'swordsdance', 'scaleshot', 'collisioncourse'], MS + 'dragonium_z', ability='orichalcumpulse', nature='jolly', evs={'hp': 4, 'atk': 252, 'spe': 252}),   # gen9ubers Koraidon 65.8% · Z기술
+        mon('miraidon', 100, ['electrodrift', 'dracometeor', 'voltswitch', 'dazzlinggleam'], 'choice_scarf', tera='fairy', ability='hadronengine', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9anythinggoes Miraidon 46.7% · 테라스탈
+        mon('fluttermane', 100, ['moonblast', 'shadowball', 'powergem', 'mysticalfire'], 'life_orb', ability='protosynthesis', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9ubers Flutter Mane 8.2%
+        mon('dondozo', 100, ['rest', 'curse', 'bodypress', 'wavecrash'], 'leftovers', ability='unaware', nature='impish', evs={'hp': 252, 'def': 252, 'spd': 4}),   # gen9nationaldexubers Dondozo 5.0%
+        mon('glimmora', 100, ['stealthrock', 'mortalspin', 'earthpower', 'powergem'], MS + 'glimmoranite', ability='toxicdebris', nature='timid', evs={'hp': 4, 'spa': 252, 'spe': 252}),   # gen9ubers Glimmora 12.6% · 메가진화
+        mon('skeledirge', 100, ['torchsong', 'willowisp', 'slackoff', 'hex'], 'heavy_duty_boots', dmax=True, ability='unaware', nature='bold', evs={'hp': 252, 'def': 252, 'spd': 4})]),   # gen9anythinggoes Skeledirge 9.3% · 다이맥스
+]
+# 4.28.0 세대 트레이너: 그 세대 주인공 (이름은 한국판 커뮤니티 표기). 1·3·4세대는 RCT에 있는 스킨 ID, 나머지는 tools/make_skins.py가 그 ID로 스킨을 만듦
+GEN_TRAINERS = [('player_leaf_0203', '리프'), ('gen2_gold', '골드'), ('player_brendan_0200', '휘웅'), ('pokemon_trainer_lucas_04cd', '광휘'),
+                ('gen5_hilbert', '투지'), ('gen6_calem', '칼름'), ('gen7_elio', '영태'), ('gen8_victor', '승재'), ('gen9_florian', '보민')]
+# 3·6·9세대를 처음 이길 때마다 한 번: (이긴 세대 수, 상금, [(아이템, 개수, 이름)])
+GEN_REWARDS = [(3, 50000, [('cobblemon:rare_candy', 10, '이상한사탕'), ('cobblemon:ability_patch', 1, '특성패치'), ('obc:bottle_cap_gold', 1, '금왕관')]),
+               (6, 100000, [('obc:bottle_cap_gold', 3, '금왕관'), ('cobblemon:ability_patch', 2, '특성패치'), ('cobblemon:master_ball', 1, '마스터볼')]),
+               (9, 300000, [('obc:bottle_cap_gold', 6, '금왕관'), ('cobblemon:master_ball', 2, '마스터볼')])]
 # 원작 팀: 순서(같은 레벨 기준 강함)와 대표 포켓몬의 근거. (출처, 강함 계산용 최종 팀, 그 밖에 원작에 나온 포켓몬·진화 전후)
 # 파이어레드·하트골드·에메랄드·플래티넘 = pret 디스어셈블리의 트레이너 데이터, 단델 = Bulbapedia 소드실드 공략
 ORIGINAL = {
@@ -167,7 +244,7 @@ def COOLDOWN(n):
     """12. 관장·사천왕에게 지면 1분(1200틱) 뒤에 다시 도전 (gym/lose가 poke.gymcd에 다시 도전 가능 시각을 적음)."""
     return ['execute store result score #now poke.gymcd run time query gametime',
             f'execute if score @s poke.gymcd > #now poke.gymcd run return run function poke:gym/deny/{n} '
-            '{msg:"관장에게 진 뒤 1분 동안은 다시 도전할 수 없어요."}']
+            '{msg:"배틀에 진 뒤 1분 동안은 다시 도전할 수 없어요."}']
 
 
 def validate():
@@ -177,10 +254,10 @@ def validate():
     learn, bst = {}, {}
     for f in (Path(root).rglob('*.json') if root else []):
         d = json.loads(f.read_text(encoding='utf-8'))
-        learn[f.stem] = {m.split(':', 1)[1] for m in d.get('moves', [])}
+        learn[f.stem] = {m.split(':', 1)[1] for x in [d, *d.get('forms', [])] for m in x.get('moves', [])}   # 형태(가라르·왕관 등) 기술 포함
         bst[f.stem] = sum(d.get('baseStats', {}).values())
     bad = []
-    for team in [g[5] for g in GYMS] + [e[3] for e in ELITE]:
+    for team in [g[5] for g in GYMS] + [e[3] for e in ELITE] + [t for _, t in GENERATIONS]:
         for m in (team if root else []):
             if m['species'] not in learn:
                 bad.append(f"{m['species']}: 종 없음")
@@ -278,18 +355,27 @@ LINES = {
     'champion_cynthia_03a5': ('챔피언으로서 전력을 다할게.', '…대단해. 너와 포켓몬의 힘은 진짜야.', '좋은 승부였어. 다시 기다릴게.'),
     'champion_leon_ps': ('자, 챔피언 타임이다!', '하하, 최고의 배틀이었어! 넌 진짜 챔피언이야!', '아직 챔피언 타임은 끝나지 않았어!'),
     'trainer_red_0003': ('……', '……! (조용히 고개를 끄덕인다)', '……'),
+    'player_leaf_0203': ('관동의 모든 길을 걸어 왔어. 너도 그렇지?', '멋진 배틀이었어! 관동 최강의 자리를 넘겨줄게.', '아직 관동의 바람이 부족한 것 같아.'),
+    'gen2_gold': ('성도 지방 챔피언, 골드다! 신나게 붙어 보자!', '크~ 졌다! 너 진짜 세구나!', '하하, 다음엔 더 세져서 와!'),
+    'player_brendan_0200': ('호연의 바다와 하늘을 건너 온 실력, 보여 줄게.', '대단해… 호연에서도 이런 상대는 없었어.', '좋은 승부였어. 언제든 다시 와.'),
+    'pokemon_trainer_lucas_04cd': ('신오의 신화를 넘어선 배틀, 시작하자!', '내가 지다니… 너야말로 진짜 챔피언이야.', '아직 창기둥까진 멀었네!'),
+    'gen5_hilbert': ('하나 지방의 진실과 이상, 둘 다 이겨 낸 힘이야.', '네 신념이 더 강했어. 인정할게.', '다시 신념을 다지고 와!'),
+    'gen6_calem': ('칼로스의 아름다움과 강함, 함께 보여 주지.', '훌륭해. 메가진화보다 빛나는 배틀이었어.', '아직 빛이 부족해. 다시 오길 기다릴게.'),
+    'gen7_elio': ('알로라~! 섬 순례를 모두 마친 힘, 느껴 봐!', '알로라… 이렇게 강한 트레이너는 처음이야!', '섬 순례부터 다시 돌고 와!'),
+    'gen8_victor': ('가라르의 챔피언 타임, 이번엔 내 차례야!', '최고의 경기였어! 관중이 있었다면 난리 났을걸!', '아직 다이맥스급 실력은 아니네!'),
+    'gen9_florian': ('팔데아의 보물을 찾아 끝까지 달려왔어. 승부하자!', '너야말로 내가 찾던 보물 같은 상대야!', '보물찾기는 아직 끝나지 않았어. 다시 와!'),
 }
 
 
-def trainer(tid, name, title, team, kind, required, max_defeats):
+def trainer(tid, name, title, team, kind, required, max_defeats, optional=False):
     write(f'rctmod/trainers/{tid}.json', {
         'name': name, 'identity': f'{title} {name}', 'ai': {'type': 'rct', 'data': {'maxSelectMargin': 0.15}},
         'battleRules': {'maxItemUses': 2 if kind == 'leader' else 3},
         'bag': [{'item': 'cobblemon:hyper_potion' if kind == 'leader' else 'cobblemon:full_restore', 'quantity': 2}],
         'team': team})
     write(f'rctmod/mobs/trainers/single/{tid}.json', {
-        # 4.27.2 재도전(_re)은 optional: 안 그러면 RCT가 "아직 안 이긴 시리즈 트레이너"로 보고 클리어한 사람 레벨 제한을 그 레벨(95)로 묶음
-        'type': kind, 'series': [SERIES], 'requiredDefeats': required, 'optional': tid.endswith(RE),
+        # 4.27.2 재도전(_re)·4.28.0 세대 트레이너는 optional: 안 그러면 RCT가 "아직 안 이긴 시리즈 트레이너"로 보고 클리어한 사람 레벨 제한을 그 레벨로 묶음
+        'type': kind, 'series': [SERIES], 'requiredDefeats': required, 'optional': optional or tid.endswith(RE),
         'maxTrainerDefeats': max_defeats, 'maxTrainerWins': -1, 'battleCooldownTicks': 100,
         'spawnWeightFactor': 0.0, 'biomeTagBlacklist': [], 'biomeTagWhitelist': [], 'forceBattleOnSight': False,
         })
@@ -331,6 +417,10 @@ def main():
         info.append((f'사천왕 {i} · {typ} · {name}', team))
     for tid, name, typ, team in ELITE:   # 4.27.0 재도전 사천왕: 같은 팀(같은 객체)·대사, 다른 본부에서 처음 도전자와 따로 싸움
         trainer(tid + RE, name, '사천왕', team, 'e4', [[GYMS[-1][0]]], -1)
+    assert len(GEN_TRAINERS) == len(GENERATIONS) == 9
+    for (tid, name), (gen, team) in zip(GEN_TRAINERS, GENERATIONS):   # 4.28.0 입장은 데이터팩(gym/try)이 사천왕 클리어로 막음 → RCT 조건 없음
+        trainer(tid, name, f'{gen} 주인공', team, 'e4', [], -1, optional=True)
+        info.append((f'{gen} 트레이너 · {name}', team))
     # 모든 언어가 en_us로 되돌아가므로 en_us 한 파일에 한국어를 둠
     lang = ROOT / 'mod/src/main/resources/assets/pokeserver/lang/en_us.json'
     lang.parent.mkdir(parents=True, exist_ok=True)
@@ -353,7 +443,7 @@ import build_world as W  # noqa: E402  (체육관 위치는 build_world.py 한 �
 FN = DATA / 'poke/function'
 ASSETS = ROOT / 'mod/src/main/resources/assets'
 Y = W.G + 1
-ARENA_CHUNKS = [W.chunks(W.ARENA_REGION), W.chunks(W.E4_REGION), W.chunks(W.E4R_REGION)]   # 경기장·사천왕 본부·재도전 본부 청크 (관장 소환 때 불러옴, 256청크 한도라 나눔)
+ARENA_CHUNKS = [W.chunks(W.ARENA_REGION), W.chunks(W.E4_REGION), W.chunks(W.E4R_REGION), W.chunks(W.GEN_REGION)]   # 경기장·사천왕 본부·재도전 본부·세대 트레이너 경기장 청크 (관장 소환 때 불러옴, 256청크 한도라 나눔)
 
 
 def fn(path, lines):
@@ -524,6 +614,7 @@ def functions():
         spawn += spawn_lines(tid, mx, mz, myaw)
         mx, mz, myaw = r['member'][k]
         spawn += spawn_lines(tid + RE, mx, mz, myaw)
+    gens(pads, win, spawn)
     fn('league/pads.mcfunction', pads)
     fn('league/spawn_tick.mcfunction', [
         '# 관장 소환 준비: 경기장 청크를 불러오고 3초 뒤 접속한 플레이어 한 명으로 소환',
@@ -545,13 +636,14 @@ def functions():
                                 'function poke:gym/release'])
     fn('gym/win.mcfunction', ['# 모드가 호출: 체육관 안에서 NPC 배틀을 이겼을 때', *win])
     # 배틀이 시작되는 순간(모드 BATTLE_STARTED_PRE) 도전자를 정해진 자리로: 관장과 필드를 사이에 두고 마주 봄 → 포켓몬이 가운데에 나와 화면에 잘 보임
-    place = [f'execute if score @s poke.gym matches {n} run {tp(W.gym_geom(n)["battle"])}' for n in range(1, len(GYMS) + 1)]
+    place = [f'execute if score @s poke.gym matches {n} run {tp(W.gym_geom(n)["battle"])}' for n in [*range(1, len(GYMS) + 1), *range(W.GEN + 1, W.GEN + 10)]]
     place += [f'execute if score @s poke.gym matches {n} if score @s poke.e4 matches {k} run {tp(g["inside"][k])}' for n, g in ((9, e), (10, r)) for k in range(4)]
     fn('gym/place.mcfunction', ['# 모드가 호출: 체육관·사천왕 배틀이 시작될 때', *place])
     fn('gym/lose.mcfunction', ['# 모드가 호출: 체육관 안에서 NPC 배틀을 지거나 도망쳤을 때',
                                'execute unless score @s poke.gym matches 1.. run return 0',
                                'execute if score @s poke.gym matches 9..10 run tellraw @s {"text":"사천왕 도전 실패... 1분 뒤에 처음(첫 번째 사천왕)부터 다시 도전해요.","color":"red"}',
                                'execute if score @s poke.gym matches 1..8 run tellraw @s {"text":"관장에게 졌어요. 포켓몬을 회복하고 1분 뒤에 다시 도전하세요!","color":"red"}',
+                               f'execute if score @s poke.gym matches {W.GEN + 1}..{W.GEN + 9} run tellraw @s {{"text":"세대 트레이너에게 졌어요. 포켓몬을 회복하고 1분 뒤에 다시 도전하세요!","color":"red"}}',
                                'execute store result score @s poke.gymcd run time query gametime',
                                'scoreboard players add @s poke.gymcd 1200',
                                'function poke:gym/leave'])
@@ -559,6 +651,48 @@ def functions():
         '# 관장·사천왕 소환 (RCT 소환 명령은 플레이어가 실행해야 해서, 접속한 플레이어로 실행됨)',
         'kill @e[type=rctmod:trainer,tag=poke.leader]', *spawn,
         'data modify storage poke:state leaders set value 1', *[f'execute in poke:town run forceload remove {c}' for c in ARENA_CHUNKS]])
+
+
+def gens(pads, win, spawn):
+    """4.28.0 세대 트레이너 (poke.gym GEN+k = k세대): 사천왕을 클리어한 사람만, 세대마다 경기장 하나·한 번에 한 명 (체육관과 같은 방식).
+    몇 번이든 다시 싸울 수 있지만 보상은 처음 이긴 세대(태그 poke.genwin<k>) 수가 3·6·9가 될 때 한 번씩만 (태그 poke.genr<수>)."""
+    for k, (tid, name) in enumerate(GEN_TRAINERS, 1):
+        n, g = W.GEN + k, W.gym_geom(W.GEN + k)
+        fn(f'gym/deny/{n}.mcfunction', ['$tellraw @s {"text":"$(msg)","color":"red"}'])
+        fn(f'gym/try/{n}.mcfunction', [
+            f'# {k}세대 트레이너 도전 (세대 트레이너 안내원 화면에서 고름): 사천왕 클리어·대기 시간·혼자만 확인 후 경기장으로',
+            'execute if score @s poke.gym matches 1.. run return 0',
+            f'execute unless entity @s[tag=poke.e4clear] unless entity @s[tag=poke.op] run return run function poke:gym/deny/{n} {{msg:"사천왕을 클리어해야 세대 트레이너에게 도전할 수 있어요."}}',
+            *COOLDOWN(n),
+            f'execute if entity @a[scores={{poke.gym={n}}}] run return run function poke:gym/deny/{n} {{msg:"다른 도전자가 {k}세대 트레이너와 싸우는 중이에요. 잠시 후 다시 와 주세요."}}',
+            f'scoreboard players set @s poke.gym {n}', tp(g['inside']),
+            f'title @s title {{"text":"{k}세대 트레이너","color":"gold"}}',
+            f'title @s subtitle {{"text":"{name} · 모두 Lv.100","color":"white"}}',
+            'tellraw @s {"text":"트레이너를 우클릭하면 배틀이 시작돼요. 세대 트레이너 배틀은 경험치·노력치가 없어요. 포기하려면 맞은편 주황 발판을 밟으세요.","color":"gray"}'])
+        fn(f'gen/win/{k}.mcfunction', [
+            f'execute if entity @s[tag=poke.genwin{k}] run tellraw @s {{"text":"{k}세대 트레이너 {name}{josa(name)} 다시 이겼어요! (이미 이긴 세대라 보상 단계에는 안 들어가요)","color":"gray"}}',
+            f'execute unless entity @s[tag=poke.genwin{k}] run tellraw @a [{{"text":"[세대 트레이너] ","color":"gold"}},{{"selector":"@s"}},{{"text":"님이 {k}세대 주인공 {name}{josa(name)} 이겼습니다!","color":"yellow"}}]',
+            f'tag @s add poke.genwin{k}', 'function poke:gen/count',
+            f'title @s title {{"text":"{k}세대 승리!","color":"gold"}}', 'function poke:gym/leave'])
+        px, pz, w, d = g['exit']
+        pads.append(f'execute in poke:town as @a[x={px},y={Y},z={pz},dx={w - 1},dy=1,dz={d - 1},tag=!poke.battling] run function poke:gym/leave')
+        win.append(f'execute if score @s poke.gym matches {n} run return run function poke:gen/win/{k}')
+        lx, lz, lyaw = g['leader']
+        spawn += spawn_lines(tid, lx, lz, lyaw)
+    fn('gen/count.mcfunction', ['# 처음 이긴 세대 수 → poke.gen, 3·6·9가 되면 그 단계 보상 (단계마다 한 번)', 'scoreboard players set @s poke.gen 0',
+                                *[f'execute if entity @s[tag=poke.genwin{k}] run scoreboard players add @s poke.gen 1' for k in range(1, 10)],
+                                'tellraw @s [{"text":"[세대 트레이너] ","color":"gold"},{"text":"이긴 세대 ","color":"white"},{"score":{"name":"@s","objective":"poke.gen"},"color":"aqua"},{"text":" / 9","color":"white"}]',
+                                *[f'execute if score @s poke.gen matches {m}.. unless entity @s[tag=poke.genr{m}] run function poke:gen/reward/{m}' for m, _, _ in GEN_REWARDS]])
+    for m, money, items in GEN_REWARDS:
+        what = ', '.join(f'{nm} {c}개' for _, c, nm in items)
+        fn(f'gen/reward/{m}.mcfunction', [f'tag @s add poke.genr{m}', prize(money), f'function poke:mod/reward/gen{m}',
+                                          f'tellraw @s {{"text":"세대 트레이너 {m}명 달성 보상: {what}","color":"aqua"}}',
+                                          *([f'tellraw @a [{{"text":"[세대 트레이너] ","color":"light_purple","bold":true}},{{"selector":"@s"}},{{"text":"님이 1~9세대 주인공을 모두 이겼습니다! 역대 최강의 트레이너에게 축하를 보내 주세요!","color":"gold"}}]'] if m == 9 else [])])
+        fn(f'mod/reward/gen{m}.mcfunction', [f'give @s {i} {c}' for i, c, _ in items])   # 모드 아이템이라 mod/ (데이터팩 시험에선 이것만 못 읽음)
+    # 세대 트레이너 안내원 화면(모드)이 읽는 목록
+    (ROOT / 'pack/config/pokeserver/gens.json').write_text(json.dumps(dict(
+        trainers=[dict(n=W.GEN + k, gen=gen, name=name, skin=tid) for k, ((tid, name), (gen, _)) in enumerate(zip(GEN_TRAINERS, GENERATIONS), 1)],
+        rewards=[dict(need=m, prize=money, items=[f'{nm} {c}' for _, c, nm in items]) for m, money, items in GEN_REWARDS]), ensure_ascii=False, indent=1), encoding='utf-8')
 
 
 def spawn_lines(tid, x, z, yaw):

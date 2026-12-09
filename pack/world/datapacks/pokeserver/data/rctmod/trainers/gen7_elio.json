@@ -1,0 +1,184 @@
+{
+ "name": "영태",
+ "identity": "7세대 주인공 영태",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "solgaleo",
+   "level": 100,
+   "moveset": [
+    "sunsteelstrike",
+    "earthquake",
+    "closecombat",
+    "morningsun"
+   ],
+   "heldItem": "mega_showdown:solganium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "adamant",
+   "ability": "fullmetalbody"
+  },
+  {
+   "species": "lunala",
+   "level": 100,
+   "moveset": [
+    "moongeistbeam",
+    "meteorbeam",
+    "moonblast",
+    "focusblast"
+   ],
+   "heldItem": "cobblemon:power_herb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "gimmicks": {
+    "tera": "fairy"
+   },
+   "ability": "shadowshield"
+  },
+  {
+   "species": "primarina",
+   "level": 100,
+   "moveset": [
+    "moonblast",
+    "psychicnoise",
+    "flipturn",
+    "sparklingaria"
+   ],
+   "heldItem": "cobblemon:assault_vest",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "spa": 204,
+    "spd": 52
+   },
+   "nature": "modest",
+   "ability": "torrent"
+  },
+  {
+   "species": "ribombee",
+   "level": 100,
+   "moveset": [
+    "stickyweb",
+    "moonblast",
+    "uturn",
+    "stunspore"
+   ],
+   "heldItem": "cobblemon:focus_sash",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "def": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "shielddust"
+  },
+  {
+   "species": "toxapex",
+   "level": 100,
+   "moveset": [
+    "scald",
+    "recover",
+    "toxic",
+    "haze"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 136,
+    "spd": 120
+   },
+   "nature": "bold",
+   "ability": "regenerator"
+  },
+  {
+   "species": "golisopod",
+   "level": 100,
+   "moveset": [
+    "firstimpression",
+    "liquidation",
+    "suckerpunch",
+    "leechlife"
+   ],
+   "heldItem": "mega_showdown:golisopite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "atk": 252,
+    "def": 4
+   },
+   "nature": "adamant",
+   "ability": "emergencyexit"
+  }
+ ]
+}

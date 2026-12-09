@@ -17,6 +17,10 @@ file = "config/pokeserver/farms.json"
 hash = "f352cf02dc158e905c4ae7ca5496f7b2d4f695f4aa3eb040437b6c87d7eda48c"
 
 [[files]]
+file = "config/pokeserver/gens.json"
+hash = "6999727458eba22e1c904b866f65e3db77407aacdff234a02ee34058948a746e"
+
+[[files]]
 file = "config/pokeserver/league.json"
 hash = "2e714a01a2b839136ebcc77c351c841d3d19dfb87ceb1d8e87a2bc195051888b"
 
@@ -120,8 +124,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.27.3.jar"
-hash = "ecf7529ab627bb34c31e751bf7538f4ef21954d18f0e99fc4e5bd8b8035d08c5"
+file = "mods/pokeserver-4.28.0.jar"
+hash = "670d5bafd84cf4088f4a51e05fbb4a629a8aa09bc94db33bd984b19e5960e18b"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -402,11 +406,11 @@ hash = "e049824bd799bb5ec9c0fd12a05b344db75d692bbf3777cebe849825f78359b6"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/admin/wipe_me.mcfunction"
-hash = "52c2ed17c3706b42ce3d8905fd6b635e1d9de34d3009e1ccd888368ad0789856"
+hash = "61f0b77f8b7167ce6ad9834dff82dfe47ffcd4deb9688ae0d40d5199f148dec7"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/bounds.mcfunction"
-hash = "d454876bb2f398713c64382121b82b5a5884e8f114d79f341b7015206ce5936a"
+hash = "60c143837a642a7da83a780e7e195bd1758e1cb3c472f6dde25bc4647f255f3b"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/farm.mcfunction"
@@ -422,7 +426,7 @@ hash = "518d55a1c83476f020a3302eab5e3adc8e40a9625e14d0c739973871515820ef"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/finish.mcfunction"
-hash = "91db6d992459a8d5d160cf0ceb52fdbafcbf4519d0381f1ecc13cfdb38fbc7d4"
+hash = "737fd4b0ca60bc41d507a50eafb7f6ed00376ce68de64cf569dda31ed2c973b7"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/plaza/0.mcfunction"
@@ -502,7 +506,7 @@ hash = "7c2b934846b617c43cb9ed8d429d305ac08a47c27afab4aa258fef8711d6e83b"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/start.mcfunction"
-hash = "e7ddd6ad6d60cb86313e2fbbb5ea3fa635b3bbe66a7351a452d6d0e9e63ab9ff"
+hash = "fa0ca8d80f1b2a9b6bd9d466df45110611cad44e69eca01de3aea659dbd6ee60"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/0.mcfunction"
@@ -514,11 +518,11 @@ hash = "2e2551329cba013f0fa99f62c64c7a40e8080054f4a13996d287a7feaf96d2fa"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/2.mcfunction"
-hash = "5fa3c968aaed77b8eeff3f5263326fcec31d4a423a33f3af2a1c06a3e9987694"
+hash = "5b09723626785fa36f6102ed99ee719fe4e6ed191eb381f63bf32b438d60ad13"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/3.mcfunction"
-hash = "f884ff3b7fd55eb29b64a885b502f6174281e0993d3b017dbfacb68bb5dbc55e"
+hash = "277f56a6edb02f51e69348cb091f19307b1ce96add244a1d364149310463bfa0"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/4.mcfunction"
@@ -526,15 +530,23 @@ hash = "7c0dc4a3d1b55ccf1907aac9aa51c202387f57c9fb7396bb56a95269886ac4b5"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/5.mcfunction"
-hash = "60db275f35a489be796fbaaeaa6ea739d357dc28e255aa8902f561ad28b08df6"
+hash = "fcede16ce757a84853d399f69d696f958ca53146bf79e4e1642a56cd12f9f54c"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/6.mcfunction"
-hash = "e49065da859806db506cfbfcf245efda4640a2559feb3927abcc0f5e97554330"
+hash = "253451d5d1c4a3190687ac6f949630cecfc1564b9b9819a40a9a7634672acec4"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/7.mcfunction"
-hash = "cee0cf70e5938dcb8a646682213a8f4fdda4813a5714d5c43fa7bfffc9de00f5"
+hash = "dc1330b51b41cb4989ddce03649b15d7c150c865f8a2002c3ab33e7f8d2d9f41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/build/terrain/8.mcfunction"
+hash = "2a1954ac7dc60669604fe4d8e559723c8faa83933d883725f101fcb96f6652df"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/build/terrain/9.mcfunction"
+hash = "140535d419180a6ebf16c50e65c33d97d9efedf4dab3f22258f8c286bb72f84c"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/run_0.mcfunction"
@@ -566,7 +578,15 @@ hash = "af53766afb882f37c8e287b92c7ebdb6074377c4960659a1aab9a967b9ec3e53"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/run_7.mcfunction"
-hash = "1a32e128cd4afbd84e2407972790860d3c6556b644890d5f4d5b634430cc0486"
+hash = "392cfabc391de27eca89519ce02f94c956eab768da925b3f8f6d0f354126cc99"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/build/terrain/run_8.mcfunction"
+hash = "8f5aff45637d3e44e362cec073c1e462bc420a67d92f32d5a02c1ca4ad65e99e"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/build/terrain/run_9.mcfunction"
+hash = "be42974ccf7472fb689f6849a528bd33d8a3c66f59f66f1a756f43948f65ce87"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/tutorial.mcfunction"
@@ -595,6 +615,58 @@ hash = "ea4f721df82ea36035d742268595482efb04c8083c579f82fd6e2aa1fb14883f"
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/farm_pad.mcfunction"
 hash = "2df9b5a8535af8fc64846a1a4d10ef83b054dbfbdb3d4f762e4783fe34f7d69b"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/count.mcfunction"
+hash = "49979a41dc7fd2f975d00da28149c565d747a710e48d1dea8293ad7af1b72295"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/reward/3.mcfunction"
+hash = "e7941f521f8625de2814851266f102cb4e3799ef3ae7aa517367d08f81793861"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/reward/6.mcfunction"
+hash = "44dbeb081ff669a0beb1d6b729a2e620afac5db9709fd15a7bdc33bb0034138a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/reward/9.mcfunction"
+hash = "38944361abf72c0265f6e6c8b36486cc25bf2bad2e50ebfcfbfe9da6b9160817"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/1.mcfunction"
+hash = "afcb4b2bab24ec915c94bdab68230e1c583a7ed8e899e98ca28ac0043db78e27"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/2.mcfunction"
+hash = "bd101431d3747249dca0865f0cd7d71f0908f88185102590a44009eaec99e833"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/3.mcfunction"
+hash = "57a05df70622bfd3516d68f6a368017564d1bd4bd86b28927f53c8163a31bd0e"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/4.mcfunction"
+hash = "e2431b1a424211589f128c42ddf3c5f0c9ccd5696b478f6fd23449a58cf06a4e"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/5.mcfunction"
+hash = "d98a2800fac92340b3cf78654ef85b5a3b6a28face84039c70dcb84c15c16346"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/6.mcfunction"
+hash = "dca068d67b667c51caa0bc8a1f50f38f5eb5dcd1cb53b35e9530454a2e9f3146"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/7.mcfunction"
+hash = "78922a5600f1d648cf459c2b49a4856e394c8bec7eea7926943eee1081e2ad39"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/8.mcfunction"
+hash = "3ac0e80ed882d2f8656435027aed3f874a6082b12d4a46199fa2c9c884e9870e"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gen/win/9.mcfunction"
+hash = "76a4297c3316a1faa9021a4a3633f8bb1125abbf22a05f5d4a4bae62f38bc188"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/award/1.mcfunction"
@@ -637,6 +709,42 @@ file = "world/datapacks/pokeserver/data/poke/function/gym/deny/10.mcfunction"
 hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/11.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/12.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/13.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/14.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/15.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/16.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/17.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/18.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/deny/19.mcfunction"
+hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/deny/2.mcfunction"
 hash = "a5323fc92ca6afaa222ae6ca76e22b09b3a79ca48e341df8e7f94e8d0b7d1e41"
 
@@ -674,11 +782,11 @@ hash = "aacdfa30a62b1c28a601ef77d7701c18a336488fac8ed115a841e176c71e6b5e"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/lose.mcfunction"
-hash = "7c712099ae6afb1c5d268d2c0adfa92766d89935e05e4d89d2e65b382b5149f6"
+hash = "25f1849858b30ab7e2af06e6eccb705a513dc62f7e3e0ae0f8ffb9bf4d536186"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/place.mcfunction"
-hash = "df7d233bb4ad88c6ea5e569010cef42c4ceea99d4646a87bf5d4746626f15322"
+hash = "8880102059c764f61fe266a3850159f595c472a2157fa732a97ff1239ef7179c"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/release.mcfunction"
@@ -686,47 +794,83 @@ hash = "4a4c304029b917015e0c88e28cc6a7f207317943fe88470ae393711c21d55ebb"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/1.mcfunction"
-hash = "eb7ebf1ef394807b58616cb43078b4651d9fe3d0f9103c8f29e3db192f07fb36"
+hash = "f966ce5c4fed9e9bd81e99e5df58d120393d22dd2faa98edf6be08f0e04747c1"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/10.mcfunction"
-hash = "50662d0117e606237bff1e6609a7ed8bb38c9c042ccf399c70b4b231e3febd9f"
+hash = "6bed937e2082912d2de82faacda64bad9d6ba370cdd269ee9938fa5113c763a4"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/11.mcfunction"
+hash = "99ad4411acdbb45079996405912bb2692398cbaf188c51590cd04ba8d2feaa30"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/12.mcfunction"
+hash = "7978bb84f670a7e3d6ac423ecc77b7a6a8cc18f026c1b9e692691cab6ae14636"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/13.mcfunction"
+hash = "ba8c4908324f950911046c2e79697324f63a3fe3a00131d07f233d85a7605737"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/14.mcfunction"
+hash = "f14a191cec82f01e19db7994abd133592d9f9bc0ab585bfc05bdf9a06b6bdbe7"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/15.mcfunction"
+hash = "eebac54c99672a3fca4b43fde5df02986f0ea181b79ae2ee45cdc6b21809fd16"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/16.mcfunction"
+hash = "28781718ced36b06c905dece05a696c6e9c6be7ce900c77ab5a8acdbd462cc7a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/17.mcfunction"
+hash = "6af54f97c68ce6362fb62d35fcff4a2b9a82d887af33c837dc25df7d1ee798aa"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/18.mcfunction"
+hash = "8096d3bafab9a79dba93ba392eac4316efdf976811ed4b89633822088fd0e739"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/gym/try/19.mcfunction"
+hash = "19a04e57040a7f4cae33f3d999c21447ea12ead49723c80cb5915f1ff5871e07"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/2.mcfunction"
-hash = "40769ec6b58de7d3531f4cb2274f736a7d2e046c8afdcda81727f7d35fbf8e3d"
+hash = "8752a7b46e954e20038205020aec8391c75b9932dab82583e24d99249ca5a980"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/3.mcfunction"
-hash = "fe9acd340d7b7fe741b5ea764b6844c801821736313ef2e7937da982c0c9676c"
+hash = "db6acef38d6c31bdb598b94522c1ed6b9c6ae65ba577b3f08bb7079203da3233"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/4.mcfunction"
-hash = "7b128e3f1d044c77131f4d380a835a1a9d8bfdd955669f9f929fb94ce516e72b"
+hash = "3d9e817302dcf535a75e795ff0e5084c498bdaa2bd7695b612086ed6c3fe3ad0"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/5.mcfunction"
-hash = "49aa30e9da4d75e0e71e719bb008cf135ec5bf30a635d70f807c97fe24a2cf5e"
+hash = "199ae1d5c814460732de64074414436eed06decb6b82d6c1501c566a9f6eab89"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/6.mcfunction"
-hash = "e664c71c072f40d67dedfb606067046936381cf85653d2d922270c5e3b4f8632"
+hash = "fa669634168a3c8c46a078553f0186cc4a33baa6098cd4b74804ff32ad380a1d"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/7.mcfunction"
-hash = "1d160b691fc9bc4b79629edb1e97db6d523f534b1cccfc7d2ac07bfad2845631"
+hash = "0619b57f633d626208e2bf905051aa5f7dc4e7872668606f76b1a4cb18abeaae"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/8.mcfunction"
-hash = "b06913f2c741647f6d2f512d09c9156ec0a580a8c5d477bf7f6a38cade75ed6c"
+hash = "3ae093fc4c3b8fc68121ee8756b64a6a18ccf34eb9dcde57dbac706af6fb5d0a"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/try/9.mcfunction"
-hash = "1956b6f54ad133a737531508c1398e9a19bb4f5b0c7b06fe4b286337251555ee"
+hash = "78041f89bf286d48688806a6e395e21e82385e79b535f6942140bad18d6d370d"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gym/win.mcfunction"
-hash = "28c9c2050762607ec45a2a98149c8e06516623a352bcac731f8153f827e32bca"
+hash = "2acddcb1f174d8c96adb0f06bf62b2f91c405eb92d3922cfae95a363920d991d"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/home.mcfunction"
@@ -758,15 +902,15 @@ hash = "e6c6e7215d544b6bca991d71e6adb12f595e1b02bcfa13cb1c395c629a8e3821"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/league/pads.mcfunction"
-hash = "7d9d9b0dfa23c7387fe7947af11a16823f62ba8bce117936eab46033ceef3f4b"
+hash = "6367028c6027d4294a4b09ec9baf1f24c254c4d1a872aa4dca89960e6a0fbdac"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/league/spawn_tick.mcfunction"
-hash = "ae834d45afc09e6f9abd87f118a47988cfcf4630e5417dd6119953734fd43055"
+hash = "038e24409514638de832c91a4e3f9760432c5a36db1bec15c650fad33a31d5a3"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/load.mcfunction"
-hash = "2da28649980b722f4b79e20253a5706aac19dc373c4c9aa77dd99a0d7dc5c99e"
+hash = "9f198d9241fee642e63001ee0e7ea27596ccc9ddf4e7152d8ca9243c2773e9d4"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mobs.mcfunction"
@@ -797,6 +941,10 @@ file = "world/datapacks/pokeserver/data/poke/function/mod/prize/10000.mcfunction
 hash = "0938d6ee21c48fc30168142b41012f13595abdc6aa4e6653ea8a7638c2a2a2a9"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/function/mod/prize/100000.mcfunction"
+hash = "337baa0c5a456ec911fb7ae61137beb985bfe6df2d6224bcfbd712df30e38811"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/prize/12000.mcfunction"
 hash = "482d78c998496b4cd4e1237fbb299ee4821f331f995ca95deaa40078612c1278"
 
@@ -825,12 +973,20 @@ file = "world/datapacks/pokeserver/data/poke/function/mod/prize/30000.mcfunction
 hash = "143a4d92e6a2ccae0fccc373ab3c1b0eadf79c30044f212b97e0ca8f67aad05c"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/function/mod/prize/300000.mcfunction"
+hash = "a2b9f50a9188af14bfa8d8c9b56f41b2d6ac03d902d921170600dcd987f4e86e"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/prize/4000.mcfunction"
 hash = "1e223a0cbd402867d9eefe9a3ac382041503262808c175c6b6e3efb1591570c9"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/prize/5000.mcfunction"
 hash = "5d8822d51708991ff00670b878c691251ae63e0f79eb1870f6b89c67b3d20b14"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/mod/prize/50000.mcfunction"
+hash = "e523e3a0db830fd6c56eba8c86b564582ba38d4ca09250404ce793e700ed1b24"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/prize/6000.mcfunction"
@@ -889,8 +1045,20 @@ file = "world/datapacks/pokeserver/data/poke/function/mod/reward/e4.mcfunction"
 hash = "edd8291994bb0c42b80039ae2e1731c7d0c144c399d94e7c4324385419b84349"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/function/mod/reward/gen3.mcfunction"
+hash = "2672ab4f36f7da8d4b00b416436ceeb8d762aaae0c2c1bdce0f9e3c2c75bd176"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/mod/reward/gen6.mcfunction"
+hash = "795b5481536b908d70ccfdf812ed7ac8a7bf98721fd4687c49341e77494e89e4"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/poke/function/mod/reward/gen9.mcfunction"
+hash = "766afc17930ec5c529aa706ed933bd4744394951369075ca6932b08e1cdce0e5"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/spawn_leaders.mcfunction"
-hash = "5de4b387a8f6a28ce8a7d6404d429521ff557df9066b3bd58468c9b3c842f143"
+hash = "722d42edd695ee2b053041b80e7e1f3f3e05a8703f74cd2ca36bd0d362cef08e"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/spawn_npc.mcfunction"
@@ -898,7 +1066,7 @@ hash = "c419fc1f3c323afd61a794de4d312e4e497bf0ed2aed50a73c97c013dc76df7a"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/spawn_npcs.mcfunction"
-hash = "b91d268fe51451d723799623f35d2c968aa94091c29eab03afafbada224df240"
+hash = "f2a4805f9495dcd57764af3f6bd5da1abc4478e042f6c05aa32697002602a1da"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/tick.mcfunction"
@@ -1001,6 +1169,10 @@ file = "world/datapacks/pokeserver/data/poke/function/warp/track.mcfunction"
 hash = "d9779cded0fd64b54514f73b55981c76d4a61896f58faffc3516c67ef63c6310"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/poke/npcs/gen_guide.json"
+hash = "fcd02f56e8b9ce3735ebe0b92829484c67f978bfdb33d520e08c3040c74aa1db"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/poke/npcs/gym_guide.json"
 hash = "22589f9d4e9b2ae9475bc8275edadf48913e8af58ef58c48f84a6e10b90bfd4c"
 
@@ -1101,6 +1273,30 @@ file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/champion_
 hash = "3457661b81a72d41ba5b3b11c462b1dafc1cc443095ed60442c6e2a64cee2ad5"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/gen2_gold.json"
+hash = "6d1f4d75b4725c8066f3d3e5b6728f4a73be8f0b1802ba55197cca8fda3f5b8a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/gen5_hilbert.json"
+hash = "55ce8bc2ffa658730aa5ff87318638e55b036e38387128df17d0258f47a191ac"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/gen6_calem.json"
+hash = "3a76e20b1da9511de99b802728aa95a8afb2173ef356df7b48b9f489f63c4083"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/gen7_elio.json"
+hash = "1f821373f4df87322a91fa12c61cf3d116f5e2022cd04ce6eb93dc2dd48cb96c"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/gen8_victor.json"
+hash = "1a6e30f30c54066bee3df26cccd4384dc349229635e96ac1e0704e861197eb96"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/gen9_florian.json"
+hash = "9d7825783a427ab2f2f29339b134e69d41c05be17f9e441d2ef935b0d194d69a"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/leader_blaine_01a3.json"
 hash = "b41cc4f41b9209ac40f7f1b3e37326efdf9791197d044c3884180f8119775c82"
 
@@ -1133,6 +1329,18 @@ file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/leader_sa
 hash = "73d1902bb535f38c4e15320e3020acce8dffe6a2aac33a63287b051b631a7384"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/player_brendan_0200.json"
+hash = "fce59c23ab59521def0ede3cd24a09b494103a1c8c31bc9af8295d7a7acec0fd"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/player_leaf_0203.json"
+hash = "9301537595e4c541b21bf62cb6976607d4319cc362be3a551436159de97b291c"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/pokemon_trainer_lucas_04cd.json"
+hash = "88ee70eb9250ccda81ecd47145a1785a74180c0861a030e8db093d41b7f61268"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/rctmod/dialogs/trainers/single/trainer_red_0003.json"
 hash = "5c8866d7c2b631d1bf64ea015d045c9cd7c08192eea8d5b25f773c33d116c3fa"
 
@@ -1162,6 +1370,30 @@ hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/champion_steven_ps_re.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/gen2_gold.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/gen5_hilbert.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/gen6_calem.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/gen7_elio.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/gen8_victor.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/gen9_florian.json"
 hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
 
 [[files]]
@@ -1197,6 +1429,18 @@ file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/leader
 hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/player_brendan_0200.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/player_leaf_0203.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/pokemon_trainer_lucas_04cd.json"
+hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/rctmod/loot_table/trainers/single/trainer_red_0003.json"
 hash = "dc39d3f66ca3b1e4729c4ad5d4a131488ac48c27028536b4a7310c5c343f443a"
 
@@ -1229,6 +1473,30 @@ file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/champion_ste
 hash = "96af4fb2b44b8cca73d3b6415e2cd3738dbbaf4516e2ba25327acd64c2d1fd40"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/gen2_gold.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/gen5_hilbert.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/gen6_calem.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/gen7_elio.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/gen8_victor.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/gen9_florian.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/leader_blaine_01a3.json"
 hash = "5c9fcb71d0ae2b4722260d96bb23c10fd34efd855cb636caebacdda8e6f19175"
 
@@ -1259,6 +1527,18 @@ hash = "65f376b03e7b79e810669a3fde1405f608ca1ca6f4532dc3b7789cea128241d0"
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/leader_sabrina_01a4.json"
 hash = "840f53ea7ecb972d5be0f90f9a5d26aad6265337e2865d776e7c064c4e838121"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/player_brendan_0200.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/player_leaf_0203.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/pokemon_trainer_lucas_04cd.json"
+hash = "cfe9c8de90901818a14e1c28858836f72d947de07c340f4de222e40a41be94fc"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/trainer_red_0003.json"
@@ -1297,6 +1577,30 @@ file = "world/datapacks/pokeserver/data/rctmod/trainers/champion_steven_ps_re.js
 hash = "562d3f82cdebd3ddd8188e4f6e8830c20987d72330faccbe82df4c37575e8792"
 
 [[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/gen2_gold.json"
+hash = "855aea285ee4a073d4a7f6fcb630126191cc2896fdb5f5cecefb77390615f54a"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/gen5_hilbert.json"
+hash = "3e9343e89d4117485d7fb4528c81b6059eb4e46fb940785932d656bf86655a83"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/gen6_calem.json"
+hash = "23a6b6c8ec4f5d6feb2aa5b5397e5f550337f4b740f0e5ad90f13eb8706291e6"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/gen7_elio.json"
+hash = "c11997c01131ccc9cc53ff5627c02fb1ee06f5ccf64058f9bb22ec2205236184"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/gen8_victor.json"
+hash = "8aef42f843183435f2718ca0cc827d10e3e4445eefbf602afd963afcb9c10c28"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/gen9_florian.json"
+hash = "eab19813a3bb282938f61470ae64a28bb8d30b0b1647cd2c132146868f88a0ff"
+
+[[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/leader_blaine_01a3.json"
 hash = "6329faa2c8854bbff55df94b088dad46e39d399388cbd72ec6cfebfa4ae5c01d"
 
@@ -1327,6 +1631,18 @@ hash = "f127b8782d7acf06757f5bef986a5b72e03ec5c9008eb67f6fa1d4032a029b47"
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/leader_sabrina_01a4.json"
 hash = "66ad42a90d4031ae8b169fe991881923fe54eb7f1b0090096a347ca9d3c52710"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/player_brendan_0200.json"
+hash = "21bbaa01a0299da008f3e6c21643e05e2e58bf6ce7d0f06c8211d05610e54307"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/player_leaf_0203.json"
+hash = "a2d667ac0e816d912a1d7bbfa8fd421a631e59a2e38b543fb234529144525a42"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/rctmod/trainers/pokemon_trainer_lucas_04cd.json"
+hash = "e8f795feb373e50c408f4e2e565fea23c0f3268b6dac9b26cbfc40d8d024f689"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/trainer_red_0003.json"

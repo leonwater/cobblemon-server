@@ -1,0 +1,190 @@
+{
+ "name": "승재",
+ "identity": "8세대 주인공 승재",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "zacian",
+   "level": 100,
+   "moveset": [
+    "swordsdance",
+    "ironhead",
+    "playrough",
+    "closecombat"
+   ],
+   "heldItem": "mega_showdown:rusted_sword",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "gimmicks": {
+    "tera": "fighting"
+   },
+   "ability": "intrepidsword",
+   "aspects": [
+    "crowned"
+   ]
+  },
+  {
+   "species": "zamazenta",
+   "level": 100,
+   "moveset": [
+    "bodypress",
+    "irondefense",
+    "ironhead",
+    "crunch"
+   ],
+   "heldItem": "mega_showdown:rusted_shield",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spe": 4
+   },
+   "nature": "impish",
+   "ability": "dauntlessshield",
+   "aspects": [
+    "crowned"
+   ]
+  },
+  {
+   "species": "hatterene",
+   "level": 100,
+   "moveset": [
+    "calmmind",
+    "drainingkiss",
+    "psyshock",
+    "mysticalfire"
+   ],
+   "heldItem": "cobblemon:leftovers",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "bold",
+   "ability": "magicbounce"
+  },
+  {
+   "species": "grimmsnarl",
+   "level": 100,
+   "moveset": [
+    "partingshot",
+    "reflect",
+    "lightscreen",
+    "spiritbreak"
+   ],
+   "heldItem": "cobblemon:light_clay",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 4,
+    "spd": 252
+   },
+   "nature": "careful",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": true
+   },
+   "ability": "prankster"
+  },
+  {
+   "species": "cinderace",
+   "level": 100,
+   "moveset": [
+    "pyroball",
+    "courtchange",
+    "uturn",
+    "highjumpkick"
+   ],
+   "heldItem": "mega_showdown:firium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "ability": "libero"
+  },
+  {
+   "species": "falinks",
+   "level": 100,
+   "moveset": [
+    "closecombat",
+    "noretreat",
+    "throatchop",
+    "ironhead"
+   ],
+   "heldItem": "mega_showdown:falinksite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "ability": "defiant"
+  }
+ ]
+}

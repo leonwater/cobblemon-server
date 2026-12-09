@@ -1,0 +1,110 @@
+{
+ "on_battle_start": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.on_battle_start",
+   "literal": "팔데아의 보물을 찾아 끝까지 달려왔어. 승부하자!"
+  }
+ ],
+ "on_battle_won": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.on_battle_won",
+   "literal": "보물찾기는 아직 끝나지 않았어. 다시 와!"
+  }
+ ],
+ "trainer_won": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.trainer_won",
+   "literal": "보물찾기는 아직 끝나지 않았어. 다시 와!"
+  }
+ ],
+ "on_battle_lost": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.on_battle_lost",
+   "literal": "너야말로 내가 찾던 보물 같은 상대야!"
+  }
+ ],
+ "trainer_lost": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.trainer_lost",
+   "literal": "너야말로 내가 찾던 보물 같은 상대야!"
+  }
+ ],
+ "on_cooldown": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.on_cooldown",
+   "literal": "조금 쉬었다가 다시 와 줘."
+  }
+ ],
+ "over_level_cap": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.over_level_cap",
+   "literal": "레벨이 너무 높은 포켓몬이 있네. 레벨 제한에 맞춰서 와 줘!"
+  }
+ ],
+ "low_level_cap": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.low_level_cap",
+   "literal": "아직 나와 싸울 때가 아니야. 앞 체육관부터 이기고 와!"
+  }
+ ],
+ "missing_pokemon": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.missing_pokemon",
+   "literal": "싸울 수 있는 포켓몬이 없잖아!"
+  }
+ ],
+ "missing_required_trainer": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.missing_required_trainer",
+   "literal": "앞 체육관의 배지를 먼저 모아 와!"
+  }
+ ],
+ "missing_required_trainer_leader": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.missing_required_trainer_leader",
+   "literal": "앞 체육관의 배지를 먼저 모아 와!"
+  }
+ ],
+ "missing_required_trainer_e4": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.missing_required_trainer_e4",
+   "literal": "사천왕은 순서대로 이겨야 해!"
+  }
+ ],
+ "missing_required_trainer_champ": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.missing_required_trainer_champ",
+   "literal": "사천왕은 순서대로 이겨야 해!"
+  }
+ ],
+ "missing_required_series": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.missing_required_series",
+   "literal": "아직 도전할 수 없어."
+  }
+ ],
+ "wrong_series": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.wrong_series",
+   "literal": "아직 도전할 수 없어."
+  }
+ ],
+ "player_busy": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.player_busy",
+   "literal": "지금은 다른 배틀 중이구나."
+  }
+ ],
+ "trainer_busy": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.trainer_busy",
+   "literal": "지금은 다른 도전자와 싸우는 중이야."
+  }
+ ],
+ "unknown_reason": [
+  {
+   "translatable": "pokeserver.dialog.gen9_florian.unknown_reason",
+   "literal": "지금은 배틀할 수 없어."
+  }
+ ]
+}

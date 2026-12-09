@@ -3,7 +3,7 @@
 execute if score @s poke.gym matches 1.. run return 0
 execute unless entity @s[tag=poke.e4clear] run return run function poke:gym/deny/10 {msg:"사천왕을 클리어해야 재도전할 수 있어요."}
 execute store result score #now poke.gymcd run time query gametime
-execute if score @s poke.gymcd > #now poke.gymcd run return run function poke:gym/deny/10 {msg:"관장에게 진 뒤 1분 동안은 다시 도전할 수 없어요."}
+execute if score @s poke.gymcd > #now poke.gymcd run return run function poke:gym/deny/10 {msg:"배틀에 진 뒤 1분 동안은 다시 도전할 수 없어요."}
 execute if entity @a[scores={poke.gym=10}] run return run function poke:gym/deny/10 {msg:"다른 사람이 사천왕 재도전 중이에요. 잠시 후 다시 와 주세요."}
 scoreboard players set @s poke.gym 10
 scoreboard players set @s poke.e4 0

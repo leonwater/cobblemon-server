@@ -93,7 +93,7 @@ def buildings():
     x1, x2, z1, z2 = W.LOBBY
     xm = (x1 + x2) // 2
     out.append(('체육관 선택 건물', W.LOBBY, W.LOBBY_Y, W.LOBBY_Y + 10, [(xm - 3, xm + 3, W.LOBBY_Y + 1, W.LOBBY_Y + 5, z1, z1)]))
-    for n in range(1, 9):
+    for n in [*range(1, 9), *range(W.GEN + 1, W.GEN + 10)]:   # 4.28.0 세대 트레이너 경기장 포함
         out.append((f'{n}번 경기장', W.gym_geom(n)['box'], G, G + 12, []))
     out.append(('사천왕 본부', W.E4, G, G + W.E4_TOP, []))
     return out

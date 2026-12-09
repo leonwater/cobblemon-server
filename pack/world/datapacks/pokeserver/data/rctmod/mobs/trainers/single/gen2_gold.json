@@ -1,0 +1,15 @@
+{
+ "type": "e4",
+ "series": [
+  "pokeserver"
+ ],
+ "requiredDefeats": [],
+ "optional": true,
+ "maxTrainerDefeats": -1,
+ "maxTrainerWins": -1,
+ "battleCooldownTicks": 100,
+ "spawnWeightFactor": 0.0,
+ "biomeTagBlacklist": [],
+ "biomeTagWhitelist": [],
+ "forceBattleOnSight": false
+}

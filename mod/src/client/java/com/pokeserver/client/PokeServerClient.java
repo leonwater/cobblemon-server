@@ -21,6 +21,8 @@ public class PokeServerClient implements ClientModInitializer {
                 (p, ctx) -> ctx.client().execute(() -> ctx.client().setScreen(new ShopScreen(p.json(), p.balance(), p.badges()))));
         ClientPlayNetworking.registerGlobalReceiver(Net.GymOpen.TYPE,
                 (p, ctx) -> ctx.client().execute(() -> ctx.client().setScreen(new GymScreen(p.json()))));
+        ClientPlayNetworking.registerGlobalReceiver(Net.GenOpen.TYPE,
+                (p, ctx) -> ctx.client().execute(() -> ctx.client().setScreen(new GenScreen(p.json()))));
         ClientPlayNetworking.registerGlobalReceiver(Net.Balance.TYPE, (p, ctx) -> ShopScreen.balance = p.balance());
         ClientPlayNetworking.registerGlobalReceiver(Net.Names.TYPE, (p, ctx) -> com.pokeserver.Nicknames.read(p.data()));
         ClientPlayNetworking.registerGlobalReceiver(Net.Hud.TYPE, (p, ctx) -> { InfoHud.balance = p.balance(); InfoHud.badges = p.badges(); InfoHud.place = p.place(); });

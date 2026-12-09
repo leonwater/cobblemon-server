@@ -1,0 +1,184 @@
+{
+ "name": "보민",
+ "identity": "9세대 주인공 보민",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "koraidon",
+   "level": 100,
+   "moveset": [
+    "flareblitz",
+    "swordsdance",
+    "scaleshot",
+    "collisioncourse"
+   ],
+   "heldItem": "mega_showdown:dragonium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "ability": "orichalcumpulse"
+  },
+  {
+   "species": "miraidon",
+   "level": 100,
+   "moveset": [
+    "electrodrift",
+    "dracometeor",
+    "voltswitch",
+    "dazzlinggleam"
+   ],
+   "heldItem": "cobblemon:choice_scarf",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "gimmicks": {
+    "tera": "fairy"
+   },
+   "ability": "hadronengine"
+  },
+  {
+   "species": "fluttermane",
+   "level": 100,
+   "moveset": [
+    "moonblast",
+    "shadowball",
+    "powergem",
+    "mysticalfire"
+   ],
+   "heldItem": "cobblemon:life_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "protosynthesis"
+  },
+  {
+   "species": "dondozo",
+   "level": 100,
+   "moveset": [
+    "rest",
+    "curse",
+    "bodypress",
+    "wavecrash"
+   ],
+   "heldItem": "cobblemon:leftovers",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "impish",
+   "ability": "unaware"
+  },
+  {
+   "species": "glimmora",
+   "level": 100,
+   "moveset": [
+    "stealthrock",
+    "mortalspin",
+    "earthpower",
+    "powergem"
+   ],
+   "heldItem": "mega_showdown:glimmoranite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "toxicdebris"
+  },
+  {
+   "species": "skeledirge",
+   "level": 100,
+   "moveset": [
+    "torchsong",
+    "willowisp",
+    "slackoff",
+    "hex"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "bold",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "unaware"
+  }
+ ]
+}

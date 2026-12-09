@@ -20,6 +20,20 @@ tag @s remove poke.e4tried
 tag @s remove poke.e4retry
 tag @s remove poke.e4first
 tag @s remove poke.firstclear
+# 4.28.0 세대 트레이너 기록
+tag @s remove poke.genwin1
+tag @s remove poke.genwin2
+tag @s remove poke.genwin3
+tag @s remove poke.genwin4
+tag @s remove poke.genwin5
+tag @s remove poke.genwin6
+tag @s remove poke.genwin7
+tag @s remove poke.genwin8
+tag @s remove poke.genwin9
+tag @s remove poke.genr3
+tag @s remove poke.genr6
+tag @s remove poke.genr9
+scoreboard players reset @s poke.gen
 xp set @s 0 levels
 xp set @s 0 points
 scoreboard players reset @s poke.gymcd

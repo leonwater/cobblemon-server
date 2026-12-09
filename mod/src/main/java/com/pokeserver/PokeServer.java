@@ -76,6 +76,7 @@ public class PokeServer implements ModInitializer {
         PayloadTypeRegistry.playS2C().register(Net.BattleTimer.TYPE, Net.BattleTimer.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Net.Mods.TYPE, (m, ctx) -> ctx.player().server.execute(() -> ModCheck.report(ctx.player(), m.ids())));
         PayloadTypeRegistry.playS2C().register(Net.GymOpen.TYPE, Net.GymOpen.CODEC);
+        PayloadTypeRegistry.playS2C().register(Net.GenOpen.TYPE, Net.GenOpen.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.GymPick.TYPE, Net.GymPick.CODEC);
         PayloadTypeRegistry.playS2C().register(Net.TutorialOpen.TYPE, Net.TutorialOpen.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Net.GymPick.TYPE,
@@ -124,15 +125,16 @@ public class PokeServer implements ModInitializer {
             if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { Arena.tick(server); Arena.turnTimer(server); CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); }
             if (ServerData.get(server).legendsOn && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.legendTick(server);
         });
-        // 상인(poke.merchant) → 상점, 체육관 안내원(poke.gymguide) → 도전 목록, 오박사(poke.tutor) → 튜토리얼 설명 창 (Cobblemon NPC 스크립트 대신 직접 처리)
+        // 상인(poke.merchant) → 상점, 체육관 안내원(poke.gymguide) → 도전 목록, 세대 트레이너 안내원(poke.genguide) → 세대 목록, 오박사(poke.tutor) → 튜토리얼 설명 창 (Cobblemon NPC 스크립트 대신 직접 처리)
         net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
             var tags = entity.getTags();
             boolean merchant = tags.contains("poke.merchant_poke") || tags.contains("poke.merchant_mc");
-            if (level.isClientSide() || !(merchant || tags.contains("poke.gymguide") || tags.contains("poke.tutor")))
+            if (level.isClientSide() || !(merchant || tags.contains("poke.gymguide") || tags.contains("poke.genguide") || tags.contains("poke.tutor")))
                 return net.minecraft.world.InteractionResult.PASS;
             if (hit == null && hand == net.minecraft.world.InteractionHand.MAIN_HAND) {   // 우클릭 한 번에 한 번만
                 if (merchant) Shop.open((ServerPlayer) player, tags.contains("poke.merchant_poke") ? "poke" : "mc");
                 else if (tags.contains("poke.tutor")) ServerPlayNetworking.send((ServerPlayer) player, Net.TutorialOpen.of((ServerPlayer) player));
+                else if (tags.contains("poke.genguide")) Gym.openGens((ServerPlayer) player);
                 else Gym.open((ServerPlayer) player);
             }
             return net.minecraft.world.InteractionResult.SUCCESS;   // 땅 보호 알림이 뜨지 않게 우리 NPC는 여기서 끝냄

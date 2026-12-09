@@ -1,0 +1,187 @@
+{
+ "name": "광휘",
+ "identity": "4세대 주인공 광휘",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "dialga",
+   "level": 100,
+   "moveset": [
+    "stealthrock",
+    "dracometeor",
+    "earthpower",
+    "flashcannon"
+   ],
+   "heldItem": "cobblemon:life_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "spa": 252,
+    "spd": 4
+   },
+   "nature": "modest",
+   "ability": "pressure"
+  },
+  {
+   "species": "palkia",
+   "level": 100,
+   "moveset": [
+    "spacialrend",
+    "surf",
+    "fireblast",
+    "thunder"
+   ],
+   "heldItem": "mega_showdown:lustrous_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "pressure"
+  },
+  {
+   "species": "gliscor",
+   "level": 100,
+   "moveset": [
+    "protect",
+    "knockoff",
+    "spikes",
+    "toxicspikes"
+   ],
+   "heldItem": "cobblemon:toxic_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 244,
+    "def": 252,
+    "spe": 12
+   },
+   "nature": "impish",
+   "gimmicks": {
+    "tera": "water"
+   },
+   "ability": "poisonheal"
+  },
+  {
+   "species": "rotom",
+   "level": 100,
+   "moveset": [
+    "voltswitch",
+    "hydropump",
+    "painsplit",
+    "willowisp"
+   ],
+   "heldItem": "mega_showdown:waterium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 204,
+    "spe": 52
+   },
+   "nature": "bold",
+   "ability": "levitate",
+   "aspects": [
+    "wash-appliance"
+   ]
+  },
+  {
+   "species": "garchomp",
+   "level": 100,
+   "moveset": [
+    "earthquake",
+    "scaleshot",
+    "swordsdance",
+    "firefang"
+   ],
+   "heldItem": "mega_showdown:garchompite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "ability": "roughskin"
+  },
+  {
+   "species": "weavile",
+   "level": 100,
+   "moveset": [
+    "knockoff",
+    "tripleaxel",
+    "swordsdance",
+    "iceshard"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "pickpocket"
+  }
+ ]
+}

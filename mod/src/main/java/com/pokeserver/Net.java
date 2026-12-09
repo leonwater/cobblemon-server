@@ -159,7 +159,15 @@ public final class Net {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** 클라이언트 → 서버: 도전할 체육관 (1~8, 사천왕 9). */
+    /** 4.28.0 서버 → 클라이언트: 세대 트레이너 목록·보상 단계 (config/pokeserver/gens.json + 내 기록). */
+    public record GenOpen(String json) implements CustomPacketPayload {
+        public static final Type<GenOpen> TYPE = id("gen_open");
+        public static final StreamCodec<RegistryFriendlyByteBuf, GenOpen> CODEC =
+                StreamCodec.composite(ByteBufCodecs.stringUtf8(1 << 16), GenOpen::json, GenOpen::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** 클라이언트 → 서버: 도전할 체육관 (1~8, 사천왕 9, 4.28.0 세대 트레이너 11~19). */
     public record GymPick(int n) implements CustomPacketPayload {
         public static final Type<GymPick> TYPE = id("gym_pick");
         public static final StreamCodec<RegistryFriendlyByteBuf, GymPick> CODEC =

@@ -1,2001 +1,2001 @@
 # 자동 생성: tools/build_world.py (지형 → 마을 건물 순서)
-fill 3500 -59 59 3500 -44 59 minecraft:quartz_pillar
-fill 3550 -59 59 3550 -44 59 minecraft:quartz_pillar
-fill 3500 -59 64 3500 -44 64 minecraft:quartz_pillar
-fill 3550 -59 64 3550 -44 64 minecraft:quartz_pillar
-fill 3501 -59 -45 3549 -44 -24 minecraft:air
-fill 3501 -59 -23 3549 -44 -2 minecraft:air
-fill 3501 -59 -1 3549 -44 20 minecraft:air
-fill 3501 -59 21 3549 -44 42 minecraft:air
-fill 3501 -59 43 3549 -44 64 minecraft:air
-fill 3501 -60 -45 3549 -60 -25 minecraft:light_blue_concrete
-fill 3501 -44 -45 3549 -44 -25 minecraft:quartz_block
-setblock 3524 -60 -36 minecraft:black_concrete
-setblock 3524 -60 -35 minecraft:black_concrete
-setblock 3524 -60 -34 minecraft:black_concrete
-setblock 3525 -60 -38 minecraft:black_concrete
-setblock 3525 -60 -37 minecraft:black_concrete
-setblock 3525 -60 -36 minecraft:white_concrete
-setblock 3525 -60 -35 minecraft:white_concrete
-setblock 3525 -60 -34 minecraft:white_concrete
-setblock 3525 -60 -33 minecraft:black_concrete
-setblock 3525 -60 -32 minecraft:black_concrete
-setblock 3526 -60 -39 minecraft:black_concrete
-setblock 3526 -60 -38 minecraft:white_concrete
-setblock 3526 -60 -37 minecraft:white_concrete
-setblock 3526 -60 -36 minecraft:white_concrete
-setblock 3526 -60 -35 minecraft:white_concrete
-setblock 3526 -60 -34 minecraft:white_concrete
-setblock 3526 -60 -33 minecraft:white_concrete
-setblock 3526 -60 -32 minecraft:white_concrete
-setblock 3526 -60 -31 minecraft:black_concrete
-setblock 3527 -60 -40 minecraft:black_concrete
-setblock 3527 -60 -39 minecraft:white_concrete
-setblock 3527 -60 -38 minecraft:white_concrete
-setblock 3527 -60 -37 minecraft:white_concrete
-setblock 3527 -60 -36 minecraft:white_concrete
-setblock 3527 -60 -35 minecraft:white_concrete
-setblock 3527 -60 -34 minecraft:white_concrete
-setblock 3527 -60 -33 minecraft:white_concrete
-setblock 3527 -60 -32 minecraft:white_concrete
-setblock 3527 -60 -31 minecraft:white_concrete
-setblock 3527 -60 -30 minecraft:black_concrete
-setblock 3528 -60 -40 minecraft:black_concrete
-setblock 3528 -60 -39 minecraft:white_concrete
-setblock 3528 -60 -38 minecraft:white_concrete
-setblock 3528 -60 -37 minecraft:white_concrete
-setblock 3528 -60 -36 minecraft:black_concrete
-setblock 3528 -60 -35 minecraft:black_concrete
-setblock 3528 -60 -34 minecraft:black_concrete
-setblock 3528 -60 -33 minecraft:white_concrete
-setblock 3528 -60 -32 minecraft:white_concrete
-setblock 3528 -60 -31 minecraft:white_concrete
-setblock 3528 -60 -30 minecraft:black_concrete
-setblock 3529 -60 -41 minecraft:black_concrete
-setblock 3529 -60 -40 minecraft:white_concrete
-setblock 3529 -60 -39 minecraft:white_concrete
-setblock 3529 -60 -38 minecraft:white_concrete
-setblock 3529 -60 -37 minecraft:black_concrete
-setblock 3529 -60 -36 minecraft:white_concrete
-setblock 3529 -60 -35 minecraft:white_concrete
-setblock 3529 -60 -34 minecraft:white_concrete
-setblock 3529 -60 -33 minecraft:black_concrete
-setblock 3529 -60 -32 minecraft:white_concrete
-setblock 3529 -60 -31 minecraft:white_concrete
-setblock 3529 -60 -30 minecraft:white_concrete
-setblock 3529 -60 -29 minecraft:black_concrete
-setblock 3530 -60 -41 minecraft:black_concrete
-setblock 3530 -60 -40 minecraft:black_concrete
-setblock 3530 -60 -39 minecraft:black_concrete
-setblock 3530 -60 -38 minecraft:black_concrete
-setblock 3530 -60 -37 minecraft:black_concrete
-setblock 3530 -60 -36 minecraft:white_concrete
-setblock 3530 -60 -35 minecraft:white_concrete
-setblock 3530 -60 -34 minecraft:white_concrete
-setblock 3530 -60 -33 minecraft:black_concrete
-setblock 3530 -60 -32 minecraft:black_concrete
-setblock 3530 -60 -31 minecraft:black_concrete
-setblock 3530 -60 -30 minecraft:black_concrete
-setblock 3530 -60 -29 minecraft:black_concrete
-setblock 3531 -60 -41 minecraft:black_concrete
-setblock 3531 -60 -40 minecraft:red_concrete
-setblock 3531 -60 -39 minecraft:red_concrete
-setblock 3531 -60 -38 minecraft:red_concrete
-setblock 3531 -60 -37 minecraft:black_concrete
-setblock 3531 -60 -36 minecraft:white_concrete
-setblock 3531 -60 -35 minecraft:white_concrete
-setblock 3531 -60 -34 minecraft:white_concrete
-setblock 3531 -60 -33 minecraft:black_concrete
-setblock 3531 -60 -32 minecraft:red_concrete
-setblock 3531 -60 -31 minecraft:red_concrete
-setblock 3531 -60 -30 minecraft:red_concrete
-setblock 3531 -60 -29 minecraft:black_concrete
-setblock 3532 -60 -40 minecraft:black_concrete
-setblock 3532 -60 -39 minecraft:red_concrete
-setblock 3532 -60 -38 minecraft:red_concrete
-setblock 3532 -60 -37 minecraft:red_concrete
-setblock 3532 -60 -36 minecraft:black_concrete
-setblock 3532 -60 -35 minecraft:black_concrete
-setblock 3532 -60 -34 minecraft:black_concrete
-setblock 3532 -60 -33 minecraft:red_concrete
-setblock 3532 -60 -32 minecraft:red_concrete
-setblock 3532 -60 -31 minecraft:red_concrete
-setblock 3532 -60 -30 minecraft:black_concrete
-setblock 3533 -60 -40 minecraft:black_concrete
-setblock 3533 -60 -39 minecraft:red_concrete
-setblock 3533 -60 -38 minecraft:red_concrete
-setblock 3533 -60 -37 minecraft:red_concrete
-setblock 3533 -60 -36 minecraft:red_concrete
-setblock 3533 -60 -35 minecraft:red_concrete
-setblock 3533 -60 -34 minecraft:red_concrete
-setblock 3533 -60 -33 minecraft:red_concrete
-setblock 3533 -60 -32 minecraft:red_concrete
-setblock 3533 -60 -31 minecraft:red_concrete
-setblock 3533 -60 -30 minecraft:black_concrete
-setblock 3534 -60 -39 minecraft:black_concrete
-setblock 3534 -60 -38 minecraft:red_concrete
-setblock 3534 -60 -37 minecraft:red_concrete
-setblock 3534 -60 -36 minecraft:red_concrete
-setblock 3534 -60 -35 minecraft:red_concrete
-setblock 3534 -60 -34 minecraft:red_concrete
-setblock 3534 -60 -33 minecraft:red_concrete
-setblock 3534 -60 -32 minecraft:red_concrete
-setblock 3534 -60 -31 minecraft:black_concrete
-setblock 3535 -60 -38 minecraft:black_concrete
-setblock 3535 -60 -37 minecraft:black_concrete
-setblock 3535 -60 -36 minecraft:red_concrete
-setblock 3535 -60 -35 minecraft:red_concrete
-setblock 3535 -60 -34 minecraft:red_concrete
-setblock 3535 -60 -33 minecraft:black_concrete
-setblock 3535 -60 -32 minecraft:black_concrete
-setblock 3536 -60 -36 minecraft:black_concrete
-setblock 3536 -60 -35 minecraft:black_concrete
-setblock 3536 -60 -34 minecraft:black_concrete
-fill 3501 -59 -24 3549 -44 -24 minecraft:quartz_bricks
-setblock 3503 -44 -43 minecraft:sea_lantern
-setblock 3503 -44 -27 minecraft:sea_lantern
-setblock 3506 -44 -43 minecraft:sea_lantern
-setblock 3506 -44 -27 minecraft:sea_lantern
-setblock 3509 -44 -43 minecraft:sea_lantern
-setblock 3509 -44 -27 minecraft:sea_lantern
-setblock 3512 -44 -43 minecraft:sea_lantern
-setblock 3512 -44 -27 minecraft:sea_lantern
-setblock 3515 -44 -43 minecraft:sea_lantern
-setblock 3515 -44 -27 minecraft:sea_lantern
-setblock 3518 -44 -43 minecraft:sea_lantern
-setblock 3518 -44 -27 minecraft:sea_lantern
-setblock 3521 -44 -43 minecraft:sea_lantern
-setblock 3521 -44 -27 minecraft:sea_lantern
-setblock 3524 -44 -43 minecraft:sea_lantern
-setblock 3524 -44 -27 minecraft:sea_lantern
-setblock 3527 -44 -43 minecraft:sea_lantern
-setblock 3527 -44 -27 minecraft:sea_lantern
-setblock 3530 -44 -43 minecraft:sea_lantern
-setblock 3530 -44 -27 minecraft:sea_lantern
-setblock 3533 -44 -43 minecraft:sea_lantern
-setblock 3533 -44 -27 minecraft:sea_lantern
-setblock 3536 -44 -43 minecraft:sea_lantern
-setblock 3536 -44 -27 minecraft:sea_lantern
-setblock 3539 -44 -43 minecraft:sea_lantern
-setblock 3539 -44 -27 minecraft:sea_lantern
-setblock 3542 -44 -43 minecraft:sea_lantern
-setblock 3542 -44 -27 minecraft:sea_lantern
-setblock 3545 -44 -43 minecraft:sea_lantern
-setblock 3545 -44 -27 minecraft:sea_lantern
-setblock 3548 -44 -43 minecraft:sea_lantern
-setblock 3548 -44 -27 minecraft:sea_lantern
-summon minecraft:text_display 3543.5 -55.8 -34.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 1번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
-fill 3501 -60 -23 3549 -60 -3 minecraft:iron_block
-fill 3501 -44 -23 3549 -44 -3 minecraft:quartz_block
-setblock 3524 -60 -14 minecraft:black_concrete
-setblock 3524 -60 -13 minecraft:black_concrete
-setblock 3524 -60 -12 minecraft:black_concrete
-setblock 3525 -60 -16 minecraft:black_concrete
-setblock 3525 -60 -15 minecraft:black_concrete
-setblock 3525 -60 -14 minecraft:white_concrete
-setblock 3525 -60 -13 minecraft:white_concrete
-setblock 3525 -60 -12 minecraft:white_concrete
-setblock 3525 -60 -11 minecraft:black_concrete
-setblock 3525 -60 -10 minecraft:black_concrete
-setblock 3526 -60 -17 minecraft:black_concrete
-setblock 3526 -60 -16 minecraft:white_concrete
-setblock 3526 -60 -15 minecraft:white_concrete
-setblock 3526 -60 -14 minecraft:white_concrete
-setblock 3526 -60 -13 minecraft:white_concrete
-setblock 3526 -60 -12 minecraft:white_concrete
-setblock 3526 -60 -11 minecraft:white_concrete
-setblock 3526 -60 -10 minecraft:white_concrete
-setblock 3526 -60 -9 minecraft:black_concrete
-setblock 3527 -60 -18 minecraft:black_concrete
-setblock 3527 -60 -17 minecraft:white_concrete
-setblock 3527 -60 -16 minecraft:white_concrete
-setblock 3527 -60 -15 minecraft:white_concrete
-setblock 3527 -60 -14 minecraft:white_concrete
-setblock 3527 -60 -13 minecraft:white_concrete
-setblock 3527 -60 -12 minecraft:white_concrete
-setblock 3527 -60 -11 minecraft:white_concrete
-setblock 3527 -60 -10 minecraft:white_concrete
-setblock 3527 -60 -9 minecraft:white_concrete
-setblock 3527 -60 -8 minecraft:black_concrete
-setblock 3528 -60 -18 minecraft:black_concrete
-setblock 3528 -60 -17 minecraft:white_concrete
-setblock 3528 -60 -16 minecraft:white_concrete
-setblock 3528 -60 -15 minecraft:white_concrete
-setblock 3528 -60 -14 minecraft:black_concrete
-setblock 3528 -60 -13 minecraft:black_concrete
-setblock 3528 -60 -12 minecraft:black_concrete
-setblock 3528 -60 -11 minecraft:white_concrete
-setblock 3528 -60 -10 minecraft:white_concrete
-setblock 3528 -60 -9 minecraft:white_concrete
-setblock 3528 -60 -8 minecraft:black_concrete
-setblock 3529 -60 -19 minecraft:black_concrete
-setblock 3529 -60 -18 minecraft:white_concrete
-setblock 3529 -60 -17 minecraft:white_concrete
-setblock 3529 -60 -16 minecraft:white_concrete
-setblock 3529 -60 -15 minecraft:black_concrete
-setblock 3529 -60 -14 minecraft:white_concrete
-setblock 3529 -60 -13 minecraft:white_concrete
-setblock 3529 -60 -12 minecraft:white_concrete
-setblock 3529 -60 -11 minecraft:black_concrete
-setblock 3529 -60 -10 minecraft:white_concrete
-setblock 3529 -60 -9 minecraft:white_concrete
-setblock 3529 -60 -8 minecraft:white_concrete
-setblock 3529 -60 -7 minecraft:black_concrete
-setblock 3530 -60 -19 minecraft:black_concrete
-setblock 3530 -60 -18 minecraft:black_concrete
-setblock 3530 -60 -17 minecraft:black_concrete
-setblock 3530 -60 -16 minecraft:black_concrete
-setblock 3530 -60 -15 minecraft:black_concrete
-setblock 3530 -60 -14 minecraft:white_concrete
-setblock 3530 -60 -13 minecraft:white_concrete
-setblock 3530 -60 -12 minecraft:white_concrete
-setblock 3530 -60 -11 minecraft:black_concrete
-setblock 3530 -60 -10 minecraft:black_concrete
-setblock 3530 -60 -9 minecraft:black_concrete
-setblock 3530 -60 -8 minecraft:black_concrete
-setblock 3530 -60 -7 minecraft:black_concrete
-setblock 3531 -60 -19 minecraft:black_concrete
-setblock 3531 -60 -18 minecraft:red_concrete
-setblock 3531 -60 -17 minecraft:red_concrete
-setblock 3531 -60 -16 minecraft:red_concrete
-setblock 3531 -60 -15 minecraft:black_concrete
-setblock 3531 -60 -14 minecraft:white_concrete
-setblock 3531 -60 -13 minecraft:white_concrete
-setblock 3531 -60 -12 minecraft:white_concrete
-setblock 3531 -60 -11 minecraft:black_concrete
-setblock 3531 -60 -10 minecraft:red_concrete
-setblock 3531 -60 -9 minecraft:red_concrete
-setblock 3531 -60 -8 minecraft:red_concrete
-setblock 3531 -60 -7 minecraft:black_concrete
-setblock 3532 -60 -18 minecraft:black_concrete
-setblock 3532 -60 -17 minecraft:red_concrete
-setblock 3532 -60 -16 minecraft:red_concrete
-setblock 3532 -60 -15 minecraft:red_concrete
-setblock 3532 -60 -14 minecraft:black_concrete
-setblock 3532 -60 -13 minecraft:black_concrete
-setblock 3532 -60 -12 minecraft:black_concrete
-setblock 3532 -60 -11 minecraft:red_concrete
-setblock 3532 -60 -10 minecraft:red_concrete
-setblock 3532 -60 -9 minecraft:red_concrete
-setblock 3532 -60 -8 minecraft:black_concrete
-setblock 3533 -60 -18 minecraft:black_concrete
-setblock 3533 -60 -17 minecraft:red_concrete
-setblock 3533 -60 -16 minecraft:red_concrete
-setblock 3533 -60 -15 minecraft:red_concrete
-setblock 3533 -60 -14 minecraft:red_concrete
-setblock 3533 -60 -13 minecraft:red_concrete
-setblock 3533 -60 -12 minecraft:red_concrete
-setblock 3533 -60 -11 minecraft:red_concrete
-setblock 3533 -60 -10 minecraft:red_concrete
-setblock 3533 -60 -9 minecraft:red_concrete
-setblock 3533 -60 -8 minecraft:black_concrete
-setblock 3534 -60 -17 minecraft:black_concrete
-setblock 3534 -60 -16 minecraft:red_concrete
-setblock 3534 -60 -15 minecraft:red_concrete
-setblock 3534 -60 -14 minecraft:red_concrete
-setblock 3534 -60 -13 minecraft:red_concrete
-setblock 3534 -60 -12 minecraft:red_concrete
-setblock 3534 -60 -11 minecraft:red_concrete
-setblock 3534 -60 -10 minecraft:red_concrete
-setblock 3534 -60 -9 minecraft:black_concrete
-setblock 3535 -60 -16 minecraft:black_concrete
-setblock 3535 -60 -15 minecraft:black_concrete
-setblock 3535 -60 -14 minecraft:red_concrete
-setblock 3535 -60 -13 minecraft:red_concrete
-setblock 3535 -60 -12 minecraft:red_concrete
-setblock 3535 -60 -11 minecraft:black_concrete
-setblock 3535 -60 -10 minecraft:black_concrete
-setblock 3536 -60 -14 minecraft:black_concrete
-setblock 3536 -60 -13 minecraft:black_concrete
-setblock 3536 -60 -12 minecraft:black_concrete
-fill 3501 -59 -2 3549 -44 -2 minecraft:quartz_bricks
-setblock 3503 -44 -21 minecraft:sea_lantern
-setblock 3503 -44 -5 minecraft:sea_lantern
-setblock 3506 -44 -21 minecraft:sea_lantern
-setblock 3506 -44 -5 minecraft:sea_lantern
-setblock 3509 -44 -21 minecraft:sea_lantern
-setblock 3509 -44 -5 minecraft:sea_lantern
-setblock 3512 -44 -21 minecraft:sea_lantern
-setblock 3512 -44 -5 minecraft:sea_lantern
-setblock 3515 -44 -21 minecraft:sea_lantern
-setblock 3515 -44 -5 minecraft:sea_lantern
-setblock 3518 -44 -21 minecraft:sea_lantern
-setblock 3518 -44 -5 minecraft:sea_lantern
-setblock 3521 -44 -21 minecraft:sea_lantern
-setblock 3521 -44 -5 minecraft:sea_lantern
-setblock 3524 -44 -21 minecraft:sea_lantern
-setblock 3524 -44 -5 minecraft:sea_lantern
-setblock 3527 -44 -21 minecraft:sea_lantern
-setblock 3527 -44 -5 minecraft:sea_lantern
-setblock 3530 -44 -21 minecraft:sea_lantern
-setblock 3530 -44 -5 minecraft:sea_lantern
-setblock 3533 -44 -21 minecraft:sea_lantern
-setblock 3533 -44 -5 minecraft:sea_lantern
-setblock 3536 -44 -21 minecraft:sea_lantern
-setblock 3536 -44 -5 minecraft:sea_lantern
-setblock 3539 -44 -21 minecraft:sea_lantern
-setblock 3539 -44 -5 minecraft:sea_lantern
-setblock 3542 -44 -21 minecraft:sea_lantern
-setblock 3542 -44 -5 minecraft:sea_lantern
-setblock 3545 -44 -21 minecraft:sea_lantern
-setblock 3545 -44 -5 minecraft:sea_lantern
-setblock 3548 -44 -21 minecraft:sea_lantern
-setblock 3548 -44 -5 minecraft:sea_lantern
-summon minecraft:text_display 3543.5 -55.8 -12.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 2번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
-fill 3501 -60 -1 3549 -60 19 minecraft:blackstone
-fill 3501 -44 -1 3549 -44 19 minecraft:quartz_block
-setblock 3524 -60 8 minecraft:black_concrete
-setblock 3524 -60 9 minecraft:black_concrete
-setblock 3524 -60 10 minecraft:black_concrete
-setblock 3525 -60 6 minecraft:black_concrete
-setblock 3525 -60 7 minecraft:black_concrete
-setblock 3525 -60 8 minecraft:white_concrete
-setblock 3525 -60 9 minecraft:white_concrete
-setblock 3525 -60 10 minecraft:white_concrete
-setblock 3525 -60 11 minecraft:black_concrete
-setblock 3525 -60 12 minecraft:black_concrete
-setblock 3526 -60 5 minecraft:black_concrete
-setblock 3526 -60 6 minecraft:white_concrete
-setblock 3526 -60 7 minecraft:white_concrete
-setblock 3526 -60 8 minecraft:white_concrete
-setblock 3526 -60 9 minecraft:white_concrete
-setblock 3526 -60 10 minecraft:white_concrete
-setblock 3526 -60 11 minecraft:white_concrete
-setblock 3526 -60 12 minecraft:white_concrete
-setblock 3526 -60 13 minecraft:black_concrete
-setblock 3527 -60 4 minecraft:black_concrete
-setblock 3527 -60 5 minecraft:white_concrete
-setblock 3527 -60 6 minecraft:white_concrete
-setblock 3527 -60 7 minecraft:white_concrete
-setblock 3527 -60 8 minecraft:white_concrete
-setblock 3527 -60 9 minecraft:white_concrete
-setblock 3527 -60 10 minecraft:white_concrete
-setblock 3527 -60 11 minecraft:white_concrete
-setblock 3527 -60 12 minecraft:white_concrete
-setblock 3527 -60 13 minecraft:white_concrete
-setblock 3527 -60 14 minecraft:black_concrete
-setblock 3528 -60 4 minecraft:black_concrete
-setblock 3528 -60 5 minecraft:white_concrete
-setblock 3528 -60 6 minecraft:white_concrete
-setblock 3528 -60 7 minecraft:white_concrete
-setblock 3528 -60 8 minecraft:black_concrete
-setblock 3528 -60 9 minecraft:black_concrete
-setblock 3528 -60 10 minecraft:black_concrete
-setblock 3528 -60 11 minecraft:white_concrete
-setblock 3528 -60 12 minecraft:white_concrete
-setblock 3528 -60 13 minecraft:white_concrete
-setblock 3528 -60 14 minecraft:black_concrete
-setblock 3529 -60 3 minecraft:black_concrete
-setblock 3529 -60 4 minecraft:white_concrete
-setblock 3529 -60 5 minecraft:white_concrete
-setblock 3529 -60 6 minecraft:white_concrete
-setblock 3529 -60 7 minecraft:black_concrete
-setblock 3529 -60 8 minecraft:white_concrete
-setblock 3529 -60 9 minecraft:white_concrete
-setblock 3529 -60 10 minecraft:white_concrete
-setblock 3529 -60 11 minecraft:black_concrete
-setblock 3529 -60 12 minecraft:white_concrete
-setblock 3529 -60 13 minecraft:white_concrete
-setblock 3529 -60 14 minecraft:white_concrete
-setblock 3529 -60 15 minecraft:black_concrete
-setblock 3530 -60 3 minecraft:black_concrete
-setblock 3530 -60 4 minecraft:black_concrete
-setblock 3530 -60 5 minecraft:black_concrete
-setblock 3530 -60 6 minecraft:black_concrete
-setblock 3530 -60 7 minecraft:black_concrete
-setblock 3530 -60 8 minecraft:white_concrete
-setblock 3530 -60 9 minecraft:white_concrete
-setblock 3530 -60 10 minecraft:white_concrete
-setblock 3530 -60 11 minecraft:black_concrete
-setblock 3530 -60 12 minecraft:black_concrete
-setblock 3530 -60 13 minecraft:black_concrete
-setblock 3530 -60 14 minecraft:black_concrete
-setblock 3530 -60 15 minecraft:black_concrete
-setblock 3531 -60 3 minecraft:black_concrete
-setblock 3531 -60 4 minecraft:red_concrete
-setblock 3531 -60 5 minecraft:red_concrete
-setblock 3531 -60 6 minecraft:red_concrete
-setblock 3531 -60 7 minecraft:black_concrete
-setblock 3531 -60 8 minecraft:white_concrete
-setblock 3531 -60 9 minecraft:white_concrete
-setblock 3531 -60 10 minecraft:white_concrete
-setblock 3531 -60 11 minecraft:black_concrete
-setblock 3531 -60 12 minecraft:red_concrete
-setblock 3531 -60 13 minecraft:red_concrete
-setblock 3531 -60 14 minecraft:red_concrete
-setblock 3531 -60 15 minecraft:black_concrete
-setblock 3532 -60 4 minecraft:black_concrete
-setblock 3532 -60 5 minecraft:red_concrete
-setblock 3532 -60 6 minecraft:red_concrete
-setblock 3532 -60 7 minecraft:red_concrete
-setblock 3532 -60 8 minecraft:black_concrete
-setblock 3532 -60 9 minecraft:black_concrete
-setblock 3532 -60 10 minecraft:black_concrete
-setblock 3532 -60 11 minecraft:red_concrete
-setblock 3532 -60 12 minecraft:red_concrete
-setblock 3532 -60 13 minecraft:red_concrete
-setblock 3532 -60 14 minecraft:black_concrete
-setblock 3533 -60 4 minecraft:black_concrete
-setblock 3533 -60 5 minecraft:red_concrete
-setblock 3533 -60 6 minecraft:red_concrete
-setblock 3533 -60 7 minecraft:red_concrete
-setblock 3533 -60 8 minecraft:red_concrete
-setblock 3533 -60 9 minecraft:red_concrete
-setblock 3533 -60 10 minecraft:red_concrete
-setblock 3533 -60 11 minecraft:red_concrete
-setblock 3533 -60 12 minecraft:red_concrete
-setblock 3533 -60 13 minecraft:red_concrete
-setblock 3533 -60 14 minecraft:black_concrete
-setblock 3534 -60 5 minecraft:black_concrete
-setblock 3534 -60 6 minecraft:red_concrete
-setblock 3534 -60 7 minecraft:red_concrete
-setblock 3534 -60 8 minecraft:red_concrete
-setblock 3534 -60 9 minecraft:red_concrete
-setblock 3534 -60 10 minecraft:red_concrete
-setblock 3534 -60 11 minecraft:red_concrete
-setblock 3534 -60 12 minecraft:red_concrete
-setblock 3534 -60 13 minecraft:black_concrete
-setblock 3535 -60 6 minecraft:black_concrete
-setblock 3535 -60 7 minecraft:black_concrete
-setblock 3535 -60 8 minecraft:red_concrete
-setblock 3535 -60 9 minecraft:red_concrete
-setblock 3535 -60 10 minecraft:red_concrete
-setblock 3535 -60 11 minecraft:black_concrete
-setblock 3535 -60 12 minecraft:black_concrete
-setblock 3536 -60 8 minecraft:black_concrete
-setblock 3536 -60 9 minecraft:black_concrete
-setblock 3536 -60 10 minecraft:black_concrete
-fill 3501 -59 20 3549 -44 20 minecraft:quartz_bricks
-setblock 3503 -44 1 minecraft:sea_lantern
-setblock 3503 -44 17 minecraft:sea_lantern
-setblock 3506 -44 1 minecraft:sea_lantern
-setblock 3506 -44 17 minecraft:sea_lantern
-setblock 3509 -44 1 minecraft:sea_lantern
-setblock 3509 -44 17 minecraft:sea_lantern
-setblock 3512 -44 1 minecraft:sea_lantern
-setblock 3512 -44 17 minecraft:sea_lantern
-setblock 3515 -44 1 minecraft:sea_lantern
-setblock 3515 -44 17 minecraft:sea_lantern
-setblock 3518 -44 1 minecraft:sea_lantern
-setblock 3518 -44 17 minecraft:sea_lantern
-setblock 3521 -44 1 minecraft:sea_lantern
-setblock 3521 -44 17 minecraft:sea_lantern
-setblock 3524 -44 1 minecraft:sea_lantern
-setblock 3524 -44 17 minecraft:sea_lantern
-setblock 3527 -44 1 minecraft:sea_lantern
-setblock 3527 -44 17 minecraft:sea_lantern
-setblock 3530 -44 1 minecraft:sea_lantern
-setblock 3530 -44 17 minecraft:sea_lantern
-setblock 3533 -44 1 minecraft:sea_lantern
-setblock 3533 -44 17 minecraft:sea_lantern
-setblock 3536 -44 1 minecraft:sea_lantern
-setblock 3536 -44 17 minecraft:sea_lantern
-setblock 3539 -44 1 minecraft:sea_lantern
-setblock 3539 -44 17 minecraft:sea_lantern
-setblock 3542 -44 1 minecraft:sea_lantern
-setblock 3542 -44 17 minecraft:sea_lantern
-setblock 3545 -44 1 minecraft:sea_lantern
-setblock 3545 -44 17 minecraft:sea_lantern
-setblock 3548 -44 1 minecraft:sea_lantern
-setblock 3548 -44 17 minecraft:sea_lantern
-summon minecraft:text_display 3543.5 -55.8 9.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 3번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
-fill 3501 -60 21 3549 -60 41 minecraft:purpur_block
-fill 3501 -44 21 3549 -44 41 minecraft:quartz_block
-setblock 3524 -60 30 minecraft:black_concrete
-setblock 3524 -60 31 minecraft:black_concrete
-setblock 3524 -60 32 minecraft:black_concrete
-setblock 3525 -60 28 minecraft:black_concrete
-setblock 3525 -60 29 minecraft:black_concrete
-setblock 3525 -60 30 minecraft:white_concrete
-setblock 3525 -60 31 minecraft:white_concrete
-setblock 3525 -60 32 minecraft:white_concrete
-setblock 3525 -60 33 minecraft:black_concrete
-setblock 3525 -60 34 minecraft:black_concrete
-setblock 3526 -60 27 minecraft:black_concrete
-setblock 3526 -60 28 minecraft:white_concrete
-setblock 3526 -60 29 minecraft:white_concrete
-setblock 3526 -60 30 minecraft:white_concrete
-setblock 3526 -60 31 minecraft:white_concrete
-setblock 3526 -60 32 minecraft:white_concrete
-setblock 3526 -60 33 minecraft:white_concrete
-setblock 3526 -60 34 minecraft:white_concrete
-setblock 3526 -60 35 minecraft:black_concrete
-setblock 3527 -60 26 minecraft:black_concrete
-setblock 3527 -60 27 minecraft:white_concrete
-setblock 3527 -60 28 minecraft:white_concrete
-setblock 3527 -60 29 minecraft:white_concrete
-setblock 3527 -60 30 minecraft:white_concrete
-setblock 3527 -60 31 minecraft:white_concrete
-setblock 3527 -60 32 minecraft:white_concrete
-setblock 3527 -60 33 minecraft:white_concrete
-setblock 3527 -60 34 minecraft:white_concrete
-setblock 3527 -60 35 minecraft:white_concrete
-setblock 3527 -60 36 minecraft:black_concrete
-setblock 3528 -60 26 minecraft:black_concrete
-setblock 3528 -60 27 minecraft:white_concrete
-setblock 3528 -60 28 minecraft:white_concrete
-setblock 3528 -60 29 minecraft:white_concrete
-setblock 3528 -60 30 minecraft:black_concrete
-setblock 3528 -60 31 minecraft:black_concrete
-setblock 3528 -60 32 minecraft:black_concrete
-setblock 3528 -60 33 minecraft:white_concrete
-setblock 3528 -60 34 minecraft:white_concrete
-setblock 3528 -60 35 minecraft:white_concrete
-setblock 3528 -60 36 minecraft:black_concrete
-setblock 3529 -60 25 minecraft:black_concrete
-setblock 3529 -60 26 minecraft:white_concrete
-setblock 3529 -60 27 minecraft:white_concrete
-setblock 3529 -60 28 minecraft:white_concrete
-setblock 3529 -60 29 minecraft:black_concrete
-setblock 3529 -60 30 minecraft:white_concrete
-setblock 3529 -60 31 minecraft:white_concrete
-setblock 3529 -60 32 minecraft:white_concrete
-setblock 3529 -60 33 minecraft:black_concrete
-setblock 3529 -60 34 minecraft:white_concrete
-setblock 3529 -60 35 minecraft:white_concrete
-setblock 3529 -60 36 minecraft:white_concrete
-setblock 3529 -60 37 minecraft:black_concrete
-setblock 3530 -60 25 minecraft:black_concrete
-setblock 3530 -60 26 minecraft:black_concrete
-setblock 3530 -60 27 minecraft:black_concrete
-setblock 3530 -60 28 minecraft:black_concrete
-setblock 3530 -60 29 minecraft:black_concrete
-setblock 3530 -60 30 minecraft:white_concrete
-setblock 3530 -60 31 minecraft:white_concrete
-setblock 3530 -60 32 minecraft:white_concrete
-setblock 3530 -60 33 minecraft:black_concrete
-setblock 3530 -60 34 minecraft:black_concrete
-setblock 3530 -60 35 minecraft:black_concrete
-setblock 3530 -60 36 minecraft:black_concrete
-setblock 3530 -60 37 minecraft:black_concrete
-setblock 3531 -60 25 minecraft:black_concrete
-setblock 3531 -60 26 minecraft:red_concrete
-setblock 3531 -60 27 minecraft:red_concrete
-setblock 3531 -60 28 minecraft:red_concrete
-setblock 3531 -60 29 minecraft:black_concrete
-setblock 3531 -60 30 minecraft:white_concrete
-setblock 3531 -60 31 minecraft:white_concrete
-setblock 3531 -60 32 minecraft:white_concrete
-setblock 3531 -60 33 minecraft:black_concrete
-setblock 3531 -60 34 minecraft:red_concrete
-setblock 3531 -60 35 minecraft:red_concrete
-setblock 3531 -60 36 minecraft:red_concrete
-setblock 3531 -60 37 minecraft:black_concrete
-setblock 3532 -60 26 minecraft:black_concrete
-setblock 3532 -60 27 minecraft:red_concrete
-setblock 3532 -60 28 minecraft:red_concrete
-setblock 3532 -60 29 minecraft:red_concrete
-setblock 3532 -60 30 minecraft:black_concrete
-setblock 3532 -60 31 minecraft:black_concrete
-setblock 3532 -60 32 minecraft:black_concrete
-setblock 3532 -60 33 minecraft:red_concrete
-setblock 3532 -60 34 minecraft:red_concrete
-setblock 3532 -60 35 minecraft:red_concrete
-setblock 3532 -60 36 minecraft:black_concrete
-setblock 3533 -60 26 minecraft:black_concrete
-setblock 3533 -60 27 minecraft:red_concrete
-setblock 3533 -60 28 minecraft:red_concrete
-setblock 3533 -60 29 minecraft:red_concrete
-setblock 3533 -60 30 minecraft:red_concrete
-setblock 3533 -60 31 minecraft:red_concrete
-setblock 3533 -60 32 minecraft:red_concrete
-setblock 3533 -60 33 minecraft:red_concrete
-setblock 3533 -60 34 minecraft:red_concrete
-setblock 3533 -60 35 minecraft:red_concrete
-setblock 3533 -60 36 minecraft:black_concrete
-setblock 3534 -60 27 minecraft:black_concrete
-setblock 3534 -60 28 minecraft:red_concrete
-setblock 3534 -60 29 minecraft:red_concrete
-setblock 3534 -60 30 minecraft:red_concrete
-setblock 3534 -60 31 minecraft:red_concrete
-setblock 3534 -60 32 minecraft:red_concrete
-setblock 3534 -60 33 minecraft:red_concrete
-setblock 3534 -60 34 minecraft:red_concrete
-setblock 3534 -60 35 minecraft:black_concrete
-setblock 3535 -60 28 minecraft:black_concrete
-setblock 3535 -60 29 minecraft:black_concrete
-setblock 3535 -60 30 minecraft:red_concrete
-setblock 3535 -60 31 minecraft:red_concrete
-setblock 3535 -60 32 minecraft:red_concrete
-setblock 3535 -60 33 minecraft:black_concrete
-setblock 3535 -60 34 minecraft:black_concrete
-setblock 3536 -60 30 minecraft:black_concrete
-setblock 3536 -60 31 minecraft:black_concrete
-setblock 3536 -60 32 minecraft:black_concrete
-fill 3501 -59 42 3549 -44 42 minecraft:quartz_bricks
-setblock 3503 -44 23 minecraft:sea_lantern
-setblock 3503 -44 39 minecraft:sea_lantern
-setblock 3506 -44 23 minecraft:sea_lantern
-setblock 3506 -44 39 minecraft:sea_lantern
-setblock 3509 -44 23 minecraft:sea_lantern
-setblock 3509 -44 39 minecraft:sea_lantern
-setblock 3512 -44 23 minecraft:sea_lantern
-setblock 3512 -44 39 minecraft:sea_lantern
-setblock 3515 -44 23 minecraft:sea_lantern
-setblock 3515 -44 39 minecraft:sea_lantern
-setblock 3518 -44 23 minecraft:sea_lantern
-setblock 3518 -44 39 minecraft:sea_lantern
-setblock 3521 -44 23 minecraft:sea_lantern
-setblock 3521 -44 39 minecraft:sea_lantern
-setblock 3524 -44 23 minecraft:sea_lantern
-setblock 3524 -44 39 minecraft:sea_lantern
-setblock 3527 -44 23 minecraft:sea_lantern
-setblock 3527 -44 39 minecraft:sea_lantern
-setblock 3530 -44 23 minecraft:sea_lantern
-setblock 3530 -44 39 minecraft:sea_lantern
-setblock 3533 -44 23 minecraft:sea_lantern
-setblock 3533 -44 39 minecraft:sea_lantern
-setblock 3536 -44 23 minecraft:sea_lantern
-setblock 3536 -44 39 minecraft:sea_lantern
-setblock 3539 -44 23 minecraft:sea_lantern
-setblock 3539 -44 39 minecraft:sea_lantern
-setblock 3542 -44 23 minecraft:sea_lantern
-setblock 3542 -44 39 minecraft:sea_lantern
-setblock 3545 -44 23 minecraft:sea_lantern
-setblock 3545 -44 39 minecraft:sea_lantern
-setblock 3548 -44 23 minecraft:sea_lantern
-setblock 3548 -44 39 minecraft:sea_lantern
-summon minecraft:text_display 3543.5 -55.8 31.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 4번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
-fill 3501 -60 43 3549 -60 63 minecraft:gold_block
-fill 3501 -44 43 3549 -44 63 minecraft:quartz_block
-setblock 3503 -44 45 minecraft:sea_lantern
-setblock 3503 -44 61 minecraft:sea_lantern
-setblock 3506 -44 45 minecraft:sea_lantern
-setblock 3506 -44 61 minecraft:sea_lantern
-setblock 3509 -44 45 minecraft:sea_lantern
-setblock 3509 -44 61 minecraft:sea_lantern
-setblock 3512 -44 45 minecraft:sea_lantern
-setblock 3512 -44 61 minecraft:sea_lantern
-setblock 3515 -44 45 minecraft:sea_lantern
-setblock 3515 -44 61 minecraft:sea_lantern
-setblock 3518 -44 45 minecraft:sea_lantern
-setblock 3518 -44 61 minecraft:sea_lantern
-setblock 3521 -44 45 minecraft:sea_lantern
-setblock 3521 -44 61 minecraft:sea_lantern
-setblock 3524 -44 45 minecraft:sea_lantern
-setblock 3524 -44 61 minecraft:sea_lantern
-setblock 3527 -44 45 minecraft:sea_lantern
-setblock 3527 -44 61 minecraft:sea_lantern
-setblock 3530 -44 45 minecraft:sea_lantern
-setblock 3530 -44 61 minecraft:sea_lantern
-setblock 3533 -44 45 minecraft:sea_lantern
-setblock 3533 -44 61 minecraft:sea_lantern
-setblock 3536 -44 45 minecraft:sea_lantern
-setblock 3536 -44 61 minecraft:sea_lantern
-setblock 3539 -44 45 minecraft:sea_lantern
-setblock 3539 -44 61 minecraft:sea_lantern
-setblock 3542 -44 45 minecraft:sea_lantern
-setblock 3542 -44 61 minecraft:sea_lantern
-setblock 3545 -44 45 minecraft:sea_lantern
-setblock 3545 -44 61 minecraft:sea_lantern
-setblock 3548 -44 45 minecraft:sea_lantern
-setblock 3548 -44 61 minecraft:sea_lantern
-fill 3546 -59 45 3548 -57 61 minecraft:gold_block
-summon minecraft:text_display 3543.5 -56 53.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[2.0f,2.0f,2.0f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"명예의 전당","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n사천왕을 모두 이긴 트레이너","color":"gray","bold":false}]}'}
-fill 3502 -60 47 3502 -60 49 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.5 48.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.0f,1.0f,1.0f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"◀ 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-setblock 3502 -60 -35 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.8 -34.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-setblock 3502 -60 -13 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.8 -12.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-setblock 3502 -60 9 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.8 9.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-setblock 3502 -60 31 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.8 31.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-fill 3500 -43 -46 3550 -43 65 minecraft:purple_terracotta
-setblock 3502 -56 -44 minecraft:light[level=15]
-setblock 3502 -56 -40 minecraft:light[level=15]
-setblock 3502 -56 -36 minecraft:light[level=15]
-setblock 3502 -56 -32 minecraft:light[level=15]
-setblock 3502 -56 -28 minecraft:light[level=15]
-setblock 3502 -56 -24 minecraft:light[level=15]
-setblock 3502 -56 -20 minecraft:light[level=15]
-setblock 3502 -56 -16 minecraft:light[level=15]
-setblock 3502 -56 -12 minecraft:light[level=15]
-setblock 3502 -56 -8 minecraft:light[level=15]
-setblock 3502 -56 -4 minecraft:light[level=15]
-setblock 3502 -56 0 minecraft:light[level=15]
-setblock 3502 -56 4 minecraft:light[level=15]
-setblock 3502 -56 8 minecraft:light[level=15]
-setblock 3502 -56 12 minecraft:light[level=15]
-setblock 3502 -56 16 minecraft:light[level=15]
-setblock 3502 -56 20 minecraft:light[level=15]
-setblock 3502 -56 24 minecraft:light[level=15]
-setblock 3502 -56 28 minecraft:light[level=15]
-setblock 3502 -56 32 minecraft:light[level=15]
-setblock 3502 -56 36 minecraft:light[level=15]
-setblock 3502 -56 40 minecraft:light[level=15]
-setblock 3502 -56 44 minecraft:light[level=15]
-setblock 3502 -56 48 minecraft:light[level=15]
-setblock 3502 -56 52 minecraft:light[level=15]
-setblock 3502 -56 56 minecraft:light[level=15]
-setblock 3502 -56 60 minecraft:light[level=15]
-setblock 3506 -56 -44 minecraft:light[level=15]
-setblock 3506 -56 -40 minecraft:light[level=15]
-setblock 3506 -56 -36 minecraft:light[level=15]
-setblock 3506 -56 -32 minecraft:light[level=15]
-setblock 3506 -56 -28 minecraft:light[level=15]
-setblock 3506 -56 -24 minecraft:light[level=15]
-setblock 3506 -56 -20 minecraft:light[level=15]
-setblock 3506 -56 -16 minecraft:light[level=15]
-setblock 3506 -56 -12 minecraft:light[level=15]
-setblock 3506 -56 -8 minecraft:light[level=15]
-setblock 3506 -56 -4 minecraft:light[level=15]
-setblock 3506 -56 0 minecraft:light[level=15]
-setblock 3506 -56 4 minecraft:light[level=15]
-setblock 3506 -56 8 minecraft:light[level=15]
-setblock 3506 -56 12 minecraft:light[level=15]
-setblock 3506 -56 16 minecraft:light[level=15]
-setblock 3506 -56 20 minecraft:light[level=15]
-setblock 3506 -56 24 minecraft:light[level=15]
-setblock 3506 -56 28 minecraft:light[level=15]
-setblock 3506 -56 32 minecraft:light[level=15]
-setblock 3506 -56 36 minecraft:light[level=15]
-setblock 3506 -56 40 minecraft:light[level=15]
-setblock 3506 -56 44 minecraft:light[level=15]
-setblock 3506 -56 48 minecraft:light[level=15]
-setblock 3506 -56 52 minecraft:light[level=15]
-setblock 3506 -56 56 minecraft:light[level=15]
-setblock 3506 -56 60 minecraft:light[level=15]
-setblock 3510 -56 -44 minecraft:light[level=15]
-setblock 3510 -56 -40 minecraft:light[level=15]
-setblock 3510 -56 -36 minecraft:light[level=15]
-setblock 3510 -56 -32 minecraft:light[level=15]
-setblock 3510 -56 -28 minecraft:light[level=15]
-setblock 3510 -56 -24 minecraft:light[level=15]
-setblock 3510 -56 -20 minecraft:light[level=15]
-setblock 3510 -56 -16 minecraft:light[level=15]
-setblock 3510 -56 -12 minecraft:light[level=15]
-setblock 3510 -56 -8 minecraft:light[level=15]
-setblock 3510 -56 -4 minecraft:light[level=15]
-setblock 3510 -56 0 minecraft:light[level=15]
-setblock 3510 -56 4 minecraft:light[level=15]
-setblock 3510 -56 8 minecraft:light[level=15]
-setblock 3510 -56 12 minecraft:light[level=15]
-setblock 3510 -56 16 minecraft:light[level=15]
-setblock 3510 -56 20 minecraft:light[level=15]
-setblock 3510 -56 24 minecraft:light[level=15]
-setblock 3510 -56 28 minecraft:light[level=15]
-setblock 3510 -56 32 minecraft:light[level=15]
-setblock 3510 -56 36 minecraft:light[level=15]
-setblock 3510 -56 40 minecraft:light[level=15]
-setblock 3510 -56 44 minecraft:light[level=15]
-setblock 3510 -56 48 minecraft:light[level=15]
-setblock 3510 -56 52 minecraft:light[level=15]
-setblock 3510 -56 56 minecraft:light[level=15]
-setblock 3510 -56 60 minecraft:light[level=15]
-setblock 3514 -56 -44 minecraft:light[level=15]
-setblock 3514 -56 -40 minecraft:light[level=15]
-setblock 3514 -56 -36 minecraft:light[level=15]
-setblock 3514 -56 -32 minecraft:light[level=15]
-setblock 3514 -56 -28 minecraft:light[level=15]
-setblock 3514 -56 -24 minecraft:light[level=15]
-setblock 3514 -56 -20 minecraft:light[level=15]
-setblock 3514 -56 -16 minecraft:light[level=15]
-setblock 3514 -56 -12 minecraft:light[level=15]
-setblock 3514 -56 -8 minecraft:light[level=15]
-setblock 3514 -56 -4 minecraft:light[level=15]
-setblock 3514 -56 0 minecraft:light[level=15]
-setblock 3514 -56 4 minecraft:light[level=15]
-setblock 3514 -56 8 minecraft:light[level=15]
-setblock 3514 -56 12 minecraft:light[level=15]
-setblock 3514 -56 16 minecraft:light[level=15]
-setblock 3514 -56 20 minecraft:light[level=15]
-setblock 3514 -56 24 minecraft:light[level=15]
-setblock 3514 -56 28 minecraft:light[level=15]
-setblock 3514 -56 32 minecraft:light[level=15]
-setblock 3514 -56 36 minecraft:light[level=15]
-setblock 3514 -56 40 minecraft:light[level=15]
-setblock 3514 -56 44 minecraft:light[level=15]
-setblock 3514 -56 48 minecraft:light[level=15]
-setblock 3514 -56 52 minecraft:light[level=15]
-setblock 3514 -56 56 minecraft:light[level=15]
-setblock 3514 -56 60 minecraft:light[level=15]
-setblock 3518 -56 -44 minecraft:light[level=15]
-setblock 3518 -56 -40 minecraft:light[level=15]
-setblock 3518 -56 -36 minecraft:light[level=15]
-setblock 3518 -56 -32 minecraft:light[level=15]
-setblock 3518 -56 -28 minecraft:light[level=15]
-setblock 3518 -56 -24 minecraft:light[level=15]
-setblock 3518 -56 -20 minecraft:light[level=15]
-setblock 3518 -56 -16 minecraft:light[level=15]
-setblock 3518 -56 -12 minecraft:light[level=15]
-setblock 3518 -56 -8 minecraft:light[level=15]
-setblock 3518 -56 -4 minecraft:light[level=15]
-setblock 3518 -56 0 minecraft:light[level=15]
-setblock 3518 -56 4 minecraft:light[level=15]
-setblock 3518 -56 8 minecraft:light[level=15]
-setblock 3518 -56 12 minecraft:light[level=15]
-setblock 3518 -56 16 minecraft:light[level=15]
-setblock 3518 -56 20 minecraft:light[level=15]
-setblock 3518 -56 24 minecraft:light[level=15]
-setblock 3518 -56 28 minecraft:light[level=15]
-setblock 3518 -56 32 minecraft:light[level=15]
-setblock 3518 -56 36 minecraft:light[level=15]
-setblock 3518 -56 40 minecraft:light[level=15]
-setblock 3518 -56 44 minecraft:light[level=15]
-setblock 3518 -56 48 minecraft:light[level=15]
-setblock 3518 -56 52 minecraft:light[level=15]
-setblock 3518 -56 56 minecraft:light[level=15]
-setblock 3518 -56 60 minecraft:light[level=15]
-setblock 3522 -56 -44 minecraft:light[level=15]
-setblock 3522 -56 -40 minecraft:light[level=15]
-setblock 3522 -56 -36 minecraft:light[level=15]
-setblock 3522 -56 -32 minecraft:light[level=15]
-setblock 3522 -56 -28 minecraft:light[level=15]
-setblock 3522 -56 -24 minecraft:light[level=15]
-setblock 3522 -56 -20 minecraft:light[level=15]
-setblock 3522 -56 -16 minecraft:light[level=15]
-setblock 3522 -56 -12 minecraft:light[level=15]
-setblock 3522 -56 -8 minecraft:light[level=15]
-setblock 3522 -56 -4 minecraft:light[level=15]
-setblock 3522 -56 0 minecraft:light[level=15]
-setblock 3522 -56 4 minecraft:light[level=15]
-setblock 3522 -56 8 minecraft:light[level=15]
-setblock 3522 -56 12 minecraft:light[level=15]
-setblock 3522 -56 16 minecraft:light[level=15]
-setblock 3522 -56 20 minecraft:light[level=15]
-setblock 3522 -56 24 minecraft:light[level=15]
-setblock 3522 -56 28 minecraft:light[level=15]
-setblock 3522 -56 32 minecraft:light[level=15]
-setblock 3522 -56 36 minecraft:light[level=15]
-setblock 3522 -56 40 minecraft:light[level=15]
-setblock 3522 -56 44 minecraft:light[level=15]
-setblock 3522 -56 48 minecraft:light[level=15]
-setblock 3522 -56 52 minecraft:light[level=15]
-setblock 3522 -56 56 minecraft:light[level=15]
-setblock 3522 -56 60 minecraft:light[level=15]
-setblock 3526 -56 -44 minecraft:light[level=15]
-setblock 3526 -56 -40 minecraft:light[level=15]
-setblock 3526 -56 -36 minecraft:light[level=15]
-setblock 3526 -56 -32 minecraft:light[level=15]
-setblock 3526 -56 -28 minecraft:light[level=15]
-setblock 3526 -56 -24 minecraft:light[level=15]
-setblock 3526 -56 -20 minecraft:light[level=15]
-setblock 3526 -56 -16 minecraft:light[level=15]
-setblock 3526 -56 -12 minecraft:light[level=15]
-setblock 3526 -56 -8 minecraft:light[level=15]
-setblock 3526 -56 -4 minecraft:light[level=15]
-setblock 3526 -56 0 minecraft:light[level=15]
-setblock 3526 -56 4 minecraft:light[level=15]
-setblock 3526 -56 8 minecraft:light[level=15]
-setblock 3526 -56 12 minecraft:light[level=15]
-setblock 3526 -56 16 minecraft:light[level=15]
-setblock 3526 -56 20 minecraft:light[level=15]
-setblock 3526 -56 24 minecraft:light[level=15]
-setblock 3526 -56 28 minecraft:light[level=15]
-setblock 3526 -56 32 minecraft:light[level=15]
-setblock 3526 -56 36 minecraft:light[level=15]
-setblock 3526 -56 40 minecraft:light[level=15]
-setblock 3526 -56 44 minecraft:light[level=15]
-setblock 3526 -56 48 minecraft:light[level=15]
-setblock 3526 -56 52 minecraft:light[level=15]
-setblock 3526 -56 56 minecraft:light[level=15]
-setblock 3526 -56 60 minecraft:light[level=15]
-setblock 3530 -56 -44 minecraft:light[level=15]
-setblock 3530 -56 -40 minecraft:light[level=15]
-setblock 3530 -56 -36 minecraft:light[level=15]
-setblock 3530 -56 -32 minecraft:light[level=15]
-setblock 3530 -56 -28 minecraft:light[level=15]
-setblock 3530 -56 -24 minecraft:light[level=15]
-setblock 3530 -56 -20 minecraft:light[level=15]
-setblock 3530 -56 -16 minecraft:light[level=15]
-setblock 3530 -56 -12 minecraft:light[level=15]
-setblock 3530 -56 -8 minecraft:light[level=15]
-setblock 3530 -56 -4 minecraft:light[level=15]
-setblock 3530 -56 0 minecraft:light[level=15]
-setblock 3530 -56 4 minecraft:light[level=15]
-setblock 3530 -56 8 minecraft:light[level=15]
-setblock 3530 -56 12 minecraft:light[level=15]
-setblock 3530 -56 16 minecraft:light[level=15]
-setblock 3530 -56 20 minecraft:light[level=15]
-setblock 3530 -56 24 minecraft:light[level=15]
-setblock 3530 -56 28 minecraft:light[level=15]
-setblock 3530 -56 32 minecraft:light[level=15]
-setblock 3530 -56 36 minecraft:light[level=15]
-setblock 3530 -56 40 minecraft:light[level=15]
-setblock 3530 -56 44 minecraft:light[level=15]
-setblock 3530 -56 48 minecraft:light[level=15]
-setblock 3530 -56 52 minecraft:light[level=15]
-setblock 3530 -56 56 minecraft:light[level=15]
-setblock 3530 -56 60 minecraft:light[level=15]
-setblock 3534 -56 -44 minecraft:light[level=15]
-setblock 3534 -56 -40 minecraft:light[level=15]
-setblock 3534 -56 -36 minecraft:light[level=15]
-setblock 3534 -56 -32 minecraft:light[level=15]
-setblock 3534 -56 -28 minecraft:light[level=15]
-setblock 3534 -56 -24 minecraft:light[level=15]
-setblock 3534 -56 -20 minecraft:light[level=15]
-setblock 3534 -56 -16 minecraft:light[level=15]
-setblock 3534 -56 -12 minecraft:light[level=15]
-setblock 3534 -56 -8 minecraft:light[level=15]
-setblock 3534 -56 -4 minecraft:light[level=15]
-setblock 3534 -56 0 minecraft:light[level=15]
-setblock 3534 -56 4 minecraft:light[level=15]
-setblock 3534 -56 8 minecraft:light[level=15]
-setblock 3534 -56 12 minecraft:light[level=15]
-setblock 3534 -56 16 minecraft:light[level=15]
-setblock 3534 -56 20 minecraft:light[level=15]
-setblock 3534 -56 24 minecraft:light[level=15]
-setblock 3534 -56 28 minecraft:light[level=15]
-setblock 3534 -56 32 minecraft:light[level=15]
-setblock 3534 -56 36 minecraft:light[level=15]
-setblock 3534 -56 40 minecraft:light[level=15]
-setblock 3534 -56 44 minecraft:light[level=15]
-setblock 3534 -56 48 minecraft:light[level=15]
-setblock 3534 -56 52 minecraft:light[level=15]
-setblock 3534 -56 56 minecraft:light[level=15]
-setblock 3534 -56 60 minecraft:light[level=15]
-setblock 3538 -56 -44 minecraft:light[level=15]
-setblock 3538 -56 -40 minecraft:light[level=15]
-setblock 3538 -56 -36 minecraft:light[level=15]
-setblock 3538 -56 -32 minecraft:light[level=15]
-setblock 3538 -56 -28 minecraft:light[level=15]
-setblock 3538 -56 -24 minecraft:light[level=15]
-setblock 3538 -56 -20 minecraft:light[level=15]
-setblock 3538 -56 -16 minecraft:light[level=15]
-setblock 3538 -56 -12 minecraft:light[level=15]
-setblock 3538 -56 -8 minecraft:light[level=15]
-setblock 3538 -56 -4 minecraft:light[level=15]
-setblock 3538 -56 0 minecraft:light[level=15]
-setblock 3538 -56 4 minecraft:light[level=15]
-setblock 3538 -56 8 minecraft:light[level=15]
-setblock 3538 -56 12 minecraft:light[level=15]
-setblock 3538 -56 16 minecraft:light[level=15]
-setblock 3538 -56 20 minecraft:light[level=15]
-setblock 3538 -56 24 minecraft:light[level=15]
-setblock 3538 -56 28 minecraft:light[level=15]
-setblock 3538 -56 32 minecraft:light[level=15]
-setblock 3538 -56 36 minecraft:light[level=15]
-setblock 3538 -56 40 minecraft:light[level=15]
-setblock 3538 -56 44 minecraft:light[level=15]
-setblock 3538 -56 48 minecraft:light[level=15]
-setblock 3538 -56 52 minecraft:light[level=15]
-setblock 3538 -56 56 minecraft:light[level=15]
-setblock 3538 -56 60 minecraft:light[level=15]
-setblock 3542 -56 -44 minecraft:light[level=15]
-setblock 3542 -56 -40 minecraft:light[level=15]
-setblock 3542 -56 -36 minecraft:light[level=15]
-setblock 3542 -56 -32 minecraft:light[level=15]
-setblock 3542 -56 -28 minecraft:light[level=15]
-setblock 3542 -56 -24 minecraft:light[level=15]
-setblock 3542 -56 -20 minecraft:light[level=15]
-setblock 3542 -56 -16 minecraft:light[level=15]
-setblock 3542 -56 -12 minecraft:light[level=15]
-setblock 3542 -56 -8 minecraft:light[level=15]
-setblock 3542 -56 -4 minecraft:light[level=15]
-setblock 3542 -56 0 minecraft:light[level=15]
-setblock 3542 -56 4 minecraft:light[level=15]
-setblock 3542 -56 8 minecraft:light[level=15]
-setblock 3542 -56 12 minecraft:light[level=15]
-setblock 3542 -56 16 minecraft:light[level=15]
-setblock 3542 -56 20 minecraft:light[level=15]
-setblock 3542 -56 24 minecraft:light[level=15]
-setblock 3542 -56 28 minecraft:light[level=15]
-setblock 3542 -56 32 minecraft:light[level=15]
-setblock 3542 -56 36 minecraft:light[level=15]
-setblock 3542 -56 40 minecraft:light[level=15]
-setblock 3542 -56 44 minecraft:light[level=15]
-setblock 3542 -56 48 minecraft:light[level=15]
-setblock 3542 -56 52 minecraft:light[level=15]
-setblock 3542 -56 56 minecraft:light[level=15]
-setblock 3542 -56 60 minecraft:light[level=15]
-setblock 3546 -56 -44 minecraft:light[level=15]
-setblock 3546 -56 -40 minecraft:light[level=15]
-setblock 3546 -56 -36 minecraft:light[level=15]
-setblock 3546 -56 -32 minecraft:light[level=15]
-setblock 3546 -56 -28 minecraft:light[level=15]
-setblock 3546 -56 -24 minecraft:light[level=15]
-setblock 3546 -56 -20 minecraft:light[level=15]
-setblock 3546 -56 -16 minecraft:light[level=15]
-setblock 3546 -56 -12 minecraft:light[level=15]
-setblock 3546 -56 -8 minecraft:light[level=15]
-setblock 3546 -56 -4 minecraft:light[level=15]
-setblock 3546 -56 0 minecraft:light[level=15]
-setblock 3546 -56 4 minecraft:light[level=15]
-setblock 3546 -56 8 minecraft:light[level=15]
-setblock 3546 -56 12 minecraft:light[level=15]
-setblock 3546 -56 16 minecraft:light[level=15]
-setblock 3546 -56 20 minecraft:light[level=15]
-setblock 3546 -56 24 minecraft:light[level=15]
-setblock 3546 -56 28 minecraft:light[level=15]
-setblock 3546 -56 32 minecraft:light[level=15]
-setblock 3546 -56 36 minecraft:light[level=15]
-setblock 3546 -56 40 minecraft:light[level=15]
-setblock 3546 -56 44 minecraft:light[level=15]
-setblock 3546 -56 48 minecraft:light[level=15]
-setblock 3546 -56 52 minecraft:light[level=15]
-setblock 3546 -56 56 minecraft:light[level=15]
-setblock 3546 -56 60 minecraft:light[level=15]
-# ── 사천왕 재도전 본부 ──
-fill 3600 -61 -46 3650 -61 65 minecraft:bedrock
-fill 3600 -60 -46 3650 -60 65 minecraft:polished_andesite
-fill 3600 -59 -46 3650 -44 -46 minecraft:quartz_bricks
-fill 3600 -59 65 3650 -44 65 minecraft:quartz_bricks
-fill 3600 -59 -46 3600 -44 65 minecraft:quartz_bricks
-fill 3650 -59 -46 3650 -44 65 minecraft:quartz_bricks
-fill 3600 -59 -46 3600 -44 -46 minecraft:quartz_pillar
-fill 3650 -59 -46 3650 -44 -46 minecraft:quartz_pillar
-fill 3600 -59 -41 3600 -44 -41 minecraft:quartz_pillar
-fill 3650 -59 -41 3650 -44 -41 minecraft:quartz_pillar
-fill 3600 -59 -36 3600 -44 -36 minecraft:quartz_pillar
-fill 3650 -59 -36 3650 -44 -36 minecraft:quartz_pillar
-fill 3600 -59 -31 3600 -44 -31 minecraft:quartz_pillar
-fill 3650 -59 -31 3650 -44 -31 minecraft:quartz_pillar
-fill 3600 -59 -26 3600 -44 -26 minecraft:quartz_pillar
-fill 3650 -59 -26 3650 -44 -26 minecraft:quartz_pillar
-fill 3600 -59 -21 3600 -44 -21 minecraft:quartz_pillar
-fill 3650 -59 -21 3650 -44 -21 minecraft:quartz_pillar
-fill 3600 -59 -16 3600 -44 -16 minecraft:quartz_pillar
-fill 3650 -59 -16 3650 -44 -16 minecraft:quartz_pillar
-fill 3600 -59 -11 3600 -44 -11 minecraft:quartz_pillar
-fill 3650 -59 -11 3650 -44 -11 minecraft:quartz_pillar
-fill 3600 -59 -6 3600 -44 -6 minecraft:quartz_pillar
-fill 3650 -59 -6 3650 -44 -6 minecraft:quartz_pillar
-fill 3600 -59 -1 3600 -44 -1 minecraft:quartz_pillar
-fill 3650 -59 -1 3650 -44 -1 minecraft:quartz_pillar
-fill 3600 -59 4 3600 -44 4 minecraft:quartz_pillar
-fill 3650 -59 4 3650 -44 4 minecraft:quartz_pillar
-fill 3600 -59 9 3600 -44 9 minecraft:quartz_pillar
-fill 3650 -59 9 3650 -44 9 minecraft:quartz_pillar
-fill 3600 -59 14 3600 -44 14 minecraft:quartz_pillar
-fill 3650 -59 14 3650 -44 14 minecraft:quartz_pillar
-fill 3600 -59 19 3600 -44 19 minecraft:quartz_pillar
-fill 3650 -59 19 3650 -44 19 minecraft:quartz_pillar
-fill 3600 -59 24 3600 -44 24 minecraft:quartz_pillar
-fill 3650 -59 24 3650 -44 24 minecraft:quartz_pillar
-fill 3600 -59 29 3600 -44 29 minecraft:quartz_pillar
-fill 3650 -59 29 3650 -44 29 minecraft:quartz_pillar
-fill 3600 -59 34 3600 -44 34 minecraft:quartz_pillar
-fill 3650 -59 34 3650 -44 34 minecraft:quartz_pillar
-fill 3600 -59 39 3600 -44 39 minecraft:quartz_pillar
-fill 3650 -59 39 3650 -44 39 minecraft:quartz_pillar
-fill 3600 -59 44 3600 -44 44 minecraft:quartz_pillar
-fill 3650 -59 44 3650 -44 44 minecraft:quartz_pillar
-fill 3600 -59 49 3600 -44 49 minecraft:quartz_pillar
-fill 3650 -59 49 3650 -44 49 minecraft:quartz_pillar
-fill 3600 -59 54 3600 -44 54 minecraft:quartz_pillar
-fill 3650 -59 54 3650 -44 54 minecraft:quartz_pillar
-fill 3600 -59 59 3600 -44 59 minecraft:quartz_pillar
-fill 3650 -59 59 3650 -44 59 minecraft:quartz_pillar
-fill 3600 -59 64 3600 -44 64 minecraft:quartz_pillar
-fill 3650 -59 64 3650 -44 64 minecraft:quartz_pillar
-fill 3601 -59 -45 3649 -44 -24 minecraft:air
-fill 3601 -59 -23 3649 -44 -2 minecraft:air
-fill 3601 -59 -1 3649 -44 20 minecraft:air
-fill 3601 -59 21 3649 -44 42 minecraft:air
-fill 3601 -59 43 3649 -44 64 minecraft:air
-fill 3601 -60 -45 3649 -60 -25 minecraft:light_blue_concrete
-fill 3601 -44 -45 3649 -44 -25 minecraft:quartz_block
-setblock 3624 -60 -36 minecraft:black_concrete
-setblock 3624 -60 -35 minecraft:black_concrete
-setblock 3624 -60 -34 minecraft:black_concrete
-setblock 3625 -60 -38 minecraft:black_concrete
-setblock 3625 -60 -37 minecraft:black_concrete
-setblock 3625 -60 -36 minecraft:white_concrete
-setblock 3625 -60 -35 minecraft:white_concrete
-setblock 3625 -60 -34 minecraft:white_concrete
-setblock 3625 -60 -33 minecraft:black_concrete
-setblock 3625 -60 -32 minecraft:black_concrete
-setblock 3626 -60 -39 minecraft:black_concrete
-setblock 3626 -60 -38 minecraft:white_concrete
-setblock 3626 -60 -37 minecraft:white_concrete
-setblock 3626 -60 -36 minecraft:white_concrete
-setblock 3626 -60 -35 minecraft:white_concrete
-setblock 3626 -60 -34 minecraft:white_concrete
-setblock 3626 -60 -33 minecraft:white_concrete
-setblock 3626 -60 -32 minecraft:white_concrete
-setblock 3626 -60 -31 minecraft:black_concrete
-setblock 3627 -60 -40 minecraft:black_concrete
-setblock 3627 -60 -39 minecraft:white_concrete
-setblock 3627 -60 -38 minecraft:white_concrete
-setblock 3627 -60 -37 minecraft:white_concrete
-setblock 3627 -60 -36 minecraft:white_concrete
-setblock 3627 -60 -35 minecraft:white_concrete
-setblock 3627 -60 -34 minecraft:white_concrete
-setblock 3627 -60 -33 minecraft:white_concrete
-setblock 3627 -60 -32 minecraft:white_concrete
-setblock 3627 -60 -31 minecraft:white_concrete
-setblock 3627 -60 -30 minecraft:black_concrete
-setblock 3628 -60 -40 minecraft:black_concrete
-setblock 3628 -60 -39 minecraft:white_concrete
-setblock 3628 -60 -38 minecraft:white_concrete
-setblock 3628 -60 -37 minecraft:white_concrete
-setblock 3628 -60 -36 minecraft:black_concrete
-setblock 3628 -60 -35 minecraft:black_concrete
-setblock 3628 -60 -34 minecraft:black_concrete
-setblock 3628 -60 -33 minecraft:white_concrete
-setblock 3628 -60 -32 minecraft:white_concrete
-setblock 3628 -60 -31 minecraft:white_concrete
-setblock 3628 -60 -30 minecraft:black_concrete
-setblock 3629 -60 -41 minecraft:black_concrete
-setblock 3629 -60 -40 minecraft:white_concrete
-setblock 3629 -60 -39 minecraft:white_concrete
-setblock 3629 -60 -38 minecraft:white_concrete
-setblock 3629 -60 -37 minecraft:black_concrete
-setblock 3629 -60 -36 minecraft:white_concrete
-setblock 3629 -60 -35 minecraft:white_concrete
-setblock 3629 -60 -34 minecraft:white_concrete
-setblock 3629 -60 -33 minecraft:black_concrete
-setblock 3629 -60 -32 minecraft:white_concrete
-setblock 3629 -60 -31 minecraft:white_concrete
-setblock 3629 -60 -30 minecraft:white_concrete
-setblock 3629 -60 -29 minecraft:black_concrete
-setblock 3630 -60 -41 minecraft:black_concrete
-setblock 3630 -60 -40 minecraft:black_concrete
-setblock 3630 -60 -39 minecraft:black_concrete
-setblock 3630 -60 -38 minecraft:black_concrete
-setblock 3630 -60 -37 minecraft:black_concrete
-setblock 3630 -60 -36 minecraft:white_concrete
-setblock 3630 -60 -35 minecraft:white_concrete
-setblock 3630 -60 -34 minecraft:white_concrete
-setblock 3630 -60 -33 minecraft:black_concrete
-setblock 3630 -60 -32 minecraft:black_concrete
-setblock 3630 -60 -31 minecraft:black_concrete
-setblock 3630 -60 -30 minecraft:black_concrete
-setblock 3630 -60 -29 minecraft:black_concrete
-setblock 3631 -60 -41 minecraft:black_concrete
-setblock 3631 -60 -40 minecraft:red_concrete
-setblock 3631 -60 -39 minecraft:red_concrete
-setblock 3631 -60 -38 minecraft:red_concrete
-setblock 3631 -60 -37 minecraft:black_concrete
-setblock 3631 -60 -36 minecraft:white_concrete
-setblock 3631 -60 -35 minecraft:white_concrete
-setblock 3631 -60 -34 minecraft:white_concrete
-setblock 3631 -60 -33 minecraft:black_concrete
-setblock 3631 -60 -32 minecraft:red_concrete
-setblock 3631 -60 -31 minecraft:red_concrete
-setblock 3631 -60 -30 minecraft:red_concrete
-setblock 3631 -60 -29 minecraft:black_concrete
-setblock 3632 -60 -40 minecraft:black_concrete
-setblock 3632 -60 -39 minecraft:red_concrete
-setblock 3632 -60 -38 minecraft:red_concrete
-setblock 3632 -60 -37 minecraft:red_concrete
-setblock 3632 -60 -36 minecraft:black_concrete
-setblock 3632 -60 -35 minecraft:black_concrete
-setblock 3632 -60 -34 minecraft:black_concrete
-setblock 3632 -60 -33 minecraft:red_concrete
-setblock 3632 -60 -32 minecraft:red_concrete
-setblock 3632 -60 -31 minecraft:red_concrete
-setblock 3632 -60 -30 minecraft:black_concrete
-setblock 3633 -60 -40 minecraft:black_concrete
-setblock 3633 -60 -39 minecraft:red_concrete
-setblock 3633 -60 -38 minecraft:red_concrete
-setblock 3633 -60 -37 minecraft:red_concrete
-setblock 3633 -60 -36 minecraft:red_concrete
-setblock 3633 -60 -35 minecraft:red_concrete
-setblock 3633 -60 -34 minecraft:red_concrete
-setblock 3633 -60 -33 minecraft:red_concrete
-setblock 3633 -60 -32 minecraft:red_concrete
-setblock 3633 -60 -31 minecraft:red_concrete
-setblock 3633 -60 -30 minecraft:black_concrete
-setblock 3634 -60 -39 minecraft:black_concrete
-setblock 3634 -60 -38 minecraft:red_concrete
-setblock 3634 -60 -37 minecraft:red_concrete
-setblock 3634 -60 -36 minecraft:red_concrete
-setblock 3634 -60 -35 minecraft:red_concrete
-setblock 3634 -60 -34 minecraft:red_concrete
-setblock 3634 -60 -33 minecraft:red_concrete
-setblock 3634 -60 -32 minecraft:red_concrete
-setblock 3634 -60 -31 minecraft:black_concrete
-setblock 3635 -60 -38 minecraft:black_concrete
-setblock 3635 -60 -37 minecraft:black_concrete
-setblock 3635 -60 -36 minecraft:red_concrete
-setblock 3635 -60 -35 minecraft:red_concrete
-setblock 3635 -60 -34 minecraft:red_concrete
-setblock 3635 -60 -33 minecraft:black_concrete
-setblock 3635 -60 -32 minecraft:black_concrete
-setblock 3636 -60 -36 minecraft:black_concrete
-setblock 3636 -60 -35 minecraft:black_concrete
-setblock 3636 -60 -34 minecraft:black_concrete
-fill 3601 -59 -24 3649 -44 -24 minecraft:quartz_bricks
-setblock 3603 -44 -43 minecraft:sea_lantern
-setblock 3603 -44 -27 minecraft:sea_lantern
-setblock 3606 -44 -43 minecraft:sea_lantern
-setblock 3606 -44 -27 minecraft:sea_lantern
-setblock 3609 -44 -43 minecraft:sea_lantern
-setblock 3609 -44 -27 minecraft:sea_lantern
-setblock 3612 -44 -43 minecraft:sea_lantern
-setblock 3612 -44 -27 minecraft:sea_lantern
-setblock 3615 -44 -43 minecraft:sea_lantern
-setblock 3615 -44 -27 minecraft:sea_lantern
-setblock 3618 -44 -43 minecraft:sea_lantern
-setblock 3618 -44 -27 minecraft:sea_lantern
-setblock 3621 -44 -43 minecraft:sea_lantern
-setblock 3621 -44 -27 minecraft:sea_lantern
-setblock 3624 -44 -43 minecraft:sea_lantern
-setblock 3624 -44 -27 minecraft:sea_lantern
-setblock 3627 -44 -43 minecraft:sea_lantern
-setblock 3627 -44 -27 minecraft:sea_lantern
-setblock 3630 -44 -43 minecraft:sea_lantern
-setblock 3630 -44 -27 minecraft:sea_lantern
-setblock 3633 -44 -43 minecraft:sea_lantern
-setblock 3633 -44 -27 minecraft:sea_lantern
-setblock 3636 -44 -43 minecraft:sea_lantern
-setblock 3636 -44 -27 minecraft:sea_lantern
-setblock 3639 -44 -43 minecraft:sea_lantern
-setblock 3639 -44 -27 minecraft:sea_lantern
-setblock 3642 -44 -43 minecraft:sea_lantern
-setblock 3642 -44 -27 minecraft:sea_lantern
-setblock 3645 -44 -43 minecraft:sea_lantern
-setblock 3645 -44 -27 minecraft:sea_lantern
-setblock 3648 -44 -43 minecraft:sea_lantern
-setblock 3648 -44 -27 minecraft:sea_lantern
-summon minecraft:text_display 3643.5 -55.8 -34.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 1번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n재도전 · 역대 최강 챔피언","color":"gray","bold":false}]}'}
-fill 3601 -60 -23 3649 -60 -3 minecraft:iron_block
-fill 3601 -44 -23 3649 -44 -3 minecraft:quartz_block
-setblock 3624 -60 -14 minecraft:black_concrete
-setblock 3624 -60 -13 minecraft:black_concrete
-setblock 3624 -60 -12 minecraft:black_concrete
-setblock 3625 -60 -16 minecraft:black_concrete
-setblock 3625 -60 -15 minecraft:black_concrete
-setblock 3625 -60 -14 minecraft:white_concrete
-setblock 3625 -60 -13 minecraft:white_concrete
-setblock 3625 -60 -12 minecraft:white_concrete
-setblock 3625 -60 -11 minecraft:black_concrete
-setblock 3625 -60 -10 minecraft:black_concrete
-setblock 3626 -60 -17 minecraft:black_concrete
-setblock 3626 -60 -16 minecraft:white_concrete
-setblock 3626 -60 -15 minecraft:white_concrete
-setblock 3626 -60 -14 minecraft:white_concrete
-setblock 3626 -60 -13 minecraft:white_concrete
-setblock 3626 -60 -12 minecraft:white_concrete
-setblock 3626 -60 -11 minecraft:white_concrete
-setblock 3626 -60 -10 minecraft:white_concrete
-setblock 3626 -60 -9 minecraft:black_concrete
-setblock 3627 -60 -18 minecraft:black_concrete
-setblock 3627 -60 -17 minecraft:white_concrete
-setblock 3627 -60 -16 minecraft:white_concrete
-setblock 3627 -60 -15 minecraft:white_concrete
-setblock 3627 -60 -14 minecraft:white_concrete
-setblock 3627 -60 -13 minecraft:white_concrete
-setblock 3627 -60 -12 minecraft:white_concrete
-setblock 3627 -60 -11 minecraft:white_concrete
-setblock 3627 -60 -10 minecraft:white_concrete
-setblock 3627 -60 -9 minecraft:white_concrete
-setblock 3627 -60 -8 minecraft:black_concrete
-setblock 3628 -60 -18 minecraft:black_concrete
-setblock 3628 -60 -17 minecraft:white_concrete
-setblock 3628 -60 -16 minecraft:white_concrete
-setblock 3628 -60 -15 minecraft:white_concrete
-setblock 3628 -60 -14 minecraft:black_concrete
-setblock 3628 -60 -13 minecraft:black_concrete
-setblock 3628 -60 -12 minecraft:black_concrete
-setblock 3628 -60 -11 minecraft:white_concrete
-setblock 3628 -60 -10 minecraft:white_concrete
-setblock 3628 -60 -9 minecraft:white_concrete
-setblock 3628 -60 -8 minecraft:black_concrete
-setblock 3629 -60 -19 minecraft:black_concrete
-setblock 3629 -60 -18 minecraft:white_concrete
-setblock 3629 -60 -17 minecraft:white_concrete
-setblock 3629 -60 -16 minecraft:white_concrete
-setblock 3629 -60 -15 minecraft:black_concrete
-setblock 3629 -60 -14 minecraft:white_concrete
-setblock 3629 -60 -13 minecraft:white_concrete
-setblock 3629 -60 -12 minecraft:white_concrete
-setblock 3629 -60 -11 minecraft:black_concrete
-setblock 3629 -60 -10 minecraft:white_concrete
-setblock 3629 -60 -9 minecraft:white_concrete
-setblock 3629 -60 -8 minecraft:white_concrete
-setblock 3629 -60 -7 minecraft:black_concrete
-setblock 3630 -60 -19 minecraft:black_concrete
-setblock 3630 -60 -18 minecraft:black_concrete
-setblock 3630 -60 -17 minecraft:black_concrete
-setblock 3630 -60 -16 minecraft:black_concrete
-setblock 3630 -60 -15 minecraft:black_concrete
-setblock 3630 -60 -14 minecraft:white_concrete
-setblock 3630 -60 -13 minecraft:white_concrete
-setblock 3630 -60 -12 minecraft:white_concrete
-setblock 3630 -60 -11 minecraft:black_concrete
-setblock 3630 -60 -10 minecraft:black_concrete
-setblock 3630 -60 -9 minecraft:black_concrete
-setblock 3630 -60 -8 minecraft:black_concrete
-setblock 3630 -60 -7 minecraft:black_concrete
-setblock 3631 -60 -19 minecraft:black_concrete
-setblock 3631 -60 -18 minecraft:red_concrete
-setblock 3631 -60 -17 minecraft:red_concrete
-setblock 3631 -60 -16 minecraft:red_concrete
-setblock 3631 -60 -15 minecraft:black_concrete
-setblock 3631 -60 -14 minecraft:white_concrete
-setblock 3631 -60 -13 minecraft:white_concrete
-setblock 3631 -60 -12 minecraft:white_concrete
-setblock 3631 -60 -11 minecraft:black_concrete
-setblock 3631 -60 -10 minecraft:red_concrete
-setblock 3631 -60 -9 minecraft:red_concrete
-setblock 3631 -60 -8 minecraft:red_concrete
-setblock 3631 -60 -7 minecraft:black_concrete
-setblock 3632 -60 -18 minecraft:black_concrete
-setblock 3632 -60 -17 minecraft:red_concrete
-setblock 3632 -60 -16 minecraft:red_concrete
-setblock 3632 -60 -15 minecraft:red_concrete
-setblock 3632 -60 -14 minecraft:black_concrete
-setblock 3632 -60 -13 minecraft:black_concrete
-setblock 3632 -60 -12 minecraft:black_concrete
-setblock 3632 -60 -11 minecraft:red_concrete
-setblock 3632 -60 -10 minecraft:red_concrete
-setblock 3632 -60 -9 minecraft:red_concrete
-setblock 3632 -60 -8 minecraft:black_concrete
-setblock 3633 -60 -18 minecraft:black_concrete
-setblock 3633 -60 -17 minecraft:red_concrete
-setblock 3633 -60 -16 minecraft:red_concrete
-setblock 3633 -60 -15 minecraft:red_concrete
-setblock 3633 -60 -14 minecraft:red_concrete
-setblock 3633 -60 -13 minecraft:red_concrete
-setblock 3633 -60 -12 minecraft:red_concrete
-setblock 3633 -60 -11 minecraft:red_concrete
-setblock 3633 -60 -10 minecraft:red_concrete
-setblock 3633 -60 -9 minecraft:red_concrete
-setblock 3633 -60 -8 minecraft:black_concrete
-setblock 3634 -60 -17 minecraft:black_concrete
-setblock 3634 -60 -16 minecraft:red_concrete
-setblock 3634 -60 -15 minecraft:red_concrete
-setblock 3634 -60 -14 minecraft:red_concrete
-setblock 3634 -60 -13 minecraft:red_concrete
-setblock 3634 -60 -12 minecraft:red_concrete
-setblock 3634 -60 -11 minecraft:red_concrete
-setblock 3634 -60 -10 minecraft:red_concrete
-setblock 3634 -60 -9 minecraft:black_concrete
-setblock 3635 -60 -16 minecraft:black_concrete
-setblock 3635 -60 -15 minecraft:black_concrete
-setblock 3635 -60 -14 minecraft:red_concrete
-setblock 3635 -60 -13 minecraft:red_concrete
-setblock 3635 -60 -12 minecraft:red_concrete
-setblock 3635 -60 -11 minecraft:black_concrete
-setblock 3635 -60 -10 minecraft:black_concrete
-setblock 3636 -60 -14 minecraft:black_concrete
-setblock 3636 -60 -13 minecraft:black_concrete
-setblock 3636 -60 -12 minecraft:black_concrete
-fill 3601 -59 -2 3649 -44 -2 minecraft:quartz_bricks
-setblock 3603 -44 -21 minecraft:sea_lantern
-setblock 3603 -44 -5 minecraft:sea_lantern
-setblock 3606 -44 -21 minecraft:sea_lantern
-setblock 3606 -44 -5 minecraft:sea_lantern
-setblock 3609 -44 -21 minecraft:sea_lantern
-setblock 3609 -44 -5 minecraft:sea_lantern
-setblock 3612 -44 -21 minecraft:sea_lantern
-setblock 3612 -44 -5 minecraft:sea_lantern
-setblock 3615 -44 -21 minecraft:sea_lantern
-setblock 3615 -44 -5 minecraft:sea_lantern
-setblock 3618 -44 -21 minecraft:sea_lantern
-setblock 3618 -44 -5 minecraft:sea_lantern
-setblock 3621 -44 -21 minecraft:sea_lantern
-setblock 3621 -44 -5 minecraft:sea_lantern
-setblock 3624 -44 -21 minecraft:sea_lantern
-setblock 3624 -44 -5 minecraft:sea_lantern
-setblock 3627 -44 -21 minecraft:sea_lantern
-setblock 3627 -44 -5 minecraft:sea_lantern
-setblock 3630 -44 -21 minecraft:sea_lantern
-setblock 3630 -44 -5 minecraft:sea_lantern
-setblock 3633 -44 -21 minecraft:sea_lantern
-setblock 3633 -44 -5 minecraft:sea_lantern
-setblock 3636 -44 -21 minecraft:sea_lantern
-setblock 3636 -44 -5 minecraft:sea_lantern
-setblock 3639 -44 -21 minecraft:sea_lantern
-setblock 3639 -44 -5 minecraft:sea_lantern
-setblock 3642 -44 -21 minecraft:sea_lantern
-setblock 3642 -44 -5 minecraft:sea_lantern
-setblock 3645 -44 -21 minecraft:sea_lantern
-setblock 3645 -44 -5 minecraft:sea_lantern
-setblock 3648 -44 -21 minecraft:sea_lantern
-setblock 3648 -44 -5 minecraft:sea_lantern
-summon minecraft:text_display 3643.5 -55.8 -12.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 2번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n재도전 · 역대 최강 챔피언","color":"gray","bold":false}]}'}
-fill 3601 -60 -1 3649 -60 19 minecraft:blackstone
-fill 3601 -44 -1 3649 -44 19 minecraft:quartz_block
-setblock 3624 -60 8 minecraft:black_concrete
-setblock 3624 -60 9 minecraft:black_concrete
-setblock 3624 -60 10 minecraft:black_concrete
-setblock 3625 -60 6 minecraft:black_concrete
-setblock 3625 -60 7 minecraft:black_concrete
-setblock 3625 -60 8 minecraft:white_concrete
-setblock 3625 -60 9 minecraft:white_concrete
-setblock 3625 -60 10 minecraft:white_concrete
-setblock 3625 -60 11 minecraft:black_concrete
-setblock 3625 -60 12 minecraft:black_concrete
-setblock 3626 -60 5 minecraft:black_concrete
-setblock 3626 -60 6 minecraft:white_concrete
-setblock 3626 -60 7 minecraft:white_concrete
-setblock 3626 -60 8 minecraft:white_concrete
-setblock 3626 -60 9 minecraft:white_concrete
-setblock 3626 -60 10 minecraft:white_concrete
-setblock 3626 -60 11 minecraft:white_concrete
-setblock 3626 -60 12 minecraft:white_concrete
-setblock 3626 -60 13 minecraft:black_concrete
-setblock 3627 -60 4 minecraft:black_concrete
-setblock 3627 -60 5 minecraft:white_concrete
-setblock 3627 -60 6 minecraft:white_concrete
-setblock 3627 -60 7 minecraft:white_concrete
-setblock 3627 -60 8 minecraft:white_concrete
-setblock 3627 -60 9 minecraft:white_concrete
-setblock 3627 -60 10 minecraft:white_concrete
-setblock 3627 -60 11 minecraft:white_concrete
-setblock 3627 -60 12 minecraft:white_concrete
-setblock 3627 -60 13 minecraft:white_concrete
-setblock 3627 -60 14 minecraft:black_concrete
-setblock 3628 -60 4 minecraft:black_concrete
-setblock 3628 -60 5 minecraft:white_concrete
-setblock 3628 -60 6 minecraft:white_concrete
-setblock 3628 -60 7 minecraft:white_concrete
-setblock 3628 -60 8 minecraft:black_concrete
-setblock 3628 -60 9 minecraft:black_concrete
-setblock 3628 -60 10 minecraft:black_concrete
-setblock 3628 -60 11 minecraft:white_concrete
-setblock 3628 -60 12 minecraft:white_concrete
-setblock 3628 -60 13 minecraft:white_concrete
-setblock 3628 -60 14 minecraft:black_concrete
-setblock 3629 -60 3 minecraft:black_concrete
-setblock 3629 -60 4 minecraft:white_concrete
-setblock 3629 -60 5 minecraft:white_concrete
-setblock 3629 -60 6 minecraft:white_concrete
-setblock 3629 -60 7 minecraft:black_concrete
-setblock 3629 -60 8 minecraft:white_concrete
-setblock 3629 -60 9 minecraft:white_concrete
-setblock 3629 -60 10 minecraft:white_concrete
-setblock 3629 -60 11 minecraft:black_concrete
-setblock 3629 -60 12 minecraft:white_concrete
-setblock 3629 -60 13 minecraft:white_concrete
-setblock 3629 -60 14 minecraft:white_concrete
-setblock 3629 -60 15 minecraft:black_concrete
-setblock 3630 -60 3 minecraft:black_concrete
-setblock 3630 -60 4 minecraft:black_concrete
-setblock 3630 -60 5 minecraft:black_concrete
-setblock 3630 -60 6 minecraft:black_concrete
-setblock 3630 -60 7 minecraft:black_concrete
-setblock 3630 -60 8 minecraft:white_concrete
-setblock 3630 -60 9 minecraft:white_concrete
-setblock 3630 -60 10 minecraft:white_concrete
-setblock 3630 -60 11 minecraft:black_concrete
-setblock 3630 -60 12 minecraft:black_concrete
-setblock 3630 -60 13 minecraft:black_concrete
-setblock 3630 -60 14 minecraft:black_concrete
-setblock 3630 -60 15 minecraft:black_concrete
-setblock 3631 -60 3 minecraft:black_concrete
-setblock 3631 -60 4 minecraft:red_concrete
-setblock 3631 -60 5 minecraft:red_concrete
-setblock 3631 -60 6 minecraft:red_concrete
-setblock 3631 -60 7 minecraft:black_concrete
-setblock 3631 -60 8 minecraft:white_concrete
-setblock 3631 -60 9 minecraft:white_concrete
-setblock 3631 -60 10 minecraft:white_concrete
-setblock 3631 -60 11 minecraft:black_concrete
-setblock 3631 -60 12 minecraft:red_concrete
-setblock 3631 -60 13 minecraft:red_concrete
-setblock 3631 -60 14 minecraft:red_concrete
-setblock 3631 -60 15 minecraft:black_concrete
-setblock 3632 -60 4 minecraft:black_concrete
-setblock 3632 -60 5 minecraft:red_concrete
-setblock 3632 -60 6 minecraft:red_concrete
-setblock 3632 -60 7 minecraft:red_concrete
-setblock 3632 -60 8 minecraft:black_concrete
-setblock 3632 -60 9 minecraft:black_concrete
-setblock 3632 -60 10 minecraft:black_concrete
-setblock 3632 -60 11 minecraft:red_concrete
-setblock 3632 -60 12 minecraft:red_concrete
-setblock 3632 -60 13 minecraft:red_concrete
-setblock 3632 -60 14 minecraft:black_concrete
-setblock 3633 -60 4 minecraft:black_concrete
-setblock 3633 -60 5 minecraft:red_concrete
-setblock 3633 -60 6 minecraft:red_concrete
-setblock 3633 -60 7 minecraft:red_concrete
-setblock 3633 -60 8 minecraft:red_concrete
-setblock 3633 -60 9 minecraft:red_concrete
-setblock 3633 -60 10 minecraft:red_concrete
-setblock 3633 -60 11 minecraft:red_concrete
-setblock 3633 -60 12 minecraft:red_concrete
-setblock 3633 -60 13 minecraft:red_concrete
-setblock 3633 -60 14 minecraft:black_concrete
-setblock 3634 -60 5 minecraft:black_concrete
-setblock 3634 -60 6 minecraft:red_concrete
-setblock 3634 -60 7 minecraft:red_concrete
-setblock 3634 -60 8 minecraft:red_concrete
-setblock 3634 -60 9 minecraft:red_concrete
-setblock 3634 -60 10 minecraft:red_concrete
-setblock 3634 -60 11 minecraft:red_concrete
-setblock 3634 -60 12 minecraft:red_concrete
-setblock 3634 -60 13 minecraft:black_concrete
-setblock 3635 -60 6 minecraft:black_concrete
-setblock 3635 -60 7 minecraft:black_concrete
-setblock 3635 -60 8 minecraft:red_concrete
-setblock 3635 -60 9 minecraft:red_concrete
-setblock 3635 -60 10 minecraft:red_concrete
-setblock 3635 -60 11 minecraft:black_concrete
-setblock 3635 -60 12 minecraft:black_concrete
-setblock 3636 -60 8 minecraft:black_concrete
-setblock 3636 -60 9 minecraft:black_concrete
-setblock 3636 -60 10 minecraft:black_concrete
-fill 3601 -59 20 3649 -44 20 minecraft:quartz_bricks
-setblock 3603 -44 1 minecraft:sea_lantern
-setblock 3603 -44 17 minecraft:sea_lantern
-setblock 3606 -44 1 minecraft:sea_lantern
-setblock 3606 -44 17 minecraft:sea_lantern
-setblock 3609 -44 1 minecraft:sea_lantern
-setblock 3609 -44 17 minecraft:sea_lantern
-setblock 3612 -44 1 minecraft:sea_lantern
-setblock 3612 -44 17 minecraft:sea_lantern
-setblock 3615 -44 1 minecraft:sea_lantern
-setblock 3615 -44 17 minecraft:sea_lantern
-setblock 3618 -44 1 minecraft:sea_lantern
-setblock 3618 -44 17 minecraft:sea_lantern
-setblock 3621 -44 1 minecraft:sea_lantern
-setblock 3621 -44 17 minecraft:sea_lantern
-setblock 3624 -44 1 minecraft:sea_lantern
-setblock 3624 -44 17 minecraft:sea_lantern
-setblock 3627 -44 1 minecraft:sea_lantern
-setblock 3627 -44 17 minecraft:sea_lantern
-setblock 3630 -44 1 minecraft:sea_lantern
-setblock 3630 -44 17 minecraft:sea_lantern
-setblock 3633 -44 1 minecraft:sea_lantern
-setblock 3633 -44 17 minecraft:sea_lantern
-setblock 3636 -44 1 minecraft:sea_lantern
-setblock 3636 -44 17 minecraft:sea_lantern
-setblock 3639 -44 1 minecraft:sea_lantern
-setblock 3639 -44 17 minecraft:sea_lantern
-setblock 3642 -44 1 minecraft:sea_lantern
-setblock 3642 -44 17 minecraft:sea_lantern
-setblock 3645 -44 1 minecraft:sea_lantern
-setblock 3645 -44 17 minecraft:sea_lantern
-setblock 3648 -44 1 minecraft:sea_lantern
-setblock 3648 -44 17 minecraft:sea_lantern
-summon minecraft:text_display 3643.5 -55.8 9.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 3번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n재도전 · 역대 최강 챔피언","color":"gray","bold":false}]}'}
-fill 3601 -60 21 3649 -60 41 minecraft:purpur_block
-fill 3601 -44 21 3649 -44 41 minecraft:quartz_block
-setblock 3624 -60 30 minecraft:black_concrete
-setblock 3624 -60 31 minecraft:black_concrete
-setblock 3624 -60 32 minecraft:black_concrete
-setblock 3625 -60 28 minecraft:black_concrete
-setblock 3625 -60 29 minecraft:black_concrete
-setblock 3625 -60 30 minecraft:white_concrete
-setblock 3625 -60 31 minecraft:white_concrete
-setblock 3625 -60 32 minecraft:white_concrete
-setblock 3625 -60 33 minecraft:black_concrete
-setblock 3625 -60 34 minecraft:black_concrete
-setblock 3626 -60 27 minecraft:black_concrete
-setblock 3626 -60 28 minecraft:white_concrete
-setblock 3626 -60 29 minecraft:white_concrete
-setblock 3626 -60 30 minecraft:white_concrete
-setblock 3626 -60 31 minecraft:white_concrete
-setblock 3626 -60 32 minecraft:white_concrete
-setblock 3626 -60 33 minecraft:white_concrete
-setblock 3626 -60 34 minecraft:white_concrete
-setblock 3626 -60 35 minecraft:black_concrete
-setblock 3627 -60 26 minecraft:black_concrete
-setblock 3627 -60 27 minecraft:white_concrete
-setblock 3627 -60 28 minecraft:white_concrete
-setblock 3627 -60 29 minecraft:white_concrete
-setblock 3627 -60 30 minecraft:white_concrete
-setblock 3627 -60 31 minecraft:white_concrete
-setblock 3627 -60 32 minecraft:white_concrete
-setblock 3627 -60 33 minecraft:white_concrete
-setblock 3627 -60 34 minecraft:white_concrete
-setblock 3627 -60 35 minecraft:white_concrete
-setblock 3627 -60 36 minecraft:black_concrete
-setblock 3628 -60 26 minecraft:black_concrete
-setblock 3628 -60 27 minecraft:white_concrete
-setblock 3628 -60 28 minecraft:white_concrete
-setblock 3628 -60 29 minecraft:white_concrete
-setblock 3628 -60 30 minecraft:black_concrete
-setblock 3628 -60 31 minecraft:black_concrete
-setblock 3628 -60 32 minecraft:black_concrete
-setblock 3628 -60 33 minecraft:white_concrete
-setblock 3628 -60 34 minecraft:white_concrete
-setblock 3628 -60 35 minecraft:white_concrete
-setblock 3628 -60 36 minecraft:black_concrete
-setblock 3629 -60 25 minecraft:black_concrete
-setblock 3629 -60 26 minecraft:white_concrete
-setblock 3629 -60 27 minecraft:white_concrete
-setblock 3629 -60 28 minecraft:white_concrete
-setblock 3629 -60 29 minecraft:black_concrete
-setblock 3629 -60 30 minecraft:white_concrete
-setblock 3629 -60 31 minecraft:white_concrete
-setblock 3629 -60 32 minecraft:white_concrete
-setblock 3629 -60 33 minecraft:black_concrete
-setblock 3629 -60 34 minecraft:white_concrete
-setblock 3629 -60 35 minecraft:white_concrete
-setblock 3629 -60 36 minecraft:white_concrete
-setblock 3629 -60 37 minecraft:black_concrete
-setblock 3630 -60 25 minecraft:black_concrete
-setblock 3630 -60 26 minecraft:black_concrete
-setblock 3630 -60 27 minecraft:black_concrete
-setblock 3630 -60 28 minecraft:black_concrete
-setblock 3630 -60 29 minecraft:black_concrete
-setblock 3630 -60 30 minecraft:white_concrete
-setblock 3630 -60 31 minecraft:white_concrete
-setblock 3630 -60 32 minecraft:white_concrete
-setblock 3630 -60 33 minecraft:black_concrete
-setblock 3630 -60 34 minecraft:black_concrete
-setblock 3630 -60 35 minecraft:black_concrete
-setblock 3630 -60 36 minecraft:black_concrete
-setblock 3630 -60 37 minecraft:black_concrete
-setblock 3631 -60 25 minecraft:black_concrete
-setblock 3631 -60 26 minecraft:red_concrete
-setblock 3631 -60 27 minecraft:red_concrete
-setblock 3631 -60 28 minecraft:red_concrete
-setblock 3631 -60 29 minecraft:black_concrete
-setblock 3631 -60 30 minecraft:white_concrete
-setblock 3631 -60 31 minecraft:white_concrete
-setblock 3631 -60 32 minecraft:white_concrete
-setblock 3631 -60 33 minecraft:black_concrete
-setblock 3631 -60 34 minecraft:red_concrete
-setblock 3631 -60 35 minecraft:red_concrete
-setblock 3631 -60 36 minecraft:red_concrete
-setblock 3631 -60 37 minecraft:black_concrete
-setblock 3632 -60 26 minecraft:black_concrete
-setblock 3632 -60 27 minecraft:red_concrete
-setblock 3632 -60 28 minecraft:red_concrete
-setblock 3632 -60 29 minecraft:red_concrete
-setblock 3632 -60 30 minecraft:black_concrete
-setblock 3632 -60 31 minecraft:black_concrete
-setblock 3632 -60 32 minecraft:black_concrete
-setblock 3632 -60 33 minecraft:red_concrete
-setblock 3632 -60 34 minecraft:red_concrete
-setblock 3632 -60 35 minecraft:red_concrete
-setblock 3632 -60 36 minecraft:black_concrete
-setblock 3633 -60 26 minecraft:black_concrete
-setblock 3633 -60 27 minecraft:red_concrete
-setblock 3633 -60 28 minecraft:red_concrete
-setblock 3633 -60 29 minecraft:red_concrete
-setblock 3633 -60 30 minecraft:red_concrete
-setblock 3633 -60 31 minecraft:red_concrete
-setblock 3633 -60 32 minecraft:red_concrete
-setblock 3633 -60 33 minecraft:red_concrete
-setblock 3633 -60 34 minecraft:red_concrete
-setblock 3633 -60 35 minecraft:red_concrete
-setblock 3633 -60 36 minecraft:black_concrete
-setblock 3634 -60 27 minecraft:black_concrete
-setblock 3634 -60 28 minecraft:red_concrete
-setblock 3634 -60 29 minecraft:red_concrete
-setblock 3634 -60 30 minecraft:red_concrete
-setblock 3634 -60 31 minecraft:red_concrete
-setblock 3634 -60 32 minecraft:red_concrete
-setblock 3634 -60 33 minecraft:red_concrete
-setblock 3634 -60 34 minecraft:red_concrete
-setblock 3634 -60 35 minecraft:black_concrete
-setblock 3635 -60 28 minecraft:black_concrete
-setblock 3635 -60 29 minecraft:black_concrete
-setblock 3635 -60 30 minecraft:red_concrete
-setblock 3635 -60 31 minecraft:red_concrete
-setblock 3635 -60 32 minecraft:red_concrete
-setblock 3635 -60 33 minecraft:black_concrete
-setblock 3635 -60 34 minecraft:black_concrete
-setblock 3636 -60 30 minecraft:black_concrete
-setblock 3636 -60 31 minecraft:black_concrete
-setblock 3636 -60 32 minecraft:black_concrete
-fill 3601 -59 42 3649 -44 42 minecraft:quartz_bricks
-setblock 3603 -44 23 minecraft:sea_lantern
-setblock 3603 -44 39 minecraft:sea_lantern
-setblock 3606 -44 23 minecraft:sea_lantern
-setblock 3606 -44 39 minecraft:sea_lantern
-setblock 3609 -44 23 minecraft:sea_lantern
-setblock 3609 -44 39 minecraft:sea_lantern
-setblock 3612 -44 23 minecraft:sea_lantern
-setblock 3612 -44 39 minecraft:sea_lantern
-setblock 3615 -44 23 minecraft:sea_lantern
-setblock 3615 -44 39 minecraft:sea_lantern
-setblock 3618 -44 23 minecraft:sea_lantern
-setblock 3618 -44 39 minecraft:sea_lantern
-setblock 3621 -44 23 minecraft:sea_lantern
-setblock 3621 -44 39 minecraft:sea_lantern
-setblock 3624 -44 23 minecraft:sea_lantern
-setblock 3624 -44 39 minecraft:sea_lantern
-setblock 3627 -44 23 minecraft:sea_lantern
-setblock 3627 -44 39 minecraft:sea_lantern
-setblock 3630 -44 23 minecraft:sea_lantern
-setblock 3630 -44 39 minecraft:sea_lantern
-setblock 3633 -44 23 minecraft:sea_lantern
-setblock 3633 -44 39 minecraft:sea_lantern
-setblock 3636 -44 23 minecraft:sea_lantern
-setblock 3636 -44 39 minecraft:sea_lantern
-setblock 3639 -44 23 minecraft:sea_lantern
-setblock 3639 -44 39 minecraft:sea_lantern
-setblock 3642 -44 23 minecraft:sea_lantern
-setblock 3642 -44 39 minecraft:sea_lantern
-setblock 3645 -44 23 minecraft:sea_lantern
-setblock 3645 -44 39 minecraft:sea_lantern
-setblock 3648 -44 23 minecraft:sea_lantern
-setblock 3648 -44 39 minecraft:sea_lantern
-summon minecraft:text_display 3643.5 -55.8 31.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 4번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n재도전 · 역대 최강 챔피언","color":"gray","bold":false}]}'}
-fill 3601 -60 43 3649 -60 63 minecraft:gold_block
-fill 3601 -44 43 3649 -44 63 minecraft:quartz_block
-setblock 3603 -44 45 minecraft:sea_lantern
-setblock 3603 -44 61 minecraft:sea_lantern
-setblock 3606 -44 45 minecraft:sea_lantern
-setblock 3606 -44 61 minecraft:sea_lantern
-setblock 3609 -44 45 minecraft:sea_lantern
-setblock 3609 -44 61 minecraft:sea_lantern
-setblock 3612 -44 45 minecraft:sea_lantern
-setblock 3612 -44 61 minecraft:sea_lantern
-setblock 3615 -44 45 minecraft:sea_lantern
-setblock 3615 -44 61 minecraft:sea_lantern
-setblock 3618 -44 45 minecraft:sea_lantern
-setblock 3618 -44 61 minecraft:sea_lantern
-setblock 3621 -44 45 minecraft:sea_lantern
-setblock 3621 -44 61 minecraft:sea_lantern
-setblock 3624 -44 45 minecraft:sea_lantern
-setblock 3624 -44 61 minecraft:sea_lantern
-setblock 3627 -44 45 minecraft:sea_lantern
-setblock 3627 -44 61 minecraft:sea_lantern
-setblock 3630 -44 45 minecraft:sea_lantern
-setblock 3630 -44 61 minecraft:sea_lantern
-setblock 3633 -44 45 minecraft:sea_lantern
-setblock 3633 -44 61 minecraft:sea_lantern
-setblock 3636 -44 45 minecraft:sea_lantern
-setblock 3636 -44 61 minecraft:sea_lantern
-setblock 3639 -44 45 minecraft:sea_lantern
-setblock 3639 -44 61 minecraft:sea_lantern
-setblock 3642 -44 45 minecraft:sea_lantern
-setblock 3642 -44 61 minecraft:sea_lantern
-setblock 3645 -44 45 minecraft:sea_lantern
-setblock 3645 -44 61 minecraft:sea_lantern
-setblock 3648 -44 45 minecraft:sea_lantern
-setblock 3648 -44 61 minecraft:sea_lantern
-fill 3646 -59 45 3648 -57 61 minecraft:gold_block
-summon minecraft:text_display 3643.5 -56 53.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[2.0f,2.0f,2.0f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"명예의 전당","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n사천왕을 모두 이긴 트레이너","color":"gray","bold":false}]}'}
-fill 3602 -60 47 3602 -60 49 minecraft:orange_stained_glass
-summon minecraft:text_display 3602.5 -57.5 48.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.0f,1.0f,1.0f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"◀ 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-setblock 3602 -60 -35 minecraft:orange_stained_glass
-summon minecraft:text_display 3602.5 -57.8 -34.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-setblock 3602 -60 -13 minecraft:orange_stained_glass
-summon minecraft:text_display 3602.5 -57.8 -12.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-setblock 3602 -60 9 minecraft:orange_stained_glass
-summon minecraft:text_display 3602.5 -57.8 9.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-setblock 3602 -60 31 minecraft:orange_stained_glass
-summon minecraft:text_display 3602.5 -57.8 31.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-fill 3600 -43 -46 3650 -43 65 minecraft:purple_terracotta
-setblock 3602 -56 -44 minecraft:light[level=15]
-setblock 3602 -56 -40 minecraft:light[level=15]
-setblock 3602 -56 -36 minecraft:light[level=15]
-setblock 3602 -56 -32 minecraft:light[level=15]
-setblock 3602 -56 -28 minecraft:light[level=15]
-setblock 3602 -56 -24 minecraft:light[level=15]
-setblock 3602 -56 -20 minecraft:light[level=15]
-setblock 3602 -56 -16 minecraft:light[level=15]
-setblock 3602 -56 -12 minecraft:light[level=15]
-setblock 3602 -56 -8 minecraft:light[level=15]
-setblock 3602 -56 -4 minecraft:light[level=15]
-setblock 3602 -56 0 minecraft:light[level=15]
-setblock 3602 -56 4 minecraft:light[level=15]
-setblock 3602 -56 8 minecraft:light[level=15]
-setblock 3602 -56 12 minecraft:light[level=15]
-setblock 3602 -56 16 minecraft:light[level=15]
-setblock 3602 -56 20 minecraft:light[level=15]
-setblock 3602 -56 24 minecraft:light[level=15]
-setblock 3602 -56 28 minecraft:light[level=15]
-setblock 3602 -56 32 minecraft:light[level=15]
-setblock 3602 -56 36 minecraft:light[level=15]
-setblock 3602 -56 40 minecraft:light[level=15]
-setblock 3602 -56 44 minecraft:light[level=15]
-setblock 3602 -56 48 minecraft:light[level=15]
-setblock 3602 -56 52 minecraft:light[level=15]
-setblock 3602 -56 56 minecraft:light[level=15]
-setblock 3602 -56 60 minecraft:light[level=15]
-setblock 3606 -56 -44 minecraft:light[level=15]
-setblock 3606 -56 -40 minecraft:light[level=15]
-setblock 3606 -56 -36 minecraft:light[level=15]
-setblock 3606 -56 -32 minecraft:light[level=15]
-setblock 3606 -56 -28 minecraft:light[level=15]
-setblock 3606 -56 -24 minecraft:light[level=15]
-setblock 3606 -56 -20 minecraft:light[level=15]
-setblock 3606 -56 -16 minecraft:light[level=15]
-setblock 3606 -56 -12 minecraft:light[level=15]
-setblock 3606 -56 -8 minecraft:light[level=15]
-setblock 3606 -56 -4 minecraft:light[level=15]
-setblock 3606 -56 0 minecraft:light[level=15]
-setblock 3606 -56 4 minecraft:light[level=15]
-setblock 3606 -56 8 minecraft:light[level=15]
-setblock 3606 -56 12 minecraft:light[level=15]
-setblock 3606 -56 16 minecraft:light[level=15]
-setblock 3606 -56 20 minecraft:light[level=15]
-setblock 3606 -56 24 minecraft:light[level=15]
-setblock 3606 -56 28 minecraft:light[level=15]
-setblock 3606 -56 32 minecraft:light[level=15]
-setblock 3606 -56 36 minecraft:light[level=15]
-setblock 3606 -56 40 minecraft:light[level=15]
-setblock 3606 -56 44 minecraft:light[level=15]
-setblock 3606 -56 48 minecraft:light[level=15]
-setblock 3606 -56 52 minecraft:light[level=15]
-setblock 3606 -56 56 minecraft:light[level=15]
-setblock 3606 -56 60 minecraft:light[level=15]
-setblock 3610 -56 -44 minecraft:light[level=15]
-setblock 3610 -56 -40 minecraft:light[level=15]
-setblock 3610 -56 -36 minecraft:light[level=15]
-setblock 3610 -56 -32 minecraft:light[level=15]
-setblock 3610 -56 -28 minecraft:light[level=15]
-setblock 3610 -56 -24 minecraft:light[level=15]
-setblock 3610 -56 -20 minecraft:light[level=15]
-setblock 3610 -56 -16 minecraft:light[level=15]
-setblock 3610 -56 -12 minecraft:light[level=15]
-setblock 3610 -56 -8 minecraft:light[level=15]
-setblock 3610 -56 -4 minecraft:light[level=15]
-setblock 3610 -56 0 minecraft:light[level=15]
-setblock 3610 -56 4 minecraft:light[level=15]
-setblock 3610 -56 8 minecraft:light[level=15]
-setblock 3610 -56 12 minecraft:light[level=15]
-setblock 3610 -56 16 minecraft:light[level=15]
-setblock 3610 -56 20 minecraft:light[level=15]
-setblock 3610 -56 24 minecraft:light[level=15]
-setblock 3610 -56 28 minecraft:light[level=15]
-setblock 3610 -56 32 minecraft:light[level=15]
-setblock 3610 -56 36 minecraft:light[level=15]
-setblock 3610 -56 40 minecraft:light[level=15]
-setblock 3610 -56 44 minecraft:light[level=15]
-setblock 3610 -56 48 minecraft:light[level=15]
-setblock 3610 -56 52 minecraft:light[level=15]
-setblock 3610 -56 56 minecraft:light[level=15]
-setblock 3610 -56 60 minecraft:light[level=15]
-setblock 3614 -56 -44 minecraft:light[level=15]
-setblock 3614 -56 -40 minecraft:light[level=15]
-setblock 3614 -56 -36 minecraft:light[level=15]
-setblock 3614 -56 -32 minecraft:light[level=15]
-setblock 3614 -56 -28 minecraft:light[level=15]
-setblock 3614 -56 -24 minecraft:light[level=15]
-setblock 3614 -56 -20 minecraft:light[level=15]
-setblock 3614 -56 -16 minecraft:light[level=15]
-setblock 3614 -56 -12 minecraft:light[level=15]
-setblock 3614 -56 -8 minecraft:light[level=15]
-setblock 3614 -56 -4 minecraft:light[level=15]
-setblock 3614 -56 0 minecraft:light[level=15]
-setblock 3614 -56 4 minecraft:light[level=15]
-setblock 3614 -56 8 minecraft:light[level=15]
-setblock 3614 -56 12 minecraft:light[level=15]
-setblock 3614 -56 16 minecraft:light[level=15]
-setblock 3614 -56 20 minecraft:light[level=15]
-setblock 3614 -56 24 minecraft:light[level=15]
-setblock 3614 -56 28 minecraft:light[level=15]
-setblock 3614 -56 32 minecraft:light[level=15]
-setblock 3614 -56 36 minecraft:light[level=15]
-setblock 3614 -56 40 minecraft:light[level=15]
-setblock 3614 -56 44 minecraft:light[level=15]
-setblock 3614 -56 48 minecraft:light[level=15]
-setblock 3614 -56 52 minecraft:light[level=15]
-setblock 3614 -56 56 minecraft:light[level=15]
-setblock 3614 -56 60 minecraft:light[level=15]
-setblock 3618 -56 -44 minecraft:light[level=15]
-setblock 3618 -56 -40 minecraft:light[level=15]
-setblock 3618 -56 -36 minecraft:light[level=15]
-setblock 3618 -56 -32 minecraft:light[level=15]
-setblock 3618 -56 -28 minecraft:light[level=15]
-setblock 3618 -56 -24 minecraft:light[level=15]
-setblock 3618 -56 -20 minecraft:light[level=15]
-setblock 3618 -56 -16 minecraft:light[level=15]
-setblock 3618 -56 -12 minecraft:light[level=15]
-setblock 3618 -56 -8 minecraft:light[level=15]
-setblock 3618 -56 -4 minecraft:light[level=15]
-setblock 3618 -56 0 minecraft:light[level=15]
-setblock 3618 -56 4 minecraft:light[level=15]
-setblock 3618 -56 8 minecraft:light[level=15]
-setblock 3618 -56 12 minecraft:light[level=15]
-setblock 3618 -56 16 minecraft:light[level=15]
-setblock 3618 -56 20 minecraft:light[level=15]
-setblock 3618 -56 24 minecraft:light[level=15]
-setblock 3618 -56 28 minecraft:light[level=15]
-setblock 3618 -56 32 minecraft:light[level=15]
-setblock 3618 -56 36 minecraft:light[level=15]
-setblock 3618 -56 40 minecraft:light[level=15]
-setblock 3618 -56 44 minecraft:light[level=15]
-setblock 3618 -56 48 minecraft:light[level=15]
-setblock 3618 -56 52 minecraft:light[level=15]
-setblock 3618 -56 56 minecraft:light[level=15]
-setblock 3618 -56 60 minecraft:light[level=15]
-setblock 3622 -56 -44 minecraft:light[level=15]
-setblock 3622 -56 -40 minecraft:light[level=15]
-setblock 3622 -56 -36 minecraft:light[level=15]
-setblock 3622 -56 -32 minecraft:light[level=15]
-setblock 3622 -56 -28 minecraft:light[level=15]
-setblock 3622 -56 -24 minecraft:light[level=15]
-setblock 3622 -56 -20 minecraft:light[level=15]
-setblock 3622 -56 -16 minecraft:light[level=15]
-setblock 3622 -56 -12 minecraft:light[level=15]
-setblock 3622 -56 -8 minecraft:light[level=15]
-setblock 3622 -56 -4 minecraft:light[level=15]
-setblock 3622 -56 0 minecraft:light[level=15]
-setblock 3622 -56 4 minecraft:light[level=15]
-setblock 3622 -56 8 minecraft:light[level=15]
-setblock 3622 -56 12 minecraft:light[level=15]
-setblock 3622 -56 16 minecraft:light[level=15]
-setblock 3622 -56 20 minecraft:light[level=15]
-setblock 3622 -56 24 minecraft:light[level=15]
-setblock 3622 -56 28 minecraft:light[level=15]
-setblock 3622 -56 32 minecraft:light[level=15]
-setblock 3622 -56 36 minecraft:light[level=15]
-setblock 3622 -56 40 minecraft:light[level=15]
-setblock 3622 -56 44 minecraft:light[level=15]
-setblock 3622 -56 48 minecraft:light[level=15]
-setblock 3622 -56 52 minecraft:light[level=15]
-setblock 3622 -56 56 minecraft:light[level=15]
-setblock 3622 -56 60 minecraft:light[level=15]
-setblock 3626 -56 -44 minecraft:light[level=15]
-setblock 3626 -56 -40 minecraft:light[level=15]
-setblock 3626 -56 -36 minecraft:light[level=15]
-setblock 3626 -56 -32 minecraft:light[level=15]
-setblock 3626 -56 -28 minecraft:light[level=15]
-setblock 3626 -56 -24 minecraft:light[level=15]
-setblock 3626 -56 -20 minecraft:light[level=15]
-setblock 3626 -56 -16 minecraft:light[level=15]
-setblock 3626 -56 -12 minecraft:light[level=15]
-setblock 3626 -56 -8 minecraft:light[level=15]
-setblock 3626 -56 -4 minecraft:light[level=15]
-setblock 3626 -56 0 minecraft:light[level=15]
-setblock 3626 -56 4 minecraft:light[level=15]
-setblock 3626 -56 8 minecraft:light[level=15]
-setblock 3626 -56 12 minecraft:light[level=15]
-setblock 3626 -56 16 minecraft:light[level=15]
-setblock 3626 -56 20 minecraft:light[level=15]
-setblock 3626 -56 24 minecraft:light[level=15]
-setblock 3626 -56 28 minecraft:light[level=15]
-setblock 3626 -56 32 minecraft:light[level=15]
-setblock 3626 -56 36 minecraft:light[level=15]
-setblock 3626 -56 40 minecraft:light[level=15]
-setblock 3626 -56 44 minecraft:light[level=15]
-setblock 3626 -56 48 minecraft:light[level=15]
-setblock 3626 -56 52 minecraft:light[level=15]
-setblock 3626 -56 56 minecraft:light[level=15]
-setblock 3626 -56 60 minecraft:light[level=15]
-setblock 3630 -56 -44 minecraft:light[level=15]
-setblock 3630 -56 -40 minecraft:light[level=15]
-setblock 3630 -56 -36 minecraft:light[level=15]
-setblock 3630 -56 -32 minecraft:light[level=15]
-setblock 3630 -56 -28 minecraft:light[level=15]
-setblock 3630 -56 -24 minecraft:light[level=15]
-setblock 3630 -56 -20 minecraft:light[level=15]
-setblock 3630 -56 -16 minecraft:light[level=15]
-setblock 3630 -56 -12 minecraft:light[level=15]
-setblock 3630 -56 -8 minecraft:light[level=15]
-setblock 3630 -56 -4 minecraft:light[level=15]
-setblock 3630 -56 0 minecraft:light[level=15]
-setblock 3630 -56 4 minecraft:light[level=15]
-setblock 3630 -56 8 minecraft:light[level=15]
-setblock 3630 -56 12 minecraft:light[level=15]
-setblock 3630 -56 16 minecraft:light[level=15]
-setblock 3630 -56 20 minecraft:light[level=15]
-setblock 3630 -56 24 minecraft:light[level=15]
-setblock 3630 -56 28 minecraft:light[level=15]
-setblock 3630 -56 32 minecraft:light[level=15]
-setblock 3630 -56 36 minecraft:light[level=15]
-setblock 3630 -56 40 minecraft:light[level=15]
-setblock 3630 -56 44 minecraft:light[level=15]
-setblock 3630 -56 48 minecraft:light[level=15]
-setblock 3630 -56 52 minecraft:light[level=15]
-setblock 3630 -56 56 minecraft:light[level=15]
-setblock 3630 -56 60 minecraft:light[level=15]
-setblock 3634 -56 -44 minecraft:light[level=15]
-setblock 3634 -56 -40 minecraft:light[level=15]
-setblock 3634 -56 -36 minecraft:light[level=15]
-setblock 3634 -56 -32 minecraft:light[level=15]
-setblock 3634 -56 -28 minecraft:light[level=15]
-setblock 3634 -56 -24 minecraft:light[level=15]
-setblock 3634 -56 -20 minecraft:light[level=15]
-setblock 3634 -56 -16 minecraft:light[level=15]
-setblock 3634 -56 -12 minecraft:light[level=15]
-setblock 3634 -56 -8 minecraft:light[level=15]
-setblock 3634 -56 -4 minecraft:light[level=15]
-setblock 3634 -56 0 minecraft:light[level=15]
-setblock 3634 -56 4 minecraft:light[level=15]
-setblock 3634 -56 8 minecraft:light[level=15]
-setblock 3634 -56 12 minecraft:light[level=15]
-setblock 3634 -56 16 minecraft:light[level=15]
-setblock 3634 -56 20 minecraft:light[level=15]
-setblock 3634 -56 24 minecraft:light[level=15]
-setblock 3634 -56 28 minecraft:light[level=15]
-setblock 3634 -56 32 minecraft:light[level=15]
-setblock 3634 -56 36 minecraft:light[level=15]
-setblock 3634 -56 40 minecraft:light[level=15]
-setblock 3634 -56 44 minecraft:light[level=15]
-setblock 3634 -56 48 minecraft:light[level=15]
-setblock 3634 -56 52 minecraft:light[level=15]
-setblock 3634 -56 56 minecraft:light[level=15]
-setblock 3634 -56 60 minecraft:light[level=15]
-setblock 3638 -56 -44 minecraft:light[level=15]
-setblock 3638 -56 -40 minecraft:light[level=15]
-setblock 3638 -56 -36 minecraft:light[level=15]
-setblock 3638 -56 -32 minecraft:light[level=15]
-setblock 3638 -56 -28 minecraft:light[level=15]
-setblock 3638 -56 -24 minecraft:light[level=15]
-setblock 3638 -56 -20 minecraft:light[level=15]
-setblock 3638 -56 -16 minecraft:light[level=15]
-setblock 3638 -56 -12 minecraft:light[level=15]
-setblock 3638 -56 -8 minecraft:light[level=15]
-setblock 3638 -56 -4 minecraft:light[level=15]
-setblock 3638 -56 0 minecraft:light[level=15]
-setblock 3638 -56 4 minecraft:light[level=15]
-setblock 3638 -56 8 minecraft:light[level=15]
-setblock 3638 -56 12 minecraft:light[level=15]
-setblock 3638 -56 16 minecraft:light[level=15]
+fill 4101 -47 -1 4129 -47 -1 minecraft:sea_lantern
+fill 4101 -47 1 4129 -47 1 minecraft:sea_lantern
+fill 4101 -47 3 4129 -47 3 minecraft:sea_lantern
+fill 4101 -47 5 4129 -47 5 minecraft:sea_lantern
+fill 4101 -47 7 4129 -47 7 minecraft:sea_lantern
+fill 4101 -47 9 4129 -47 9 minecraft:sea_lantern
+fill 4101 -47 11 4129 -47 11 minecraft:sea_lantern
+fill 4101 -47 13 4129 -47 13 minecraft:sea_lantern
+fill 4101 -47 15 4129 -47 15 minecraft:sea_lantern
+fill 4101 -47 17 4129 -47 17 minecraft:sea_lantern
+setblock 4101 -54 -15 minecraft:lantern
+setblock 4129 -54 -15 minecraft:lantern
+setblock 4101 -54 -9 minecraft:lantern
+setblock 4129 -54 -9 minecraft:lantern
+setblock 4101 -54 -3 minecraft:lantern
+setblock 4129 -54 -3 minecraft:lantern
+setblock 4101 -54 3 minecraft:lantern
+setblock 4129 -54 3 minecraft:lantern
+setblock 4101 -54 9 minecraft:lantern
+setblock 4129 -54 9 minecraft:lantern
+setblock 4101 -54 15 minecraft:lantern
+setblock 4129 -54 15 minecraft:lantern
+fill 4107 -60 -12 4123 -60 12 minecraft:white_concrete
+fill 4107 -60 -12 4123 -60 -12 minecraft:quartz_block
+fill 4107 -60 12 4123 -60 12 minecraft:quartz_block
+fill 4107 -60 -12 4107 -60 12 minecraft:quartz_block
+fill 4123 -60 -12 4123 -60 12 minecraft:quartz_block
+fill 4107 -60 -6 4123 -60 -6 minecraft:quartz_block
+fill 4107 -60 6 4123 -60 6 minecraft:quartz_block
+setblock 4107 -60 -12 minecraft:polished_andesite
+setblock 4108 -60 -12 minecraft:polished_andesite
+setblock 4107 -60 -11 minecraft:polished_andesite
+setblock 4108 -60 -11 minecraft:quartz_block
+setblock 4123 -60 -12 minecraft:polished_andesite
+setblock 4122 -60 -12 minecraft:polished_andesite
+setblock 4123 -60 -11 minecraft:polished_andesite
+setblock 4122 -60 -11 minecraft:quartz_block
+setblock 4107 -60 12 minecraft:polished_andesite
+setblock 4108 -60 12 minecraft:polished_andesite
+setblock 4107 -60 11 minecraft:polished_andesite
+setblock 4108 -60 11 minecraft:quartz_block
+setblock 4123 -60 12 minecraft:polished_andesite
+setblock 4122 -60 12 minecraft:polished_andesite
+setblock 4123 -60 11 minecraft:polished_andesite
+setblock 4122 -60 11 minecraft:quartz_block
+setblock 4110 -60 -10 minecraft:gold_block
+setblock 4110 -60 10 minecraft:gold_block
+setblock 4114 -60 -10 minecraft:gold_block
+setblock 4114 -60 10 minecraft:gold_block
+setblock 4116 -60 -10 minecraft:gold_block
+setblock 4116 -60 10 minecraft:gold_block
+setblock 4120 -60 -10 minecraft:gold_block
+setblock 4120 -60 10 minecraft:gold_block
+setblock 4109 -60 -9 minecraft:light_blue_concrete
+setblock 4121 -60 -9 minecraft:light_blue_concrete
+setblock 4109 -60 -3 minecraft:light_blue_concrete
+setblock 4121 -60 -3 minecraft:light_blue_concrete
+setblock 4109 -60 3 minecraft:light_blue_concrete
+setblock 4121 -60 3 minecraft:light_blue_concrete
+setblock 4109 -60 9 minecraft:light_blue_concrete
+setblock 4121 -60 9 minecraft:light_blue_concrete
+setblock 4109 -60 -1 minecraft:black_concrete
+setblock 4109 -60 0 minecraft:black_concrete
+setblock 4109 -60 1 minecraft:black_concrete
+setblock 4110 -60 -3 minecraft:black_concrete
+setblock 4110 -60 -2 minecraft:black_concrete
+setblock 4110 -60 -1 minecraft:white_concrete
+setblock 4110 -60 0 minecraft:black_concrete
+setblock 4110 -60 1 minecraft:red_concrete
+setblock 4110 -60 2 minecraft:black_concrete
+setblock 4110 -60 3 minecraft:black_concrete
+setblock 4111 -60 -4 minecraft:black_concrete
+setblock 4111 -60 -3 minecraft:white_concrete
+setblock 4111 -60 -2 minecraft:white_concrete
+setblock 4111 -60 -1 minecraft:white_concrete
+setblock 4111 -60 0 minecraft:black_concrete
+setblock 4111 -60 1 minecraft:red_concrete
+setblock 4111 -60 2 minecraft:red_concrete
+setblock 4111 -60 3 minecraft:red_concrete
+setblock 4111 -60 4 minecraft:black_concrete
+setblock 4112 -60 -5 minecraft:black_concrete
+setblock 4112 -60 -4 minecraft:white_concrete
+setblock 4112 -60 -3 minecraft:white_concrete
+setblock 4112 -60 -2 minecraft:white_concrete
+setblock 4112 -60 -1 minecraft:white_concrete
+setblock 4112 -60 0 minecraft:black_concrete
+setblock 4112 -60 1 minecraft:red_concrete
+setblock 4112 -60 2 minecraft:red_concrete
+setblock 4112 -60 3 minecraft:red_concrete
+setblock 4112 -60 4 minecraft:red_concrete
+setblock 4112 -60 5 minecraft:black_concrete
+setblock 4113 -60 -5 minecraft:black_concrete
+setblock 4113 -60 -4 minecraft:white_concrete
+setblock 4113 -60 -3 minecraft:white_concrete
+setblock 4113 -60 -2 minecraft:white_concrete
+setblock 4113 -60 -1 minecraft:black_concrete
+setblock 4113 -60 0 minecraft:black_concrete
+setblock 4113 -60 1 minecraft:black_concrete
+setblock 4113 -60 2 minecraft:red_concrete
+setblock 4113 -60 3 minecraft:red_concrete
+setblock 4113 -60 4 minecraft:red_concrete
+setblock 4113 -60 5 minecraft:black_concrete
+setblock 4114 -60 -6 minecraft:black_concrete
+setblock 4114 -60 -5 minecraft:white_concrete
+setblock 4114 -60 -4 minecraft:white_concrete
+setblock 4114 -60 -3 minecraft:white_concrete
+setblock 4114 -60 -2 minecraft:black_concrete
+setblock 4114 -60 -1 minecraft:white_concrete
+setblock 4114 -60 0 minecraft:white_concrete
+setblock 4114 -60 1 minecraft:white_concrete
+setblock 4114 -60 2 minecraft:black_concrete
+setblock 4114 -60 3 minecraft:red_concrete
+setblock 4114 -60 4 minecraft:red_concrete
+setblock 4114 -60 5 minecraft:red_concrete
+setblock 4114 -60 6 minecraft:black_concrete
+setblock 4115 -60 -6 minecraft:black_concrete
+setblock 4115 -60 -5 minecraft:white_concrete
+setblock 4115 -60 -4 minecraft:white_concrete
+setblock 4115 -60 -3 minecraft:white_concrete
+setblock 4115 -60 -2 minecraft:black_concrete
+setblock 4115 -60 -1 minecraft:white_concrete
+setblock 4115 -60 0 minecraft:white_concrete
+setblock 4115 -60 1 minecraft:white_concrete
+setblock 4115 -60 2 minecraft:black_concrete
+setblock 4115 -60 3 minecraft:red_concrete
+setblock 4115 -60 4 minecraft:red_concrete
+setblock 4115 -60 5 minecraft:red_concrete
+setblock 4115 -60 6 minecraft:black_concrete
+setblock 4116 -60 -6 minecraft:black_concrete
+setblock 4116 -60 -5 minecraft:white_concrete
+setblock 4116 -60 -4 minecraft:white_concrete
+setblock 4116 -60 -3 minecraft:white_concrete
+setblock 4116 -60 -2 minecraft:black_concrete
+setblock 4116 -60 -1 minecraft:white_concrete
+setblock 4116 -60 0 minecraft:white_concrete
+setblock 4116 -60 1 minecraft:white_concrete
+setblock 4116 -60 2 minecraft:black_concrete
+setblock 4116 -60 3 minecraft:red_concrete
+setblock 4116 -60 4 minecraft:red_concrete
+setblock 4116 -60 5 minecraft:red_concrete
+setblock 4116 -60 6 minecraft:black_concrete
+setblock 4117 -60 -5 minecraft:black_concrete
+setblock 4117 -60 -4 minecraft:white_concrete
+setblock 4117 -60 -3 minecraft:white_concrete
+setblock 4117 -60 -2 minecraft:white_concrete
+setblock 4117 -60 -1 minecraft:black_concrete
+setblock 4117 -60 0 minecraft:black_concrete
+setblock 4117 -60 1 minecraft:black_concrete
+setblock 4117 -60 2 minecraft:red_concrete
+setblock 4117 -60 3 minecraft:red_concrete
+setblock 4117 -60 4 minecraft:red_concrete
+setblock 4117 -60 5 minecraft:black_concrete
+setblock 4118 -60 -5 minecraft:black_concrete
+setblock 4118 -60 -4 minecraft:white_concrete
+setblock 4118 -60 -3 minecraft:white_concrete
+setblock 4118 -60 -2 minecraft:white_concrete
+setblock 4118 -60 -1 minecraft:white_concrete
+setblock 4118 -60 0 minecraft:black_concrete
+setblock 4118 -60 1 minecraft:red_concrete
+setblock 4118 -60 2 minecraft:red_concrete
+setblock 4118 -60 3 minecraft:red_concrete
+setblock 4118 -60 4 minecraft:red_concrete
+setblock 4118 -60 5 minecraft:black_concrete
+setblock 4119 -60 -4 minecraft:black_concrete
+setblock 4119 -60 -3 minecraft:white_concrete
+setblock 4119 -60 -2 minecraft:white_concrete
+setblock 4119 -60 -1 minecraft:white_concrete
+setblock 4119 -60 0 minecraft:black_concrete
+setblock 4119 -60 1 minecraft:red_concrete
+setblock 4119 -60 2 minecraft:red_concrete
+setblock 4119 -60 3 minecraft:red_concrete
+setblock 4119 -60 4 minecraft:black_concrete
+setblock 4120 -60 -3 minecraft:black_concrete
+setblock 4120 -60 -2 minecraft:black_concrete
+setblock 4120 -60 -1 minecraft:white_concrete
+setblock 4120 -60 0 minecraft:black_concrete
+setblock 4120 -60 1 minecraft:red_concrete
+setblock 4120 -60 2 minecraft:black_concrete
+setblock 4120 -60 3 minecraft:black_concrete
+setblock 4121 -60 -1 minecraft:black_concrete
+setblock 4121 -60 0 minecraft:black_concrete
+setblock 4121 -60 1 minecraft:black_concrete
+fill 4104 -59 -14 4104 -59 14 minecraft:dark_oak_planks
+fill 4105 -59 -14 4105 -59 14 minecraft:dark_oak_stairs[facing=west]
+fill 4126 -59 -14 4126 -59 14 minecraft:dark_oak_planks
+fill 4125 -59 -14 4125 -59 14 minecraft:dark_oak_stairs[facing=east]
+fill 4102 -59 -14 4103 -59 14 minecraft:dark_oak_planks
+fill 4102 -58 -14 4102 -58 14 minecraft:dark_oak_planks
+fill 4103 -58 -14 4103 -58 14 minecraft:dark_oak_stairs[facing=west]
+fill 4127 -59 -14 4128 -59 14 minecraft:dark_oak_planks
+fill 4128 -58 -14 4128 -58 14 minecraft:dark_oak_planks
+fill 4127 -58 -14 4127 -58 14 minecraft:dark_oak_stairs[facing=east]
+fill 4101 -59 -14 4101 -58 14 minecraft:dark_oak_planks
+fill 4101 -57 -14 4101 -57 14 minecraft:dark_oak_stairs[facing=west]
+fill 4129 -59 -14 4129 -58 14 minecraft:dark_oak_planks
+fill 4129 -57 -14 4129 -57 14 minecraft:dark_oak_stairs[facing=east]
+fill 4112 -60 13 4118 -60 16 minecraft:quartz_block
+fill 4112 -59 16 4118 -59 16 minecraft:gold_block
+fill 4115 -60 -17 4115 -60 -17 minecraft:orange_stained_glass
+summon minecraft:text_display 4115.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4115.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"1세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+setblock 4102 -55 -16 minecraft:light[level=15]
+setblock 4102 -55 -12 minecraft:light[level=15]
+setblock 4102 -55 -8 minecraft:light[level=15]
+setblock 4102 -55 -4 minecraft:light[level=15]
+setblock 4102 -55 0 minecraft:light[level=15]
+setblock 4102 -55 4 minecraft:light[level=15]
+setblock 4102 -55 8 minecraft:light[level=15]
+setblock 4102 -55 12 minecraft:light[level=15]
+setblock 4102 -55 16 minecraft:light[level=15]
+setblock 4106 -55 -16 minecraft:light[level=15]
+setblock 4106 -55 -12 minecraft:light[level=15]
+setblock 4106 -55 -8 minecraft:light[level=15]
+setblock 4106 -55 -4 minecraft:light[level=15]
+setblock 4106 -55 0 minecraft:light[level=15]
+setblock 4106 -55 4 minecraft:light[level=15]
+setblock 4106 -55 8 minecraft:light[level=15]
+setblock 4106 -55 12 minecraft:light[level=15]
+setblock 4106 -55 16 minecraft:light[level=15]
+setblock 4110 -55 -16 minecraft:light[level=15]
+setblock 4110 -55 -12 minecraft:light[level=15]
+setblock 4110 -55 -8 minecraft:light[level=15]
+setblock 4110 -55 -4 minecraft:light[level=15]
+setblock 4110 -55 0 minecraft:light[level=15]
+setblock 4110 -55 4 minecraft:light[level=15]
+setblock 4110 -55 8 minecraft:light[level=15]
+setblock 4110 -55 12 minecraft:light[level=15]
+setblock 4110 -55 16 minecraft:light[level=15]
+setblock 4114 -55 -16 minecraft:light[level=15]
+setblock 4114 -55 -12 minecraft:light[level=15]
+setblock 4114 -55 -8 minecraft:light[level=15]
+setblock 4114 -55 -4 minecraft:light[level=15]
+setblock 4114 -55 0 minecraft:light[level=15]
+setblock 4114 -55 4 minecraft:light[level=15]
+setblock 4114 -55 8 minecraft:light[level=15]
+setblock 4114 -55 12 minecraft:light[level=15]
+setblock 4114 -55 16 minecraft:light[level=15]
+setblock 4118 -55 -16 minecraft:light[level=15]
+setblock 4118 -55 -12 minecraft:light[level=15]
+setblock 4118 -55 -8 minecraft:light[level=15]
+setblock 4118 -55 -4 minecraft:light[level=15]
+setblock 4118 -55 0 minecraft:light[level=15]
+setblock 4118 -55 4 minecraft:light[level=15]
+setblock 4118 -55 8 minecraft:light[level=15]
+setblock 4118 -55 12 minecraft:light[level=15]
+setblock 4118 -55 16 minecraft:light[level=15]
+setblock 4122 -55 -16 minecraft:light[level=15]
+setblock 4122 -55 -12 minecraft:light[level=15]
+setblock 4122 -55 -8 minecraft:light[level=15]
+setblock 4122 -55 -4 minecraft:light[level=15]
+setblock 4122 -55 0 minecraft:light[level=15]
+setblock 4122 -55 4 minecraft:light[level=15]
+setblock 4122 -55 8 minecraft:light[level=15]
+setblock 4122 -55 12 minecraft:light[level=15]
+setblock 4122 -55 16 minecraft:light[level=15]
+setblock 4126 -55 -16 minecraft:light[level=15]
+setblock 4126 -55 -12 minecraft:light[level=15]
+setblock 4126 -55 -8 minecraft:light[level=15]
+setblock 4126 -55 -4 minecraft:light[level=15]
+setblock 4126 -55 0 minecraft:light[level=15]
+setblock 4126 -55 4 minecraft:light[level=15]
+setblock 4126 -55 8 minecraft:light[level=15]
+setblock 4126 -55 12 minecraft:light[level=15]
+setblock 4126 -55 16 minecraft:light[level=15]
+setblock 4102 -50 -16 minecraft:light[level=15]
+setblock 4102 -50 -10 minecraft:light[level=15]
+setblock 4102 -50 -4 minecraft:light[level=15]
+setblock 4102 -50 2 minecraft:light[level=15]
+setblock 4102 -50 8 minecraft:light[level=15]
+setblock 4102 -50 14 minecraft:light[level=15]
+setblock 4108 -50 -16 minecraft:light[level=15]
+setblock 4108 -50 -10 minecraft:light[level=15]
+setblock 4108 -50 -4 minecraft:light[level=15]
+setblock 4108 -50 2 minecraft:light[level=15]
+setblock 4108 -50 8 minecraft:light[level=15]
+setblock 4108 -50 14 minecraft:light[level=15]
+setblock 4114 -50 -16 minecraft:light[level=15]
+setblock 4114 -50 -10 minecraft:light[level=15]
+setblock 4114 -50 -4 minecraft:light[level=15]
+setblock 4114 -50 2 minecraft:light[level=15]
+setblock 4114 -50 8 minecraft:light[level=15]
+setblock 4114 -50 14 minecraft:light[level=15]
+setblock 4120 -50 -16 minecraft:light[level=15]
+setblock 4120 -50 -10 minecraft:light[level=15]
+setblock 4120 -50 -4 minecraft:light[level=15]
+setblock 4120 -50 2 minecraft:light[level=15]
+setblock 4120 -50 8 minecraft:light[level=15]
+setblock 4120 -50 14 minecraft:light[level=15]
+setblock 4126 -50 -16 minecraft:light[level=15]
+setblock 4126 -50 -10 minecraft:light[level=15]
+setblock 4126 -50 -4 minecraft:light[level=15]
+setblock 4126 -50 2 minecraft:light[level=15]
+setblock 4126 -50 8 minecraft:light[level=15]
+setblock 4126 -50 14 minecraft:light[level=15]
+# ── 12번 경기장 (세대) ──
+fill 4150 -61 -18 4180 -61 18 minecraft:bedrock
+fill 4150 -60 -18 4180 -60 18 minecraft:quartz_bricks
+fill 4151 -60 -17 4179 -60 17 minecraft:polished_andesite
+fill 4150 -59 -18 4180 -58 -18 minecraft:polished_blackstone_bricks
+fill 4150 -59 18 4180 -58 18 minecraft:polished_blackstone_bricks
+fill 4150 -59 -18 4150 -58 18 minecraft:polished_blackstone_bricks
+fill 4180 -59 -18 4180 -58 18 minecraft:polished_blackstone_bricks
+fill 4150 -57 -18 4180 -48 -18 minecraft:quartz_bricks
+fill 4150 -57 18 4180 -48 18 minecraft:quartz_bricks
+fill 4150 -57 -18 4150 -48 18 minecraft:quartz_bricks
+fill 4180 -57 -18 4180 -48 18 minecraft:quartz_bricks
+fill 4150 -59 -18 4150 -48 -18 minecraft:quartz_pillar
+fill 4150 -59 18 4150 -48 18 minecraft:quartz_pillar
+fill 4155 -59 -18 4155 -48 -18 minecraft:quartz_pillar
+fill 4155 -59 18 4155 -48 18 minecraft:quartz_pillar
+fill 4160 -59 -18 4160 -48 -18 minecraft:quartz_pillar
+fill 4160 -59 18 4160 -48 18 minecraft:quartz_pillar
+fill 4165 -59 -18 4165 -48 -18 minecraft:quartz_pillar
+fill 4165 -59 18 4165 -48 18 minecraft:quartz_pillar
+fill 4170 -59 -18 4170 -48 -18 minecraft:quartz_pillar
+fill 4170 -59 18 4170 -48 18 minecraft:quartz_pillar
+fill 4175 -59 -18 4175 -48 -18 minecraft:quartz_pillar
+fill 4175 -59 18 4175 -48 18 minecraft:quartz_pillar
+fill 4180 -59 -18 4180 -48 -18 minecraft:quartz_pillar
+fill 4180 -59 18 4180 -48 18 minecraft:quartz_pillar
+fill 4150 -59 -18 4150 -48 -18 minecraft:quartz_pillar
+fill 4180 -59 -18 4180 -48 -18 minecraft:quartz_pillar
+fill 4150 -59 -12 4150 -48 -12 minecraft:quartz_pillar
+fill 4180 -59 -12 4180 -48 -12 minecraft:quartz_pillar
+fill 4150 -59 -6 4150 -48 -6 minecraft:quartz_pillar
+fill 4180 -59 -6 4180 -48 -6 minecraft:quartz_pillar
+fill 4150 -59 0 4150 -48 0 minecraft:quartz_pillar
+fill 4180 -59 0 4180 -48 0 minecraft:quartz_pillar
+fill 4150 -59 6 4150 -48 6 minecraft:quartz_pillar
+fill 4180 -59 6 4180 -48 6 minecraft:quartz_pillar
+fill 4150 -59 12 4150 -48 12 minecraft:quartz_pillar
+fill 4180 -59 12 4180 -48 12 minecraft:quartz_pillar
+fill 4150 -59 18 4150 -48 18 minecraft:quartz_pillar
+fill 4180 -59 18 4180 -48 18 minecraft:quartz_pillar
+fill 4150 -47 -18 4180 -47 18 minecraft:black_concrete
+fill 4151 -47 -17 4179 -47 -17 minecraft:sea_lantern
+fill 4151 -47 -15 4179 -47 -15 minecraft:sea_lantern
+fill 4151 -47 -13 4179 -47 -13 minecraft:sea_lantern
+fill 4151 -47 -11 4179 -47 -11 minecraft:sea_lantern
+fill 4151 -47 -9 4179 -47 -9 minecraft:sea_lantern
+fill 4151 -47 -7 4179 -47 -7 minecraft:sea_lantern
+fill 4151 -47 -5 4179 -47 -5 minecraft:sea_lantern
+fill 4151 -47 -3 4179 -47 -3 minecraft:sea_lantern
+fill 4151 -47 -1 4179 -47 -1 minecraft:sea_lantern
+fill 4151 -47 1 4179 -47 1 minecraft:sea_lantern
+fill 4151 -47 3 4179 -47 3 minecraft:sea_lantern
+fill 4151 -47 5 4179 -47 5 minecraft:sea_lantern
+fill 4151 -47 7 4179 -47 7 minecraft:sea_lantern
+fill 4151 -47 9 4179 -47 9 minecraft:sea_lantern
+fill 4151 -47 11 4179 -47 11 minecraft:sea_lantern
+fill 4151 -47 13 4179 -47 13 minecraft:sea_lantern
+fill 4151 -47 15 4179 -47 15 minecraft:sea_lantern
+fill 4151 -47 17 4179 -47 17 minecraft:sea_lantern
+setblock 4151 -54 -15 minecraft:lantern
+setblock 4179 -54 -15 minecraft:lantern
+setblock 4151 -54 -9 minecraft:lantern
+setblock 4179 -54 -9 minecraft:lantern
+setblock 4151 -54 -3 minecraft:lantern
+setblock 4179 -54 -3 minecraft:lantern
+setblock 4151 -54 3 minecraft:lantern
+setblock 4179 -54 3 minecraft:lantern
+setblock 4151 -54 9 minecraft:lantern
+setblock 4179 -54 9 minecraft:lantern
+setblock 4151 -54 15 minecraft:lantern
+setblock 4179 -54 15 minecraft:lantern
+fill 4157 -60 -12 4173 -60 12 minecraft:white_concrete
+fill 4157 -60 -12 4173 -60 -12 minecraft:quartz_block
+fill 4157 -60 12 4173 -60 12 minecraft:quartz_block
+fill 4157 -60 -12 4157 -60 12 minecraft:quartz_block
+fill 4173 -60 -12 4173 -60 12 minecraft:quartz_block
+fill 4157 -60 -6 4173 -60 -6 minecraft:quartz_block
+fill 4157 -60 6 4173 -60 6 minecraft:quartz_block
+setblock 4157 -60 -12 minecraft:polished_andesite
+setblock 4158 -60 -12 minecraft:polished_andesite
+setblock 4157 -60 -11 minecraft:polished_andesite
+setblock 4158 -60 -11 minecraft:quartz_block
+setblock 4173 -60 -12 minecraft:polished_andesite
+setblock 4172 -60 -12 minecraft:polished_andesite
+setblock 4173 -60 -11 minecraft:polished_andesite
+setblock 4172 -60 -11 minecraft:quartz_block
+setblock 4157 -60 12 minecraft:polished_andesite
+setblock 4158 -60 12 minecraft:polished_andesite
+setblock 4157 -60 11 minecraft:polished_andesite
+setblock 4158 -60 11 minecraft:quartz_block
+setblock 4173 -60 12 minecraft:polished_andesite
+setblock 4172 -60 12 minecraft:polished_andesite
+setblock 4173 -60 11 minecraft:polished_andesite
+setblock 4172 -60 11 minecraft:quartz_block
+setblock 4160 -60 -10 minecraft:gold_block
+setblock 4160 -60 10 minecraft:gold_block
+setblock 4164 -60 -10 minecraft:gold_block
+setblock 4164 -60 10 minecraft:gold_block
+setblock 4166 -60 -10 minecraft:gold_block
+setblock 4166 -60 10 minecraft:gold_block
+setblock 4170 -60 -10 minecraft:gold_block
+setblock 4170 -60 10 minecraft:gold_block
+setblock 4159 -60 -9 minecraft:light_blue_concrete
+setblock 4171 -60 -9 minecraft:light_blue_concrete
+setblock 4159 -60 -3 minecraft:light_blue_concrete
+setblock 4171 -60 -3 minecraft:light_blue_concrete
+setblock 4159 -60 3 minecraft:light_blue_concrete
+setblock 4171 -60 3 minecraft:light_blue_concrete
+setblock 4159 -60 9 minecraft:light_blue_concrete
+setblock 4171 -60 9 minecraft:light_blue_concrete
+setblock 4159 -60 -1 minecraft:black_concrete
+setblock 4159 -60 0 minecraft:black_concrete
+setblock 4159 -60 1 minecraft:black_concrete
+setblock 4160 -60 -3 minecraft:black_concrete
+setblock 4160 -60 -2 minecraft:black_concrete
+setblock 4160 -60 -1 minecraft:white_concrete
+setblock 4160 -60 0 minecraft:black_concrete
+setblock 4160 -60 1 minecraft:red_concrete
+setblock 4160 -60 2 minecraft:black_concrete
+setblock 4160 -60 3 minecraft:black_concrete
+setblock 4161 -60 -4 minecraft:black_concrete
+setblock 4161 -60 -3 minecraft:white_concrete
+setblock 4161 -60 -2 minecraft:white_concrete
+setblock 4161 -60 -1 minecraft:white_concrete
+setblock 4161 -60 0 minecraft:black_concrete
+setblock 4161 -60 1 minecraft:red_concrete
+setblock 4161 -60 2 minecraft:red_concrete
+setblock 4161 -60 3 minecraft:red_concrete
+setblock 4161 -60 4 minecraft:black_concrete
+setblock 4162 -60 -5 minecraft:black_concrete
+setblock 4162 -60 -4 minecraft:white_concrete
+setblock 4162 -60 -3 minecraft:white_concrete
+setblock 4162 -60 -2 minecraft:white_concrete
+setblock 4162 -60 -1 minecraft:white_concrete
+setblock 4162 -60 0 minecraft:black_concrete
+setblock 4162 -60 1 minecraft:red_concrete
+setblock 4162 -60 2 minecraft:red_concrete
+setblock 4162 -60 3 minecraft:red_concrete
+setblock 4162 -60 4 minecraft:red_concrete
+setblock 4162 -60 5 minecraft:black_concrete
+setblock 4163 -60 -5 minecraft:black_concrete
+setblock 4163 -60 -4 minecraft:white_concrete
+setblock 4163 -60 -3 minecraft:white_concrete
+setblock 4163 -60 -2 minecraft:white_concrete
+setblock 4163 -60 -1 minecraft:black_concrete
+setblock 4163 -60 0 minecraft:black_concrete
+setblock 4163 -60 1 minecraft:black_concrete
+setblock 4163 -60 2 minecraft:red_concrete
+setblock 4163 -60 3 minecraft:red_concrete
+setblock 4163 -60 4 minecraft:red_concrete
+setblock 4163 -60 5 minecraft:black_concrete
+setblock 4164 -60 -6 minecraft:black_concrete
+setblock 4164 -60 -5 minecraft:white_concrete
+setblock 4164 -60 -4 minecraft:white_concrete
+setblock 4164 -60 -3 minecraft:white_concrete
+setblock 4164 -60 -2 minecraft:black_concrete
+setblock 4164 -60 -1 minecraft:white_concrete
+setblock 4164 -60 0 minecraft:white_concrete
+setblock 4164 -60 1 minecraft:white_concrete
+setblock 4164 -60 2 minecraft:black_concrete
+setblock 4164 -60 3 minecraft:red_concrete
+setblock 4164 -60 4 minecraft:red_concrete
+setblock 4164 -60 5 minecraft:red_concrete
+setblock 4164 -60 6 minecraft:black_concrete
+setblock 4165 -60 -6 minecraft:black_concrete
+setblock 4165 -60 -5 minecraft:white_concrete
+setblock 4165 -60 -4 minecraft:white_concrete
+setblock 4165 -60 -3 minecraft:white_concrete
+setblock 4165 -60 -2 minecraft:black_concrete
+setblock 4165 -60 -1 minecraft:white_concrete
+setblock 4165 -60 0 minecraft:white_concrete
+setblock 4165 -60 1 minecraft:white_concrete
+setblock 4165 -60 2 minecraft:black_concrete
+setblock 4165 -60 3 minecraft:red_concrete
+setblock 4165 -60 4 minecraft:red_concrete
+setblock 4165 -60 5 minecraft:red_concrete
+setblock 4165 -60 6 minecraft:black_concrete
+setblock 4166 -60 -6 minecraft:black_concrete
+setblock 4166 -60 -5 minecraft:white_concrete
+setblock 4166 -60 -4 minecraft:white_concrete
+setblock 4166 -60 -3 minecraft:white_concrete
+setblock 4166 -60 -2 minecraft:black_concrete
+setblock 4166 -60 -1 minecraft:white_concrete
+setblock 4166 -60 0 minecraft:white_concrete
+setblock 4166 -60 1 minecraft:white_concrete
+setblock 4166 -60 2 minecraft:black_concrete
+setblock 4166 -60 3 minecraft:red_concrete
+setblock 4166 -60 4 minecraft:red_concrete
+setblock 4166 -60 5 minecraft:red_concrete
+setblock 4166 -60 6 minecraft:black_concrete
+setblock 4167 -60 -5 minecraft:black_concrete
+setblock 4167 -60 -4 minecraft:white_concrete
+setblock 4167 -60 -3 minecraft:white_concrete
+setblock 4167 -60 -2 minecraft:white_concrete
+setblock 4167 -60 -1 minecraft:black_concrete
+setblock 4167 -60 0 minecraft:black_concrete
+setblock 4167 -60 1 minecraft:black_concrete
+setblock 4167 -60 2 minecraft:red_concrete
+setblock 4167 -60 3 minecraft:red_concrete
+setblock 4167 -60 4 minecraft:red_concrete
+setblock 4167 -60 5 minecraft:black_concrete
+setblock 4168 -60 -5 minecraft:black_concrete
+setblock 4168 -60 -4 minecraft:white_concrete
+setblock 4168 -60 -3 minecraft:white_concrete
+setblock 4168 -60 -2 minecraft:white_concrete
+setblock 4168 -60 -1 minecraft:white_concrete
+setblock 4168 -60 0 minecraft:black_concrete
+setblock 4168 -60 1 minecraft:red_concrete
+setblock 4168 -60 2 minecraft:red_concrete
+setblock 4168 -60 3 minecraft:red_concrete
+setblock 4168 -60 4 minecraft:red_concrete
+setblock 4168 -60 5 minecraft:black_concrete
+setblock 4169 -60 -4 minecraft:black_concrete
+setblock 4169 -60 -3 minecraft:white_concrete
+setblock 4169 -60 -2 minecraft:white_concrete
+setblock 4169 -60 -1 minecraft:white_concrete
+setblock 4169 -60 0 minecraft:black_concrete
+setblock 4169 -60 1 minecraft:red_concrete
+setblock 4169 -60 2 minecraft:red_concrete
+setblock 4169 -60 3 minecraft:red_concrete
+setblock 4169 -60 4 minecraft:black_concrete
+setblock 4170 -60 -3 minecraft:black_concrete
+setblock 4170 -60 -2 minecraft:black_concrete
+setblock 4170 -60 -1 minecraft:white_concrete
+setblock 4170 -60 0 minecraft:black_concrete
+setblock 4170 -60 1 minecraft:red_concrete
+setblock 4170 -60 2 minecraft:black_concrete
+setblock 4170 -60 3 minecraft:black_concrete
+setblock 4171 -60 -1 minecraft:black_concrete
+setblock 4171 -60 0 minecraft:black_concrete
+setblock 4171 -60 1 minecraft:black_concrete
+fill 4154 -59 -14 4154 -59 14 minecraft:dark_oak_planks
+fill 4155 -59 -14 4155 -59 14 minecraft:dark_oak_stairs[facing=west]
+fill 4176 -59 -14 4176 -59 14 minecraft:dark_oak_planks
+fill 4175 -59 -14 4175 -59 14 minecraft:dark_oak_stairs[facing=east]
+fill 4152 -59 -14 4153 -59 14 minecraft:dark_oak_planks
+fill 4152 -58 -14 4152 -58 14 minecraft:dark_oak_planks
+fill 4153 -58 -14 4153 -58 14 minecraft:dark_oak_stairs[facing=west]
+fill 4177 -59 -14 4178 -59 14 minecraft:dark_oak_planks
+fill 4178 -58 -14 4178 -58 14 minecraft:dark_oak_planks
+fill 4177 -58 -14 4177 -58 14 minecraft:dark_oak_stairs[facing=east]
+fill 4151 -59 -14 4151 -58 14 minecraft:dark_oak_planks
+fill 4151 -57 -14 4151 -57 14 minecraft:dark_oak_stairs[facing=west]
+fill 4179 -59 -14 4179 -58 14 minecraft:dark_oak_planks
+fill 4179 -57 -14 4179 -57 14 minecraft:dark_oak_stairs[facing=east]
+fill 4162 -60 13 4168 -60 16 minecraft:quartz_block
+fill 4162 -59 16 4168 -59 16 minecraft:gold_block
+fill 4165 -60 -17 4165 -60 -17 minecraft:orange_stained_glass
+summon minecraft:text_display 4165.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4165.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"2세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+setblock 4152 -55 -16 minecraft:light[level=15]
+setblock 4152 -55 -12 minecraft:light[level=15]
+setblock 4152 -55 -8 minecraft:light[level=15]
+setblock 4152 -55 -4 minecraft:light[level=15]
+setblock 4152 -55 0 minecraft:light[level=15]
+setblock 4152 -55 4 minecraft:light[level=15]
+setblock 4152 -55 8 minecraft:light[level=15]
+setblock 4152 -55 12 minecraft:light[level=15]
+setblock 4152 -55 16 minecraft:light[level=15]
+setblock 4156 -55 -16 minecraft:light[level=15]
+setblock 4156 -55 -12 minecraft:light[level=15]
+setblock 4156 -55 -8 minecraft:light[level=15]
+setblock 4156 -55 -4 minecraft:light[level=15]
+setblock 4156 -55 0 minecraft:light[level=15]
+setblock 4156 -55 4 minecraft:light[level=15]
+setblock 4156 -55 8 minecraft:light[level=15]
+setblock 4156 -55 12 minecraft:light[level=15]
+setblock 4156 -55 16 minecraft:light[level=15]
+setblock 4160 -55 -16 minecraft:light[level=15]
+setblock 4160 -55 -12 minecraft:light[level=15]
+setblock 4160 -55 -8 minecraft:light[level=15]
+setblock 4160 -55 -4 minecraft:light[level=15]
+setblock 4160 -55 0 minecraft:light[level=15]
+setblock 4160 -55 4 minecraft:light[level=15]
+setblock 4160 -55 8 minecraft:light[level=15]
+setblock 4160 -55 12 minecraft:light[level=15]
+setblock 4160 -55 16 minecraft:light[level=15]
+setblock 4164 -55 -16 minecraft:light[level=15]
+setblock 4164 -55 -12 minecraft:light[level=15]
+setblock 4164 -55 -8 minecraft:light[level=15]
+setblock 4164 -55 -4 minecraft:light[level=15]
+setblock 4164 -55 0 minecraft:light[level=15]
+setblock 4164 -55 4 minecraft:light[level=15]
+setblock 4164 -55 8 minecraft:light[level=15]
+setblock 4164 -55 12 minecraft:light[level=15]
+setblock 4164 -55 16 minecraft:light[level=15]
+setblock 4168 -55 -16 minecraft:light[level=15]
+setblock 4168 -55 -12 minecraft:light[level=15]
+setblock 4168 -55 -8 minecraft:light[level=15]
+setblock 4168 -55 -4 minecraft:light[level=15]
+setblock 4168 -55 0 minecraft:light[level=15]
+setblock 4168 -55 4 minecraft:light[level=15]
+setblock 4168 -55 8 minecraft:light[level=15]
+setblock 4168 -55 12 minecraft:light[level=15]
+setblock 4168 -55 16 minecraft:light[level=15]
+setblock 4172 -55 -16 minecraft:light[level=15]
+setblock 4172 -55 -12 minecraft:light[level=15]
+setblock 4172 -55 -8 minecraft:light[level=15]
+setblock 4172 -55 -4 minecraft:light[level=15]
+setblock 4172 -55 0 minecraft:light[level=15]
+setblock 4172 -55 4 minecraft:light[level=15]
+setblock 4172 -55 8 minecraft:light[level=15]
+setblock 4172 -55 12 minecraft:light[level=15]
+setblock 4172 -55 16 minecraft:light[level=15]
+setblock 4176 -55 -16 minecraft:light[level=15]
+setblock 4176 -55 -12 minecraft:light[level=15]
+setblock 4176 -55 -8 minecraft:light[level=15]
+setblock 4176 -55 -4 minecraft:light[level=15]
+setblock 4176 -55 0 minecraft:light[level=15]
+setblock 4176 -55 4 minecraft:light[level=15]
+setblock 4176 -55 8 minecraft:light[level=15]
+setblock 4176 -55 12 minecraft:light[level=15]
+setblock 4176 -55 16 minecraft:light[level=15]
+setblock 4152 -50 -16 minecraft:light[level=15]
+setblock 4152 -50 -10 minecraft:light[level=15]
+setblock 4152 -50 -4 minecraft:light[level=15]
+setblock 4152 -50 2 minecraft:light[level=15]
+setblock 4152 -50 8 minecraft:light[level=15]
+setblock 4152 -50 14 minecraft:light[level=15]
+setblock 4158 -50 -16 minecraft:light[level=15]
+setblock 4158 -50 -10 minecraft:light[level=15]
+setblock 4158 -50 -4 minecraft:light[level=15]
+setblock 4158 -50 2 minecraft:light[level=15]
+setblock 4158 -50 8 minecraft:light[level=15]
+setblock 4158 -50 14 minecraft:light[level=15]
+setblock 4164 -50 -16 minecraft:light[level=15]
+setblock 4164 -50 -10 minecraft:light[level=15]
+setblock 4164 -50 -4 minecraft:light[level=15]
+setblock 4164 -50 2 minecraft:light[level=15]
+setblock 4164 -50 8 minecraft:light[level=15]
+setblock 4164 -50 14 minecraft:light[level=15]
+setblock 4170 -50 -16 minecraft:light[level=15]
+setblock 4170 -50 -10 minecraft:light[level=15]
+setblock 4170 -50 -4 minecraft:light[level=15]
+setblock 4170 -50 2 minecraft:light[level=15]
+setblock 4170 -50 8 minecraft:light[level=15]
+setblock 4170 -50 14 minecraft:light[level=15]
+setblock 4176 -50 -16 minecraft:light[level=15]
+setblock 4176 -50 -10 minecraft:light[level=15]
+setblock 4176 -50 -4 minecraft:light[level=15]
+setblock 4176 -50 2 minecraft:light[level=15]
+setblock 4176 -50 8 minecraft:light[level=15]
+setblock 4176 -50 14 minecraft:light[level=15]
+# ── 13번 경기장 (세대) ──
+fill 4200 -61 -18 4230 -61 18 minecraft:bedrock
+fill 4200 -60 -18 4230 -60 18 minecraft:quartz_bricks
+fill 4201 -60 -17 4229 -60 17 minecraft:polished_andesite
+fill 4200 -59 -18 4230 -58 -18 minecraft:polished_blackstone_bricks
+fill 4200 -59 18 4230 -58 18 minecraft:polished_blackstone_bricks
+fill 4200 -59 -18 4200 -58 18 minecraft:polished_blackstone_bricks
+fill 4230 -59 -18 4230 -58 18 minecraft:polished_blackstone_bricks
+fill 4200 -57 -18 4230 -48 -18 minecraft:quartz_bricks
+fill 4200 -57 18 4230 -48 18 minecraft:quartz_bricks
+fill 4200 -57 -18 4200 -48 18 minecraft:quartz_bricks
+fill 4230 -57 -18 4230 -48 18 minecraft:quartz_bricks
+fill 4200 -59 -18 4200 -48 -18 minecraft:quartz_pillar
+fill 4200 -59 18 4200 -48 18 minecraft:quartz_pillar
+fill 4205 -59 -18 4205 -48 -18 minecraft:quartz_pillar
+fill 4205 -59 18 4205 -48 18 minecraft:quartz_pillar
+fill 4210 -59 -18 4210 -48 -18 minecraft:quartz_pillar
+fill 4210 -59 18 4210 -48 18 minecraft:quartz_pillar
+fill 4215 -59 -18 4215 -48 -18 minecraft:quartz_pillar
+fill 4215 -59 18 4215 -48 18 minecraft:quartz_pillar
+fill 4220 -59 -18 4220 -48 -18 minecraft:quartz_pillar
+fill 4220 -59 18 4220 -48 18 minecraft:quartz_pillar
+fill 4225 -59 -18 4225 -48 -18 minecraft:quartz_pillar
+fill 4225 -59 18 4225 -48 18 minecraft:quartz_pillar
+fill 4230 -59 -18 4230 -48 -18 minecraft:quartz_pillar
+fill 4230 -59 18 4230 -48 18 minecraft:quartz_pillar
+fill 4200 -59 -18 4200 -48 -18 minecraft:quartz_pillar
+fill 4230 -59 -18 4230 -48 -18 minecraft:quartz_pillar
+fill 4200 -59 -12 4200 -48 -12 minecraft:quartz_pillar
+fill 4230 -59 -12 4230 -48 -12 minecraft:quartz_pillar
+fill 4200 -59 -6 4200 -48 -6 minecraft:quartz_pillar
+fill 4230 -59 -6 4230 -48 -6 minecraft:quartz_pillar
+fill 4200 -59 0 4200 -48 0 minecraft:quartz_pillar
+fill 4230 -59 0 4230 -48 0 minecraft:quartz_pillar
+fill 4200 -59 6 4200 -48 6 minecraft:quartz_pillar
+fill 4230 -59 6 4230 -48 6 minecraft:quartz_pillar
+fill 4200 -59 12 4200 -48 12 minecraft:quartz_pillar
+fill 4230 -59 12 4230 -48 12 minecraft:quartz_pillar
+fill 4200 -59 18 4200 -48 18 minecraft:quartz_pillar
+fill 4230 -59 18 4230 -48 18 minecraft:quartz_pillar
+fill 4200 -47 -18 4230 -47 18 minecraft:black_concrete
+fill 4201 -47 -17 4229 -47 -17 minecraft:sea_lantern
+fill 4201 -47 -15 4229 -47 -15 minecraft:sea_lantern
+fill 4201 -47 -13 4229 -47 -13 minecraft:sea_lantern
+fill 4201 -47 -11 4229 -47 -11 minecraft:sea_lantern
+fill 4201 -47 -9 4229 -47 -9 minecraft:sea_lantern
+fill 4201 -47 -7 4229 -47 -7 minecraft:sea_lantern
+fill 4201 -47 -5 4229 -47 -5 minecraft:sea_lantern
+fill 4201 -47 -3 4229 -47 -3 minecraft:sea_lantern
+fill 4201 -47 -1 4229 -47 -1 minecraft:sea_lantern
+fill 4201 -47 1 4229 -47 1 minecraft:sea_lantern
+fill 4201 -47 3 4229 -47 3 minecraft:sea_lantern
+fill 4201 -47 5 4229 -47 5 minecraft:sea_lantern
+fill 4201 -47 7 4229 -47 7 minecraft:sea_lantern
+fill 4201 -47 9 4229 -47 9 minecraft:sea_lantern
+fill 4201 -47 11 4229 -47 11 minecraft:sea_lantern
+fill 4201 -47 13 4229 -47 13 minecraft:sea_lantern
+fill 4201 -47 15 4229 -47 15 minecraft:sea_lantern
+fill 4201 -47 17 4229 -47 17 minecraft:sea_lantern
+setblock 4201 -54 -15 minecraft:lantern
+setblock 4229 -54 -15 minecraft:lantern
+setblock 4201 -54 -9 minecraft:lantern
+setblock 4229 -54 -9 minecraft:lantern
+setblock 4201 -54 -3 minecraft:lantern
+setblock 4229 -54 -3 minecraft:lantern
+setblock 4201 -54 3 minecraft:lantern
+setblock 4229 -54 3 minecraft:lantern
+setblock 4201 -54 9 minecraft:lantern
+setblock 4229 -54 9 minecraft:lantern
+setblock 4201 -54 15 minecraft:lantern
+setblock 4229 -54 15 minecraft:lantern
+fill 4207 -60 -12 4223 -60 12 minecraft:white_concrete
+fill 4207 -60 -12 4223 -60 -12 minecraft:quartz_block
+fill 4207 -60 12 4223 -60 12 minecraft:quartz_block
+fill 4207 -60 -12 4207 -60 12 minecraft:quartz_block
+fill 4223 -60 -12 4223 -60 12 minecraft:quartz_block
+fill 4207 -60 -6 4223 -60 -6 minecraft:quartz_block
+fill 4207 -60 6 4223 -60 6 minecraft:quartz_block
+setblock 4207 -60 -12 minecraft:polished_andesite
+setblock 4208 -60 -12 minecraft:polished_andesite
+setblock 4207 -60 -11 minecraft:polished_andesite
+setblock 4208 -60 -11 minecraft:quartz_block
+setblock 4223 -60 -12 minecraft:polished_andesite
+setblock 4222 -60 -12 minecraft:polished_andesite
+setblock 4223 -60 -11 minecraft:polished_andesite
+setblock 4222 -60 -11 minecraft:quartz_block
+setblock 4207 -60 12 minecraft:polished_andesite
+setblock 4208 -60 12 minecraft:polished_andesite
+setblock 4207 -60 11 minecraft:polished_andesite
+setblock 4208 -60 11 minecraft:quartz_block
+setblock 4223 -60 12 minecraft:polished_andesite
+setblock 4222 -60 12 minecraft:polished_andesite
+setblock 4223 -60 11 minecraft:polished_andesite
+setblock 4222 -60 11 minecraft:quartz_block
+setblock 4210 -60 -10 minecraft:gold_block
+setblock 4210 -60 10 minecraft:gold_block
+setblock 4214 -60 -10 minecraft:gold_block
+setblock 4214 -60 10 minecraft:gold_block
+setblock 4216 -60 -10 minecraft:gold_block
+setblock 4216 -60 10 minecraft:gold_block
+setblock 4220 -60 -10 minecraft:gold_block
+setblock 4220 -60 10 minecraft:gold_block
+setblock 4209 -60 -9 minecraft:light_blue_concrete
+setblock 4221 -60 -9 minecraft:light_blue_concrete
+setblock 4209 -60 -3 minecraft:light_blue_concrete
+setblock 4221 -60 -3 minecraft:light_blue_concrete
+setblock 4209 -60 3 minecraft:light_blue_concrete
+setblock 4221 -60 3 minecraft:light_blue_concrete
+setblock 4209 -60 9 minecraft:light_blue_concrete
+setblock 4221 -60 9 minecraft:light_blue_concrete
+setblock 4209 -60 -1 minecraft:black_concrete
+setblock 4209 -60 0 minecraft:black_concrete
+setblock 4209 -60 1 minecraft:black_concrete
+setblock 4210 -60 -3 minecraft:black_concrete
+setblock 4210 -60 -2 minecraft:black_concrete
+setblock 4210 -60 -1 minecraft:white_concrete
+setblock 4210 -60 0 minecraft:black_concrete
+setblock 4210 -60 1 minecraft:red_concrete
+setblock 4210 -60 2 minecraft:black_concrete
+setblock 4210 -60 3 minecraft:black_concrete
+setblock 4211 -60 -4 minecraft:black_concrete
+setblock 4211 -60 -3 minecraft:white_concrete
+setblock 4211 -60 -2 minecraft:white_concrete
+setblock 4211 -60 -1 minecraft:white_concrete
+setblock 4211 -60 0 minecraft:black_concrete
+setblock 4211 -60 1 minecraft:red_concrete
+setblock 4211 -60 2 minecraft:red_concrete
+setblock 4211 -60 3 minecraft:red_concrete
+setblock 4211 -60 4 minecraft:black_concrete
+setblock 4212 -60 -5 minecraft:black_concrete
+setblock 4212 -60 -4 minecraft:white_concrete
+setblock 4212 -60 -3 minecraft:white_concrete
+setblock 4212 -60 -2 minecraft:white_concrete
+setblock 4212 -60 -1 minecraft:white_concrete
+setblock 4212 -60 0 minecraft:black_concrete
+setblock 4212 -60 1 minecraft:red_concrete
+setblock 4212 -60 2 minecraft:red_concrete
+setblock 4212 -60 3 minecraft:red_concrete
+setblock 4212 -60 4 minecraft:red_concrete
+setblock 4212 -60 5 minecraft:black_concrete
+setblock 4213 -60 -5 minecraft:black_concrete
+setblock 4213 -60 -4 minecraft:white_concrete
+setblock 4213 -60 -3 minecraft:white_concrete
+setblock 4213 -60 -2 minecraft:white_concrete
+setblock 4213 -60 -1 minecraft:black_concrete
+setblock 4213 -60 0 minecraft:black_concrete
+setblock 4213 -60 1 minecraft:black_concrete
+setblock 4213 -60 2 minecraft:red_concrete
+setblock 4213 -60 3 minecraft:red_concrete
+setblock 4213 -60 4 minecraft:red_concrete
+setblock 4213 -60 5 minecraft:black_concrete
+setblock 4214 -60 -6 minecraft:black_concrete
+setblock 4214 -60 -5 minecraft:white_concrete
+setblock 4214 -60 -4 minecraft:white_concrete
+setblock 4214 -60 -3 minecraft:white_concrete
+setblock 4214 -60 -2 minecraft:black_concrete
+setblock 4214 -60 -1 minecraft:white_concrete
+setblock 4214 -60 0 minecraft:white_concrete
+setblock 4214 -60 1 minecraft:white_concrete
+setblock 4214 -60 2 minecraft:black_concrete
+setblock 4214 -60 3 minecraft:red_concrete
+setblock 4214 -60 4 minecraft:red_concrete
+setblock 4214 -60 5 minecraft:red_concrete
+setblock 4214 -60 6 minecraft:black_concrete
+setblock 4215 -60 -6 minecraft:black_concrete
+setblock 4215 -60 -5 minecraft:white_concrete
+setblock 4215 -60 -4 minecraft:white_concrete
+setblock 4215 -60 -3 minecraft:white_concrete
+setblock 4215 -60 -2 minecraft:black_concrete
+setblock 4215 -60 -1 minecraft:white_concrete
+setblock 4215 -60 0 minecraft:white_concrete
+setblock 4215 -60 1 minecraft:white_concrete
+setblock 4215 -60 2 minecraft:black_concrete
+setblock 4215 -60 3 minecraft:red_concrete
+setblock 4215 -60 4 minecraft:red_concrete
+setblock 4215 -60 5 minecraft:red_concrete
+setblock 4215 -60 6 minecraft:black_concrete
+setblock 4216 -60 -6 minecraft:black_concrete
+setblock 4216 -60 -5 minecraft:white_concrete
+setblock 4216 -60 -4 minecraft:white_concrete
+setblock 4216 -60 -3 minecraft:white_concrete
+setblock 4216 -60 -2 minecraft:black_concrete
+setblock 4216 -60 -1 minecraft:white_concrete
+setblock 4216 -60 0 minecraft:white_concrete
+setblock 4216 -60 1 minecraft:white_concrete
+setblock 4216 -60 2 minecraft:black_concrete
+setblock 4216 -60 3 minecraft:red_concrete
+setblock 4216 -60 4 minecraft:red_concrete
+setblock 4216 -60 5 minecraft:red_concrete
+setblock 4216 -60 6 minecraft:black_concrete
+setblock 4217 -60 -5 minecraft:black_concrete
+setblock 4217 -60 -4 minecraft:white_concrete
+setblock 4217 -60 -3 minecraft:white_concrete
+setblock 4217 -60 -2 minecraft:white_concrete
+setblock 4217 -60 -1 minecraft:black_concrete
+setblock 4217 -60 0 minecraft:black_concrete
+setblock 4217 -60 1 minecraft:black_concrete
+setblock 4217 -60 2 minecraft:red_concrete
+setblock 4217 -60 3 minecraft:red_concrete
+setblock 4217 -60 4 minecraft:red_concrete
+setblock 4217 -60 5 minecraft:black_concrete
+setblock 4218 -60 -5 minecraft:black_concrete
+setblock 4218 -60 -4 minecraft:white_concrete
+setblock 4218 -60 -3 minecraft:white_concrete
+setblock 4218 -60 -2 minecraft:white_concrete
+setblock 4218 -60 -1 minecraft:white_concrete
+setblock 4218 -60 0 minecraft:black_concrete
+setblock 4218 -60 1 minecraft:red_concrete
+setblock 4218 -60 2 minecraft:red_concrete
+setblock 4218 -60 3 minecraft:red_concrete
+setblock 4218 -60 4 minecraft:red_concrete
+setblock 4218 -60 5 minecraft:black_concrete
+setblock 4219 -60 -4 minecraft:black_concrete
+setblock 4219 -60 -3 minecraft:white_concrete
+setblock 4219 -60 -2 minecraft:white_concrete
+setblock 4219 -60 -1 minecraft:white_concrete
+setblock 4219 -60 0 minecraft:black_concrete
+setblock 4219 -60 1 minecraft:red_concrete
+setblock 4219 -60 2 minecraft:red_concrete
+setblock 4219 -60 3 minecraft:red_concrete
+setblock 4219 -60 4 minecraft:black_concrete
+setblock 4220 -60 -3 minecraft:black_concrete
+setblock 4220 -60 -2 minecraft:black_concrete
+setblock 4220 -60 -1 minecraft:white_concrete
+setblock 4220 -60 0 minecraft:black_concrete
+setblock 4220 -60 1 minecraft:red_concrete
+setblock 4220 -60 2 minecraft:black_concrete
+setblock 4220 -60 3 minecraft:black_concrete
+setblock 4221 -60 -1 minecraft:black_concrete
+setblock 4221 -60 0 minecraft:black_concrete
+setblock 4221 -60 1 minecraft:black_concrete
+fill 4204 -59 -14 4204 -59 14 minecraft:dark_oak_planks
+fill 4205 -59 -14 4205 -59 14 minecraft:dark_oak_stairs[facing=west]
+fill 4226 -59 -14 4226 -59 14 minecraft:dark_oak_planks
+fill 4225 -59 -14 4225 -59 14 minecraft:dark_oak_stairs[facing=east]
+fill 4202 -59 -14 4203 -59 14 minecraft:dark_oak_planks
+fill 4202 -58 -14 4202 -58 14 minecraft:dark_oak_planks
+fill 4203 -58 -14 4203 -58 14 minecraft:dark_oak_stairs[facing=west]
+fill 4227 -59 -14 4228 -59 14 minecraft:dark_oak_planks
+fill 4228 -58 -14 4228 -58 14 minecraft:dark_oak_planks
+fill 4227 -58 -14 4227 -58 14 minecraft:dark_oak_stairs[facing=east]
+fill 4201 -59 -14 4201 -58 14 minecraft:dark_oak_planks
+fill 4201 -57 -14 4201 -57 14 minecraft:dark_oak_stairs[facing=west]
+fill 4229 -59 -14 4229 -58 14 minecraft:dark_oak_planks
+fill 4229 -57 -14 4229 -57 14 minecraft:dark_oak_stairs[facing=east]
+fill 4212 -60 13 4218 -60 16 minecraft:quartz_block
+fill 4212 -59 16 4218 -59 16 minecraft:gold_block
+fill 4215 -60 -17 4215 -60 -17 minecraft:orange_stained_glass
+summon minecraft:text_display 4215.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4215.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"3세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+setblock 4202 -55 -16 minecraft:light[level=15]
+setblock 4202 -55 -12 minecraft:light[level=15]
+setblock 4202 -55 -8 minecraft:light[level=15]
+setblock 4202 -55 -4 minecraft:light[level=15]
+setblock 4202 -55 0 minecraft:light[level=15]
+setblock 4202 -55 4 minecraft:light[level=15]
+setblock 4202 -55 8 minecraft:light[level=15]
+setblock 4202 -55 12 minecraft:light[level=15]
+setblock 4202 -55 16 minecraft:light[level=15]
+setblock 4206 -55 -16 minecraft:light[level=15]
+setblock 4206 -55 -12 minecraft:light[level=15]
+setblock 4206 -55 -8 minecraft:light[level=15]
+setblock 4206 -55 -4 minecraft:light[level=15]
+setblock 4206 -55 0 minecraft:light[level=15]
+setblock 4206 -55 4 minecraft:light[level=15]
+setblock 4206 -55 8 minecraft:light[level=15]
+setblock 4206 -55 12 minecraft:light[level=15]
+setblock 4206 -55 16 minecraft:light[level=15]
+setblock 4210 -55 -16 minecraft:light[level=15]
+setblock 4210 -55 -12 minecraft:light[level=15]
+setblock 4210 -55 -8 minecraft:light[level=15]
+setblock 4210 -55 -4 minecraft:light[level=15]
+setblock 4210 -55 0 minecraft:light[level=15]
+setblock 4210 -55 4 minecraft:light[level=15]
+setblock 4210 -55 8 minecraft:light[level=15]
+setblock 4210 -55 12 minecraft:light[level=15]
+setblock 4210 -55 16 minecraft:light[level=15]
+setblock 4214 -55 -16 minecraft:light[level=15]
+setblock 4214 -55 -12 minecraft:light[level=15]
+setblock 4214 -55 -8 minecraft:light[level=15]
+setblock 4214 -55 -4 minecraft:light[level=15]
+setblock 4214 -55 0 minecraft:light[level=15]
+setblock 4214 -55 4 minecraft:light[level=15]
+setblock 4214 -55 8 minecraft:light[level=15]
+setblock 4214 -55 12 minecraft:light[level=15]
+setblock 4214 -55 16 minecraft:light[level=15]
+setblock 4218 -55 -16 minecraft:light[level=15]
+setblock 4218 -55 -12 minecraft:light[level=15]
+setblock 4218 -55 -8 minecraft:light[level=15]
+setblock 4218 -55 -4 minecraft:light[level=15]
+setblock 4218 -55 0 minecraft:light[level=15]
+setblock 4218 -55 4 minecraft:light[level=15]
+setblock 4218 -55 8 minecraft:light[level=15]
+setblock 4218 -55 12 minecraft:light[level=15]
+setblock 4218 -55 16 minecraft:light[level=15]
+setblock 4222 -55 -16 minecraft:light[level=15]
+setblock 4222 -55 -12 minecraft:light[level=15]
+setblock 4222 -55 -8 minecraft:light[level=15]
+setblock 4222 -55 -4 minecraft:light[level=15]
+setblock 4222 -55 0 minecraft:light[level=15]
+setblock 4222 -55 4 minecraft:light[level=15]
+setblock 4222 -55 8 minecraft:light[level=15]
+setblock 4222 -55 12 minecraft:light[level=15]
+setblock 4222 -55 16 minecraft:light[level=15]
+setblock 4226 -55 -16 minecraft:light[level=15]
+setblock 4226 -55 -12 minecraft:light[level=15]
+setblock 4226 -55 -8 minecraft:light[level=15]
+setblock 4226 -55 -4 minecraft:light[level=15]
+setblock 4226 -55 0 minecraft:light[level=15]
+setblock 4226 -55 4 minecraft:light[level=15]
+setblock 4226 -55 8 minecraft:light[level=15]
+setblock 4226 -55 12 minecraft:light[level=15]
+setblock 4226 -55 16 minecraft:light[level=15]
+setblock 4202 -50 -16 minecraft:light[level=15]
+setblock 4202 -50 -10 minecraft:light[level=15]
+setblock 4202 -50 -4 minecraft:light[level=15]
+setblock 4202 -50 2 minecraft:light[level=15]
+setblock 4202 -50 8 minecraft:light[level=15]
+setblock 4202 -50 14 minecraft:light[level=15]
+setblock 4208 -50 -16 minecraft:light[level=15]
+setblock 4208 -50 -10 minecraft:light[level=15]
+setblock 4208 -50 -4 minecraft:light[level=15]
+setblock 4208 -50 2 minecraft:light[level=15]
+setblock 4208 -50 8 minecraft:light[level=15]
+setblock 4208 -50 14 minecraft:light[level=15]
+setblock 4214 -50 -16 minecraft:light[level=15]
+setblock 4214 -50 -10 minecraft:light[level=15]
+setblock 4214 -50 -4 minecraft:light[level=15]
+setblock 4214 -50 2 minecraft:light[level=15]
+setblock 4214 -50 8 minecraft:light[level=15]
+setblock 4214 -50 14 minecraft:light[level=15]
+setblock 4220 -50 -16 minecraft:light[level=15]
+setblock 4220 -50 -10 minecraft:light[level=15]
+setblock 4220 -50 -4 minecraft:light[level=15]
+setblock 4220 -50 2 minecraft:light[level=15]
+setblock 4220 -50 8 minecraft:light[level=15]
+setblock 4220 -50 14 minecraft:light[level=15]
+setblock 4226 -50 -16 minecraft:light[level=15]
+setblock 4226 -50 -10 minecraft:light[level=15]
+setblock 4226 -50 -4 minecraft:light[level=15]
+setblock 4226 -50 2 minecraft:light[level=15]
+setblock 4226 -50 8 minecraft:light[level=15]
+setblock 4226 -50 14 minecraft:light[level=15]
+# ── 14번 경기장 (세대) ──
+fill 4250 -61 -18 4280 -61 18 minecraft:bedrock
+fill 4250 -60 -18 4280 -60 18 minecraft:quartz_bricks
+fill 4251 -60 -17 4279 -60 17 minecraft:polished_andesite
+fill 4250 -59 -18 4280 -58 -18 minecraft:polished_blackstone_bricks
+fill 4250 -59 18 4280 -58 18 minecraft:polished_blackstone_bricks
+fill 4250 -59 -18 4250 -58 18 minecraft:polished_blackstone_bricks
+fill 4280 -59 -18 4280 -58 18 minecraft:polished_blackstone_bricks
+fill 4250 -57 -18 4280 -48 -18 minecraft:quartz_bricks
+fill 4250 -57 18 4280 -48 18 minecraft:quartz_bricks
+fill 4250 -57 -18 4250 -48 18 minecraft:quartz_bricks
+fill 4280 -57 -18 4280 -48 18 minecraft:quartz_bricks
+fill 4250 -59 -18 4250 -48 -18 minecraft:quartz_pillar
+fill 4250 -59 18 4250 -48 18 minecraft:quartz_pillar
+fill 4255 -59 -18 4255 -48 -18 minecraft:quartz_pillar
+fill 4255 -59 18 4255 -48 18 minecraft:quartz_pillar
+fill 4260 -59 -18 4260 -48 -18 minecraft:quartz_pillar
+fill 4260 -59 18 4260 -48 18 minecraft:quartz_pillar
+fill 4265 -59 -18 4265 -48 -18 minecraft:quartz_pillar
+fill 4265 -59 18 4265 -48 18 minecraft:quartz_pillar
+fill 4270 -59 -18 4270 -48 -18 minecraft:quartz_pillar
+fill 4270 -59 18 4270 -48 18 minecraft:quartz_pillar
+fill 4275 -59 -18 4275 -48 -18 minecraft:quartz_pillar
+fill 4275 -59 18 4275 -48 18 minecraft:quartz_pillar
+fill 4280 -59 -18 4280 -48 -18 minecraft:quartz_pillar
+fill 4280 -59 18 4280 -48 18 minecraft:quartz_pillar
+fill 4250 -59 -18 4250 -48 -18 minecraft:quartz_pillar
+fill 4280 -59 -18 4280 -48 -18 minecraft:quartz_pillar
+fill 4250 -59 -12 4250 -48 -12 minecraft:quartz_pillar
+fill 4280 -59 -12 4280 -48 -12 minecraft:quartz_pillar
+fill 4250 -59 -6 4250 -48 -6 minecraft:quartz_pillar
+fill 4280 -59 -6 4280 -48 -6 minecraft:quartz_pillar
+fill 4250 -59 0 4250 -48 0 minecraft:quartz_pillar
+fill 4280 -59 0 4280 -48 0 minecraft:quartz_pillar
+fill 4250 -59 6 4250 -48 6 minecraft:quartz_pillar
+fill 4280 -59 6 4280 -48 6 minecraft:quartz_pillar
+fill 4250 -59 12 4250 -48 12 minecraft:quartz_pillar
+fill 4280 -59 12 4280 -48 12 minecraft:quartz_pillar
+fill 4250 -59 18 4250 -48 18 minecraft:quartz_pillar
+fill 4280 -59 18 4280 -48 18 minecraft:quartz_pillar
+fill 4250 -47 -18 4280 -47 18 minecraft:black_concrete
+fill 4251 -47 -17 4279 -47 -17 minecraft:sea_lantern
+fill 4251 -47 -15 4279 -47 -15 minecraft:sea_lantern
+fill 4251 -47 -13 4279 -47 -13 minecraft:sea_lantern
+fill 4251 -47 -11 4279 -47 -11 minecraft:sea_lantern
+fill 4251 -47 -9 4279 -47 -9 minecraft:sea_lantern
+fill 4251 -47 -7 4279 -47 -7 minecraft:sea_lantern
+fill 4251 -47 -5 4279 -47 -5 minecraft:sea_lantern
+fill 4251 -47 -3 4279 -47 -3 minecraft:sea_lantern
+fill 4251 -47 -1 4279 -47 -1 minecraft:sea_lantern
+fill 4251 -47 1 4279 -47 1 minecraft:sea_lantern
+fill 4251 -47 3 4279 -47 3 minecraft:sea_lantern
+fill 4251 -47 5 4279 -47 5 minecraft:sea_lantern
+fill 4251 -47 7 4279 -47 7 minecraft:sea_lantern
+fill 4251 -47 9 4279 -47 9 minecraft:sea_lantern
+fill 4251 -47 11 4279 -47 11 minecraft:sea_lantern
+fill 4251 -47 13 4279 -47 13 minecraft:sea_lantern
+fill 4251 -47 15 4279 -47 15 minecraft:sea_lantern
+fill 4251 -47 17 4279 -47 17 minecraft:sea_lantern
+setblock 4251 -54 -15 minecraft:lantern
+setblock 4279 -54 -15 minecraft:lantern
+setblock 4251 -54 -9 minecraft:lantern
+setblock 4279 -54 -9 minecraft:lantern
+setblock 4251 -54 -3 minecraft:lantern
+setblock 4279 -54 -3 minecraft:lantern
+setblock 4251 -54 3 minecraft:lantern
+setblock 4279 -54 3 minecraft:lantern
+setblock 4251 -54 9 minecraft:lantern
+setblock 4279 -54 9 minecraft:lantern
+setblock 4251 -54 15 minecraft:lantern
+setblock 4279 -54 15 minecraft:lantern
+fill 4257 -60 -12 4273 -60 12 minecraft:white_concrete
+fill 4257 -60 -12 4273 -60 -12 minecraft:quartz_block
+fill 4257 -60 12 4273 -60 12 minecraft:quartz_block
+fill 4257 -60 -12 4257 -60 12 minecraft:quartz_block
+fill 4273 -60 -12 4273 -60 12 minecraft:quartz_block
+fill 4257 -60 -6 4273 -60 -6 minecraft:quartz_block
+fill 4257 -60 6 4273 -60 6 minecraft:quartz_block
+setblock 4257 -60 -12 minecraft:polished_andesite
+setblock 4258 -60 -12 minecraft:polished_andesite
+setblock 4257 -60 -11 minecraft:polished_andesite
+setblock 4258 -60 -11 minecraft:quartz_block
+setblock 4273 -60 -12 minecraft:polished_andesite
+setblock 4272 -60 -12 minecraft:polished_andesite
+setblock 4273 -60 -11 minecraft:polished_andesite
+setblock 4272 -60 -11 minecraft:quartz_block
+setblock 4257 -60 12 minecraft:polished_andesite
+setblock 4258 -60 12 minecraft:polished_andesite
+setblock 4257 -60 11 minecraft:polished_andesite
+setblock 4258 -60 11 minecraft:quartz_block
+setblock 4273 -60 12 minecraft:polished_andesite
+setblock 4272 -60 12 minecraft:polished_andesite
+setblock 4273 -60 11 minecraft:polished_andesite
+setblock 4272 -60 11 minecraft:quartz_block
+setblock 4260 -60 -10 minecraft:gold_block
+setblock 4260 -60 10 minecraft:gold_block
+setblock 4264 -60 -10 minecraft:gold_block
+setblock 4264 -60 10 minecraft:gold_block
+setblock 4266 -60 -10 minecraft:gold_block
+setblock 4266 -60 10 minecraft:gold_block
+setblock 4270 -60 -10 minecraft:gold_block
+setblock 4270 -60 10 minecraft:gold_block
+setblock 4259 -60 -9 minecraft:light_blue_concrete
+setblock 4271 -60 -9 minecraft:light_blue_concrete
+setblock 4259 -60 -3 minecraft:light_blue_concrete
+setblock 4271 -60 -3 minecraft:light_blue_concrete
+setblock 4259 -60 3 minecraft:light_blue_concrete
+setblock 4271 -60 3 minecraft:light_blue_concrete
+setblock 4259 -60 9 minecraft:light_blue_concrete
+setblock 4271 -60 9 minecraft:light_blue_concrete
+setblock 4259 -60 -1 minecraft:black_concrete
+setblock 4259 -60 0 minecraft:black_concrete
+setblock 4259 -60 1 minecraft:black_concrete
+setblock 4260 -60 -3 minecraft:black_concrete
+setblock 4260 -60 -2 minecraft:black_concrete
+setblock 4260 -60 -1 minecraft:white_concrete
+setblock 4260 -60 0 minecraft:black_concrete
+setblock 4260 -60 1 minecraft:red_concrete
+setblock 4260 -60 2 minecraft:black_concrete
+setblock 4260 -60 3 minecraft:black_concrete
+setblock 4261 -60 -4 minecraft:black_concrete
+setblock 4261 -60 -3 minecraft:white_concrete
+setblock 4261 -60 -2 minecraft:white_concrete
+setblock 4261 -60 -1 minecraft:white_concrete
+setblock 4261 -60 0 minecraft:black_concrete
+setblock 4261 -60 1 minecraft:red_concrete
+setblock 4261 -60 2 minecraft:red_concrete
+setblock 4261 -60 3 minecraft:red_concrete
+setblock 4261 -60 4 minecraft:black_concrete
+setblock 4262 -60 -5 minecraft:black_concrete
+setblock 4262 -60 -4 minecraft:white_concrete
+setblock 4262 -60 -3 minecraft:white_concrete
+setblock 4262 -60 -2 minecraft:white_concrete
+setblock 4262 -60 -1 minecraft:white_concrete
+setblock 4262 -60 0 minecraft:black_concrete
+setblock 4262 -60 1 minecraft:red_concrete
+setblock 4262 -60 2 minecraft:red_concrete
+setblock 4262 -60 3 minecraft:red_concrete
+setblock 4262 -60 4 minecraft:red_concrete
+setblock 4262 -60 5 minecraft:black_concrete
+setblock 4263 -60 -5 minecraft:black_concrete
+setblock 4263 -60 -4 minecraft:white_concrete
+setblock 4263 -60 -3 minecraft:white_concrete
+setblock 4263 -60 -2 minecraft:white_concrete
+setblock 4263 -60 -1 minecraft:black_concrete
+setblock 4263 -60 0 minecraft:black_concrete
+setblock 4263 -60 1 minecraft:black_concrete
+setblock 4263 -60 2 minecraft:red_concrete
+setblock 4263 -60 3 minecraft:red_concrete
+setblock 4263 -60 4 minecraft:red_concrete
+setblock 4263 -60 5 minecraft:black_concrete
+setblock 4264 -60 -6 minecraft:black_concrete
+setblock 4264 -60 -5 minecraft:white_concrete
+setblock 4264 -60 -4 minecraft:white_concrete
+setblock 4264 -60 -3 minecraft:white_concrete
+setblock 4264 -60 -2 minecraft:black_concrete
+setblock 4264 -60 -1 minecraft:white_concrete
+setblock 4264 -60 0 minecraft:white_concrete
+setblock 4264 -60 1 minecraft:white_concrete
+setblock 4264 -60 2 minecraft:black_concrete
+setblock 4264 -60 3 minecraft:red_concrete
+setblock 4264 -60 4 minecraft:red_concrete
+setblock 4264 -60 5 minecraft:red_concrete
+setblock 4264 -60 6 minecraft:black_concrete
+setblock 4265 -60 -6 minecraft:black_concrete
+setblock 4265 -60 -5 minecraft:white_concrete
+setblock 4265 -60 -4 minecraft:white_concrete
+setblock 4265 -60 -3 minecraft:white_concrete
+setblock 4265 -60 -2 minecraft:black_concrete
+setblock 4265 -60 -1 minecraft:white_concrete
+setblock 4265 -60 0 minecraft:white_concrete
+setblock 4265 -60 1 minecraft:white_concrete
+setblock 4265 -60 2 minecraft:black_concrete
+setblock 4265 -60 3 minecraft:red_concrete
+setblock 4265 -60 4 minecraft:red_concrete
+setblock 4265 -60 5 minecraft:red_concrete
+setblock 4265 -60 6 minecraft:black_concrete
+setblock 4266 -60 -6 minecraft:black_concrete
+setblock 4266 -60 -5 minecraft:white_concrete
+setblock 4266 -60 -4 minecraft:white_concrete
+setblock 4266 -60 -3 minecraft:white_concrete
+setblock 4266 -60 -2 minecraft:black_concrete
+setblock 4266 -60 -1 minecraft:white_concrete
+setblock 4266 -60 0 minecraft:white_concrete
+setblock 4266 -60 1 minecraft:white_concrete
+setblock 4266 -60 2 minecraft:black_concrete
+setblock 4266 -60 3 minecraft:red_concrete
+setblock 4266 -60 4 minecraft:red_concrete
+setblock 4266 -60 5 minecraft:red_concrete
+setblock 4266 -60 6 minecraft:black_concrete
+setblock 4267 -60 -5 minecraft:black_concrete
+setblock 4267 -60 -4 minecraft:white_concrete
+setblock 4267 -60 -3 minecraft:white_concrete
+setblock 4267 -60 -2 minecraft:white_concrete
+setblock 4267 -60 -1 minecraft:black_concrete
+setblock 4267 -60 0 minecraft:black_concrete
+setblock 4267 -60 1 minecraft:black_concrete
+setblock 4267 -60 2 minecraft:red_concrete
+setblock 4267 -60 3 minecraft:red_concrete
+setblock 4267 -60 4 minecraft:red_concrete
+setblock 4267 -60 5 minecraft:black_concrete
+setblock 4268 -60 -5 minecraft:black_concrete
+setblock 4268 -60 -4 minecraft:white_concrete
+setblock 4268 -60 -3 minecraft:white_concrete
+setblock 4268 -60 -2 minecraft:white_concrete
+setblock 4268 -60 -1 minecraft:white_concrete
+setblock 4268 -60 0 minecraft:black_concrete
+setblock 4268 -60 1 minecraft:red_concrete
+setblock 4268 -60 2 minecraft:red_concrete
+setblock 4268 -60 3 minecraft:red_concrete
+setblock 4268 -60 4 minecraft:red_concrete
+setblock 4268 -60 5 minecraft:black_concrete
+setblock 4269 -60 -4 minecraft:black_concrete
+setblock 4269 -60 -3 minecraft:white_concrete
+setblock 4269 -60 -2 minecraft:white_concrete
+setblock 4269 -60 -1 minecraft:white_concrete
+setblock 4269 -60 0 minecraft:black_concrete
+setblock 4269 -60 1 minecraft:red_concrete
+setblock 4269 -60 2 minecraft:red_concrete
+setblock 4269 -60 3 minecraft:red_concrete
+setblock 4269 -60 4 minecraft:black_concrete
+setblock 4270 -60 -3 minecraft:black_concrete
+setblock 4270 -60 -2 minecraft:black_concrete
+setblock 4270 -60 -1 minecraft:white_concrete
+setblock 4270 -60 0 minecraft:black_concrete
+setblock 4270 -60 1 minecraft:red_concrete
+setblock 4270 -60 2 minecraft:black_concrete
+setblock 4270 -60 3 minecraft:black_concrete
+setblock 4271 -60 -1 minecraft:black_concrete
+setblock 4271 -60 0 minecraft:black_concrete
+setblock 4271 -60 1 minecraft:black_concrete
+fill 4254 -59 -14 4254 -59 14 minecraft:dark_oak_planks
+fill 4255 -59 -14 4255 -59 14 minecraft:dark_oak_stairs[facing=west]
+fill 4276 -59 -14 4276 -59 14 minecraft:dark_oak_planks
+fill 4275 -59 -14 4275 -59 14 minecraft:dark_oak_stairs[facing=east]
+fill 4252 -59 -14 4253 -59 14 minecraft:dark_oak_planks
+fill 4252 -58 -14 4252 -58 14 minecraft:dark_oak_planks
+fill 4253 -58 -14 4253 -58 14 minecraft:dark_oak_stairs[facing=west]
+fill 4277 -59 -14 4278 -59 14 minecraft:dark_oak_planks
+fill 4278 -58 -14 4278 -58 14 minecraft:dark_oak_planks
+fill 4277 -58 -14 4277 -58 14 minecraft:dark_oak_stairs[facing=east]
+fill 4251 -59 -14 4251 -58 14 minecraft:dark_oak_planks
+fill 4251 -57 -14 4251 -57 14 minecraft:dark_oak_stairs[facing=west]
+fill 4279 -59 -14 4279 -58 14 minecraft:dark_oak_planks
+fill 4279 -57 -14 4279 -57 14 minecraft:dark_oak_stairs[facing=east]
+fill 4262 -60 13 4268 -60 16 minecraft:quartz_block
+fill 4262 -59 16 4268 -59 16 minecraft:gold_block
+fill 4265 -60 -17 4265 -60 -17 minecraft:orange_stained_glass
+summon minecraft:text_display 4265.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4265.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"4세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+setblock 4252 -55 -16 minecraft:light[level=15]
+setblock 4252 -55 -12 minecraft:light[level=15]
+setblock 4252 -55 -8 minecraft:light[level=15]
+setblock 4252 -55 -4 minecraft:light[level=15]
+setblock 4252 -55 0 minecraft:light[level=15]
+setblock 4252 -55 4 minecraft:light[level=15]
+setblock 4252 -55 8 minecraft:light[level=15]
+setblock 4252 -55 12 minecraft:light[level=15]
+setblock 4252 -55 16 minecraft:light[level=15]
+setblock 4256 -55 -16 minecraft:light[level=15]
+setblock 4256 -55 -12 minecraft:light[level=15]
+setblock 4256 -55 -8 minecraft:light[level=15]
+setblock 4256 -55 -4 minecraft:light[level=15]
+setblock 4256 -55 0 minecraft:light[level=15]
+setblock 4256 -55 4 minecraft:light[level=15]
+setblock 4256 -55 8 minecraft:light[level=15]
+setblock 4256 -55 12 minecraft:light[level=15]
+setblock 4256 -55 16 minecraft:light[level=15]
+setblock 4260 -55 -16 minecraft:light[level=15]
+setblock 4260 -55 -12 minecraft:light[level=15]
+setblock 4260 -55 -8 minecraft:light[level=15]
+setblock 4260 -55 -4 minecraft:light[level=15]
+setblock 4260 -55 0 minecraft:light[level=15]
+setblock 4260 -55 4 minecraft:light[level=15]
+setblock 4260 -55 8 minecraft:light[level=15]
+setblock 4260 -55 12 minecraft:light[level=15]
+setblock 4260 -55 16 minecraft:light[level=15]
+setblock 4264 -55 -16 minecraft:light[level=15]
+setblock 4264 -55 -12 minecraft:light[level=15]
+setblock 4264 -55 -8 minecraft:light[level=15]
+setblock 4264 -55 -4 minecraft:light[level=15]
+setblock 4264 -55 0 minecraft:light[level=15]
+setblock 4264 -55 4 minecraft:light[level=15]
+setblock 4264 -55 8 minecraft:light[level=15]
+setblock 4264 -55 12 minecraft:light[level=15]
+setblock 4264 -55 16 minecraft:light[level=15]
+setblock 4268 -55 -16 minecraft:light[level=15]
+setblock 4268 -55 -12 minecraft:light[level=15]
+setblock 4268 -55 -8 minecraft:light[level=15]
+setblock 4268 -55 -4 minecraft:light[level=15]
+setblock 4268 -55 0 minecraft:light[level=15]
+setblock 4268 -55 4 minecraft:light[level=15]
+setblock 4268 -55 8 minecraft:light[level=15]
+setblock 4268 -55 12 minecraft:light[level=15]
+setblock 4268 -55 16 minecraft:light[level=15]
+setblock 4272 -55 -16 minecraft:light[level=15]
+setblock 4272 -55 -12 minecraft:light[level=15]
+setblock 4272 -55 -8 minecraft:light[level=15]
+setblock 4272 -55 -4 minecraft:light[level=15]
+setblock 4272 -55 0 minecraft:light[level=15]
+setblock 4272 -55 4 minecraft:light[level=15]
+setblock 4272 -55 8 minecraft:light[level=15]
+setblock 4272 -55 12 minecraft:light[level=15]
+setblock 4272 -55 16 minecraft:light[level=15]
+setblock 4276 -55 -16 minecraft:light[level=15]
+setblock 4276 -55 -12 minecraft:light[level=15]
+setblock 4276 -55 -8 minecraft:light[level=15]
+setblock 4276 -55 -4 minecraft:light[level=15]
+setblock 4276 -55 0 minecraft:light[level=15]
+setblock 4276 -55 4 minecraft:light[level=15]
+setblock 4276 -55 8 minecraft:light[level=15]
+setblock 4276 -55 12 minecraft:light[level=15]
+setblock 4276 -55 16 minecraft:light[level=15]
+setblock 4252 -50 -16 minecraft:light[level=15]
+setblock 4252 -50 -10 minecraft:light[level=15]
+setblock 4252 -50 -4 minecraft:light[level=15]
+setblock 4252 -50 2 minecraft:light[level=15]
+setblock 4252 -50 8 minecraft:light[level=15]
+setblock 4252 -50 14 minecraft:light[level=15]
+setblock 4258 -50 -16 minecraft:light[level=15]
+setblock 4258 -50 -10 minecraft:light[level=15]
+setblock 4258 -50 -4 minecraft:light[level=15]
+setblock 4258 -50 2 minecraft:light[level=15]
+setblock 4258 -50 8 minecraft:light[level=15]
+setblock 4258 -50 14 minecraft:light[level=15]
+setblock 4264 -50 -16 minecraft:light[level=15]
+setblock 4264 -50 -10 minecraft:light[level=15]
+setblock 4264 -50 -4 minecraft:light[level=15]
+setblock 4264 -50 2 minecraft:light[level=15]
+setblock 4264 -50 8 minecraft:light[level=15]
+setblock 4264 -50 14 minecraft:light[level=15]
+setblock 4270 -50 -16 minecraft:light[level=15]
+setblock 4270 -50 -10 minecraft:light[level=15]
+setblock 4270 -50 -4 minecraft:light[level=15]
+setblock 4270 -50 2 minecraft:light[level=15]
+setblock 4270 -50 8 minecraft:light[level=15]
+setblock 4270 -50 14 minecraft:light[level=15]
+setblock 4276 -50 -16 minecraft:light[level=15]
+setblock 4276 -50 -10 minecraft:light[level=15]
+setblock 4276 -50 -4 minecraft:light[level=15]
+setblock 4276 -50 2 minecraft:light[level=15]
+setblock 4276 -50 8 minecraft:light[level=15]
+setblock 4276 -50 14 minecraft:light[level=15]
+# ── 15번 경기장 (세대) ──
+fill 4300 -61 -18 4330 -61 18 minecraft:bedrock
+fill 4300 -60 -18 4330 -60 18 minecraft:quartz_bricks
+fill 4301 -60 -17 4329 -60 17 minecraft:polished_andesite
+fill 4300 -59 -18 4330 -58 -18 minecraft:polished_blackstone_bricks
+fill 4300 -59 18 4330 -58 18 minecraft:polished_blackstone_bricks
+fill 4300 -59 -18 4300 -58 18 minecraft:polished_blackstone_bricks
+fill 4330 -59 -18 4330 -58 18 minecraft:polished_blackstone_bricks
+fill 4300 -57 -18 4330 -48 -18 minecraft:quartz_bricks
+fill 4300 -57 18 4330 -48 18 minecraft:quartz_bricks
+fill 4300 -57 -18 4300 -48 18 minecraft:quartz_bricks
+fill 4330 -57 -18 4330 -48 18 minecraft:quartz_bricks
+fill 4300 -59 -18 4300 -48 -18 minecraft:quartz_pillar
+fill 4300 -59 18 4300 -48 18 minecraft:quartz_pillar
+fill 4305 -59 -18 4305 -48 -18 minecraft:quartz_pillar
+fill 4305 -59 18 4305 -48 18 minecraft:quartz_pillar
+fill 4310 -59 -18 4310 -48 -18 minecraft:quartz_pillar
+fill 4310 -59 18 4310 -48 18 minecraft:quartz_pillar
+fill 4315 -59 -18 4315 -48 -18 minecraft:quartz_pillar
+fill 4315 -59 18 4315 -48 18 minecraft:quartz_pillar
+fill 4320 -59 -18 4320 -48 -18 minecraft:quartz_pillar
+fill 4320 -59 18 4320 -48 18 minecraft:quartz_pillar
+fill 4325 -59 -18 4325 -48 -18 minecraft:quartz_pillar
+fill 4325 -59 18 4325 -48 18 minecraft:quartz_pillar
+fill 4330 -59 -18 4330 -48 -18 minecraft:quartz_pillar
+fill 4330 -59 18 4330 -48 18 minecraft:quartz_pillar
+fill 4300 -59 -18 4300 -48 -18 minecraft:quartz_pillar
+fill 4330 -59 -18 4330 -48 -18 minecraft:quartz_pillar
+fill 4300 -59 -12 4300 -48 -12 minecraft:quartz_pillar
+fill 4330 -59 -12 4330 -48 -12 minecraft:quartz_pillar
+fill 4300 -59 -6 4300 -48 -6 minecraft:quartz_pillar
+fill 4330 -59 -6 4330 -48 -6 minecraft:quartz_pillar
+fill 4300 -59 0 4300 -48 0 minecraft:quartz_pillar
+fill 4330 -59 0 4330 -48 0 minecraft:quartz_pillar
+fill 4300 -59 6 4300 -48 6 minecraft:quartz_pillar
+fill 4330 -59 6 4330 -48 6 minecraft:quartz_pillar
+fill 4300 -59 12 4300 -48 12 minecraft:quartz_pillar
+fill 4330 -59 12 4330 -48 12 minecraft:quartz_pillar
+fill 4300 -59 18 4300 -48 18 minecraft:quartz_pillar
+fill 4330 -59 18 4330 -48 18 minecraft:quartz_pillar
+fill 4300 -47 -18 4330 -47 18 minecraft:black_concrete
+fill 4301 -47 -17 4329 -47 -17 minecraft:sea_lantern
+fill 4301 -47 -15 4329 -47 -15 minecraft:sea_lantern
+fill 4301 -47 -13 4329 -47 -13 minecraft:sea_lantern
+fill 4301 -47 -11 4329 -47 -11 minecraft:sea_lantern
+fill 4301 -47 -9 4329 -47 -9 minecraft:sea_lantern
+fill 4301 -47 -7 4329 -47 -7 minecraft:sea_lantern
+fill 4301 -47 -5 4329 -47 -5 minecraft:sea_lantern
+fill 4301 -47 -3 4329 -47 -3 minecraft:sea_lantern
+fill 4301 -47 -1 4329 -47 -1 minecraft:sea_lantern
+fill 4301 -47 1 4329 -47 1 minecraft:sea_lantern
+fill 4301 -47 3 4329 -47 3 minecraft:sea_lantern
+fill 4301 -47 5 4329 -47 5 minecraft:sea_lantern
+fill 4301 -47 7 4329 -47 7 minecraft:sea_lantern
+fill 4301 -47 9 4329 -47 9 minecraft:sea_lantern
+fill 4301 -47 11 4329 -47 11 minecraft:sea_lantern
+fill 4301 -47 13 4329 -47 13 minecraft:sea_lantern
+fill 4301 -47 15 4329 -47 15 minecraft:sea_lantern
+fill 4301 -47 17 4329 -47 17 minecraft:sea_lantern
+setblock 4301 -54 -15 minecraft:lantern
+setblock 4329 -54 -15 minecraft:lantern
+setblock 4301 -54 -9 minecraft:lantern
+setblock 4329 -54 -9 minecraft:lantern
+setblock 4301 -54 -3 minecraft:lantern
+setblock 4329 -54 -3 minecraft:lantern
+setblock 4301 -54 3 minecraft:lantern
+setblock 4329 -54 3 minecraft:lantern
+setblock 4301 -54 9 minecraft:lantern
+setblock 4329 -54 9 minecraft:lantern
+setblock 4301 -54 15 minecraft:lantern
+setblock 4329 -54 15 minecraft:lantern
+fill 4307 -60 -12 4323 -60 12 minecraft:white_concrete
+fill 4307 -60 -12 4323 -60 -12 minecraft:quartz_block
+fill 4307 -60 12 4323 -60 12 minecraft:quartz_block
+fill 4307 -60 -12 4307 -60 12 minecraft:quartz_block
+fill 4323 -60 -12 4323 -60 12 minecraft:quartz_block
+fill 4307 -60 -6 4323 -60 -6 minecraft:quartz_block
+fill 4307 -60 6 4323 -60 6 minecraft:quartz_block
+setblock 4307 -60 -12 minecraft:polished_andesite
+setblock 4308 -60 -12 minecraft:polished_andesite
+setblock 4307 -60 -11 minecraft:polished_andesite
+setblock 4308 -60 -11 minecraft:quartz_block
+setblock 4323 -60 -12 minecraft:polished_andesite
+setblock 4322 -60 -12 minecraft:polished_andesite
+setblock 4323 -60 -11 minecraft:polished_andesite
+setblock 4322 -60 -11 minecraft:quartz_block
+setblock 4307 -60 12 minecraft:polished_andesite
+setblock 4308 -60 12 minecraft:polished_andesite
+setblock 4307 -60 11 minecraft:polished_andesite
+setblock 4308 -60 11 minecraft:quartz_block
+setblock 4323 -60 12 minecraft:polished_andesite
+setblock 4322 -60 12 minecraft:polished_andesite
+setblock 4323 -60 11 minecraft:polished_andesite
+setblock 4322 -60 11 minecraft:quartz_block
+setblock 4310 -60 -10 minecraft:gold_block
+setblock 4310 -60 10 minecraft:gold_block
+setblock 4314 -60 -10 minecraft:gold_block
+setblock 4314 -60 10 minecraft:gold_block
+setblock 4316 -60 -10 minecraft:gold_block
+setblock 4316 -60 10 minecraft:gold_block
+setblock 4320 -60 -10 minecraft:gold_block
+setblock 4320 -60 10 minecraft:gold_block
+setblock 4309 -60 -9 minecraft:light_blue_concrete
+setblock 4321 -60 -9 minecraft:light_blue_concrete
+setblock 4309 -60 -3 minecraft:light_blue_concrete
+setblock 4321 -60 -3 minecraft:light_blue_concrete
+setblock 4309 -60 3 minecraft:light_blue_concrete
+setblock 4321 -60 3 minecraft:light_blue_concrete
+setblock 4309 -60 9 minecraft:light_blue_concrete
+setblock 4321 -60 9 minecraft:light_blue_concrete
+setblock 4309 -60 -1 minecraft:black_concrete
+setblock 4309 -60 0 minecraft:black_concrete
+setblock 4309 -60 1 minecraft:black_concrete
+setblock 4310 -60 -3 minecraft:black_concrete
+setblock 4310 -60 -2 minecraft:black_concrete
+setblock 4310 -60 -1 minecraft:white_concrete
+setblock 4310 -60 0 minecraft:black_concrete
+setblock 4310 -60 1 minecraft:red_concrete
+setblock 4310 -60 2 minecraft:black_concrete
+setblock 4310 -60 3 minecraft:black_concrete
+setblock 4311 -60 -4 minecraft:black_concrete
+setblock 4311 -60 -3 minecraft:white_concrete
+setblock 4311 -60 -2 minecraft:white_concrete
+setblock 4311 -60 -1 minecraft:white_concrete
+setblock 4311 -60 0 minecraft:black_concrete
+setblock 4311 -60 1 minecraft:red_concrete
+setblock 4311 -60 2 minecraft:red_concrete
+setblock 4311 -60 3 minecraft:red_concrete
+setblock 4311 -60 4 minecraft:black_concrete
+setblock 4312 -60 -5 minecraft:black_concrete
+setblock 4312 -60 -4 minecraft:white_concrete
+setblock 4312 -60 -3 minecraft:white_concrete
+setblock 4312 -60 -2 minecraft:white_concrete
+setblock 4312 -60 -1 minecraft:white_concrete
+setblock 4312 -60 0 minecraft:black_concrete
+setblock 4312 -60 1 minecraft:red_concrete
+setblock 4312 -60 2 minecraft:red_concrete
+setblock 4312 -60 3 minecraft:red_concrete
+setblock 4312 -60 4 minecraft:red_concrete
+setblock 4312 -60 5 minecraft:black_concrete
+setblock 4313 -60 -5 minecraft:black_concrete
+setblock 4313 -60 -4 minecraft:white_concrete
+setblock 4313 -60 -3 minecraft:white_concrete
+setblock 4313 -60 -2 minecraft:white_concrete
+setblock 4313 -60 -1 minecraft:black_concrete
+setblock 4313 -60 0 minecraft:black_concrete
+setblock 4313 -60 1 minecraft:black_concrete
+setblock 4313 -60 2 minecraft:red_concrete
+setblock 4313 -60 3 minecraft:red_concrete
+setblock 4313 -60 4 minecraft:red_concrete
+setblock 4313 -60 5 minecraft:black_concrete
+setblock 4314 -60 -6 minecraft:black_concrete
+setblock 4314 -60 -5 minecraft:white_concrete
+setblock 4314 -60 -4 minecraft:white_concrete
+setblock 4314 -60 -3 minecraft:white_concrete
+setblock 4314 -60 -2 minecraft:black_concrete
+setblock 4314 -60 -1 minecraft:white_concrete
+setblock 4314 -60 0 minecraft:white_concrete
+setblock 4314 -60 1 minecraft:white_concrete
+setblock 4314 -60 2 minecraft:black_concrete
+setblock 4314 -60 3 minecraft:red_concrete
+setblock 4314 -60 4 minecraft:red_concrete
+setblock 4314 -60 5 minecraft:red_concrete
+setblock 4314 -60 6 minecraft:black_concrete
+setblock 4315 -60 -6 minecraft:black_concrete
+setblock 4315 -60 -5 minecraft:white_concrete
+setblock 4315 -60 -4 minecraft:white_concrete
+setblock 4315 -60 -3 minecraft:white_concrete
+setblock 4315 -60 -2 minecraft:black_concrete
+setblock 4315 -60 -1 minecraft:white_concrete
+setblock 4315 -60 0 minecraft:white_concrete
+setblock 4315 -60 1 minecraft:white_concrete
+setblock 4315 -60 2 minecraft:black_concrete
+setblock 4315 -60 3 minecraft:red_concrete
+setblock 4315 -60 4 minecraft:red_concrete
+setblock 4315 -60 5 minecraft:red_concrete
+setblock 4315 -60 6 minecraft:black_concrete
+setblock 4316 -60 -6 minecraft:black_concrete
+setblock 4316 -60 -5 minecraft:white_concrete
+setblock 4316 -60 -4 minecraft:white_concrete
+setblock 4316 -60 -3 minecraft:white_concrete
+setblock 4316 -60 -2 minecraft:black_concrete
+setblock 4316 -60 -1 minecraft:white_concrete
+setblock 4316 -60 0 minecraft:white_concrete
+setblock 4316 -60 1 minecraft:white_concrete
+setblock 4316 -60 2 minecraft:black_concrete
+setblock 4316 -60 3 minecraft:red_concrete
+setblock 4316 -60 4 minecraft:red_concrete
+setblock 4316 -60 5 minecraft:red_concrete
+setblock 4316 -60 6 minecraft:black_concrete
+setblock 4317 -60 -5 minecraft:black_concrete
+setblock 4317 -60 -4 minecraft:white_concrete
+setblock 4317 -60 -3 minecraft:white_concrete
+setblock 4317 -60 -2 minecraft:white_concrete
+setblock 4317 -60 -1 minecraft:black_concrete
+setblock 4317 -60 0 minecraft:black_concrete
+setblock 4317 -60 1 minecraft:black_concrete
+setblock 4317 -60 2 minecraft:red_concrete
+setblock 4317 -60 3 minecraft:red_concrete
+setblock 4317 -60 4 minecraft:red_concrete
+setblock 4317 -60 5 minecraft:black_concrete
+setblock 4318 -60 -5 minecraft:black_concrete
+setblock 4318 -60 -4 minecraft:white_concrete
+setblock 4318 -60 -3 minecraft:white_concrete
+setblock 4318 -60 -2 minecraft:white_concrete
+setblock 4318 -60 -1 minecraft:white_concrete
+setblock 4318 -60 0 minecraft:black_concrete
+setblock 4318 -60 1 minecraft:red_concrete
+setblock 4318 -60 2 minecraft:red_concrete
+setblock 4318 -60 3 minecraft:red_concrete
+setblock 4318 -60 4 minecraft:red_concrete
+setblock 4318 -60 5 minecraft:black_concrete
+setblock 4319 -60 -4 minecraft:black_concrete
+setblock 4319 -60 -3 minecraft:white_concrete
+setblock 4319 -60 -2 minecraft:white_concrete
+setblock 4319 -60 -1 minecraft:white_concrete
+setblock 4319 -60 0 minecraft:black_concrete
+setblock 4319 -60 1 minecraft:red_concrete
+setblock 4319 -60 2 minecraft:red_concrete
+setblock 4319 -60 3 minecraft:red_concrete
+setblock 4319 -60 4 minecraft:black_concrete
+setblock 4320 -60 -3 minecraft:black_concrete
+setblock 4320 -60 -2 minecraft:black_concrete
+setblock 4320 -60 -1 minecraft:white_concrete
+setblock 4320 -60 0 minecraft:black_concrete
+setblock 4320 -60 1 minecraft:red_concrete
+setblock 4320 -60 2 minecraft:black_concrete
+setblock 4320 -60 3 minecraft:black_concrete
+setblock 4321 -60 -1 minecraft:black_concrete
+setblock 4321 -60 0 minecraft:black_concrete
+setblock 4321 -60 1 minecraft:black_concrete
+fill 4304 -59 -14 4304 -59 14 minecraft:dark_oak_planks
+fill 4305 -59 -14 4305 -59 14 minecraft:dark_oak_stairs[facing=west]
+fill 4326 -59 -14 4326 -59 14 minecraft:dark_oak_planks
+fill 4325 -59 -14 4325 -59 14 minecraft:dark_oak_stairs[facing=east]
+fill 4302 -59 -14 4303 -59 14 minecraft:dark_oak_planks
+fill 4302 -58 -14 4302 -58 14 minecraft:dark_oak_planks
+fill 4303 -58 -14 4303 -58 14 minecraft:dark_oak_stairs[facing=west]
+fill 4327 -59 -14 4328 -59 14 minecraft:dark_oak_planks
+fill 4328 -58 -14 4328 -58 14 minecraft:dark_oak_planks
+fill 4327 -58 -14 4327 -58 14 minecraft:dark_oak_stairs[facing=east]
+fill 4301 -59 -14 4301 -58 14 minecraft:dark_oak_planks
+fill 4301 -57 -14 4301 -57 14 minecraft:dark_oak_stairs[facing=west]
+fill 4329 -59 -14 4329 -58 14 minecraft:dark_oak_planks
+fill 4329 -57 -14 4329 -57 14 minecraft:dark_oak_stairs[facing=east]
+fill 4312 -60 13 4318 -60 16 minecraft:quartz_block
+fill 4312 -59 16 4318 -59 16 minecraft:gold_block
+fill 4315 -60 -17 4315 -60 -17 minecraft:orange_stained_glass
+summon minecraft:text_display 4315.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4315.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"5세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+setblock 4302 -55 -16 minecraft:light[level=15]
+setblock 4302 -55 -12 minecraft:light[level=15]
+setblock 4302 -55 -8 minecraft:light[level=15]
+setblock 4302 -55 -4 minecraft:light[level=15]
+setblock 4302 -55 0 minecraft:light[level=15]
+setblock 4302 -55 4 minecraft:light[level=15]
+setblock 4302 -55 8 minecraft:light[level=15]
+setblock 4302 -55 12 minecraft:light[level=15]
+setblock 4302 -55 16 minecraft:light[level=15]
+setblock 4306 -55 -16 minecraft:light[level=15]
+setblock 4306 -55 -12 minecraft:light[level=15]
+setblock 4306 -55 -8 minecraft:light[level=15]
+setblock 4306 -55 -4 minecraft:light[level=15]
+setblock 4306 -55 0 minecraft:light[level=15]
+setblock 4306 -55 4 minecraft:light[level=15]
+setblock 4306 -55 8 minecraft:light[level=15]
+setblock 4306 -55 12 minecraft:light[level=15]
+setblock 4306 -55 16 minecraft:light[level=15]
+setblock 4310 -55 -16 minecraft:light[level=15]
+setblock 4310 -55 -12 minecraft:light[level=15]
+setblock 4310 -55 -8 minecraft:light[level=15]
+setblock 4310 -55 -4 minecraft:light[level=15]
+setblock 4310 -55 0 minecraft:light[level=15]
+setblock 4310 -55 4 minecraft:light[level=15]
+setblock 4310 -55 8 minecraft:light[level=15]
+setblock 4310 -55 12 minecraft:light[level=15]
+setblock 4310 -55 16 minecraft:light[level=15]
+setblock 4314 -55 -16 minecraft:light[level=15]
+setblock 4314 -55 -12 minecraft:light[level=15]
+setblock 4314 -55 -8 minecraft:light[level=15]
+setblock 4314 -55 -4 minecraft:light[level=15]
+setblock 4314 -55 0 minecraft:light[level=15]
+setblock 4314 -55 4 minecraft:light[level=15]
+setblock 4314 -55 8 minecraft:light[level=15]
+setblock 4314 -55 12 minecraft:light[level=15]
+setblock 4314 -55 16 minecraft:light[level=15]
+setblock 4318 -55 -16 minecraft:light[level=15]
+setblock 4318 -55 -12 minecraft:light[level=15]
+setblock 4318 -55 -8 minecraft:light[level=15]
+setblock 4318 -55 -4 minecraft:light[level=15]
+setblock 4318 -55 0 minecraft:light[level=15]
+setblock 4318 -55 4 minecraft:light[level=15]
+setblock 4318 -55 8 minecraft:light[level=15]
+setblock 4318 -55 12 minecraft:light[level=15]
+setblock 4318 -55 16 minecraft:light[level=15]
+setblock 4322 -55 -16 minecraft:light[level=15]
+setblock 4322 -55 -12 minecraft:light[level=15]
+setblock 4322 -55 -8 minecraft:light[level=15]
+setblock 4322 -55 -4 minecraft:light[level=15]
+setblock 4322 -55 0 minecraft:light[level=15]
+setblock 4322 -55 4 minecraft:light[level=15]
+setblock 4322 -55 8 minecraft:light[level=15]
+setblock 4322 -55 12 minecraft:light[level=15]
+setblock 4322 -55 16 minecraft:light[level=15]
+setblock 4326 -55 -16 minecraft:light[level=15]
+setblock 4326 -55 -12 minecraft:light[level=15]
+setblock 4326 -55 -8 minecraft:light[level=15]
+setblock 4326 -55 -4 minecraft:light[level=15]
+setblock 4326 -55 0 minecraft:light[level=15]
+setblock 4326 -55 4 minecraft:light[level=15]
+setblock 4326 -55 8 minecraft:light[level=15]
+setblock 4326 -55 12 minecraft:light[level=15]
+setblock 4326 -55 16 minecraft:light[level=15]
+setblock 4302 -50 -16 minecraft:light[level=15]
+setblock 4302 -50 -10 minecraft:light[level=15]
+setblock 4302 -50 -4 minecraft:light[level=15]
+setblock 4302 -50 2 minecraft:light[level=15]
+setblock 4302 -50 8 minecraft:light[level=15]
+setblock 4302 -50 14 minecraft:light[level=15]
+setblock 4308 -50 -16 minecraft:light[level=15]
+setblock 4308 -50 -10 minecraft:light[level=15]
+setblock 4308 -50 -4 minecraft:light[level=15]
+setblock 4308 -50 2 minecraft:light[level=15]
+setblock 4308 -50 8 minecraft:light[level=15]
+setblock 4308 -50 14 minecraft:light[level=15]
+setblock 4314 -50 -16 minecraft:light[level=15]
+setblock 4314 -50 -10 minecraft:light[level=15]
+setblock 4314 -50 -4 minecraft:light[level=15]
+setblock 4314 -50 2 minecraft:light[level=15]
+setblock 4314 -50 8 minecraft:light[level=15]
+setblock 4314 -50 14 minecraft:light[level=15]
+setblock 4320 -50 -16 minecraft:light[level=15]
+setblock 4320 -50 -10 minecraft:light[level=15]
+setblock 4320 -50 -4 minecraft:light[level=15]
+setblock 4320 -50 2 minecraft:light[level=15]
+setblock 4320 -50 8 minecraft:light[level=15]
+setblock 4320 -50 14 minecraft:light[level=15]
+setblock 4326 -50 -16 minecraft:light[level=15]
+setblock 4326 -50 -10 minecraft:light[level=15]
+setblock 4326 -50 -4 minecraft:light[level=15]
+setblock 4326 -50 2 minecraft:light[level=15]
+setblock 4326 -50 8 minecraft:light[level=15]
+setblock 4326 -50 14 minecraft:light[level=15]
+# ── 16번 경기장 (세대) ──
+fill 4350 -61 -18 4380 -61 18 minecraft:bedrock
+fill 4350 -60 -18 4380 -60 18 minecraft:quartz_bricks
+fill 4351 -60 -17 4379 -60 17 minecraft:polished_andesite
+fill 4350 -59 -18 4380 -58 -18 minecraft:polished_blackstone_bricks
+fill 4350 -59 18 4380 -58 18 minecraft:polished_blackstone_bricks
+fill 4350 -59 -18 4350 -58 18 minecraft:polished_blackstone_bricks
+fill 4380 -59 -18 4380 -58 18 minecraft:polished_blackstone_bricks
+fill 4350 -57 -18 4380 -48 -18 minecraft:quartz_bricks
+fill 4350 -57 18 4380 -48 18 minecraft:quartz_bricks
+fill 4350 -57 -18 4350 -48 18 minecraft:quartz_bricks
+fill 4380 -57 -18 4380 -48 18 minecraft:quartz_bricks
+fill 4350 -59 -18 4350 -48 -18 minecraft:quartz_pillar
+fill 4350 -59 18 4350 -48 18 minecraft:quartz_pillar
+fill 4355 -59 -18 4355 -48 -18 minecraft:quartz_pillar
+fill 4355 -59 18 4355 -48 18 minecraft:quartz_pillar
+fill 4360 -59 -18 4360 -48 -18 minecraft:quartz_pillar
+fill 4360 -59 18 4360 -48 18 minecraft:quartz_pillar
+fill 4365 -59 -18 4365 -48 -18 minecraft:quartz_pillar
+fill 4365 -59 18 4365 -48 18 minecraft:quartz_pillar
+fill 4370 -59 -18 4370 -48 -18 minecraft:quartz_pillar
+fill 4370 -59 18 4370 -48 18 minecraft:quartz_pillar
+fill 4375 -59 -18 4375 -48 -18 minecraft:quartz_pillar
+fill 4375 -59 18 4375 -48 18 minecraft:quartz_pillar
+fill 4380 -59 -18 4380 -48 -18 minecraft:quartz_pillar
+fill 4380 -59 18 4380 -48 18 minecraft:quartz_pillar
+fill 4350 -59 -18 4350 -48 -18 minecraft:quartz_pillar
+fill 4380 -59 -18 4380 -48 -18 minecraft:quartz_pillar
+fill 4350 -59 -12 4350 -48 -12 minecraft:quartz_pillar
+fill 4380 -59 -12 4380 -48 -12 minecraft:quartz_pillar
+fill 4350 -59 -6 4350 -48 -6 minecraft:quartz_pillar
+fill 4380 -59 -6 4380 -48 -6 minecraft:quartz_pillar
+fill 4350 -59 0 4350 -48 0 minecraft:quartz_pillar
+fill 4380 -59 0 4380 -48 0 minecraft:quartz_pillar
+fill 4350 -59 6 4350 -48 6 minecraft:quartz_pillar
+fill 4380 -59 6 4380 -48 6 minecraft:quartz_pillar
+fill 4350 -59 12 4350 -48 12 minecraft:quartz_pillar
+fill 4380 -59 12 4380 -48 12 minecraft:quartz_pillar
+fill 4350 -59 18 4350 -48 18 minecraft:quartz_pillar
+fill 4380 -59 18 4380 -48 18 minecraft:quartz_pillar
+fill 4350 -47 -18 4380 -47 18 minecraft:black_concrete
+fill 4351 -47 -17 4379 -47 -17 minecraft:sea_lantern
+fill 4351 -47 -15 4379 -47 -15 minecraft:sea_lantern
+fill 4351 -47 -13 4379 -47 -13 minecraft:sea_lantern
+fill 4351 -47 -11 4379 -47 -11 minecraft:sea_lantern
+fill 4351 -47 -9 4379 -47 -9 minecraft:sea_lantern
+fill 4351 -47 -7 4379 -47 -7 minecraft:sea_lantern
+fill 4351 -47 -5 4379 -47 -5 minecraft:sea_lantern
+fill 4351 -47 -3 4379 -47 -3 minecraft:sea_lantern
+fill 4351 -47 -1 4379 -47 -1 minecraft:sea_lantern
+fill 4351 -47 1 4379 -47 1 minecraft:sea_lantern
+fill 4351 -47 3 4379 -47 3 minecraft:sea_lantern
+fill 4351 -47 5 4379 -47 5 minecraft:sea_lantern
+fill 4351 -47 7 4379 -47 7 minecraft:sea_lantern
+fill 4351 -47 9 4379 -47 9 minecraft:sea_lantern
+fill 4351 -47 11 4379 -47 11 minecraft:sea_lantern
+fill 4351 -47 13 4379 -47 13 minecraft:sea_lantern
+fill 4351 -47 15 4379 -47 15 minecraft:sea_lantern
+fill 4351 -47 17 4379 -47 17 minecraft:sea_lantern
+setblock 4351 -54 -15 minecraft:lantern
+setblock 4379 -54 -15 minecraft:lantern
+setblock 4351 -54 -9 minecraft:lantern
+setblock 4379 -54 -9 minecraft:lantern
+setblock 4351 -54 -3 minecraft:lantern
+setblock 4379 -54 -3 minecraft:lantern
+setblock 4351 -54 3 minecraft:lantern
+setblock 4379 -54 3 minecraft:lantern
+setblock 4351 -54 9 minecraft:lantern
+setblock 4379 -54 9 minecraft:lantern
+setblock 4351 -54 15 minecraft:lantern
+setblock 4379 -54 15 minecraft:lantern
+fill 4357 -60 -12 4373 -60 12 minecraft:white_concrete
+fill 4357 -60 -12 4373 -60 -12 minecraft:quartz_block
+fill 4357 -60 12 4373 -60 12 minecraft:quartz_block
+fill 4357 -60 -12 4357 -60 12 minecraft:quartz_block
+fill 4373 -60 -12 4373 -60 12 minecraft:quartz_block
+fill 4357 -60 -6 4373 -60 -6 minecraft:quartz_block
+fill 4357 -60 6 4373 -60 6 minecraft:quartz_block
+setblock 4357 -60 -12 minecraft:polished_andesite
+setblock 4358 -60 -12 minecraft:polished_andesite
+setblock 4357 -60 -11 minecraft:polished_andesite
+setblock 4358 -60 -11 minecraft:quartz_block
+setblock 4373 -60 -12 minecraft:polished_andesite
+setblock 4372 -60 -12 minecraft:polished_andesite
+setblock 4373 -60 -11 minecraft:polished_andesite
+setblock 4372 -60 -11 minecraft:quartz_block
+setblock 4357 -60 12 minecraft:polished_andesite
+setblock 4358 -60 12 minecraft:polished_andesite
+setblock 4357 -60 11 minecraft:polished_andesite
+setblock 4358 -60 11 minecraft:quartz_block
+setblock 4373 -60 12 minecraft:polished_andesite
+setblock 4372 -60 12 minecraft:polished_andesite
+setblock 4373 -60 11 minecraft:polished_andesite
+setblock 4372 -60 11 minecraft:quartz_block
+setblock 4360 -60 -10 minecraft:gold_block
+setblock 4360 -60 10 minecraft:gold_block
+setblock 4364 -60 -10 minecraft:gold_block
+setblock 4364 -60 10 minecraft:gold_block
+setblock 4366 -60 -10 minecraft:gold_block
+setblock 4366 -60 10 minecraft:gold_block
+setblock 4370 -60 -10 minecraft:gold_block
+setblock 4370 -60 10 minecraft:gold_block
+setblock 4359 -60 -9 minecraft:light_blue_concrete
+setblock 4371 -60 -9 minecraft:light_blue_concrete
+setblock 4359 -60 -3 minecraft:light_blue_concrete
+setblock 4371 -60 -3 minecraft:light_blue_concrete
+setblock 4359 -60 3 minecraft:light_blue_concrete
+setblock 4371 -60 3 minecraft:light_blue_concrete
+setblock 4359 -60 9 minecraft:light_blue_concrete
+setblock 4371 -60 9 minecraft:light_blue_concrete
+setblock 4359 -60 -1 minecraft:black_concrete
+setblock 4359 -60 0 minecraft:black_concrete
+setblock 4359 -60 1 minecraft:black_concrete
+setblock 4360 -60 -3 minecraft:black_concrete
+setblock 4360 -60 -2 minecraft:black_concrete
+setblock 4360 -60 -1 minecraft:white_concrete
+setblock 4360 -60 0 minecraft:black_concrete
+setblock 4360 -60 1 minecraft:red_concrete
+setblock 4360 -60 2 minecraft:black_concrete
+setblock 4360 -60 3 minecraft:black_concrete
+setblock 4361 -60 -4 minecraft:black_concrete
+setblock 4361 -60 -3 minecraft:white_concrete
+setblock 4361 -60 -2 minecraft:white_concrete
+setblock 4361 -60 -1 minecraft:white_concrete
+setblock 4361 -60 0 minecraft:black_concrete
+setblock 4361 -60 1 minecraft:red_concrete
+setblock 4361 -60 2 minecraft:red_concrete
+setblock 4361 -60 3 minecraft:red_concrete
+setblock 4361 -60 4 minecraft:black_concrete
+setblock 4362 -60 -5 minecraft:black_concrete
+setblock 4362 -60 -4 minecraft:white_concrete
+setblock 4362 -60 -3 minecraft:white_concrete
+setblock 4362 -60 -2 minecraft:white_concrete
+setblock 4362 -60 -1 minecraft:white_concrete
+setblock 4362 -60 0 minecraft:black_concrete
+setblock 4362 -60 1 minecraft:red_concrete
+setblock 4362 -60 2 minecraft:red_concrete
+setblock 4362 -60 3 minecraft:red_concrete
+setblock 4362 -60 4 minecraft:red_concrete
+setblock 4362 -60 5 minecraft:black_concrete
+setblock 4363 -60 -5 minecraft:black_concrete
+setblock 4363 -60 -4 minecraft:white_concrete
+setblock 4363 -60 -3 minecraft:white_concrete
+setblock 4363 -60 -2 minecraft:white_concrete
+setblock 4363 -60 -1 minecraft:black_concrete
+setblock 4363 -60 0 minecraft:black_concrete
+setblock 4363 -60 1 minecraft:black_concrete
+setblock 4363 -60 2 minecraft:red_concrete
+setblock 4363 -60 3 minecraft:red_concrete
+setblock 4363 -60 4 minecraft:red_concrete
+setblock 4363 -60 5 minecraft:black_concrete
+setblock 4364 -60 -6 minecraft:black_concrete
+setblock 4364 -60 -5 minecraft:white_concrete
+setblock 4364 -60 -4 minecraft:white_concrete
+setblock 4364 -60 -3 minecraft:white_concrete
+setblock 4364 -60 -2 minecraft:black_concrete
+setblock 4364 -60 -1 minecraft:white_concrete
+setblock 4364 -60 0 minecraft:white_concrete
+setblock 4364 -60 1 minecraft:white_concrete
+setblock 4364 -60 2 minecraft:black_concrete
+setblock 4364 -60 3 minecraft:red_concrete
+setblock 4364 -60 4 minecraft:red_concrete
+setblock 4364 -60 5 minecraft:red_concrete
+setblock 4364 -60 6 minecraft:black_concrete
+setblock 4365 -60 -6 minecraft:black_concrete
+setblock 4365 -60 -5 minecraft:white_concrete
+setblock 4365 -60 -4 minecraft:white_concrete
+setblock 4365 -60 -3 minecraft:white_concrete
+setblock 4365 -60 -2 minecraft:black_concrete
+setblock 4365 -60 -1 minecraft:white_concrete
+setblock 4365 -60 0 minecraft:white_concrete
+setblock 4365 -60 1 minecraft:white_concrete
+setblock 4365 -60 2 minecraft:black_concrete
+setblock 4365 -60 3 minecraft:red_concrete
+setblock 4365 -60 4 minecraft:red_concrete
+setblock 4365 -60 5 minecraft:red_concrete
+setblock 4365 -60 6 minecraft:black_concrete
+setblock 4366 -60 -6 minecraft:black_concrete
+setblock 4366 -60 -5 minecraft:white_concrete
+setblock 4366 -60 -4 minecraft:white_concrete
+setblock 4366 -60 -3 minecraft:white_concrete
+setblock 4366 -60 -2 minecraft:black_concrete
+setblock 4366 -60 -1 minecraft:white_concrete
+setblock 4366 -60 0 minecraft:white_concrete
+setblock 4366 -60 1 minecraft:white_concrete
+setblock 4366 -60 2 minecraft:black_concrete
+setblock 4366 -60 3 minecraft:red_concrete
+setblock 4366 -60 4 minecraft:red_concrete
+setblock 4366 -60 5 minecraft:red_concrete
+setblock 4366 -60 6 minecraft:black_concrete
+setblock 4367 -60 -5 minecraft:black_concrete
+setblock 4367 -60 -4 minecraft:white_concrete
+setblock 4367 -60 -3 minecraft:white_concrete
+setblock 4367 -60 -2 minecraft:white_concrete
+setblock 4367 -60 -1 minecraft:black_concrete
+setblock 4367 -60 0 minecraft:black_concrete
+setblock 4367 -60 1 minecraft:black_concrete
+setblock 4367 -60 2 minecraft:red_concrete
+setblock 4367 -60 3 minecraft:red_concrete
+setblock 4367 -60 4 minecraft:red_concrete
+setblock 4367 -60 5 minecraft:black_concrete
+setblock 4368 -60 -5 minecraft:black_concrete
+setblock 4368 -60 -4 minecraft:white_concrete
+setblock 4368 -60 -3 minecraft:white_concrete
+setblock 4368 -60 -2 minecraft:white_concrete
+setblock 4368 -60 -1 minecraft:white_concrete
+setblock 4368 -60 0 minecraft:black_concrete
+setblock 4368 -60 1 minecraft:red_concrete
+setblock 4368 -60 2 minecraft:red_concrete
+setblock 4368 -60 3 minecraft:red_concrete
+setblock 4368 -60 4 minecraft:red_concrete
+setblock 4368 -60 5 minecraft:black_concrete
+setblock 4369 -60 -4 minecraft:black_concrete
+setblock 4369 -60 -3 minecraft:white_concrete
+setblock 4369 -60 -2 minecraft:white_concrete
+setblock 4369 -60 -1 minecraft:white_concrete
+setblock 4369 -60 0 minecraft:black_concrete
+setblock 4369 -60 1 minecraft:red_concrete
+setblock 4369 -60 2 minecraft:red_concrete
+setblock 4369 -60 3 minecraft:red_concrete
+setblock 4369 -60 4 minecraft:black_concrete
+setblock 4370 -60 -3 minecraft:black_concrete
+setblock 4370 -60 -2 minecraft:black_concrete
+setblock 4370 -60 -1 minecraft:white_concrete
+setblock 4370 -60 0 minecraft:black_concrete
+setblock 4370 -60 1 minecraft:red_concrete
+setblock 4370 -60 2 minecraft:black_concrete
+setblock 4370 -60 3 minecraft:black_concrete
+setblock 4371 -60 -1 minecraft:black_concrete
+setblock 4371 -60 0 minecraft:black_concrete
+setblock 4371 -60 1 minecraft:black_concrete
+fill 4354 -59 -14 4354 -59 14 minecraft:dark_oak_planks
+fill 4355 -59 -14 4355 -59 14 minecraft:dark_oak_stairs[facing=west]
+fill 4376 -59 -14 4376 -59 14 minecraft:dark_oak_planks
+fill 4375 -59 -14 4375 -59 14 minecraft:dark_oak_stairs[facing=east]
+fill 4352 -59 -14 4353 -59 14 minecraft:dark_oak_planks
+fill 4352 -58 -14 4352 -58 14 minecraft:dark_oak_planks
+fill 4353 -58 -14 4353 -58 14 minecraft:dark_oak_stairs[facing=west]
+fill 4377 -59 -14 4378 -59 14 minecraft:dark_oak_planks
+fill 4378 -58 -14 4378 -58 14 minecraft:dark_oak_planks
+fill 4377 -58 -14 4377 -58 14 minecraft:dark_oak_stairs[facing=east]
+fill 4351 -59 -14 4351 -58 14 minecraft:dark_oak_planks
+fill 4351 -57 -14 4351 -57 14 minecraft:dark_oak_stairs[facing=west]
+fill 4379 -59 -14 4379 -58 14 minecraft:dark_oak_planks
+fill 4379 -57 -14 4379 -57 14 minecraft:dark_oak_stairs[facing=east]
+fill 4362 -60 13 4368 -60 16 minecraft:quartz_block
+fill 4362 -59 16 4368 -59 16 minecraft:gold_block
+fill 4365 -60 -17 4365 -60 -17 minecraft:orange_stained_glass
+summon minecraft:text_display 4365.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4365.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"6세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+setblock 4352 -55 -16 minecraft:light[level=15]
+setblock 4352 -55 -12 minecraft:light[level=15]
+setblock 4352 -55 -8 minecraft:light[level=15]
+setblock 4352 -55 -4 minecraft:light[level=15]
+setblock 4352 -55 0 minecraft:light[level=15]
+setblock 4352 -55 4 minecraft:light[level=15]
+setblock 4352 -55 8 minecraft:light[level=15]
+setblock 4352 -55 12 minecraft:light[level=15]
+setblock 4352 -55 16 minecraft:light[level=15]
+setblock 4356 -55 -16 minecraft:light[level=15]
+setblock 4356 -55 -12 minecraft:light[level=15]
+setblock 4356 -55 -8 minecraft:light[level=15]
+setblock 4356 -55 -4 minecraft:light[level=15]
+setblock 4356 -55 0 minecraft:light[level=15]
+setblock 4356 -55 4 minecraft:light[level=15]
+setblock 4356 -55 8 minecraft:light[level=15]
+setblock 4356 -55 12 minecraft:light[level=15]
+setblock 4356 -55 16 minecraft:light[level=15]
+setblock 4360 -55 -16 minecraft:light[level=15]
+setblock 4360 -55 -12 minecraft:light[level=15]
+setblock 4360 -55 -8 minecraft:light[level=15]
+setblock 4360 -55 -4 minecraft:light[level=15]
+setblock 4360 -55 0 minecraft:light[level=15]
+setblock 4360 -55 4 minecraft:light[level=15]
+setblock 4360 -55 8 minecraft:light[level=15]
+setblock 4360 -55 12 minecraft:light[level=15]
+setblock 4360 -55 16 minecraft:light[level=15]
+setblock 4364 -55 -16 minecraft:light[level=15]
+setblock 4364 -55 -12 minecraft:light[level=15]
+setblock 4364 -55 -8 minecraft:light[level=15]
+setblock 4364 -55 -4 minecraft:light[level=15]
+setblock 4364 -55 0 minecraft:light[level=15]
+setblock 4364 -55 4 minecraft:light[level=15]
+setblock 4364 -55 8 minecraft:light[level=15]
+setblock 4364 -55 12 minecraft:light[level=15]
+setblock 4364 -55 16 minecraft:light[level=15]
+setblock 4368 -55 -16 minecraft:light[level=15]
+setblock 4368 -55 -12 minecraft:light[level=15]
+setblock 4368 -55 -8 minecraft:light[level=15]
+setblock 4368 -55 -4 minecraft:light[level=15]
+setblock 4368 -55 0 minecraft:light[level=15]
+setblock 4368 -55 4 minecraft:light[level=15]
+setblock 4368 -55 8 minecraft:light[level=15]
+setblock 4368 -55 12 minecraft:light[level=15]
+setblock 4368 -55 16 minecraft:light[level=15]
+setblock 4372 -55 -16 minecraft:light[level=15]
+setblock 4372 -55 -12 minecraft:light[level=15]
+setblock 4372 -55 -8 minecraft:light[level=15]
+setblock 4372 -55 -4 minecraft:light[level=15]
+setblock 4372 -55 0 minecraft:light[level=15]
+setblock 4372 -55 4 minecraft:light[level=15]
+setblock 4372 -55 8 minecraft:light[level=15]
+setblock 4372 -55 12 minecraft:light[level=15]
+setblock 4372 -55 16 minecraft:light[level=15]
+setblock 4376 -55 -16 minecraft:light[level=15]
+setblock 4376 -55 -12 minecraft:light[level=15]
+setblock 4376 -55 -8 minecraft:light[level=15]
+setblock 4376 -55 -4 minecraft:light[level=15]
+setblock 4376 -55 0 minecraft:light[level=15]
+setblock 4376 -55 4 minecraft:light[level=15]
+setblock 4376 -55 8 minecraft:light[level=15]
+setblock 4376 -55 12 minecraft:light[level=15]
+setblock 4376 -55 16 minecraft:light[level=15]
+setblock 4352 -50 -16 minecraft:light[level=15]
+setblock 4352 -50 -10 minecraft:light[level=15]
+setblock 4352 -50 -4 minecraft:light[level=15]
+setblock 4352 -50 2 minecraft:light[level=15]
+setblock 4352 -50 8 minecraft:light[level=15]
+setblock 4352 -50 14 minecraft:light[level=15]
+setblock 4358 -50 -16 minecraft:light[level=15]
+setblock 4358 -50 -10 minecraft:light[level=15]
+setblock 4358 -50 -4 minecraft:light[level=15]
+setblock 4358 -50 2 minecraft:light[level=15]
+setblock 4358 -50 8 minecraft:light[level=15]
+setblock 4358 -50 14 minecraft:light[level=15]
+setblock 4364 -50 -16 minecraft:light[level=15]
+setblock 4364 -50 -10 minecraft:light[level=15]
+setblock 4364 -50 -4 minecraft:light[level=15]
+setblock 4364 -50 2 minecraft:light[level=15]
+setblock 4364 -50 8 minecraft:light[level=15]
+setblock 4364 -50 14 minecraft:light[level=15]
+setblock 4370 -50 -16 minecraft:light[level=15]
+setblock 4370 -50 -10 minecraft:light[level=15]
+setblock 4370 -50 -4 minecraft:light[level=15]

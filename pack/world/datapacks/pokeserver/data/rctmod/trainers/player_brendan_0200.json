@@ -1,0 +1,190 @@
+{
+ "name": "휘웅",
+ "identity": "3세대 주인공 휘웅",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "kyogre",
+   "level": 100,
+   "moveset": [
+    "icebeam",
+    "thunder",
+    "originpulse",
+    "calmmind"
+   ],
+   "heldItem": "mega_showdown:blue_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spa": 4
+   },
+   "nature": "bold",
+   "ability": "drizzle",
+   "aspects": [
+    "primal"
+   ]
+  },
+  {
+   "species": "groudon",
+   "level": 100,
+   "moveset": [
+    "stealthrock",
+    "precipiceblades",
+    "heatcrash",
+    "overheat"
+   ],
+   "heldItem": "mega_showdown:red_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 248,
+    "atk": 8,
+    "spd": 252
+   },
+   "nature": "careful",
+   "ability": "drought",
+   "aspects": [
+    "primal"
+   ]
+  },
+  {
+   "species": "gardevoir",
+   "level": 100,
+   "moveset": [
+    "moonblast",
+    "psychicnoise",
+    "calmmind",
+    "focusblast"
+   ],
+   "heldItem": "mega_showdown:fairium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "trace"
+  },
+  {
+   "species": "sableye",
+   "level": 100,
+   "moveset": [
+    "knockoff",
+    "encore",
+    "recover",
+    "willowisp"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "impish",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "prankster"
+  },
+  {
+   "species": "salamence",
+   "level": 100,
+   "moveset": [
+    "dragondance",
+    "earthquake",
+    "roost",
+    "doubleedge"
+   ],
+   "heldItem": "mega_showdown:salamencite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "adamant",
+   "ability": "intimidate"
+  },
+  {
+   "species": "metagross",
+   "level": 100,
+   "moveset": [
+    "heavyslam",
+    "earthquake",
+    "knockoff",
+    "bulletpunch"
+   ],
+   "heldItem": "cobblemon:choice_band",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "adamant",
+   "gimmicks": {
+    "tera": "steel"
+   },
+   "ability": "clearbody"
+  }
+ ]
+}

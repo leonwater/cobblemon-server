@@ -1,0 +1,86 @@
+{
+ "trainers": [
+  {
+   "n": 11,
+   "gen": "1세대",
+   "name": "리프",
+   "skin": "player_leaf_0203"
+  },
+  {
+   "n": 12,
+   "gen": "2세대",
+   "name": "골드",
+   "skin": "gen2_gold"
+  },
+  {
+   "n": 13,
+   "gen": "3세대",
+   "name": "휘웅",
+   "skin": "player_brendan_0200"
+  },
+  {
+   "n": 14,
+   "gen": "4세대",
+   "name": "광휘",
+   "skin": "pokemon_trainer_lucas_04cd"
+  },
+  {
+   "n": 15,
+   "gen": "5세대",
+   "name": "투지",
+   "skin": "gen5_hilbert"
+  },
+  {
+   "n": 16,
+   "gen": "6세대",
+   "name": "칼름",
+   "skin": "gen6_calem"
+  },
+  {
+   "n": 17,
+   "gen": "7세대",
+   "name": "영태",
+   "skin": "gen7_elio"
+  },
+  {
+   "n": 18,
+   "gen": "8세대",
+   "name": "승재",
+   "skin": "gen8_victor"
+  },
+  {
+   "n": 19,
+   "gen": "9세대",
+   "name": "보민",
+   "skin": "gen9_florian"
+  }
+ ],
+ "rewards": [
+  {
+   "need": 3,
+   "prize": 50000,
+   "items": [
+    "이상한사탕 10",
+    "특성패치 1",
+    "금왕관 1"
+   ]
+  },
+  {
+   "need": 6,
+   "prize": 100000,
+   "items": [
+    "금왕관 3",
+    "특성패치 2",
+    "마스터볼 1"
+   ]
+  },
+  {
+   "need": 9,
+   "prize": 300000,
+   "items": [
+    "금왕관 6",
+    "마스터볼 2"
+   ]
+  }
+ ]
+}

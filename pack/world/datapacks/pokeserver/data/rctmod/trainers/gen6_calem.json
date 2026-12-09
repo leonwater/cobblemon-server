@@ -1,0 +1,184 @@
+{
+ "name": "칼름",
+ "identity": "6세대 주인공 칼름",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "xerneas",
+   "level": 100,
+   "moveset": [
+    "moonblast",
+    "geomancy",
+    "thunder",
+    "focusblast"
+   ],
+   "heldItem": "cobblemon:power_herb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "modest",
+   "ability": "fairyaura"
+  },
+  {
+   "species": "yveltal",
+   "level": 100,
+   "moveset": [
+    "oblivionwing",
+    "darkpulse",
+    "suckerpunch",
+    "taunt"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "atk": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "naive",
+   "gimmicks": {
+    "tera": "dark"
+   },
+   "ability": "darkaura"
+  },
+  {
+   "species": "aegislash",
+   "level": 100,
+   "moveset": [
+    "shadowsneak",
+    "kingsshield",
+    "closecombat",
+    "shadowball"
+   ],
+   "heldItem": "mega_showdown:ghostium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "atk": 4,
+    "spa": 252
+   },
+   "nature": "quiet",
+   "ability": "stancechange"
+  },
+  {
+   "species": "greninja",
+   "level": 100,
+   "moveset": [
+    "darkpulse",
+    "hydropump",
+    "icebeam",
+    "watershuriken"
+   ],
+   "heldItem": "mega_showdown:greninjite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "battlebond"
+  },
+  {
+   "species": "talonflame",
+   "level": 100,
+   "moveset": [
+    "roost",
+    "defog",
+    "uturn",
+    "flareblitz"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 248,
+    "def": 8,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "flamebody"
+  },
+  {
+   "species": "hawlucha",
+   "level": 100,
+   "moveset": [
+    "acrobatics",
+    "swordsdance",
+    "closecombat",
+    "skyattack"
+   ],
+   "heldItem": "cobblemon:power_herb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "adamant",
+   "ability": "unburden"
+  }
+ ]
+}

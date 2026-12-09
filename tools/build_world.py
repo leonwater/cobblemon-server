@@ -38,12 +38,16 @@ PVP_TOP = 30                         # 바닥 G 위로 천장 높이
 WARPS = {'gym': (2000.5, LOBBY_Y + 1, -11.5, 0),   # 광장(hall)은 모드가 정함 (Plaza.java)
          'arena': (4013.5, G + 1, 0.5, -90)}        # 배틀 경기장: 서쪽 관중석 앞 통로 (필드를 봄)
 NPCS = [  # (NPC 종류, 차원, x, y, z, 태그, yaw). 광장 NPC는 tools/plaza.py
-    ('poke:gym_guide', 'poke:town', 2000, LOBBY_Y + 1, 12, 'poke.gymguide', 180),
+    # 4.28.0 안내원 둘: 문(x 2000) 기준 좌우 대칭 — 들어와서(남쪽을 보고) 왼쪽 체육관(동쪽 x 2004), 오른쪽 세대 트레이너(x 1996)
+    ('poke:gym_guide', 'poke:town', 2004, LOBBY_Y + 1, 12, 'poke.gymguide', 180),
+    ('poke:gen_guide', 'poke:town', 1996, LOBBY_Y + 1, 12, 'poke.genguide', 180),
 ]
 
 
 # 체육관 순서 (tools/build_league.py GYMS와 같은 순서: 같은 레벨 기준 약한 관장부터)
 GYM_TYPES = ['바위', '전기', '불꽃', '독', '에스퍼', '땅', '풀', '물']
+GEN = 10                             # 4.28.0 세대 트레이너 k(1~9)의 도전 점수(poke.gym) = GEN + k (체육관 1~8, 사천왕 9, 재도전 10 다음)
+GEN_X = 4100                         # 세대 트레이너 경기장 k: x GEN_X+50(k-1) ~ +30 (배틀 경기장 동쪽 빈자리, 체육관과 같은 모양·같은 z)
 BADGE_BLOCK = ['gray', 'orange', 'red', 'pink', 'yellow', 'green', 'lime', 'blue']
 E4_THEME = ['light_blue_concrete', 'iron_block', 'blackstone', 'purpur_block']   # 레드·성호·난천·단델
 # 체육관 타입별 경기장 팔레트: 이름, 필드, 벽, 벽 아래 띠, 천장 색, 천장 조명, 관중석, 상징(주색, 보조색)
@@ -56,12 +60,13 @@ TYPES = [
     ('에스퍼', 'pink_terracotta', 'magenta_terracotta', 'purpur_pillar', 'pink_concrete', 'pearlescent_froglight', 'cherry_planks', ('magenta_concrete', 'white_concrete')),
     ('불꽃', 'red_nether_bricks', 'nether_bricks', 'magma_block', 'red_concrete', 'shroomlight', 'mangrove_planks', ('orange_concrete', 'yellow_concrete')),
     ('땅', 'coarse_dirt', 'terracotta', 'packed_mud', 'brown_terracotta', 'ochre_froglight', 'mud_bricks', ('brown_concrete', 'orange_terracotta')),
+    ('세대', 'white_concrete', 'quartz_bricks', 'polished_blackstone_bricks', 'black_concrete', 'sea_lantern', 'dark_oak_planks', ('gold_block', 'light_blue_concrete')),
 ]
 
 
 def gym_geom(n):
-    """n번 경기장(1~8): 도전자 자리(남쪽)·나가는 발판·관장 자리(북쪽)."""
-    x0 = ARENA_X + ARENA_STEP * (n - 1)
+    """n번 경기장(1~8 체육관, GEN+k = k세대 트레이너): 도전자 자리(남쪽)·나가는 발판·관장 자리(북쪽)."""
+    x0 = ARENA_X + ARENA_STEP * (n - 1) if n <= 8 else GEN_X + ARENA_STEP * (n - GEN - 1)
     xm = x0 + 15
     # battle: 배틀이 시작되면 도전자를 이 자리로 (관장과 몬스터볼 필드를 사이에 두고 마주 봄 → 포켓몬이 필드 위에 나옴)
     return dict(box=(x0, x0 + 30, -18, 18), inside=(xm + .5, -13.5, 0), exit=(xm, -17, 1, 1), leader=(xm + .5, 14.5, 180),
@@ -87,7 +92,7 @@ def pvp_geom():
 
 def arenas():
     """닫힌 방들의 (x1, x2, z1, z2) — 범위 검사·청크 불러오기에 씀."""
-    return [gym_geom(n)['box'] for n in range(1, 9)] + [E4, E4R, PVP]
+    return [gym_geom(n)['box'] for n in [*range(1, 9), *range(GEN + 1, GEN + 10)]] + [E4, E4R, PVP]
 
 
 # ── 농장 (poke:farm, 평지 지면 y=-60) ──
@@ -536,7 +541,7 @@ def arena(n):
     g = gym_geom(n)
     x1, x2, z1, z2 = g['box']
     xm, top = (x1 + x2) // 2, G + 12
-    name, field, wall, base, ceil, light, seat, (c1, c2) = next(t for t in TYPES if t[0] == GYM_TYPES[n - 1])
+    name, field, wall, base, ceil, light, seat, (c1, c2) = next(t for t in TYPES if t[0] == (GYM_TYPES[n - 1] if n <= 8 else '세대'))
     m = lambda b: 'minecraft:' + b
     L = [f'# ── {n}번 경기장 ({name}) ──', fill(x1, G - 1, z1, x2, G - 1, z2, m('bedrock')),
          fill(x1, G, z1, x2, G, z2, m(wall)), fill(x1 + 1, G, z1 + 1, x2 - 1, G, z2 - 1, m('polished_andesite'))]
@@ -583,7 +588,7 @@ def arena(n):
           fill(int(lx) - 3, G + 1, int(lz) + 2, int(lx) + 3, G + 1, int(lz) + 2, m(f'{c1}')),
           fill(px, G, pz, px + w - 1, G, pz + d - 1, m('orange_stained_glass')),
           label(px + w / 2, G + 2.2, pz + .5, '포기하고 나가기', 'gold', 0.7),
-          label(xm + .5, G + 8, z2 - 1.5, f'{n}번 체육관 · {name} 타입', 'gold', 1.6)]
+          label(xm + .5, G + 8, z2 - 1.5, f'{n - GEN}세대 트레이너' if n > GEN else f'{n}번 체육관 · {name} 타입', 'gold', 1.6)]
     L += glow(x1, x2, z1, z2, G + 5) + glow(x1, x2, z1, z2, G + 10, 6)
     return L
 
@@ -686,7 +691,7 @@ def town():
          'kill @e[type=minecraft:text_display,tag=poke.deco]', 'kill @e[type=minecraft:item_display,tag=poke.deco]',
          'kill @e[type=minecraft:item]']
     L += lobby() + island_walls(GYM_PLAY, '체육관')
-    for n in range(1, 9):
+    for n in [*range(1, 9), *range(GEN + 1, GEN + 10)]:
         L += arena(n)
     L += e4_hall() + e4_hall(E4R) + pvp_arena()
     return L
@@ -711,6 +716,7 @@ def chunks(box, pad=0):
 
 
 ARENA_REGION = (ARENA_X - 10, ARENA_X + ARENA_STEP * 7 + 40, -28, 22)   # 체육관 경기장 8개
+GEN_REGION = (GEN_X - 10, GEN_X + ARENA_STEP * 8 + 40, -28, 22)         # 4.28.0 세대 트레이너 경기장 9개
 E4_REGION = (E4[0] - 10, E4[1] + 10, E4[2] - 4, E4[3] + 4)            # 사천왕 본부 (forceload 한도 256청크라 경기장과 따로)
 E4R_REGION = (E4R[0] - 10, E4R[1] + 10, E4R[2] - 4, E4R[3] + 4)       # 4.27.0 사천왕 재도전 본부
 PVP_REGION = (PVP[0] - 4, PVP[1] + 4, PVP[2] - 4, PVP[3] + 4)       # 배틀 경기장
@@ -723,6 +729,7 @@ def build_start():
     L.append(f'execute in poke:town run forceload add {chunks(ARENA_REGION)}')
     L.append(f'execute in poke:town run forceload add {chunks(E4_REGION)}')
     L.append(f'execute in poke:town run forceload add {chunks(E4R_REGION)}')
+    L.append(f'execute in poke:town run forceload add {chunks(GEN_REGION)}')
     L.append(f'execute in poke:town run forceload add {chunks(PVP_REGION)}')
     for _, box in OLD_ISLANDS:
         L.append(f'execute in poke:town run forceload add {chunks(box)}')
@@ -748,7 +755,7 @@ def terrain_parts():
         cmds += [f'# ── {I.name} 섬 지형 ──'] + clear_box(x1, x2, z1, z2, G - 4, G + 64)
         I.plan('nsew')
         cmds += I.biomes() + I.commands()
-    for a1, a2, c1, c2 in (ARENA_REGION, E4_REGION, E4R_REGION):
+    for a1, a2, c1, c2 in (ARENA_REGION, E4_REGION, E4R_REGION, GEN_REGION):
         cmds += ['# ── 경기장 자리 비우기 ──'] + clear_box(a1, a2, c1, c2, G - 2, G + E4_TOP + 1)
     cmds += ['# ── 배틀 경기장 자리 비우기 ──'] + clear_box(*PVP_REGION, G - 2, G + PVP_TOP + 1)
     for name, (x1, x2, z1, z2) in OLD_ISLANDS:                      # 15. 없앤 회의장·상점가 섬 지우기

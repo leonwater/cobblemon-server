@@ -1,0 +1,187 @@
+{
+ "name": "골드",
+ "identity": "2세대 주인공 골드",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "hooh",
+   "level": 100,
+   "moveset": [
+    "sacredfire",
+    "bravebird",
+    "recover",
+    "defog"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 248,
+    "def": 252,
+    "spd": 8
+   },
+   "nature": "impish",
+   "gimmicks": {
+    "tera": "fairy"
+   },
+   "ability": "regenerator"
+  },
+  {
+   "species": "lugia",
+   "level": 100,
+   "moveset": [
+    "toxic",
+    "aeroblast",
+    "whirlwind",
+    "recover"
+   ],
+   "heldItem": "mega_showdown:flyinium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 4,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "multiscale"
+  },
+  {
+   "species": "scizor",
+   "level": 100,
+   "moveset": [
+    "bulletpunch",
+    "swordsdance",
+    "knockoff",
+    "roost"
+   ],
+   "heldItem": "mega_showdown:scizorite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 248,
+    "atk": 16,
+    "def": 244
+   },
+   "nature": "adamant",
+   "ability": "technician"
+  },
+  {
+   "species": "blissey",
+   "level": 100,
+   "moveset": [
+    "seismictoss",
+    "softboiled",
+    "teleport",
+    "thunderwave"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "def": 252,
+    "spd": 252
+   },
+   "nature": "bold",
+   "ability": "naturalcure"
+  },
+  {
+   "species": "quagsire",
+   "level": 100,
+   "moveset": [
+    "stealthrock",
+    "recover",
+    "earthquake",
+    "toxic"
+   ],
+   "heldItem": "cobblemon:rocky_helmet",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "impish",
+   "ability": "unaware"
+  },
+  {
+   "species": "slowking",
+   "level": 100,
+   "moveset": [
+    "sludgebomb",
+    "flamethrower",
+    "futuresight",
+    "icebeam"
+   ],
+   "heldItem": "cobblemon:assault_vest",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 4,
+    "spd": 252
+   },
+   "nature": "sassy",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "regenerator",
+   "aspects": [
+    "galarian"
+   ]
+  }
+ ]
+}

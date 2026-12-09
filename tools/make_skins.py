@@ -466,6 +466,143 @@ def trainer_red_ps():
     return build('trainer_red_ps', (30, 25, 25), (15, 10, 10), body, arm, leg, eye=(170, 40, 40), hat_at=cap)
 
 
+# 4.28.0 세대별 트레이너 (RCT에 스킨이 없는 세대 주인공): RCT가 트레이너 ID(gen2_gold 등)로 찾음. 1·3·4세대는 RCT 기본 스킨 ID를 그대로 씀
+def gen2_gold():
+    """골드: 노랑·검정 모자(뒤로), 까만 머리, 빨강·검정 후드 재킷, 남색 반바지."""
+    red, black, yellow = (200, 45, 45), (35, 35, 40), (240, 200, 50)
+
+    def body(face, x, y, w, h):
+        if face == 'front' and x in (3, 4) and y < 8:
+            return yellow
+        return red if y < 6 else black
+
+    def arm(face, x, y, w, h):
+        return red if y < 3 else (black if y < 5 else SKIN)
+
+    def leg(face, x, y, w, h):
+        return (40, 50, 110) if y < 7 else ((240, 240, 240) if y < 10 else red)
+
+    def cap(face, x, y, w, h):
+        if face == 'top':
+            return yellow if y < 5 else black
+        if face in ('front', 'right', 'left', 'back') and y <= 1:
+            return black if face == 'back' and y == 1 else yellow
+        return None
+    return build('gen2_gold', (35, 30, 30), (15, 12, 12), body, arm, leg, eye=(70, 50, 40), hat_at=cap)
+
+
+def gen5_hilbert():
+    """투지: 빨강·흰 모자, 갈색 머리, 파란 재킷 + 흰 셔츠, 까만 바지."""
+    red, blue = (200, 40, 40), (40, 80, 170)
+
+    def body(face, x, y, w, h):
+        if face == 'front' and 2 <= x <= 5:
+            return (240, 240, 240)
+        return blue
+
+    def arm(face, x, y, w, h):
+        return blue if y < 8 else SKIN
+
+    def leg(face, x, y, w, h):
+        return (35, 35, 40) if y < 10 else red
+
+    def cap(face, x, y, w, h):
+        if face == 'top':
+            return red if y > 3 else (245, 245, 245)
+        if face in ('front', 'right', 'left', 'back') and y <= 1:
+            return (245, 245, 245) if y == 0 else red
+        return None
+    return build('gen5_hilbert', (100, 65, 40), (70, 45, 25), body, arm, leg, eye=(80, 60, 40), hat_at=cap)
+
+
+def gen6_calem():
+    """칼름: 빨간 모자 + 선글라스, 까만 머리, 남색 재킷, 회색 바지."""
+    red, navy = (190, 40, 45), (35, 45, 80)
+
+    def body(face, x, y, w, h):
+        if face == 'front' and x in (3, 4):
+            return (230, 230, 235)
+        return navy
+
+    def arm(face, x, y, w, h):
+        return navy if y < 9 else SKIN
+
+    def leg(face, x, y, w, h):
+        return (110, 110, 120) if y < 10 else (30, 30, 35)
+
+    def cap(face, x, y, w, h):
+        if face == 'top':
+            return red
+        if face in ('front', 'right', 'left', 'back') and y <= 1:
+            return (20, 20, 25) if face == 'front' and y == 1 and x in (1, 2, 5, 6) else red   # 모자 위 선글라스
+        return None
+    return build('gen6_calem', (40, 30, 30), (20, 15, 15), body, arm, leg, eye=(60, 50, 50), hat_at=cap)
+
+
+def gen7_elio():
+    """영태: 까만 모자(빨간 띠), 까만 머리, 파랑·흰 줄무늬 반팔, 검정 반바지."""
+    blue, white = (40, 110, 200), (245, 245, 245)
+
+    def body(face, x, y, w, h):
+        return blue if y % 3 == 0 else white
+
+    def arm(face, x, y, w, h):
+        return (blue if y % 3 == 0 else white) if y < 3 else SKIN
+
+    def leg(face, x, y, w, h):
+        return (30, 30, 35) if y < 6 else (SKIN if y < 10 else (220, 60, 60))
+
+    def cap(face, x, y, w, h):
+        if face == 'top':
+            return (30, 30, 35)
+        if face in ('front', 'right', 'left', 'back') and y <= 1:
+            return (210, 50, 50) if y == 1 else (30, 30, 35)
+        return None
+    return build('gen7_elio', (30, 25, 25), (12, 10, 10), body, arm, leg, eye=(60, 45, 35), hat_at=cap, skin=(225, 175, 130))
+
+
+def gen8_victor():
+    """승재: 회색 베레모, 까만 머리, 회색 카디건 + 셔츠, 갈색 바지."""
+    gray = (150, 150, 160)
+
+    def body(face, x, y, w, h):
+        if face == 'front' and 3 <= x <= 4:
+            return (235, 235, 240)
+        return gray
+
+    def arm(face, x, y, w, h):
+        return gray if y < 10 else SKIN
+
+    def leg(face, x, y, w, h):
+        return (110, 80, 55) if y < 10 else (40, 35, 35)
+
+    def cap(face, x, y, w, h):
+        if face == 'top' or (face in ('front', 'right', 'left', 'back') and y <= 1):
+            return (120, 120, 130) if (x + y) % 4 else (95, 95, 105)
+        return None
+    return build('gen8_victor', (35, 30, 30), (15, 12, 12), body, arm, leg, eye=(70, 55, 45), hat_at=cap)
+
+
+def gen9_florian():
+    """보민: 갈색 머리, 아카데미 교복(흰 셔츠 + 주황 조끼·넥타이), 주황 반바지."""
+    orange = (230, 120, 40)
+
+    def body(face, x, y, w, h):
+        if face == 'front' and x in (3, 4) and y < 6:
+            return (40, 40, 60)                                       # 넥타이
+        return orange if 2 <= y < 10 and face in ('front', 'back') else (245, 245, 245)
+
+    def arm(face, x, y, w, h):
+        return (245, 245, 245) if y < 4 else SKIN
+
+    def leg(face, x, y, w, h):
+        return orange if y < 6 else (SKIN if y < 10 else (40, 40, 45))
+    return build('gen9_florian', (110, 75, 45), (80, 50, 30), body, arm, leg, eye=(80, 60, 40))
+
+
+GENS = (gen2_gold, gen5_hilbert, gen6_calem, gen7_elio, gen8_victor, gen9_florian)
+
+
 LEADERS = (leader_brock_ps, leader_misty_ps, leader_lt_surge_ps, leader_erika_ps, leader_koga_ps, leader_sabrina_ps,
            leader_blaine_ps, leader_giovanni_ps, champion_cynthia_ps, trainer_red_ps)
 # RCT 트레이너 ID (진행도·레벨 제한이 이 ID를 씀 → 바꾸지 않고, 같은 경로의 스킨만 우리 모드가 덮어씀)
@@ -495,12 +632,18 @@ elif __name__ == '__main__':
                 {'aspects': ['model-slim'], 'layers': [], 'model': 'cobblemon:alex.geo', 'poser': 'cobblemon:standard', 'texture': 'variable'}]},
             indent=2))
         print('skin', name)
+    # 4.28.0 세대 트레이너 안내원: 체육관 안내원 스킨을 같이 씀 (외형 이름만 다름)
+    v = json.loads((OUT / 'bedrock/npcs/variations/gym_guide.json').read_text())
+    (OUT / 'bedrock/npcs/variations/gen_guide.json').write_text(json.dumps(dict(v, name='poke:gen_guide'), indent=2))
     # 사천왕 중 RCT에 없는 챔피언: RCT가 트레이너 ID로 찾는 스킨 자리에 둠
     rct = OUT.parent / 'rctmod/textures/trainers/single'
     rct.mkdir(parents=True, exist_ok=True)
     for make in (champion_leon_ps, champion_steven_ps):
         for suf in ('', '_re'):   # 4.27.0 _re = 사천왕 재도전 트레이너 (RCT가 ID로 스킨을 찾음)
             make().save(rct / f'{make.__name__}{suf}.png')
+        print('skin', make.__name__)
+    for make in GENS:
+        make().save(rct / f'{make.__name__}.png')
         print('skin', make.__name__)
     # 3. 관장·챔피언 원작풍 스킨: RCT 모드의 같은 경로 그림이 우리 모드 것보다 우선이라, 항상 켜지는 내장 리소스팩으로 덮어씀
     pack = OUT.parent.parent / 'resourcepacks/leaders/assets/rctmod/textures/trainers/single'

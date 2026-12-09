@@ -131,8 +131,8 @@ public final class CobblemonHooks {
             }
             // 체육관·사천왕: 도전자를 필드 끝 자리로 (포켓몬 위치는 holdBattlePokemon이 고정)
             if (b.isPvN()) for (var p : b.getPlayers()) if (inGym(p)) Menu.run(p, "function poke:gym/place");
-            // 4.27.1 사천왕 재도전(poke.gym 10) 배틀 표시: 경험치·노력치는 배틀이 끝날 때(도전 점수가 풀린 뒤) 주어져서 배틀로 구분
-            if (b.isPvN() && b.getPlayers().stream().anyMatch(p -> gymNo(p) == 10)) REMATCH.add(b);
+            // 4.27.1 사천왕 재도전(poke.gym 10)·4.28.0 세대 트레이너(11~19) 배틀 표시: 경험치·노력치는 배틀이 끝날 때(도전 점수가 풀린 뒤) 주어져서 배틀로 구분
+            if (b.isPvN() && b.getPlayers().stream().anyMatch(p -> gymNo(p) >= 10)) REMATCH.add(b);
             // 레벨 제한(RCT)을 넘은 포켓몬은 어떤 배틀에도 못 나감 (못 잡고 못 키우지만, 교환 등으로 들어온 경우 대비): 그 배틀 팀에서 빼고, 나갈 포켓몬이 없으면 배틀 취소
             if (!arena) for (var a : b.getActors()) if (a instanceof com.cobblemon.mod.common.battles.actor.PlayerBattleActor pa && pa.getEntity() != null) {
                 int cap = levelCap(pa.getEntity());
@@ -1034,7 +1034,7 @@ public final class CobblemonHooks {
             }
     }
 
-    /** 사천왕 재도전 배틀 (끝난 배틀은 GC가 지움). */
+    /** 경험치·노력치를 안 주는 배틀: 사천왕 재도전·세대 트레이너 (끝난 배틀은 GC가 지움). */
     static final java.util.Set<com.cobblemon.mod.common.api.battles.model.PokemonBattle> REMATCH =
             java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
 

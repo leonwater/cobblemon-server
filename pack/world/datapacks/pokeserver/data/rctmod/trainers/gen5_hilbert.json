@@ -1,0 +1,187 @@
+{
+ "name": "투지",
+ "identity": "5세대 주인공 투지",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "reshiram",
+   "level": 100,
+   "moveset": [
+    "blueflare",
+    "dracometeor",
+    "earthpower",
+    "shadowball"
+   ],
+   "heldItem": "cobblemon:choice_specs",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "turboblaze"
+  },
+  {
+   "species": "zekrom",
+   "level": 100,
+   "moveset": [
+    "dragondance",
+    "substitute",
+    "boltstrike",
+    "outrage"
+   ],
+   "heldItem": "mega_showdown:dragonium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "ability": "teravolt"
+  },
+  {
+   "species": "alomomola",
+   "level": 100,
+   "moveset": [
+    "flipturn",
+    "wish",
+    "protect",
+    "scald"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "relaxed",
+   "gimmicks": {
+    "tera": "fairy"
+   },
+   "ability": "regenerator"
+  },
+  {
+   "species": "ferrothorn",
+   "level": 100,
+   "moveset": [
+    "stealthrock",
+    "leechseed",
+    "powerwhip",
+    "knockoff"
+   ],
+   "heldItem": "cobblemon:leftovers",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 84,
+    "spd": 172
+   },
+   "nature": "impish",
+   "ability": "ironbarbs"
+  },
+  {
+   "species": "samurott",
+   "level": 100,
+   "moveset": [
+    "ceaselessedge",
+    "suckerpunch",
+    "sacredsword",
+    "razorshell"
+   ],
+   "heldItem": "cobblemon:focus_sash",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "sharpness",
+   "aspects": [
+    "hisuian"
+   ]
+  },
+  {
+   "species": "excadrill",
+   "level": 100,
+   "moveset": [
+    "earthquake",
+    "rapidspin",
+    "ironhead",
+    "swordsdance"
+   ],
+   "heldItem": "mega_showdown:excadrite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "ability": "moldbreaker"
+  }
+ ]
+}
