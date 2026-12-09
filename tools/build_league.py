@@ -288,7 +288,8 @@ def trainer(tid, name, title, team, kind, required, max_defeats):
         'bag': [{'item': 'cobblemon:hyper_potion' if kind == 'leader' else 'cobblemon:full_restore', 'quantity': 2}],
         'team': team})
     write(f'rctmod/mobs/trainers/single/{tid}.json', {
-        'type': kind, 'series': [SERIES], 'requiredDefeats': required, 'optional': False,
+        # 4.27.2 재도전(_re)은 optional: 안 그러면 RCT가 "아직 안 이긴 시리즈 트레이너"로 보고 클리어한 사람 레벨 제한을 그 레벨(95)로 묶음
+        'type': kind, 'series': [SERIES], 'requiredDefeats': required, 'optional': tid.endswith(RE),
         'maxTrainerDefeats': max_defeats, 'maxTrainerWins': -1, 'battleCooldownTicks': 100,
         'spawnWeightFactor': 0.0, 'biomeTagBlacklist': [], 'biomeTagWhitelist': [], 'forceBattleOnSight': False,
         })

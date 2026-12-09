@@ -982,6 +982,8 @@ public final class CobblemonHooks {
     /** 4.10.0 배지 순서대로의 관장 RCT 트레이너 id (tools/build_league.py GYMS 순서와 같아야 함). */
     static final String[] LEADERS = {"leader_brock_019e", "leader_lt_surge_01a0", "leader_blaine_01a3", "leader_koga_01a2",
             "leader_sabrina_01a4", "leader_giovanni_015e", "leader_erika_01a1", "leader_misty_019f"};
+    /** 4.27.2 사천왕 RCT 트레이너 id (build_league.py ELITE 순서). */
+    static final String[] ELITE = {"champion_steven_ps", "champion_cynthia_03a5", "champion_leon_ps", "trainer_red_0003"};
 
     /** 4.10.0 배지(poke.badgeN 태그)는 있는데 RCT에 그 관장을 이긴 기록이 없으면 채움 → 레벨 제한이 배지대로 오름.
      *  배지는 우리 모드가 주고 레벨 제한은 RCT 기록으로 정해져서, RCT 기록만 빠진 사람은 배지가 있어도 제한이 안 풀렸음. */
@@ -1000,6 +1002,8 @@ public final class CobblemonHooks {
                     changed = true;
                     PokeServer.LOG.info("{}: 배지 {} 있는데 RCT 기록이 없어 채움 ({})", p.getGameProfile().getName(), i + 1, LEADERS[i]);
                 }
+            // 4.27.2 사천왕 클리어한 사람은 사천왕 4명도 이긴 기록 → 시리즈 완료라 레벨 제한 없음 (최대 레벨)
+            if (p.getTags().contains("poke.e4clear")) for (String e : ELITE) if ((boolean) add.invoke(data, e)) changed = true;
             if (changed) data.getClass().getMethod("sync").invoke(data);
         } catch (ReflectiveOperationException | RuntimeException ex) {
             PokeServer.LOG.warn("RCT 배지 기록 맞추기 실패: {}", ex.toString());

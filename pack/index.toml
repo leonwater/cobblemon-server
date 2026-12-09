@@ -120,8 +120,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.27.1.jar"
-hash = "5a4fe284c23a622c63b898f49696cfeb16c49f0d641c90069869638dba5280e3"
+file = "mods/pokeserver-4.27.2.jar"
+hash = "fd1382afb98643b149fb22038a0ac6fb12303a80f583444c40f8c97682327da1"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -1210,7 +1210,7 @@ hash = "7613a3e0a7f1e9fd7573a9e0756b9fcc9a59c7e2f5e89a98f3fdc5382efda147"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/champion_cynthia_03a5_re.json"
-hash = "7613a3e0a7f1e9fd7573a9e0756b9fcc9a59c7e2f5e89a98f3fdc5382efda147"
+hash = "96af4fb2b44b8cca73d3b6415e2cd3738dbbaf4516e2ba25327acd64c2d1fd40"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/champion_leon_ps.json"
@@ -1218,7 +1218,7 @@ hash = "7613a3e0a7f1e9fd7573a9e0756b9fcc9a59c7e2f5e89a98f3fdc5382efda147"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/champion_leon_ps_re.json"
-hash = "7613a3e0a7f1e9fd7573a9e0756b9fcc9a59c7e2f5e89a98f3fdc5382efda147"
+hash = "96af4fb2b44b8cca73d3b6415e2cd3738dbbaf4516e2ba25327acd64c2d1fd40"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/champion_steven_ps.json"
@@ -1226,7 +1226,7 @@ hash = "7613a3e0a7f1e9fd7573a9e0756b9fcc9a59c7e2f5e89a98f3fdc5382efda147"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/champion_steven_ps_re.json"
-hash = "7613a3e0a7f1e9fd7573a9e0756b9fcc9a59c7e2f5e89a98f3fdc5382efda147"
+hash = "96af4fb2b44b8cca73d3b6415e2cd3738dbbaf4516e2ba25327acd64c2d1fd40"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/leader_blaine_01a3.json"
@@ -1266,7 +1266,7 @@ hash = "7613a3e0a7f1e9fd7573a9e0756b9fcc9a59c7e2f5e89a98f3fdc5382efda147"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/mobs/trainers/single/trainer_red_0003_re.json"
-hash = "7613a3e0a7f1e9fd7573a9e0756b9fcc9a59c7e2f5e89a98f3fdc5382efda147"
+hash = "96af4fb2b44b8cca73d3b6415e2cd3738dbbaf4516e2ba25327acd64c2d1fd40"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/series/pokeserver.json"

@@ -8,7 +8,7 @@
    "leader_misty_019f"
   ]
  ],
- "optional": false,
+ "optional": true,
  "maxTrainerDefeats": -1,
  "maxTrainerWins": -1,
  "battleCooldownTicks": 100,
