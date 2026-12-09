@@ -47,9 +47,9 @@
    "species": "zapdos",
    "level": 100,
    "moveset": [
-    "voltswitch",
-    "roost",
     "hurricane",
+    "thunderbolt",
+    "voltswitch",
     "heatwave"
    ],
    "heldItem": "mega_showdown:flyinium_z",
@@ -70,12 +70,15 @@
    "ability": "static"
   },
   {
-   "species": "ditto",
+   "species": "charizard",
    "level": 100,
    "moveset": [
-    "transform"
+    "flareblitz",
+    "fly",
+    "brickbreak",
+    "swordsdance"
    ],
-   "heldItem": "cobblemon:choice_scarf",
+   "heldItem": "cobblemon:life_orb",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -85,12 +88,45 @@
     "spe": 31
    },
    "evs": {
-    "hp": 252,
+    "atk": 252,
     "def": 4,
-    "spd": 252
+    "spe": 252
    },
-   "nature": "careful",
-   "ability": "imposter"
+   "nature": "jolly",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": true
+   },
+   "ability": "blaze"
+  },
+  {
+   "species": "dragonite",
+   "level": 100,
+   "moveset": [
+    "dragondance",
+    "extremespeed",
+    "earthquake",
+    "roost"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "adamant",
+   "gimmicks": {
+    "tera": "normal"
+   },
+   "ability": "multiscale"
   },
   {
    "species": "clefable",
@@ -116,22 +152,15 @@
     "spd": 4
    },
    "nature": "bold",
-   "gimmicks": {
-    "dynamax": true,
-    "gmax": false
-   },
    "ability": "magicguard"
   },
   {
-   "species": "muk",
+   "species": "ditto",
    "level": 100,
    "moveset": [
-    "knockoff",
-    "drainpunch",
-    "poisonjab",
-    "shadowsneak"
+    "transform"
    ],
-   "heldItem": "cobblemon:assault_vest",
+   "heldItem": "cobblemon:choice_scarf",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -142,43 +171,11 @@
    },
    "evs": {
     "hp": 252,
-    "atk": 252,
-    "spd": 4
+    "def": 4,
+    "spd": 252
    },
-   "nature": "adamant",
-   "ability": "poisontouch",
-   "aspects": [
-    "alolan"
-   ]
-  },
-  {
-   "species": "dragonite",
-   "level": 100,
-   "moveset": [
-    "dragondance",
-    "earthquake",
-    "extremespeed",
-    "roost"
-   ],
-   "heldItem": "cobblemon:heavy_duty_boots",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 4,
-    "atk": 252,
-    "spe": 252
-   },
-   "nature": "adamant",
-   "gimmicks": {
-    "tera": "normal"
-   },
-   "ability": "multiscale"
+   "nature": "careful",
+   "ability": "imposter"
   }
  ]
 }

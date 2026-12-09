@@ -18,32 +18,6 @@
  ],
  "team": [
   {
-   "species": "xerneas",
-   "level": 100,
-   "moveset": [
-    "moonblast",
-    "geomancy",
-    "thunder",
-    "focusblast"
-   ],
-   "heldItem": "cobblemon:power_herb",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 4,
-    "spa": 252,
-    "spe": 252
-   },
-   "nature": "modest",
-   "ability": "fairyaura"
-  },
-  {
    "species": "yveltal",
    "level": 100,
    "moveset": [
@@ -73,41 +47,15 @@
    "ability": "darkaura"
   },
   {
-   "species": "aegislash",
+   "species": "xerneas",
    "level": 100,
    "moveset": [
-    "shadowsneak",
-    "kingsshield",
-    "closecombat",
-    "shadowball"
+    "moonblast",
+    "geomancy",
+    "thunder",
+    "focusblast"
    ],
-   "heldItem": "mega_showdown:ghostium_z",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 252,
-    "atk": 4,
-    "spa": 252
-   },
-   "nature": "quiet",
-   "ability": "stancechange"
-  },
-  {
-   "species": "greninja",
-   "level": 100,
-   "moveset": [
-    "darkpulse",
-    "hydropump",
-    "icebeam",
-    "watershuriken"
-   ],
-   "heldItem": "mega_showdown:greninjite",
+   "heldItem": "cobblemon:power_herb",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -121,17 +69,43 @@
     "spa": 252,
     "spe": 252
    },
-   "nature": "timid",
-   "ability": "battlebond"
+   "nature": "modest",
+   "ability": "fairyaura"
+  },
+  {
+   "species": "mawile",
+   "level": 100,
+   "moveset": [
+    "playrough",
+    "suckerpunch",
+    "ironhead",
+    "swordsdance"
+   ],
+   "heldItem": "mega_showdown:mawilite",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "atk": 252,
+    "def": 4
+   },
+   "nature": "adamant",
+   "ability": "intimidate"
   },
   {
    "species": "talonflame",
    "level": 100,
    "moveset": [
-    "roost",
-    "defog",
+    "flareblitz",
+    "bravebird",
     "uturn",
-    "flareblitz"
+    "roost"
    ],
    "heldItem": "cobblemon:heavy_duty_boots",
    "ivs": {
@@ -155,15 +129,41 @@
    "ability": "flamebody"
   },
   {
-   "species": "hawlucha",
+   "species": "aegislash",
    "level": 100,
    "moveset": [
-    "acrobatics",
-    "swordsdance",
+    "shadowball",
     "closecombat",
-    "skyattack"
+    "shadowsneak",
+    "kingsshield"
    ],
-   "heldItem": "cobblemon:power_herb",
+   "heldItem": "mega_showdown:ghostium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "atk": 4,
+    "spa": 252
+   },
+   "nature": "quiet",
+   "ability": "stancechange"
+  },
+  {
+   "species": "greninja",
+   "level": 100,
+   "moveset": [
+    "hydropump",
+    "darkpulse",
+    "icebeam",
+    "watershuriken"
+   ],
+   "heldItem": "cobblemon:focus_sash",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -174,11 +174,11 @@
    },
    "evs": {
     "hp": 4,
-    "atk": 252,
+    "spa": 252,
     "spe": 252
    },
-   "nature": "adamant",
-   "ability": "unburden"
+   "nature": "timid",
+   "ability": "protean"
   }
  ]
 }

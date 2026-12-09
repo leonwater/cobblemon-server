@@ -26,7 +26,7 @@
     "earthpower",
     "shadowball"
    ],
-   "heldItem": "cobblemon:choice_specs",
+   "heldItem": "cobblemon:life_orb",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -41,18 +41,22 @@
     "spe": 252
    },
    "nature": "timid",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
    "ability": "turboblaze"
   },
   {
    "species": "zekrom",
    "level": 100,
    "moveset": [
-    "dragondance",
-    "substitute",
     "boltstrike",
-    "outrage"
+    "outrage",
+    "voltswitch",
+    "stoneedge"
    ],
-   "heldItem": "mega_showdown:dragonium_z",
+   "heldItem": "cobblemon:choice_scarf",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -67,103 +71,18 @@
     "spe": 252
    },
    "nature": "jolly",
+   "gimmicks": {
+    "tera": "electric"
+   },
    "ability": "teravolt"
-  },
-  {
-   "species": "alomomola",
-   "level": 100,
-   "moveset": [
-    "flipturn",
-    "wish",
-    "protect",
-    "scald"
-   ],
-   "heldItem": "cobblemon:heavy_duty_boots",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 252,
-    "def": 252,
-    "spd": 4
-   },
-   "nature": "relaxed",
-   "gimmicks": {
-    "tera": "fairy"
-   },
-   "ability": "regenerator"
-  },
-  {
-   "species": "ferrothorn",
-   "level": 100,
-   "moveset": [
-    "stealthrock",
-    "leechseed",
-    "powerwhip",
-    "knockoff"
-   ],
-   "heldItem": "cobblemon:leftovers",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 252,
-    "def": 84,
-    "spd": 172
-   },
-   "nature": "impish",
-   "ability": "ironbarbs"
-  },
-  {
-   "species": "samurott",
-   "level": 100,
-   "moveset": [
-    "ceaselessedge",
-    "suckerpunch",
-    "sacredsword",
-    "razorshell"
-   ],
-   "heldItem": "cobblemon:focus_sash",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 4,
-    "atk": 252,
-    "spe": 252
-   },
-   "nature": "jolly",
-   "gimmicks": {
-    "dynamax": true,
-    "gmax": false
-   },
-   "ability": "sharpness",
-   "aspects": [
-    "hisuian"
-   ]
   },
   {
    "species": "excadrill",
    "level": 100,
    "moveset": [
     "earthquake",
-    "rapidspin",
     "ironhead",
+    "rapidspin",
     "swordsdance"
    ],
    "heldItem": "mega_showdown:excadrite",
@@ -182,6 +101,84 @@
    },
    "nature": "jolly",
    "ability": "moldbreaker"
+  },
+  {
+   "species": "volcarona",
+   "level": 100,
+   "moveset": [
+    "quiverdance",
+    "fireblast",
+    "gigadrain",
+    "psychic"
+   ],
+   "heldItem": "mega_showdown:firium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "flamebody"
+  },
+  {
+   "species": "ferrothorn",
+   "level": 100,
+   "moveset": [
+    "stealthrock",
+    "leechseed",
+    "gyroball",
+    "protect"
+   ],
+   "heldItem": "cobblemon:leftovers",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 84,
+    "spd": 172
+   },
+   "nature": "relaxed",
+   "ability": "ironbarbs"
+  },
+  {
+   "species": "alomomola",
+   "level": 100,
+   "moveset": [
+    "flipturn",
+    "wish",
+    "protect",
+    "scald"
+   ],
+   "heldItem": "cobblemon:rocky_helmet",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "relaxed",
+   "ability": "regenerator"
   }
  ]
 }

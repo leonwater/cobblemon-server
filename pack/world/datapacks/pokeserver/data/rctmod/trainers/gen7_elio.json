@@ -18,32 +18,6 @@
  ],
  "team": [
   {
-   "species": "solgaleo",
-   "level": 100,
-   "moveset": [
-    "sunsteelstrike",
-    "earthquake",
-    "closecombat",
-    "morningsun"
-   ],
-   "heldItem": "mega_showdown:solganium_z",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 4,
-    "atk": 252,
-    "spe": 252
-   },
-   "nature": "adamant",
-   "ability": "fullmetalbody"
-  },
-  {
    "species": "lunala",
    "level": 100,
    "moveset": [
@@ -73,15 +47,15 @@
    "ability": "shadowshield"
   },
   {
-   "species": "primarina",
+   "species": "solgaleo",
    "level": 100,
    "moveset": [
-    "moonblast",
-    "psychicnoise",
-    "flipturn",
-    "sparklingaria"
+    "sunsteelstrike",
+    "earthquake",
+    "closecombat",
+    "morningsun"
    ],
-   "heldItem": "cobblemon:assault_vest",
+   "heldItem": "mega_showdown:solganium_z",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -91,68 +65,12 @@
     "spe": 31
    },
    "evs": {
-    "hp": 252,
-    "spa": 204,
-    "spd": 52
-   },
-   "nature": "modest",
-   "ability": "torrent"
-  },
-  {
-   "species": "ribombee",
-   "level": 100,
-   "moveset": [
-    "stickyweb",
-    "moonblast",
-    "uturn",
-    "stunspore"
-   ],
-   "heldItem": "cobblemon:focus_sash",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "def": 4,
-    "spa": 252,
+    "hp": 4,
+    "atk": 252,
     "spe": 252
    },
-   "nature": "timid",
-   "gimmicks": {
-    "dynamax": true,
-    "gmax": false
-   },
-   "ability": "shielddust"
-  },
-  {
-   "species": "toxapex",
-   "level": 100,
-   "moveset": [
-    "scald",
-    "recover",
-    "toxic",
-    "haze"
-   ],
-   "heldItem": "cobblemon:heavy_duty_boots",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 252,
-    "def": 136,
-    "spd": 120
-   },
-   "nature": "bold",
-   "ability": "regenerator"
+   "nature": "adamant",
+   "ability": "fullmetalbody"
   },
   {
    "species": "golisopod",
@@ -179,6 +97,88 @@
    },
    "nature": "adamant",
    "ability": "emergencyexit"
+  },
+  {
+   "species": "mimikyu",
+   "level": 100,
+   "moveset": [
+    "playrough",
+    "shadowclaw",
+    "shadowsneak",
+    "swordsdance"
+   ],
+   "heldItem": "cobblemon:life_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "disguise"
+  },
+  {
+   "species": "primarina",
+   "level": 100,
+   "moveset": [
+    "sparklingaria",
+    "moonblast",
+    "psychicnoise",
+    "flipturn"
+   ],
+   "heldItem": "cobblemon:assault_vest",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "spa": 204,
+    "spd": 52
+   },
+   "nature": "modest",
+   "ability": "torrent"
+  },
+  {
+   "species": "toxapex",
+   "level": 100,
+   "moveset": [
+    "scald",
+    "toxic",
+    "haze",
+    "recover"
+   ],
+   "heldItem": "cobblemon:black_sludge",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 136,
+    "spd": 120
+   },
+   "nature": "bold",
+   "ability": "regenerator"
   }
  ]
 }

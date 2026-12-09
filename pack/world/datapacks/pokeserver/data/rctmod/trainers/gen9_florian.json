@@ -22,9 +22,9 @@
    "level": 100,
    "moveset": [
     "flareblitz",
-    "swordsdance",
     "scaleshot",
-    "collisioncourse"
+    "collisioncourse",
+    "swordsdance"
    ],
    "heldItem": "mega_showdown:dragonium_z",
    "ivs": {
@@ -73,58 +73,6 @@
    "ability": "hadronengine"
   },
   {
-   "species": "fluttermane",
-   "level": 100,
-   "moveset": [
-    "moonblast",
-    "shadowball",
-    "powergem",
-    "mysticalfire"
-   ],
-   "heldItem": "cobblemon:life_orb",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 4,
-    "spa": 252,
-    "spe": 252
-   },
-   "nature": "timid",
-   "ability": "protosynthesis"
-  },
-  {
-   "species": "dondozo",
-   "level": 100,
-   "moveset": [
-    "rest",
-    "curse",
-    "bodypress",
-    "wavecrash"
-   ],
-   "heldItem": "cobblemon:leftovers",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 252,
-    "def": 252,
-    "spd": 4
-   },
-   "nature": "impish",
-   "ability": "unaware"
-  },
-  {
    "species": "glimmora",
    "level": 100,
    "moveset": [
@@ -151,15 +99,71 @@
    "ability": "toxicdebris"
   },
   {
+   "species": "gholdengo",
+   "level": 100,
+   "moveset": [
+    "makeitrain",
+    "shadowball",
+    "nastyplot",
+    "recover"
+   ],
+   "heldItem": "cobblemon:air_balloon",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "goodasgold"
+  },
+  {
+   "species": "fluttermane",
+   "level": 100,
+   "moveset": [
+    "moonblast",
+    "shadowball",
+    "mysticalfire",
+    "powergem"
+   ],
+   "heldItem": "cobblemon:focus_sash",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "timid",
+   "ability": "protosynthesis"
+  },
+  {
    "species": "skeledirge",
    "level": 100,
    "moveset": [
     "torchsong",
     "willowisp",
-    "slackoff",
-    "hex"
+    "hex",
+    "slackoff"
    ],
-   "heldItem": "cobblemon:heavy_duty_boots",
+   "heldItem": "cobblemon:air_balloon",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -174,10 +178,6 @@
     "spd": 4
    },
    "nature": "bold",
-   "gimmicks": {
-    "dynamax": true,
-    "gmax": false
-   },
    "ability": "unaware"
   }
  ]

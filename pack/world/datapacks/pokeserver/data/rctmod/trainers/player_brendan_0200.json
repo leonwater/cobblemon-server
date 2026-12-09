@@ -21,9 +21,9 @@
    "species": "kyogre",
    "level": 100,
    "moveset": [
+    "originpulse",
     "icebeam",
     "thunder",
-    "originpulse",
     "calmmind"
    ],
    "heldItem": "mega_showdown:blue_orb",
@@ -50,10 +50,10 @@
    "species": "groudon",
    "level": 100,
    "moveset": [
-    "stealthrock",
     "precipiceblades",
     "heatcrash",
-    "overheat"
+    "stoneedge",
+    "swordsdance"
    ],
    "heldItem": "mega_showdown:red_orb",
    "ivs": {
@@ -66,79 +66,23 @@
    },
    "evs": {
     "hp": 248,
-    "atk": 8,
-    "spd": 252
+    "atk": 252,
+    "spd": 8
    },
-   "nature": "careful",
+   "nature": "adamant",
    "ability": "drought",
    "aspects": [
     "primal"
    ]
   },
   {
-   "species": "gardevoir",
-   "level": 100,
-   "moveset": [
-    "moonblast",
-    "psychicnoise",
-    "calmmind",
-    "focusblast"
-   ],
-   "heldItem": "mega_showdown:fairium_z",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 4,
-    "spa": 252,
-    "spe": 252
-   },
-   "nature": "timid",
-   "ability": "trace"
-  },
-  {
-   "species": "sableye",
-   "level": 100,
-   "moveset": [
-    "knockoff",
-    "encore",
-    "recover",
-    "willowisp"
-   ],
-   "heldItem": "cobblemon:heavy_duty_boots",
-   "ivs": {
-    "hp": 31,
-    "atk": 31,
-    "def": 31,
-    "spa": 31,
-    "spd": 31,
-    "spe": 31
-   },
-   "evs": {
-    "hp": 252,
-    "def": 252,
-    "spd": 4
-   },
-   "nature": "impish",
-   "gimmicks": {
-    "dynamax": true,
-    "gmax": false
-   },
-   "ability": "prankster"
-  },
-  {
    "species": "salamence",
    "level": 100,
    "moveset": [
-    "dragondance",
+    "doubleedge",
     "earthquake",
-    "roost",
-    "doubleedge"
+    "dragondance",
+    "roost"
    ],
    "heldItem": "mega_showdown:salamencite",
    "ivs": {
@@ -158,15 +102,71 @@
    "ability": "intimidate"
   },
   {
-   "species": "metagross",
+   "species": "milotic",
    "level": 100,
    "moveset": [
-    "heavyslam",
-    "earthquake",
-    "knockoff",
-    "bulletpunch"
+    "scald",
+    "icebeam",
+    "haze",
+    "recover"
    ],
-   "heldItem": "cobblemon:choice_band",
+   "heldItem": "cobblemon:flame_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "bold",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": false
+   },
+   "ability": "marvelscale"
+  },
+  {
+   "species": "swampert",
+   "level": 100,
+   "moveset": [
+    "stealthrock",
+    "earthquake",
+    "flipturn",
+    "yawn"
+   ],
+   "heldItem": "cobblemon:sitrus_berry",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "def": 252,
+    "spd": 4
+   },
+   "nature": "relaxed",
+   "ability": "torrent"
+  },
+  {
+   "species": "breloom",
+   "level": 100,
+   "moveset": [
+    "spore",
+    "machpunch",
+    "bulletseed",
+    "rocktomb"
+   ],
+   "heldItem": "cobblemon:focus_sash",
    "ivs": {
     "hp": 31,
     "atk": 31,
@@ -180,11 +180,8 @@
     "atk": 252,
     "spe": 252
    },
-   "nature": "adamant",
-   "gimmicks": {
-    "tera": "steel"
-   },
-   "ability": "clearbody"
+   "nature": "jolly",
+   "ability": "technician"
   }
  ]
 }
