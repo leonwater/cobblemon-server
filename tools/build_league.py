@@ -686,8 +686,7 @@ def gens(pads, win, spawn):
     for m, money, items in GEN_REWARDS:
         what = ', '.join(f'{nm} {c}개' for _, c, nm in items)
         fn(f'gen/reward/{m}.mcfunction', [f'tag @s add poke.genr{m}', prize(money), f'function poke:mod/reward/gen{m}',
-                                          f'tellraw @s {{"text":"세대 트레이너 {m}명 달성 보상: {what}","color":"aqua"}}',
-                                          *([f'tellraw @a [{{"text":"[세대 트레이너] ","color":"light_purple","bold":true}},{{"selector":"@s"}},{{"text":"님이 1~9세대 주인공을 모두 이겼습니다! 역대 최강의 트레이너에게 축하를 보내 주세요!","color":"gold"}}]'] if m == 9 else [])])
+                                          f'tellraw @s {{"text":"세대 트레이너 {m}명 달성 보상: {what}","color":"aqua"}}'])
         fn(f'mod/reward/gen{m}.mcfunction', [f'give @s {i} {c}' for i, c, _ in items])   # 모드 아이템이라 mod/ (데이터팩 시험에선 이것만 못 읽음)
     # 세대 트레이너 안내원 화면(모드)이 읽는 목록
     (ROOT / 'pack/config/pokeserver/gens.json').write_text(json.dumps(dict(

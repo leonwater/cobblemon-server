@@ -125,7 +125,7 @@ metafile = true
 
 [[files]]
 file = "mods/pokeserver-4.28.1.jar"
-hash = "6052b5e00d3c289c62577a586474ddc39a9b868d9f3bd2fadc81354a9d25dc14"
+hash = "65f95772823e82199a8f5e0f7a63554eab468720b05e6aa9570f5ab23ce8708a"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -630,7 +630,7 @@ hash = "52fdf18e75c362b82b011e1268fa4d419c7316c28a98c4cd49c6f1f595c7187c"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gen/reward/9.mcfunction"
-hash = "9075d7c65afba7f00325b3d3815679010d9ba9a5be24fa129febd8184639dea8"
+hash = "3db2ae915701c10156a3f6404b5298960ab6dbfb4f9f069a0794f769f3d45181"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gen/win/1.mcfunction"
