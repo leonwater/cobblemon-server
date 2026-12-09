@@ -278,7 +278,7 @@ const within = (p, ms) => Promise.race([p, sleep(ms).then(() => 'timeout')]).cat
   await cmd('execute as A run function poke:gym/leave')
   await cmd('pokeserver money set A 0'); await cmd('tag A add poke.genwin1'); await cmd('tag A add poke.genwin2'); await cmd('scoreboard players set A poke.gym 13')
   await cmd('execute as A run function poke:gym/win'); await sleep(400)
-  assert.equal(await bal('A'), 50000, '세대 트레이너 3명 달성 상금 50,000원')
+  assert.equal(await bal('A'), 100000, '세대 트레이너 3명 달성 상금 100,000원')
   for (const t of ['poke.e4clear', 'poke.genwin1', 'poke.genwin2', 'poke.genwin3', 'poke.genr3']) await cmd(`tag A remove ${t}`)
   // 상금: 1번 관장을 이기면 레벨 제한 20 × 200 = 4,000원 (+ 보상 물품: 경험사탕·기술머신)
   await cmd('pokeserver money set A 0'); await cmd('tag A remove poke.badge1'); await cmd('scoreboard players set A poke.gym 1')

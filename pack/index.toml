@@ -18,7 +18,7 @@ hash = "f352cf02dc158e905c4ae7ca5496f7b2d4f695f4aa3eb040437b6c87d7eda48c"
 
 [[files]]
 file = "config/pokeserver/gens.json"
-hash = "6999727458eba22e1c904b866f65e3db77407aacdff234a02ee34058948a746e"
+hash = "194414818c350dc0d5ce1494e8769a9f627744f5f901d401ee4efe9c29579a55"
 
 [[files]]
 file = "config/pokeserver/league.json"
@@ -124,8 +124,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.28.0.jar"
-hash = "670d5bafd84cf4088f4a51e05fbb4a629a8aa09bc94db33bd984b19e5960e18b"
+file = "mods/pokeserver-4.28.1.jar"
+hash = "6052b5e00d3c289c62577a586474ddc39a9b868d9f3bd2fadc81354a9d25dc14"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -622,15 +622,15 @@ hash = "49979a41dc7fd2f975d00da28149c565d747a710e48d1dea8293ad7af1b72295"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gen/reward/3.mcfunction"
-hash = "e7941f521f8625de2814851266f102cb4e3799ef3ae7aa517367d08f81793861"
+hash = "5d7ddf4b1cb4e3295c0162a5a993984f3dc9c7a90cea10bdd336674573eba6f2"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gen/reward/6.mcfunction"
-hash = "44dbeb081ff669a0beb1d6b729a2e620afac5db9709fd15a7bdc33bb0034138a"
+hash = "52fdf18e75c362b82b011e1268fa4d419c7316c28a98c4cd49c6f1f595c7187c"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gen/reward/9.mcfunction"
-hash = "38944361abf72c0265f6e6c8b36486cc25bf2bad2e50ebfcfbfe9da6b9160817"
+hash = "9075d7c65afba7f00325b3d3815679010d9ba9a5be24fa129febd8184639dea8"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/gen/win/1.mcfunction"
@@ -1046,15 +1046,15 @@ hash = "edd8291994bb0c42b80039ae2e1731c7d0c144c399d94e7c4324385419b84349"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/reward/gen3.mcfunction"
-hash = "2672ab4f36f7da8d4b00b416436ceeb8d762aaae0c2c1bdce0f9e3c2c75bd176"
+hash = "8eff04d2fc64fd99efd71274512cb0af06bab0bad202510e1341d1d546195f22"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/reward/gen6.mcfunction"
-hash = "795b5481536b908d70ccfdf812ed7ac8a7bf98721fd4687c49341e77494e89e4"
+hash = "9c1a783c12fcf5b4f2705945071f0f404be9d4784a5e9d5573b3fae2e25d5beb"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/reward/gen9.mcfunction"
-hash = "766afc17930ec5c529aa706ed933bd4744394951369075ca6932b08e1cdce0e5"
+hash = "d756807627ce07035a72ce3d456c2cdaa6f63ce5bf7985c0c441af09f9ce4c50"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mod/spawn_leaders.mcfunction"

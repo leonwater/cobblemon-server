@@ -200,9 +200,9 @@ GENERATIONS = [
 GEN_TRAINERS = [('player_leaf_0203', '리프'), ('gen2_gold', '골드'), ('player_brendan_0200', '휘웅'), ('pokemon_trainer_lucas_04cd', '광휘'),
                 ('gen5_hilbert', '투지'), ('gen6_calem', '칼름'), ('gen7_elio', '영태'), ('gen8_victor', '승재'), ('gen9_florian', '보민')]
 # 3·6·9세대를 처음 이길 때마다 한 번: (이긴 세대 수, 상금, [(아이템, 개수, 이름)])
-GEN_REWARDS = [(3, 50000, [('cobblemon:rare_candy', 10, '이상한사탕'), ('cobblemon:ability_patch', 1, '특성패치'), ('obc:bottle_cap_gold', 1, '금왕관')]),
-               (6, 100000, [('obc:bottle_cap_gold', 3, '금왕관'), ('cobblemon:ability_patch', 2, '특성패치'), ('cobblemon:master_ball', 1, '마스터볼')]),
-               (9, 300000, [('obc:bottle_cap_gold', 6, '금왕관'), ('cobblemon:master_ball', 2, '마스터볼')])]
+GEN_REWARDS = [(3, 100000, [('cobblemon:rare_candy', 10, '이상한사탕'), ('cobblemon:exp_candy_xl', 10, '경험사탕XL'), ('cobblemon:ability_patch', 1, '특성패치'), ('obc:bottle_cap_gold', 1, '금왕관')]),   # 4.28.1 마스터볼은 9명에만 1개
+               (6, 100000, [('cobblemon:exp_candy_xl', 20, '경험사탕XL'), ('obc:bottle_cap_gold', 3, '금왕관'), ('cobblemon:ability_patch', 2, '특성패치')]),
+               (9, 300000, [('cobblemon:exp_candy_xl', 30, '경험사탕XL'), ('obc:bottle_cap_gold', 6, '금왕관'), ('cobblemon:master_ball', 1, '마스터볼')])]
 # 원작 팀: 순서(같은 레벨 기준 강함)와 대표 포켓몬의 근거. (출처, 강함 계산용 최종 팀, 그 밖에 원작에 나온 포켓몬·진화 전후)
 # 파이어레드·하트골드·에메랄드·플래티넘 = pret 디스어셈블리의 트레이너 데이터, 단델 = Bulbapedia 소드실드 공략
 ORIGINAL = {
