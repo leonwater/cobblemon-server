@@ -367,11 +367,12 @@ LINES = {
 }
 
 
-def trainer(tid, name, title, team, kind, required, max_defeats, optional=False):
+def trainer(tid, name, title, team, kind, required, max_defeats, optional=False, items=True):
     write(f'rctmod/trainers/{tid}.json', {
         'name': name, 'identity': f'{title} {name}', 'ai': {'type': 'rct', 'data': {'maxSelectMargin': 0.15}},
-        'battleRules': {'maxItemUses': 2 if kind == 'leader' else 3},
-        'bag': [{'item': 'cobblemon:hyper_potion' if kind == 'leader' else 'cobblemon:full_restore', 'quantity': 2}],
+        # maxItemUses는 RCT가 양쪽(도전자·트레이너) 모두에 적용 (BattleActor.canFitForcedAction). 4.28.2 세대 트레이너는 0 = 회복약·기력의조각 등 사용 불가
+        'battleRules': {'maxItemUses': 0 if not items else 2 if kind == 'leader' else 3},
+        'bag': [{'item': 'cobblemon:hyper_potion' if kind == 'leader' else 'cobblemon:full_restore', 'quantity': 2}] if items else [],
         'team': team})
     write(f'rctmod/mobs/trainers/single/{tid}.json', {
         # 4.27.2 재도전(_re)·4.28.0 세대 트레이너는 optional: 안 그러면 RCT가 "아직 안 이긴 시리즈 트레이너"로 보고 클리어한 사람 레벨 제한을 그 레벨로 묶음
@@ -419,7 +420,7 @@ def main():
         trainer(tid + RE, name, '사천왕', team, 'e4', [[GYMS[-1][0]]], -1)
     assert len(GEN_TRAINERS) == len(GENERATIONS) == 9
     for (tid, name), (gen, team) in zip(GEN_TRAINERS, GENERATIONS):   # 4.28.0 입장은 데이터팩(gym/try)이 사천왕 클리어로 막음 → RCT 조건 없음
-        trainer(tid, name, f'{gen} 주인공', team, 'e4', [], -1, optional=True)
+        trainer(tid, name, f'{gen} 주인공', team, 'e4', [], -1, optional=True, items=False)
         info.append((f'{gen} 트레이너 · {name}', team))
     # 모든 언어가 en_us로 되돌아가므로 en_us 한 파일에 한국어를 둠
     lang = ROOT / 'mod/src/main/resources/assets/pokeserver/lang/en_us.json'

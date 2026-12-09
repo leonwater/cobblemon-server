@@ -8,14 +8,9 @@
   }
  },
  "battleRules": {
-  "maxItemUses": 3
+  "maxItemUses": 0
  },
- "bag": [
-  {
-   "item": "cobblemon:full_restore",
-   "quantity": 2
-  }
- ],
+ "bag": [],
  "team": [
   {
    "species": "mewtwo",

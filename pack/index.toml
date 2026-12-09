@@ -124,8 +124,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.28.1.jar"
-hash = "65f95772823e82199a8f5e0f7a63554eab468720b05e6aa9570f5ab23ce8708a"
+file = "mods/pokeserver-4.28.2.jar"
+hash = "f3bad0a300bbb6abf199e67ab798a07eba8ee8d7fff185a9e56786daa31711bb"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -1578,27 +1578,27 @@ hash = "562d3f82cdebd3ddd8188e4f6e8830c20987d72330faccbe82df4c37575e8792"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/gen2_gold.json"
-hash = "74cf2ee4fc1fb60a1f4586a7815a857e1c678bc68369da6f2a8d233cf44afea3"
+hash = "3cf7b115643c4e9ff14135aea522f12ebeef43b62e096629cba940f6ada6a2d3"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/gen5_hilbert.json"
-hash = "18f848ad9142d779fb00fe85cceae2dd24c0d8b363cab1c708328d821b331ec1"
+hash = "5ab48158ba7c6ef1b9c843f533dee8149101972cbc0413948e1608c6784f97b4"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/gen6_calem.json"
-hash = "83b238ea792a2df4bcd49394838a8fe308877d450e69acff9ec6c74ac94028a9"
+hash = "4cb6273aaeeb86b444fef0aefeadb72f005fc42f0d1b19c13f11d3365bf05c9f"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/gen7_elio.json"
-hash = "3cada746fc1a56e1f680b83b3c883c3c7487eadd22ea69187d83523443bec34f"
+hash = "555403d166d11f836af9358681dbf63c295d7c6381c3de25c829b2c7264647f3"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/gen8_victor.json"
-hash = "b30d7e6736cef796537f1cf31aedc097efa96c36340b35b4f354ece10851735b"
+hash = "6f2ea07100a7893f4206f14243b3ada0ad1df8a34957e680ebf151ada8813065"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/gen9_florian.json"
-hash = "daba7ed29da889911afb7bbdd13a845c1edd654130613403e299870359e68c71"
+hash = "6b79f92b4f21ae26c47c7b6d69fdece9bf9ffbc6889c0f01b23bcf17204ebe57"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/leader_blaine_01a3.json"
@@ -1634,15 +1634,15 @@ hash = "66ad42a90d4031ae8b169fe991881923fe54eb7f1b0090096a347ca9d3c52710"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/player_brendan_0200.json"
-hash = "75be6715f3a6bb26e8a1f8ce5395410012b963dff464c377a3767b4961f116a1"
+hash = "30913866dabee834e9b6bff98551307f35faf08999ce04dbe2c10674a4a335cf"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/player_leaf_0203.json"
-hash = "bb107d6c7847e5c84607faa89c8e3089fb62ae5670d3701b7cc48ce2b4bc6ad2"
+hash = "fed1342f567ceccd2a76ab30e49a634da61056799c10a0ff35250746ba8299c3"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/pokemon_trainer_lucas_04cd.json"
-hash = "344545554f522c10db98c080288f2397a21184a8a433d09bea15026114280f05"
+hash = "9786ed66f7b07db6065b21d36edd913aa95b3eebfd13cf760b746d0e1f64e543"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/rctmod/trainers/trainer_red_0003.json"
