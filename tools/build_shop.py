@@ -186,7 +186,7 @@ def base_categories(megas, zs, shards):
                                           'electirizer', 'magmarizer', 'reaper_cloth', 'prism_scale', 'razor_claw', 'razor_fang',
                                           'deep_sea_tooth', 'deep_sea_scale', 'sachet', 'whipped_dream', 'metal_alloy')],
             e(C + 'exp_candy_xl', 6000, 5), e(C + 'rare_candy', 12000, 6), e(C + 'pp_up', 9800, 3), e(C + 'pp_max', 20000, 7)]),
-        ('기술머신', C + 'technical_machine', [   # 7. 코블몬 기술머신 전부 중 마인크래프트 하루마다 5개만, 배지 없이. 팔기는 언제나 (기술까지 같은 것만, Shop.matches)
+        ('기술머신', C + 'technical_machine', [   # 7. 코블몬 기술머신 전부 중 마인크래프트 하루마다 10개만 (4.26.0, 덜 뜬 것일수록 잘 뜸), 배지 없이. 팔기는 언제나 (기술까지 같은 것만, Shop.matches)
             e(C + 'technical_machine#' + m, TM_PRICE, sell=TM_SELL, daily='tm') for m in tm_moves()]),
         ('도구', C + 'leftovers', [
             # 배지 1: 배틀용 열매 (지니면 알아서 먹음)

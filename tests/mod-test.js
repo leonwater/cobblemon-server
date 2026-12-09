@@ -125,6 +125,8 @@ const within = (p, ms) => Promise.race([p, sleep(ms).then(() => 'timeout')]).cat
   const shopJson = opened[0].toString('utf8'), cats = JSON.parse(shopJson.slice(shopJson.indexOf('{'), shopJson.lastIndexOf('}') + 1)).categories
   const C = n => { const i = cats.findIndex(c => c.name === n); assert.ok(i >= 0, '상점 분류 ' + n); return i }
   const I = (n, id) => { const i = cats[C(n)].items.findIndex(x => x.item === 'minecraft:' + id); assert.ok(i >= 0, '상품 ' + id); return i }
+  const onSale = n => cats[C(n)].items.filter(x => x.buy > 0).length   // 4.26.0 오늘의 상품: 기술머신 10개, 오늘의 상점 5개
+  assert.equal(onSale('기술머신'), 10, '오늘의 기술머신 10개'); assert.equal(onSale('오늘의 상점'), 5, '오늘의 상점 5개')
   const [FARM, ORE, MISC] = [C('작물'), C('광물'), C('잡화')], SEED = I('작물', 'wheat_seeds'), DEED = 0, CARROT = I('작물', 'carrot'), COAL = I('광물', 'coal'), SHEARS = I('잡화', 'shears')
   trade(false, FARM, SEED, 16); await sleep(350)                                     // 밀 씨앗 16개 = 160원
   assert.equal(await bal('A'), 840, '구매: 잔액 차감')

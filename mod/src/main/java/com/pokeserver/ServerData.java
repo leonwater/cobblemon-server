@@ -27,6 +27,10 @@ public class ServerData extends SavedData {
     public boolean legendsOn;
     /** 4.19.0 /pokeserver biomefix off: 야생 바이옴 맞추기를 끄고 고쳤던 청크를 원래 바이옴으로 되돌림 (불러올 때마다). */
     public boolean biomeFixOff;
+    /** 4.26.0 오늘의 상품: 고른 날(-1 = 아직), 그날 상품, 상품별로 뜬 횟수 (안 뜬 것일수록 잘 뜨게). */
+    public long shopDay = -1;
+    public final java.util.List<String> shopPick = new java.util.ArrayList<>();
+    public final Map<String, Integer> shopSeen = new HashMap<>();
 
     public CompoundTag stats(UUID id) {
         setDirty();
@@ -70,6 +74,11 @@ public class ServerData extends SavedData {
         for (String k : caps.getAllKeys()) d.capFloor.put(UUID.fromString(k), caps.getInt(k));
         d.legendsOn = tag.getBoolean("legendsOn");
         d.biomeFixOff = tag.getBoolean("biomeFixOff");
+        if (tag.contains("shopDay")) d.shopDay = tag.getLong("shopDay");
+        var pick = tag.getList("shopPick", net.minecraft.nbt.Tag.TAG_STRING);
+        for (int i = 0; i < pick.size(); i++) d.shopPick.add(pick.getString(i));
+        CompoundTag seen = tag.getCompound("shopSeen");
+        for (String k : seen.getAllKeys()) d.shopSeen.put(k, seen.getInt(k));
         return d;
     }
 
@@ -85,6 +94,13 @@ public class ServerData extends SavedData {
         tag.put("plots", plots);
         tag.putBoolean("legendsOn", legendsOn);
         tag.putBoolean("biomeFixOff", biomeFixOff);
+        tag.putLong("shopDay", shopDay);
+        var pick = new net.minecraft.nbt.ListTag();
+        shopPick.forEach(i -> pick.add(net.minecraft.nbt.StringTag.valueOf(i)));
+        tag.put("shopPick", pick);
+        CompoundTag seen = new CompoundTag();
+        shopSeen.forEach(seen::putInt);
+        tag.put("shopSeen", seen);
         CompoundTag prices = new CompoundTag();
         shopPrices.forEach((k, v) -> { CompoundTag t = new CompoundTag(); t.putLong("buy", v[0]); t.putLong("sell", v[1]); t.putLong("origBuy", v[2]); t.putLong("origSell", v[3]); prices.put(k, t); });
         tag.put("shopPrices", prices);

@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** 4. 상점: 목록은 config/pokeserver/shop.json (서버가 열 때 클라이언트로 그대로 보냄). */
 public final class Shop {
-    /** badges: 구매에 필요한 배지 수 (판매는 제한 없음). daily: 매일 DAILY_N개만 살 수 있는 묶음 ("tm"·"gimmick", 없으면 null). */
+    /** badges: 구매에 필요한 배지 수 (판매는 제한 없음). daily: 매일 dailyN개만 살 수 있는 묶음 ("tm"·"gimmick", 없으면 null). */
     public record Entry(String item, long buy, long sell, int badges, String daily) {
         Entry with(long buy) { return new Entry(item, buy, sell, badges, daily); }
     }
@@ -59,27 +59,39 @@ public final class Shop {
         return st;
     }
 
-    // 7·8. 마인크래프트 하루(24000틱, 실제 20분)마다 묶음별로 DAILY_N개만 살 수 있음. 같은 날엔 누구에게나 같은 상품.
+    // 7·8. 마인크래프트 하루(24000틱, 실제 20분)마다 묶음별로 dailyN개만 살 수 있음. 같은 날엔 누구에게나 같은 상품.
     //  원작의 "날마다 바뀌는 상품"을 게임 속 하루에 맞춤: 자고 일어나 아침이 되면(날짜가 넘어가면) 바뀜. 같은 월드·같은 날이면 늘 같은 상품
-    static final int DAILY_N = 5;
+    static int dailyN(String group) { return group.equals("tm") ? 10 : 5; }   // 4.26.0 기술머신은 하루 10개
     static long dailyDay = -1;
     static java.util.Set<String> dailyPick = java.util.Set.of();
 
     static java.util.Set<String> todays(net.minecraft.server.MinecraftServer server) {
         long day = server.overworld().getDayTime() / 24000L;
         if (day != dailyDay) {
-            var groups = new java.util.TreeMap<String, java.util.List<String>>();
-            for (var c : data.categories()) for (var e : c.items()) if (e.daily() != null && e.buy() > 0) groups.computeIfAbsent(e.daily(), k -> new java.util.ArrayList<>()).add(e.item());
-            var pick = new java.util.HashSet<String>();
-            groups.forEach((g, list) -> {
-                var l = new java.util.ArrayList<>(list);
-                java.util.Collections.shuffle(l, new java.util.Random(server.overworld().getSeed() ^ (day * 1_000_003L + g.hashCode())));   // 월드 시드도 섞음: 새 월드마다 순서가 다름
-                pick.addAll(l.subList(0, Math.min(DAILY_N, l.size())));
-            });
-            dailyPick = pick;
+            var d = ServerData.get(server);
+            if (d.shopDay != day) pickDay(server, d, day);   // 이날 처음: 새로 고르고 저장 (껐다 켜도 같은 상품)
+            dailyPick = java.util.Set.copyOf(d.shopPick);
             dailyDay = day;
         }
         return dailyPick;
+    }
+
+    /** 4.26.0 안 뜬 상품일수록 잘 뜸: 묶음에서 가장 적게 뜬 것보다 k번 더 뜬 상품은 무게 1/(1+3k).
+     *  무게 있는 비복원 뽑기 (Efraimidis–Spirakis): 열쇠 u^(1/무게)가 큰 순으로 N개. 334종·하루 10개면 모두 한 번씩 뜨는 데 평균 210일 → 68일. */
+    static void pickDay(net.minecraft.server.MinecraftServer server, ServerData d, long day) {
+        var groups = new java.util.TreeMap<String, java.util.List<String>>();
+        for (var c : data.categories()) for (var e : c.items()) if (e.daily() != null && e.buy() > 0) groups.computeIfAbsent(e.daily(), k -> new java.util.ArrayList<>()).add(e.item());
+        d.shopPick.clear();
+        groups.forEach((g, list) -> {
+            var rnd = new java.util.Random(server.overworld().getSeed() ^ (day * 1_000_003L + g.hashCode()));   // 월드 시드도 섞음
+            int min = list.stream().mapToInt(i -> d.shopSeen.getOrDefault(i, 0)).min().orElse(0);
+            var key = new java.util.HashMap<String, Double>();
+            for (var i : list) key.put(i, Math.pow(rnd.nextDouble(), 1 + 3 * (d.shopSeen.getOrDefault(i, 0) - min)));
+            list.stream().sorted((a, b) -> Double.compare(key.get(b), key.get(a))).limit(dailyN(g)).forEach(d.shopPick::add);
+        });
+        for (var i : d.shopPick) d.shopSeen.merge(i, 1, Integer::sum);
+        d.shopDay = day;
+        d.setDirty();
     }
 
     /** 오늘 고른 상품이 아니면 구매만 막음 (판매는 그대로). */
