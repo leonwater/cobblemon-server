@@ -30,6 +30,7 @@ LOBBY = (1985, 2015, -14, 18)        # 체육관 선택 건물 (문은 북쪽, �
 LOBBY_Y = G + 3                      # 체육관 선택 건물 바닥 높이 (계단 3칸 위)
 ARENA_X, ARENA_STEP = 3000, 50       # n번 경기장: x ARENA_X+50(n-1) ~ +30, z -18~18 (닫힌 방)
 E4 = (3500, 3550, -46, 65)           # 사천왕 본부 (닫힌 방 4개 + 명예의 전당). 방 폭 21·높이 16·도전자↔사천왕 27칸: 고래왕 같은 큰 포켓몬도 벽·천장에 안 걸리게
+E4R = (3600, 3650, -46, 65)          # 4.27.0 사천왕 재도전 본부: 클리어한 사람용 같은 모양 복사본 (처음 도전자와 안 겹치게)
 E4_TOP = 16                          # 바닥 G 위로 천장 높이
 PVP = (4000, 4060, -36, 36)          # 배틀 경기장 (플레이어끼리, 4.0.0): 필드 31x55 + 양옆 관중석. 가장 큰 포켓몬(고래왕·레쿠쟈 8칸)도 들어가게 체육관(17x25)보다 크게
 PVP_TOP = 30                         # 바닥 G 위로 천장 높이
@@ -67,11 +68,11 @@ def gym_geom(n):
                 battle=(xm + .5, -9.5, 0))
 
 
-def e4_geom():
-    """사천왕 본부: 방 k(1~4) = z 구간, 도전자는 서쪽, 사천왕은 동쪽. 5번째는 명예의 전당."""
-    x1, x2, z1, z2 = E4
+def e4_geom(box=E4):
+    """사천왕 본부(box = E4, 재도전은 E4R): 방 k(1~4) = z 구간, 도전자는 서쪽, 사천왕은 동쪽. 5번째는 명예의 전당."""
+    x1, x2, z1, z2 = box
     rooms = [(z1 + 1 + 22 * k, z1 + 21 + 22 * k) for k in range(5)]
-    return dict(box=E4, rooms=rooms,
+    return dict(box=box, rooms=rooms,
                 inside=[(x1 + 16.5, (a + b) / 2 + .5, -90) for a, b in rooms],
                 member=[(x2 - 6.5, (a + b) / 2 + .5, 90) for a, b in rooms[:4]],
                 exit=(x1 + 2, rooms[4][0] + 4, 1, 3),
@@ -86,7 +87,7 @@ def pvp_geom():
 
 def arenas():
     """닫힌 방들의 (x1, x2, z1, z2) — 범위 검사·청크 불러오기에 씀."""
-    return [gym_geom(n)['box'] for n in range(1, 9)] + [E4, PVP]
+    return [gym_geom(n)['box'] for n in range(1, 9)] + [E4, E4R, PVP]
 
 
 # ── 농장 (poke:farm, 평지 지면 y=-60) ──
@@ -638,12 +639,13 @@ def pvp_arena():
     return L
 
 
-def e4_hall():
-    """사천왕 본부 (닫힌 방 4개, 서로 막힘) + 명예의 전당. 순간이동으로만 드나듦."""
-    g = e4_geom()
+def e4_hall(box=E4):
+    """사천왕 본부 (닫힌 방 4개, 서로 막힘) + 명예의 전당. 순간이동으로만 드나듦. box = E4R이면 재도전 본부 (같은 모양)."""
+    g = e4_geom(box)
+    re_ = box == E4R
     x1, x2, z1, z2 = g['box']
     top = G + E4_TOP
-    L = ['# ── 사천왕 본부 ──', fill(x1, G - 1, z1, x2, G - 1, z2, 'minecraft:bedrock'),
+    L = [f'# ── 사천왕 {"재도전 " if re_ else ""}본부 ──', fill(x1, G - 1, z1, x2, G - 1, z2, 'minecraft:bedrock'),
          fill(x1, G, z1, x2, G, z2, 'minecraft:polished_andesite')]
     L += walls(x1, x2, z1, z2, G + 1, top, 'minecraft:quartz_bricks')
     for z in range(z1, z2 + 1, 5):
@@ -661,7 +663,7 @@ def e4_hall():
         for x in range(x1 + 3, x2 - 1, 3):
             L += [sb(x, top, a + 2, 'minecraft:sea_lantern'), sb(x, top, b - 2, 'minecraft:sea_lantern')]
         if k < 4:
-            L.append(label(x2 - 6.5, G + 4.2, (a + b) / 2 + .5, f'사천왕 {k + 1}번째 방', 'light_purple', 1.2, sub='역대 최강 챔피언'))
+            L.append(label(x2 - 6.5, G + 4.2, (a + b) / 2 + .5, f'사천왕 {k + 1}번째 방', 'light_purple', 1.2, sub='재도전 · 역대 최강 챔피언' if re_ else '역대 최강 챔피언'))
     fa, fb = g['rooms'][4]
     L += [fill(x2 - 4, G + 1, fa + 2, x2 - 2, G + 3, fb - 2, 'minecraft:gold_block'),
           label(x2 - 6.5, G + 4, (fa + fb) / 2 + .5, '명예의 전당', 'gold', 2.0, sub='사천왕을 모두 이긴 트레이너')]
@@ -686,7 +688,7 @@ def town():
     L += lobby() + island_walls(GYM_PLAY, '체육관')
     for n in range(1, 9):
         L += arena(n)
-    L += e4_hall() + pvp_arena()
+    L += e4_hall() + e4_hall(E4R) + pvp_arena()
     return L
 
 
@@ -710,6 +712,7 @@ def chunks(box, pad=0):
 
 ARENA_REGION = (ARENA_X - 10, ARENA_X + ARENA_STEP * 7 + 40, -28, 22)   # 체육관 경기장 8개
 E4_REGION = (E4[0] - 10, E4[1] + 10, E4[2] - 4, E4[3] + 4)            # 사천왕 본부 (forceload 한도 256청크라 경기장과 따로)
+E4R_REGION = (E4R[0] - 10, E4R[1] + 10, E4R[2] - 4, E4R[3] + 4)       # 4.27.0 사천왕 재도전 본부
 PVP_REGION = (PVP[0] - 4, PVP[1] + 4, PVP[2] - 4, PVP[3] + 4)       # 배틀 경기장
 
 
@@ -719,6 +722,7 @@ def build_start():
         L.append(f'execute in poke:town run forceload add {chunks(I.outer)}')
     L.append(f'execute in poke:town run forceload add {chunks(ARENA_REGION)}')
     L.append(f'execute in poke:town run forceload add {chunks(E4_REGION)}')
+    L.append(f'execute in poke:town run forceload add {chunks(E4R_REGION)}')
     L.append(f'execute in poke:town run forceload add {chunks(PVP_REGION)}')
     for _, box in OLD_ISLANDS:
         L.append(f'execute in poke:town run forceload add {chunks(box)}')
@@ -744,7 +748,7 @@ def terrain_parts():
         cmds += [f'# ── {I.name} 섬 지형 ──'] + clear_box(x1, x2, z1, z2, G - 4, G + 64)
         I.plan('nsew')
         cmds += I.biomes() + I.commands()
-    for a1, a2, c1, c2 in (ARENA_REGION, E4_REGION):
+    for a1, a2, c1, c2 in (ARENA_REGION, E4_REGION, E4R_REGION):
         cmds += ['# ── 경기장 자리 비우기 ──'] + clear_box(a1, a2, c1, c2, G - 2, G + E4_TOP + 1)
     cmds += ['# ── 배틀 경기장 자리 비우기 ──'] + clear_box(*PVP_REGION, G - 2, G + PVP_TOP + 1)
     for name, (x1, x2, z1, z2) in OLD_ISLANDS:                      # 15. 없앤 회의장·상점가 섬 지우기

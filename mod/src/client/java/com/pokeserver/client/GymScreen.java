@@ -44,6 +44,7 @@ public class GymScreen extends Screen {
     private int btnY() { return py() + 58; }
     private String status(int k) { return gyms.get(k).get("status").getAsString(); }
     private String busyBy(int k) { return gyms.get(k).get("busy").getAsString(); }
+    private boolean rematch(int k) { var o = gyms.get(k); return o.has("rematch") && o.get("rematch").getAsBoolean(); }   // 4.27.0 사천왕 재도전
     private boolean busy(int k) { return "open".equals(status(k)) && !busyBy(k).isEmpty(); }
     private int color(int k) { return switch (status(k)) { case "cleared" -> DONE; case "open" -> busy(k) ? BUSY : OPEN; default -> LOCKED; }; }
     private boolean onNode(double mx, double my, int k) { return Math.abs(mx - cx(k)) <= half(k) && Math.abs(my - cy(k)) <= half(k); }
@@ -151,7 +152,7 @@ public class GymScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(cx(8), y + 11, 0);
         g.pose().scale(2.6f, 2.6f, 1);
-        g.drawCenteredString(font, Theme.t("cleared".equals(st) ? "★" : "?"), 0, 0, locked ? 0xFF5A4A72 : Theme.GOLD);
+        g.drawCenteredString(font, Theme.t("cleared".equals(st) || rematch(8) ? "★" : "?"), 0, 0, locked ? 0xFF5A4A72 : Theme.GOLD);
         g.pose().popPose();
         g.drawCenteredString(font, Theme.t("사천왕"), cx(8), y + E4 + 4, locked ? DIM : MYST);
         if (locked) lock(g, cx(8), y + E4 + 16, DIM);
@@ -171,7 +172,7 @@ public class GymScreen extends Screen {
         g.pose().scale(1.25f, 1.25f, 1);
         g.drawString(font, Theme.t(e4 ? "사천왕" : Theme.fit(font, o.get("title").getAsString() + " · " + o.get("type").getAsString(), (int) ((RX - 40) / 1.25f))), 0, 0, e4 ? MYST : OPEN, false);
         g.pose().popPose();
-        String now = switch (st) { case "cleared" -> "클리어"; case "open" -> busy(k) ? busyBy(k) + "님이 도전 중" : "도전 가능"; default -> "잠김"; };
+        String now = switch (st) { case "cleared" -> "클리어"; case "open" -> busy(k) ? busyBy(k) + "님이 도전 중" : rematch(k) ? "재도전 가능" : "도전 가능"; default -> "잠김"; };
         String[][] rows = e4 ? new String[][]{{"?", "? ? ?"}, {"?", "? ? ?"}, {"?", "? ? ?"}}
                 : new String[][]{{"관장", o.get("leader").getAsString().replace("관장 ", "")}, {"권장 레벨", "Lv. " + o.get("level").getAsInt()}, {"상태", now}};
         for (int i = 0; i < 3; i++) {
@@ -208,7 +209,7 @@ public class GymScreen extends Screen {
         g.fill(0, 0, rw, BH, locked ? 0xE0181B22 : Theme.mix(0xF0102A33, 0xF0183C48, h));
         g.renderOutline(0, 0, rw, BH, c);
         if (!locked) g.renderOutline(2, 2, rw - 4, BH - 4, (c & 0xFFFFFF) | 0x50000000);
-        String b = locked ? "잠김" : busy(k) ? "도전 중" : "체육관 이동 ▶";
+        String b = locked ? "잠김" : busy(k) ? "도전 중" : rematch(k) ? "재도전 ▶" : "체육관 이동 ▶";
         g.drawCenteredString(font, Theme.t(b), rw / 2, (BH - 8) / 2, locked ? DIM : Theme.TEXT);
         g.pose().popPose();
     }

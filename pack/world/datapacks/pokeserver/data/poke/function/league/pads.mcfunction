@@ -12,3 +12,8 @@ execute in poke:town as @a[x=3502,y=-59,z=-35,dx=0,dy=1,dz=0,tag=!poke.battling]
 execute in poke:town as @a[x=3502,y=-59,z=-13,dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave
 execute in poke:town as @a[x=3502,y=-59,z=9,dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave
 execute in poke:town as @a[x=3502,y=-59,z=31,dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave
+execute in poke:town as @a[x=3602,y=-59,z=47,dx=0,dy=1,dz=2] run function poke:util/tp with storage poke:config gym
+execute in poke:town as @a[x=3602,y=-59,z=-35,dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave
+execute in poke:town as @a[x=3602,y=-59,z=-13,dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave
+execute in poke:town as @a[x=3602,y=-59,z=9,dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave
+execute in poke:town as @a[x=3602,y=-59,z=31,dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave

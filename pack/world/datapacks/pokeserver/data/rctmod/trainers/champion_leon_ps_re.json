@@ -1,0 +1,185 @@
+{
+ "name": "단델",
+ "identity": "사천왕 단델",
+ "ai": {
+  "type": "rct",
+  "data": {
+   "maxSelectMargin": 0.15
+  }
+ },
+ "battleRules": {
+  "maxItemUses": 3
+ },
+ "bag": [
+  {
+   "item": "cobblemon:full_restore",
+   "quantity": 2
+  }
+ ],
+ "team": [
+  {
+   "species": "aegislash",
+   "level": 87,
+   "moveset": [
+    "substitute",
+    "toxic",
+    "kingsshield",
+    "shadowball"
+   ],
+   "heldItem": "cobblemon:leftovers",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "spa": 56,
+    "spd": 156,
+    "spe": 44
+   },
+   "nature": "modest",
+   "gimmicks": {
+    "tera": "ghost"
+   }
+  },
+  {
+   "species": "rhyperior",
+   "level": 87,
+   "moveset": [
+    "stealthrock",
+    "earthquake",
+    "stoneedge",
+    "swordsdance"
+   ],
+   "heldItem": "cobblemon:weakness_policy",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "hp": 252,
+    "atk": 16,
+    "spd": 184,
+    "spe": 56
+   },
+   "nature": "adamant",
+   "ability": "solidrock"
+  },
+  {
+   "species": "cinderace",
+   "level": 87,
+   "moveset": [
+    "pyroball",
+    "uturn",
+    "courtchange",
+    "suckerpunch"
+   ],
+   "heldItem": "cobblemon:heavy_duty_boots",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "atk": 252,
+    "spd": 4,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "ability": "libero"
+  },
+  {
+   "species": "haxorus",
+   "level": 88,
+   "moveset": [
+    "swordsdance",
+    "outrage",
+    "earthquake",
+    "poisonjab"
+   ],
+   "heldItem": "mega_showdown:dragonium_z",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "atk": 252,
+    "spd": 4,
+    "spe": 252
+   },
+   "nature": "jolly",
+   "ability": "moldbreaker"
+  },
+  {
+   "species": "dragapult",
+   "level": 88,
+   "moveset": [
+    "dragondarts",
+    "hex",
+    "willowisp",
+    "uturn"
+   ],
+   "heldItem": "cobblemon:expert_belt",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "atk": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "nature": "naive",
+   "ability": "infiltrator"
+  },
+  {
+   "species": "charizard",
+   "level": 90,
+   "moveset": [
+    "weatherball",
+    "overheat",
+    "focusblast",
+    "roost"
+   ],
+   "heldItem": "cobblemon:life_orb",
+   "ivs": {
+    "hp": 31,
+    "atk": 31,
+    "def": 31,
+    "spa": 31,
+    "spd": 31,
+    "spe": 31
+   },
+   "evs": {
+    "spa": 252,
+    "spd": 4,
+    "spe": 252
+   },
+   "nature": "timid",
+   "gimmicks": {
+    "dynamax": true,
+    "gmax": true
+   },
+   "ability": "solarpower"
+  }
+ ]
+}

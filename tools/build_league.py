@@ -332,6 +332,8 @@ def write(path, obj):
 LANG = {}   # 관장 대사 번역 키 → 한국어 (main 끝에서 모드 언어 파일로)
 
 
+RE = '_re'   # 4.27.0 사천왕 재도전 트레이너 ID 꼬리: 팀·대사는 ELITE 그대로, RCT 기록·스킨이 ID별이라 ID만 따로
+
 # 관장·사천왕마다 말투에 맞춘 대사: (배틀 시작, 도전자가 이겼을 때, 도전자가 졌을 때)
 LINES = {
     'leader_brock_019e': ('바위처럼 단단한 내 포켓몬을 넘을 수 있겠어?', '훌륭해! 네 의지가 바위보다 단단했구나.', '아직 단단함이 부족해. 다시 와!'),
@@ -364,8 +366,8 @@ def trainer(tid, name, title, team, kind, required, max_defeats):
     write(f'rctmod/loot_table/trainers/single/{tid}.json', {'pools': []})
     # RCT 0.19는 대사를 dialogs/trainers/<ID>.json에서 읽음 (mobs 파일의 dialog는 무시돼 영어 기본 대사가 나왔음)
     lines = {
-        'on_battle_start': LINES[tid][0], 'on_battle_won': LINES[tid][2], 'trainer_won': LINES[tid][2],
-        'on_battle_lost': LINES[tid][1], 'trainer_lost': LINES[tid][1],
+        'on_battle_start': LINES[tid.removesuffix(RE)][0], 'on_battle_won': LINES[tid.removesuffix(RE)][2], 'trainer_won': LINES[tid.removesuffix(RE)][2],
+        'on_battle_lost': LINES[tid.removesuffix(RE)][1], 'trainer_lost': LINES[tid.removesuffix(RE)][1],
         'on_cooldown': '조금 쉬었다가 다시 와 줘.', 'over_level_cap': '레벨이 너무 높은 포켓몬이 있네. 레벨 제한에 맞춰서 와 줘!',
         'low_level_cap': '아직 나와 싸울 때가 아니야. 앞 체육관부터 이기고 와!',
         'missing_pokemon': '싸울 수 있는 포켓몬이 없잖아!', 'missing_required_trainer': '앞 체육관의 배지를 먼저 모아 와!',
@@ -396,6 +398,8 @@ def main():
         # 사천왕: 8번째 관장을 이겨야 도전. 다시 도전할 수 있어야 해서(한 번에 4연승 규칙) 횟수 제한 없음
         trainer(tid, name, '사천왕', team, 'e4', [[GYMS[-1][0]]], -1)
         info.append((f'사천왕 {i} · {typ} · {name}', team))
+    for tid, name, typ, team in ELITE:   # 4.27.0 재도전 사천왕: 같은 팀(같은 객체)·대사, 다른 본부에서 처음 도전자와 따로 싸움
+        trainer(tid + RE, name, '사천왕', team, 'e4', [[GYMS[-1][0]]], -1)
     # 모든 언어가 en_us로 되돌아가므로 en_us 한 파일에 한국어를 둠
     lang = ROOT / 'mod/src/main/resources/assets/pokeserver/lang/en_us.json'
     lang.parent.mkdir(parents=True, exist_ok=True)
@@ -418,7 +422,7 @@ import build_world as W  # noqa: E402  (체육관 위치는 build_world.py 한 �
 FN = DATA / 'poke/function'
 ASSETS = ROOT / 'mod/src/main/resources/assets'
 Y = W.G + 1
-ARENA_CHUNKS = [W.chunks(W.ARENA_REGION), W.chunks(W.E4_REGION)]   # 경기장·사천왕 본부 청크 (관장 소환 때 불러옴, 256청크 한도라 둘로)
+ARENA_CHUNKS = [W.chunks(W.ARENA_REGION), W.chunks(W.E4_REGION), W.chunks(W.E4R_REGION)]   # 경기장·사천왕 본부·재도전 본부 청크 (관장 소환 때 불러옴, 256청크 한도라 나눔)
 
 
 def fn(path, lines):
@@ -521,9 +525,9 @@ def functions():
     e = W.e4_geom()
     fn('gym/deny/9.mcfunction', ['$tellraw @s {"text":"$(msg)","color":"red"}'])
     fn('gym/try/9.mcfunction', [
-        '# 사천왕 도전: 배지 8개, 이미 클리어했으면 불가, 한 번에 한 명',
+        '# 사천왕 도전: 배지 8개, 이미 클리어했으면 재도전 본부(try/10), 한 번에 한 명',
         'execute if score @s poke.gym matches 1.. run return 0',
-        'execute if entity @s[tag=poke.e4clear] unless entity @s[tag=poke.op] run return run function poke:gym/deny/9 {msg:"이미 사천왕을 모두 이겼어요. 다시 도전할 수 없어요."}',
+        'execute if entity @s[tag=poke.e4clear] unless entity @s[tag=poke.op] run return run function poke:gym/try/10',   # 4.27.0 클리어한 사람은 재도전 본부로
         'execute unless entity @s[tag=poke.badge8] unless entity @s[tag=poke.op] run return run function poke:gym/deny/9 {msg:"배지 8개를 모두 모아야 사천왕에 도전할 수 있어요."}',
         *COOLDOWN(9),
         'execute if entity @a[scores={poke.gym=9}] run return run function poke:gym/deny/9 {msg:"다른 도전자가 사천왕에 도전 중이에요. 잠시 후 다시 와 주세요."}',
@@ -532,15 +536,17 @@ def functions():
         'title @s title {"text":"사천왕","color":"gold"}',
         f'title @s subtitle {{"text":"첫 번째: {ELITE[0][1]} ({ELITE[0][2]})","color":"white"}}',
         'tellraw @s {"text":"사천왕 4명을 한 번에 모두 이겨야 클리어예요. 한 번이라도 지면 처음부터!","color":"gray"}'])
-    nxt = []
-    for k in range(1, 4):
-        nxt += [f'execute if score @s poke.e4 matches {k} run {tp(e["inside"][k])}',
-                f'execute if score @s poke.e4 matches {k} run title @s subtitle {{"text":"{k + 1}번째: {ELITE[k][1]} ({ELITE[k][2]})","color":"white"}}',
-                f'execute if score @s poke.e4 matches {k} run title @s title {{"text":"다음 방으로","color":"gold"}}',
-                f'execute if score @s poke.e4 matches {k} run tellraw @a [{{"text":"[리그] ","color":"gold"}},{{"selector":"@s"}},{{"text":"님이 사천왕 {k}번째를 클리어하였습니다!","color":"yellow"}}]']   # 4.18.9 누가 다음 사천왕인지 미리 알리지 않게 이름은 뺌
+    def nxt(e, who, what):
+        out = []
+        for k in range(1, 4):
+            out += [f'execute if score @s poke.e4 matches {k} run {tp(e["inside"][k])}',
+                    f'execute if score @s poke.e4 matches {k} run title @s subtitle {{"text":"{k + 1}번째: {ELITE[k][1]} ({ELITE[k][2]})","color":"white"}}',
+                    f'execute if score @s poke.e4 matches {k} run title @s title {{"text":"다음 방으로","color":"gold"}}',
+                    f'execute if score @s poke.e4 matches {k} run tellraw {who} [{{"text":"[리그] ","color":"gold"}},{{"selector":"@s"}},{{"text":"님이 {what} {k}번째를 클리어하였습니다!","color":"yellow"}}]']   # 4.18.9 누가 다음 사천왕인지 미리 알리지 않게 이름은 뺌
+        return out
     fn('e4/win.mcfunction', ['# 사천왕 한 명을 이기면 다음 방, 네 명 모두 이기면 클리어',
                              'scoreboard players add @s poke.e4 1',
-                             'execute if score @s poke.e4 matches 4.. run return run function poke:e4/clear', *nxt])
+                             'execute if score @s poke.e4 matches 4.. run return run function poke:e4/clear', *nxt(e, '@a', '사천왕')])
     fn('mod/reward/e4.mcfunction', ['give @s cobblemon:rare_candy 10', 'give @s cobblemon:ability_patch 1', 'give @s cobblemon:master_ball 1'])   # 4.23.0 마스터볼 추가
     fn('e4/clear.mcfunction', ['tag @s add poke.e4clear', tp(e['inside'][4]), prize(30000), 'function poke:mod/reward/e4',
                                'title @s title {"text":"사천왕 클리어!","color":"gold"}',
@@ -557,9 +563,36 @@ def functions():
     # 배틀 중엔 발판이 안 먹음 (poke.battling은 모드가 매 틱 붙임): 배틀 도중 순간이동으로 빠져 재도전 대기를 피하지 못하게
     pads += [f'execute in poke:town as @a[x={gx},y={Y},z={gz},dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave' for gx, gz, _, _ in e['giveup']]
     win.append('execute if score @s poke.gym matches 9 run function poke:e4/win')
+    # 4.27.0 사천왕 재도전 (poke.gym 10): 클리어한 사람이 같은 사천왕(_re 트레이너)과 복사 본부에서. 보상·칭호·첫 클리어 기록 없음 (무한 보상 방지)
+    r = W.e4_geom(W.E4R)
+    fn('gym/deny/10.mcfunction', ['$tellraw @s {"text":"$(msg)","color":"red"}'])
+    fn('gym/try/10.mcfunction', [
+        '# 사천왕 재도전: 사천왕을 클리어한 사람만, 처음 도전자와 다른 본부(복사본)에서 한 번에 한 명',
+        'execute if score @s poke.gym matches 1.. run return 0',
+        'execute unless entity @s[tag=poke.e4clear] run return run function poke:gym/deny/10 {msg:"사천왕을 클리어해야 재도전할 수 있어요."}',
+        *COOLDOWN(10),
+        'execute if entity @a[scores={poke.gym=10}] run return run function poke:gym/deny/10 {msg:"다른 사람이 사천왕 재도전 중이에요. 잠시 후 다시 와 주세요."}',
+        'scoreboard players set @s poke.gym 10', 'scoreboard players set @s poke.e4 0', tp(r['inside'][0]),
+        'title @s title {"text":"사천왕 재도전","color":"gold"}',
+        f'title @s subtitle {{"text":"첫 번째: {ELITE[0][1]} ({ELITE[0][2]})","color":"white"}}',
+        'tellraw @s {"text":"처음과 같은 사천왕 4명을 다시 연속으로 이겨 보세요. 재도전은 보상이 없어요. 한 번이라도 지면 처음부터!","color":"gray"}'])
+    fn('e4r/win.mcfunction', ['# 사천왕 재도전: 한 명을 이기면 다음 방, 네 명 모두 이기면 클리어',
+                              'scoreboard players add @s poke.e4 1',
+                              'execute if score @s poke.e4 matches 4.. run return run function poke:e4r/clear', *nxt(r, '@s', '사천왕 재도전')])
+    fn('e4r/clear.mcfunction', [tp(r['inside'][4]),
+                                'title @s title {"text":"재도전 클리어!","color":"gold"}',
+                                'title @s subtitle {"text":"다시 한번 정상에 섰습니다","color":"yellow"}',
+                                'tellraw @a [{"text":"[리그] ","color":"gold"},{"selector":"@s"},{"text":"님이 사천왕 재도전을 클리어하였습니다! 축하합니다!","color":"gold"}]',
+                                'function poke:gym/release'])
+    px, pz, w, d = r['exit']
+    pads.append(f'execute in poke:town as @a[x={px},y={Y},z={pz},dx={w - 1},dy=1,dz={d - 1}] run function poke:util/tp with storage poke:config gym')
+    pads += [f'execute in poke:town as @a[x={gx},y={Y},z={gz},dx=0,dy=1,dz=0,tag=!poke.battling] run function poke:gym/leave' for gx, gz, _, _ in r['giveup']]
+    win.append('execute if score @s poke.gym matches 10 run function poke:e4r/win')
     for k, (tid, *_r) in enumerate(ELITE):
         mx, mz, myaw = e['member'][k]
         spawn += spawn_lines(tid, mx, mz, myaw)
+        mx, mz, myaw = r['member'][k]
+        spawn += spawn_lines(tid + RE, mx, mz, myaw)
     fn('league/pads.mcfunction', pads)
     fn('league/spawn_tick.mcfunction', [
         '# 관장 소환 준비: 경기장 청크를 불러오고 3초 뒤 접속한 플레이어 한 명으로 소환',
@@ -582,11 +615,11 @@ def functions():
     fn('gym/win.mcfunction', ['# 모드가 호출: 체육관 안에서 NPC 배틀을 이겼을 때', *win])
     # 배틀이 시작되는 순간(모드 BATTLE_STARTED_PRE) 도전자를 정해진 자리로: 관장과 필드를 사이에 두고 마주 봄 → 포켓몬이 가운데에 나와 화면에 잘 보임
     place = [f'execute if score @s poke.gym matches {n} run {tp(W.gym_geom(n)["battle"])}' for n in range(1, len(GYMS) + 1)]
-    place += [f'execute if score @s poke.gym matches 9 if score @s poke.e4 matches {k} run {tp(e["inside"][k])}' for k in range(4)]
+    place += [f'execute if score @s poke.gym matches {n} if score @s poke.e4 matches {k} run {tp(g["inside"][k])}' for n, g in ((9, e), (10, r)) for k in range(4)]
     fn('gym/place.mcfunction', ['# 모드가 호출: 체육관·사천왕 배틀이 시작될 때', *place])
     fn('gym/lose.mcfunction', ['# 모드가 호출: 체육관 안에서 NPC 배틀을 지거나 도망쳤을 때',
                                'execute unless score @s poke.gym matches 1.. run return 0',
-                               'execute if score @s poke.gym matches 9 run tellraw @s {"text":"사천왕 도전 실패... 1분 뒤에 처음(첫 번째 사천왕)부터 다시 도전해요.","color":"red"}',
+                               'execute if score @s poke.gym matches 9..10 run tellraw @s {"text":"사천왕 도전 실패... 1분 뒤에 처음(첫 번째 사천왕)부터 다시 도전해요.","color":"red"}',
                                'execute if score @s poke.gym matches 1..8 run tellraw @s {"text":"관장에게 졌어요. 포켓몬을 회복하고 1분 뒤에 다시 도전하세요!","color":"red"}',
                                'execute store result score @s poke.gymcd run time query gametime',
                                'scoreboard players add @s poke.gymcd 1200',

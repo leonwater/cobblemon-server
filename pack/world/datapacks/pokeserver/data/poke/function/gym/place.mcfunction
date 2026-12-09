@@ -12,3 +12,7 @@ execute if score @s poke.gym matches 9 if score @s poke.e4 matches 0 run execute
 execute if score @s poke.gym matches 9 if score @s poke.e4 matches 1 run execute in poke:town run tp @s 3516.5 -59 -12.5 -90 0
 execute if score @s poke.gym matches 9 if score @s poke.e4 matches 2 run execute in poke:town run tp @s 3516.5 -59 9.5 -90 0
 execute if score @s poke.gym matches 9 if score @s poke.e4 matches 3 run execute in poke:town run tp @s 3516.5 -59 31.5 -90 0
+execute if score @s poke.gym matches 10 if score @s poke.e4 matches 0 run execute in poke:town run tp @s 3616.5 -59 -34.5 -90 0
+execute if score @s poke.gym matches 10 if score @s poke.e4 matches 1 run execute in poke:town run tp @s 3616.5 -59 -12.5 -90 0
+execute if score @s poke.gym matches 10 if score @s poke.e4 matches 2 run execute in poke:town run tp @s 3616.5 -59 9.5 -90 0
+execute if score @s poke.gym matches 10 if score @s poke.e4 matches 3 run execute in poke:town run tp @s 3616.5 -59 31.5 -90 0

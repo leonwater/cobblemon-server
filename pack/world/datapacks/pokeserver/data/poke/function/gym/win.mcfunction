@@ -9,3 +9,4 @@ execute if score @s poke.gym matches 6 run return run function poke:gym/award/6
 execute if score @s poke.gym matches 7 run return run function poke:gym/award/7
 execute if score @s poke.gym matches 8 run return run function poke:gym/award/8
 execute if score @s poke.gym matches 9 run function poke:e4/win
+execute if score @s poke.gym matches 10 run function poke:e4r/win

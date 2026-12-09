@@ -1,7 +1,7 @@
 # 자동 생성: tools/build_league.py
-# 사천왕 도전: 배지 8개, 이미 클리어했으면 불가, 한 번에 한 명
+# 사천왕 도전: 배지 8개, 이미 클리어했으면 재도전 본부(try/10), 한 번에 한 명
 execute if score @s poke.gym matches 1.. run return 0
-execute if entity @s[tag=poke.e4clear] unless entity @s[tag=poke.op] run return run function poke:gym/deny/9 {msg:"이미 사천왕을 모두 이겼어요. 다시 도전할 수 없어요."}
+execute if entity @s[tag=poke.e4clear] unless entity @s[tag=poke.op] run return run function poke:gym/try/10
 execute unless entity @s[tag=poke.badge8] unless entity @s[tag=poke.op] run return run function poke:gym/deny/9 {msg:"배지 8개를 모두 모아야 사천왕에 도전할 수 있어요."}
 execute store result score #now poke.gymcd run time query gametime
 execute if score @s poke.gymcd > #now poke.gymcd run return run function poke:gym/deny/9 {msg:"관장에게 진 뒤 1분 동안은 다시 도전할 수 없어요."}

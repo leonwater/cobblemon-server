@@ -499,7 +499,8 @@ elif __name__ == '__main__':
     rct = OUT.parent / 'rctmod/textures/trainers/single'
     rct.mkdir(parents=True, exist_ok=True)
     for make in (champion_leon_ps, champion_steven_ps):
-        make().save(rct / f'{make.__name__}.png')
+        for suf in ('', '_re'):   # 4.27.0 _re = 사천왕 재도전 트레이너 (RCT가 ID로 스킨을 찾음)
+            make().save(rct / f'{make.__name__}{suf}.png')
         print('skin', make.__name__)
     # 3. 관장·챔피언 원작풍 스킨: RCT 모드의 같은 경로 그림이 우리 모드 것보다 우선이라, 항상 켜지는 내장 리소스팩으로 덮어씀
     pack = OUT.parent.parent / 'resourcepacks/leaders/assets/rctmod/textures/trainers/single'
@@ -507,4 +508,6 @@ elif __name__ == '__main__':
     for make in LEADERS:
         (rct / f'{RCT_ID[make.__name__]}.png').unlink(missing_ok=True)
         make().save(pack / f'{RCT_ID[make.__name__]}.png')
+        if RCT_ID[make.__name__] in ('champion_cynthia_03a5', 'trainer_red_0003'):   # 4.27.0 사천왕 재도전 트레이너
+            make().save(pack / f'{RCT_ID[make.__name__]}_re.png')
         print('skin', RCT_ID[make.__name__])

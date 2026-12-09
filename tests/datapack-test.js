@@ -30,7 +30,7 @@ const join = name => new Promise((res, rej) => {
   await rc.send('tick sprint stop')  // 지형은 여러 틱에 나눠 지음
   assert.match(await cmd('data get storage poke:state'), new RegExp(`build: ${BUILD}\\b`), '짓기 끝에 저장한 건물 번호가 load와 같아야 함 (다르면 켤 때마다 다시 지음)')
   await ok('execute in poke:hub if block 0 64 3 minecraft:smooth_quartz', '튜토리얼 방 바닥')
-  for (const fl of ['-40 -80 140 30', '960 -32 1040 32', '1960 -36 2040 36', '3000 -18 3380 18', '3500 -46 3550 65'])
+  for (const fl of ['-40 -80 140 30', '960 -32 1040 32', '1960 -36 2040 36', '3000 -18 3380 18', '3500 -46 3550 65', '3600 -46 3650 65'])
     await cmd(`execute in poke:town run forceload add ${fl}`)
   await waitFor('execute in poke:town if block 0 -59 -6 minecraft:air', /passed/, 20)   // 청크를 다 불러올 때까지
   await ok('execute in poke:town if block 0 -59 -6 minecraft:air', '15. 예전 회의장 섬은 지워짐')
@@ -44,6 +44,7 @@ const join = name => new Promise((res, rej) => {
   await ok('execute in poke:town if block 3000 -58 -18 minecraft:quartz_pillar', '1번 경기장')
   await ok('execute in poke:town if block 3350 -58 18 minecraft:quartz_pillar', '8번 경기장')
   await ok('execute in poke:town if block 3500 -58 -46 minecraft:quartz_pillar', '사천왕 본부')
+  await ok('execute in poke:town if block 3600 -58 -46 minecraft:quartz_pillar', '4.27.0 사천왕 재도전 본부 (같은 모양 복사본)')
   await cmd('execute in poke:farm run forceload add 96 40 112 60'); await sleep(700)  // 짓고 나면 농장 청크는 풀려 있음
   await ok('execute in poke:farm if block 108 0 50 minecraft:barrier', '농장 둘레 벽')
 
@@ -187,8 +188,30 @@ const join = name => new Promise((res, rej) => {
   assert.doesNotMatch(await g('A'), /has /, '사천왕 클리어 → 도전 풀림 (G 메뉴 이동 가능, 다음 도전자 입장 가능)')
   await cmd('execute in poke:town run tp A 3502.5 -59 48.5'); await sleep(300)
   await at('A', 'poke:town', 2000, -12, '명예의 전당 나가기 발판 → 로비')
+  // 4.27.0 클리어한 사람은 같은 사천왕을 복사 본부(x 3600~)에서 재도전: 처음 도전자와 따로, 보상·칭호 없음
+  const tagsBefore = await cmd('tag A list')
   await cmd('execute as A run function poke:gym/try/9')
-  assert.doesNotMatch(await g('A'), /has /, '7. 사천왕도 클리어 후 재도전 불가')
+  await at('A', 'poke:town', 3616, -35, '4.27.0 클리어 후 사천왕 → 재도전 본부 1번 방')
+  assert.match(await g('A'), /has 10\b/, '재도전 점수 10')
+  for (let n = 1; n <= 8; n++) await cmd(`tag B add poke.badge${n}`)
+  await cmd('execute as B run function poke:gym/try/9')
+  await at('B', 'poke:town', 3516, -35, '재도전 중에도 처음 도전자는 원래 본부에 들어감 (안 겹침)')
+  await cmd('tag B add poke.e4clear'); await cmd('execute as B run function poke:gym/leave'); await cmd('execute as B run function poke:gym/try/9')
+  assert.doesNotMatch(await g('B'), /has /, '재도전 본부는 한 번에 한 명')
+  await cmd('tag B remove poke.e4clear')
+  await cmd('execute as A run function poke:gym/win'); await sleep(200)
+  await at('A', 'poke:town', 3616, -13, '재도전: 이기면 2번 방')
+  await cmd('execute as A run function poke:gym/lose'); await sleep(300)
+  await at('A', 'poke:town', 2000, -12, '재도전: 지면 로비로')
+  await cmd('scoreboard players reset A poke.gymcd')
+  await cmd('execute as A run function poke:gym/try/9')
+  await at('A', 'poke:town', 3616, -35, '재도전: 다시 1번 방부터')
+  for (let k = 0; k < 4; k++) { await cmd('execute as A run function poke:gym/win'); await sleep(200) }
+  await at('A', 'poke:town', 3616, 53, '재도전 클리어 → 재도전 본부 명예의 전당')
+  assert.doesNotMatch(await g('A'), /has /, '재도전 클리어 → 도전 풀림')
+  assert.equal(await cmd('tag A list'), tagsBefore, '재도전 클리어는 태그(칭호·첫 클리어 기록)를 안 바꿈')
+  await cmd('execute in poke:town run tp A 3602.5 -59 48.5'); await sleep(300)
+  await at('A', 'poke:town', 2000, -12, '재도전 명예의 전당 나가기 발판 → 로비')
   // 15. 섬·농장·튜토리얼 방 밖으로 나가거나 떨어지면 되돌림
   await cmd('execute in poke:town run tp A 500.5 -59 0.5'); await sleep(300)
   await at('A', 'poke:town', 2000, -12, '15. 섬 밖 → 회의장')
