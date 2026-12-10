@@ -45,7 +45,9 @@ public final class TrainerAi {
 
     /** 소금절이(매 턴 1/8, 물·강철 1/4)·멸망의노래: 교체해야 풀림. RCT는 이 둘을 모름 */
     public static boolean shouldEscape(BattlePokemon p) {
-        for (BattleContext c : p.getContextManager().get(BattleContext.Type.VOLATILE)) {
+        var all = p.getContextManager().get(BattleContext.Type.VOLATILE);   // 걸린 게 없으면 빈 목록이 아니라 null (4.28.5 배틀 오류 원인)
+        if (all == null) return false;
+        for (BattleContext c : all) {
             String id = c.getId().toLowerCase();
             if (id.contains("saltcure") || id.contains("perish")) return true;
         }

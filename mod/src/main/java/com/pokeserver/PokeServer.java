@@ -127,7 +127,7 @@ public class PokeServer implements ModInitializer {
                 for (var p : server.getPlayerList().getPlayers()) if (Titles.op(p) == 1) p.addTag("poke.op"); else p.removeTag("poke.op");
             if (server.getTickCount() % 20 == 0) { Teleport.tick(server); ModCheck.tick(server); Nicknames.tick(server); Plaza.modes(server); Gym.unstick(server); }
             if (server.getTickCount() % 200 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.reapply(server);
-            if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { Arena.tick(server); Arena.turnTimer(server); CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); }
+            if (server.getTickCount() % 20 == 0 && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { Arena.tick(server); Arena.turnTimer(server); CobblemonHooks.starterLocks(server); CobblemonHooks.countWild(server); CobblemonHooks.gimmickGear(server); CobblemonHooks.closeStuck(); }
             if (ServerData.get(server).legendsOn && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.legendTick(server);
         });
         // 상인(poke.merchant) → 상점, 체육관 안내원(poke.gymguide) → 도전 목록, 세대 트레이너 안내원(poke.genguide) → 세대 목록, 오박사(poke.tutor) → 튜토리얼 설명 창 (Cobblemon NPC 스크립트 대신 직접 처리)

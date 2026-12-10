@@ -33,7 +33,7 @@ fi
 # 월드는 한 번만 짓고 계속 재사용: 지어 둔 월드에 지금 데이터팩만 덮어씀.
 # 바뀐 부분은 월드 안 버전 표시가 알아서 다시 지음 (load.mcfunction {build:N} → 마을·경기장, Plaza.BUILD_VERSION → 광장). 모드 jar만 바뀌면 다시 짓지 않음.
 # FRESH=1 이면 지어 둔 월드를 버리고 새로 지음 (지형·사전 생성 쪽을 바꿨을 때)
-CACHE=$W/cache/world; [ "${FRESH:-}" = 1 ] && rm -rf $W/cache
+CACHE=$W/cache/world; [ "${FRESH:-}" = 1 ] && rm -rf $W/cache; mkdir -p $W/cache
 if [ -d $CACHE ]; then
   rm -rf $W/dp.tmp && mv $S/world/datapacks $W/dp.tmp && rm -rf $S/world && cp -r $CACHE $S/world && rm -rf $S/world/datapacks && mv $W/dp.tmp $S/world/datapacks
   echo "지어 둔 월드 재사용 (데이터팩만 새로)"

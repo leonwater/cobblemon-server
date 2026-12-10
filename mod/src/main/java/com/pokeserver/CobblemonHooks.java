@@ -1017,6 +1017,35 @@ public final class CobblemonHooks {
     }
 
     /** 지금 들어가 있는 경기장 번호 (1~8 체육관, 9 사천왕, 0 없음). */
+    /** 서버의 모든 배틀 (Cobblemon은 목록 getter가 없음). */
+    @SuppressWarnings("unchecked")
+    public static java.util.Map<UUID, com.cobblemon.mod.common.api.battles.model.PokemonBattle> battles() {
+        try {
+            var f = com.cobblemon.mod.common.battles.BattleRegistry.class.getDeclaredField("battleMap");
+            f.setAccessible(true);
+            return (java.util.Map<UUID, com.cobblemon.mod.common.api.battles.model.PokemonBattle>) f.get(null);
+        } catch (ReflectiveOperationException e) {
+            PokeServer.LOG.warn("배틀 목록을 못 읽음", e);
+            return java.util.Map.of();
+        }
+    }
+
+    /** 1초마다: 끝났는데(ended) 목록에 남은 배틀을 닫음. Cobblemon은 end() 마지막에 목록에서 지우는데, 그 전에 오류가 나면
+     *  배틀이 목록에 남아 아무와도 안 싸우는 사람이 "이미 배틀 중"으로 막힘. 정상 배틀은 end() 안에서 바로 지워지므로 5초 기다려 봄. */
+    static final java.util.Map<UUID, Integer> ENDED = new java.util.HashMap<>();
+
+    static void closeStuck() {
+        var all = battles();
+        ENDED.keySet().removeIf(id -> !all.containsKey(id));
+        for (var b : java.util.List.copyOf(all.values())) {
+            if (!b.getEnded() || ENDED.merge(b.getBattleId(), 1, Integer::sum) < 5) continue;
+            ENDED.remove(b.getBattleId());
+            PokeServer.LOG.warn("끝났는데 남은 배틀 정리: {} {}", b.getBattleId(), b.getPlayers().stream().map(p -> p.getGameProfile().getName()).toList());
+            try { com.cobblemon.mod.common.battles.BattleRegistry.closeBattle(b); }
+            catch (RuntimeException e) { all.remove(b.getBattleId()); PokeServer.LOG.warn("배틀 닫기 실패 → 목록에서만 지움", e); }
+        }
+    }
+
     static void tagBattling(MinecraftServer server) {
         for (var p : server.getPlayerList().getPlayers())
             if (inBattle(p)) p.addTag("poke.battling");

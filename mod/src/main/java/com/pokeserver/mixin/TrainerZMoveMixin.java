@@ -31,13 +31,15 @@ abstract class TrainerZMoveMixin {
     /** 2. 이 배틀에서 이미 '효과가 없다'가 뜬 기술(같은 상대)은 고르지 않음. 쓸 기술이 모두 막히면 교체 점수(0~1)가 이김. */
     @ModifyReturnValue(method = "evalMove", at = @At("RETURN"))
     private double pokeserver$skipImmune(double score, BattlePokemon user, BattlePokemon target, InBattleMove move) {
-        return com.pokeserver.TrainerAi.knownImmune(user, target, move.getId()) ? score - 1000 : score;   // Z(+10)·스텔스록(+100) 보정보다 크게
+        try { return com.pokeserver.TrainerAi.knownImmune(user, target, move.getId()) ? score - 1000 : score; }
+        catch (RuntimeException ex) { return score; }   // -1000: Z(+10)·스텔스록(+100) 보정보다 크게. 보정이 실패해도 배틀은 RCT 판단대로
     }
 
     /** 3. 소금절이·멸망의노래에 걸리면 교체 쪽으로 (점수 0~1에 +0.5). 교체할 포켓몬이 없거나 묶였으면 RCT가 교체 후보를 안 만듦. */
     @ModifyReturnValue(method = "evalSwitch", at = @At("RETURN"))
     private double pokeserver$escape(double score, com.cobblemon.mod.common.battles.ActiveBattlePokemon active, BattlePokemon candidate) {
-        return active.getBattlePokemon() != null && com.pokeserver.TrainerAi.shouldEscape(active.getBattlePokemon()) ? score + 0.5 : score;
+        try { return active.getBattlePokemon() != null && com.pokeserver.TrainerAi.shouldEscape(active.getBattlePokemon()) ? score + 0.5 : score; }
+        catch (RuntimeException ex) { return score; }
     }
 
     @ModifyReturnValue(method = "evalMove", at = @At("RETURN"))

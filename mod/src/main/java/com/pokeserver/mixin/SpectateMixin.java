@@ -2,7 +2,6 @@ package com.pokeserver.mixin;
 
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.cobblemon.mod.common.battles.BattleRegistry;
-import java.util.Map;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,18 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.cobblemon.mod.common.net.serverhandling.battle.SpectateBattleHandler", remap = false)
 abstract class SpectateMixin {
-    @SuppressWarnings("unchecked")
     @Inject(method = "spectateBattle", at = @At("TAIL"))
     private void pokeserver$leaveOld(ServerPlayer target, ServerPlayer spectator, CallbackInfo ci) {
         PokemonBattle now = BattleRegistry.getBattleByParticipatingPlayer(target);
         UUID me = spectator.getUUID();
         if (now == null || !now.getSpectators().contains(me)) return;
-        try {
-            var f = BattleRegistry.class.getDeclaredField("battleMap");   // 배틀 목록은 공개 getter가 없음
-            f.setAccessible(true);
-            for (PokemonBattle b : ((Map<UUID, PokemonBattle>) f.get(null)).values()) if (b != now) b.getSpectators().remove(me);
-        } catch (ReflectiveOperationException e) {
-            com.pokeserver.PokeServer.LOG.warn("관전 정리 실패", e);
-        }
+        for (PokemonBattle b : com.pokeserver.CobblemonHooks.battles().values()) if (b != now) b.getSpectators().remove(me);
     }
 }
