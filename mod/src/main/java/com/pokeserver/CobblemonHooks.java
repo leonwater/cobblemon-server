@@ -1170,6 +1170,10 @@ public final class CobblemonHooks {
 
     static void countWild(MinecraftServer server) {
         for (ServerLevel level : server.getAllLevels()) {
+            // 4.28.3 마을엔 포켓몬을 세워 두지 않음 → 배틀이 끝난 뒤 남은 트레이너 포켓몬(안 보이고 이름표만 뜸)을 지움. 플레이어가 꺼낸 포켓몬은 그대로
+            if (level.dimension().location().toString().equals("poke:town"))
+                level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(com.cobblemon.mod.common.entity.pokemon.PokemonEntity.class),
+                        pe -> pe.getBattleId() == null && !(pe.getOwner() instanceof net.minecraft.world.entity.player.Player)).forEach(net.minecraft.world.entity.Entity::discard);
             if (!spawnDim(level)) continue;
             WILD_COUNT.put(level.dimension(), level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(com.cobblemon.mod.common.entity.pokemon.PokemonEntity.class),
                     pe -> pe.getOwnerUUID() == null).size());
