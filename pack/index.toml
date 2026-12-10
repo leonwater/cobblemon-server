@@ -124,8 +124,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.28.7.jar"
-hash = "e2d50f89ffefdaadb414bb5a81ea6f5c032fafbdc3454cf47b018a17efbfd19c"
+file = "mods/pokeserver-4.28.8.jar"
+hash = "87858f43f73ec9385800ed6a4d5281213659196821038423c3051abdb156521f"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -159,6 +159,10 @@ metafile = true
 [[files]]
 file = "world/datapacks/pokeserver/data/cobblemon/recipe/master_ball.json"
 hash = "cd2a707f6a4463283d1ac9ba3433b71d477708f8bed3aca4387bd45146955208"
+
+[[files]]
+file = "world/datapacks/pokeserver/data/cobblemon/species/generation4/dialga.json"
+hash = "aabcd2e2cb7b94f2270e76f8dcc3db91fa120e030c37e4cd670ec689120e9589"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/mega_showdown/loot_table/blocks/keystone_ore.json"

@@ -58,6 +58,12 @@ def main(mods):
             if m: kotlin.add(m.group(1).lower())
             if re.match(r'assets/[^/]+/bedrock/pokemon/resolvers/.+\.json$', n):
                 resolvers.setdefault(n, []).append((j.name, json.loads(z.read(n))))
+            # 음수 baseScale = 땅속에 뒤집혀 나옴 (4.28.8 CCC 디아루가 -0.7) → 데이터팩에 같은 경로로 양수 종 파일을 둬야 함
+            if re.match(r'data/cobblemon/species/.+\.json$', n):
+                sp = json.loads(z.read(n))
+                ours = ROOT / 'pack/world/datapacks/pokeserver' / n
+                if any(f.get('baseScale', 1) < 0 for f in [sp] + sp.get('forms', [])) and not ours.exists():
+                    print(f'음수 baseScale: {j.name} {n} → {ours.relative_to(ROOT)}에 양수로 고친 파일 필요')
     posers |= set(POSERS)
 
     def tex_ok(t): ns, p = t.split(':', 1); return f'assets/{ns}/{p}' in files
