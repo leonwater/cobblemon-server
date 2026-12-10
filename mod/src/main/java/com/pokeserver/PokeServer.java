@@ -33,6 +33,27 @@ public class PokeServer implements ModInitializer {
     public static final String ID = "pokeserver";
     public static final Logger LOG = LoggerFactory.getLogger(ID);
 
+    /** 4.28.8 서버가 10초 넘게 멈추면 멈춘 코드 위치를 로그에 남김 (20초마다 다시). 마인크래프트 자체 감시는 60초에야 끄므로 그 전에 끄면 원인이 안 남음 */
+    static void hangLog(net.minecraft.server.MinecraftServer server) {
+        Thread main = Thread.currentThread();   // SERVER_STARTED는 서버 스레드에서 불림
+        Thread t = new Thread(() -> {
+            int last = -1; long since = 0, next = 10;
+            while (server.isRunning()) {
+                try { Thread.sleep(2000); } catch (InterruptedException e) { return; }
+                int now = server.getTickCount();
+                if (now != last) { last = now; since = System.currentTimeMillis(); next = 10; continue; }
+                long sec = (System.currentTimeMillis() - since) / 1000;
+                if (sec < next) continue;
+                next += 20;
+                Throwable where = new Throwable("멈춘 곳");
+                where.setStackTrace(main.getStackTrace());
+                LOG.warn("서버가 {}초째 멈춤", sec, where);
+            }
+        }, "pokeserver-hang-log");
+        t.setDaemon(true);
+        t.start();
+    }
+
     @Override
     public void onInitialize() {
         Reset.run();   // 월드를 열기 전에 (데이터팩·월드 로딩보다 먼저 실행됨)
@@ -103,6 +124,7 @@ public class PokeServer implements ModInitializer {
         BiomeFix.init();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             Farms.load(); Shop.load(); Menu.load(); Gym.load(); ModCheck.load(); Plaza.start(server);
+            hangLog(server);
             // 3. 렉 줄이기: server.properties가 기본값(10)이면 보이는 거리 8·처리 거리 6 (직접 바꿔 두었으면 그대로)
             if (server instanceof net.minecraft.server.dedicated.DedicatedServer ds) {
                 var props = ds.getProperties();
