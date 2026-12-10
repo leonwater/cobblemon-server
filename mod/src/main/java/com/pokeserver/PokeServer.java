@@ -85,6 +85,11 @@ public class PokeServer implements ModInitializer {
                 (m, ctx) -> ctx.player().server.execute(() -> Menu.action(ctx.player(), m.action())));
         if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) {
             CobblemonHooks.register();
+            // 배틀 중에야 불러오는 클래스에 붙인 믹스인(MoveMemory·ImmuneMemory·TrainerZMove)이 어긋나면 배틀 도중이 아니라 서버를 켤 때 바로 드러나게
+            for (String c : new String[]{"com.cobblemon.mod.common.battles.interpreter.instructions.MoveInstruction",
+                    "com.cobblemon.mod.common.battles.interpreter.instructions.ImmuneInstruction", "com.gitlab.srcmc.rctapi.api.ai.RCTBattleAI"}) {
+                try { Class.forName(c); } catch (ClassNotFoundException ignored) {}   // RCT가 없는 시험 서버
+            }
             ServerPlayNetworking.registerGlobalReceiver(Net.BattleSpeed.TYPE, (m, ctx) -> ctx.player().server.execute(() -> CobblemonHooks.setSpeed(ctx.player(), m.speed())));
             ServerPlayNetworking.registerGlobalReceiver(Net.BattleQuit.TYPE, (m, ctx) -> ctx.player().server.execute(() -> CobblemonHooks.quitBattle(ctx.player())));
             ServerPlayNetworking.registerGlobalReceiver(Net.ArenaAction.TYPE, (m, ctx) -> ctx.player().server.execute(() -> Arena.action(ctx.player(), m.action())));

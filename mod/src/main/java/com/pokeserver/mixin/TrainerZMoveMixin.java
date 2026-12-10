@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 
-/** 관장·사천왕 Z기술: RCT AI는 Z 버전이 있는 기술(크리스탈과 같은 타입)이 그 턴에 가장 좋을 때만 Z를 씀 (실측 2/6).
+/** 관장·사천왕 AI 보정 (선봉 스텔스록, 효과 없는 기술 피하기, 소금절이 교체, Z기술).
+ *  Z기술: RCT AI는 Z 버전이 있는 기술(크리스탈과 같은 타입)이 그 턴에 가장 좋을 때만 Z를 씀 (실측 2/6).
  *  → Z를 쓸 수 있고 공격 기술이며 상대에게 1배 이상이면 그 기술 점수를 크게 올려 거의 매번 쓰게. 반감·무효면 그대로 (무지성 사용 방지).
  *  메가·다이맥스·테라는 RCT가 고른 기술에 늘 붙여서 따로 손대지 않음. */
 @Pseudo
@@ -25,6 +26,18 @@ abstract class TrainerZMoveMixin {
     @ModifyReturnValue(method = "evalMove", at = @At("RETURN"))
     private double pokeserver$rockFirst(double score, BattlePokemon user, BattlePokemon target, InBattleMove move) {
         return move.getId().equals("stealthrock") && move.getPp() == move.getMaxpp() && user.getActor().getBattle().getTurn() <= 2 ? score + 100 : score;
+    }
+
+    /** 2. 이 배틀에서 이미 '효과가 없다'가 뜬 기술(같은 상대)은 고르지 않음. 쓸 기술이 모두 막히면 교체 점수(0~1)가 이김. */
+    @ModifyReturnValue(method = "evalMove", at = @At("RETURN"))
+    private double pokeserver$skipImmune(double score, BattlePokemon user, BattlePokemon target, InBattleMove move) {
+        return com.pokeserver.TrainerAi.knownImmune(user, target, move.getId()) ? score - 1000 : score;   // Z(+10)·스텔스록(+100) 보정보다 크게
+    }
+
+    /** 3. 소금절이·멸망의노래에 걸리면 교체 쪽으로 (점수 0~1에 +0.5). 교체할 포켓몬이 없거나 묶였으면 RCT가 교체 후보를 안 만듦. */
+    @ModifyReturnValue(method = "evalSwitch", at = @At("RETURN"))
+    private double pokeserver$escape(double score, com.cobblemon.mod.common.battles.ActiveBattlePokemon active, BattlePokemon candidate) {
+        return active.getBattlePokemon() != null && com.pokeserver.TrainerAi.shouldEscape(active.getBattlePokemon()) ? score + 0.5 : score;
     }
 
     @ModifyReturnValue(method = "evalMove", at = @At("RETURN"))
