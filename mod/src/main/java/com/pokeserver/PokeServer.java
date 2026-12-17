@@ -489,16 +489,10 @@ public class PokeServer implements ModInitializer {
                             data.setDirty();
                             return 1;
                         }))))
-                // 한 사람 정보 보기: 돈·배지·땅·포켓몬
-                .then(Commands.literal("info").then(Commands.argument("target", EntityArgument.player()).executes(c -> {
-                    ServerPlayer t = EntityArgument.getPlayer(c, "target");
-                    var plots = new java.util.TreeSet<Integer>();
-                    ServerData.get(t.server).plotOwners.forEach((k, o) -> { if (o.id().equals(t.getUUID())) plots.add(k); });
-                    String mons = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon") ? CobblemonHooks.summary(t) : "";
-                    c.getSource().sendSuccess(() -> Component.literal("── " + Nicknames.nick(t) + " (" + t.getGameProfile().getName() + ") ──\n잔액 " + Money.fmt(Money.get(t))
-                            + " · 배지 " + Nicknames.badges(t) + "개" + (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon") ? " · 레벨 제한 " + CobblemonHooks.levelCap(t) : "") + " · 농장 " + (plots.isEmpty() ? "없음" : plots + "번") + mons), false);
-                    return 1;
-                })))
+                // 한 사람 정보 보기: 돈·배지·땅·포켓몬·칭호 (4.28.12 접속 안 한 사람도, MC 이름·닉네임)
+                .then(Commands.literal("info").then(Commands.argument("target", StringArgumentType.greedyString())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(PlayerInfo.suggestions(c.getSource().getServer()), b))
+                        .executes(c -> PlayerInfo.show(c.getSource(), StringArgumentType.getString(c, "target")))))
                 .then(Commands.literal("unclaim").then(Commands.argument("plot", IntegerArgumentType.integer(1)).executes(c -> {
                     int n = IntegerArgumentType.getInteger(c, "plot");
                     var data = ServerData.get(c.getSource().getServer());

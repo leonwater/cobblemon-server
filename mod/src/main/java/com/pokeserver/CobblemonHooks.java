@@ -196,15 +196,17 @@ public final class CobblemonHooks {
     }
 
     /** /pokeserver info: 파티(칸 번호·이름·레벨)와 PC 마리 수. */
-    static String summary(net.minecraft.server.level.ServerPlayer p) {
+    /** 4.28.12 UUID로 (접속 안 해도: Cobblemon이 저장소를 불러옴. PlayerInfo.known으로 온 적 있는 사람만). */
+    static String summary(net.minecraft.server.MinecraftServer server, UUID id) {
+        var storage = com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage();
         var sb = new StringBuilder("\n파티:");
         int i = 0;
-        for (var mon : com.cobblemon.mod.common.util.PlayerExtensionsKt.party(p)) {
+        for (var mon : storage.getParty(id, server.registryAccess())) {
             i++;
             if (mon != null) sb.append(' ').append(i).append('.').append(mon.getDisplayName(false).getString()).append(" Lv").append(mon.getLevel());
         }
         int pc = 0;
-        for (var mon : com.cobblemon.mod.common.util.PlayerExtensionsKt.pc(p)) if (mon != null) pc++;
+        for (var mon : storage.getPC(id, server.registryAccess())) if (mon != null) pc++;
         return sb.append(" · PC ").append(pc).append("마리").toString();
     }
 
@@ -902,9 +904,10 @@ public final class CobblemonHooks {
     }
 
     /** 메뉴 카드: 잡은 종, 마주친 종(잡은 것 포함), 전체 종. */
-    static java.util.List<Integer> dex(net.minecraft.server.level.ServerPlayer p) {
+    static java.util.List<Integer> dex(net.minecraft.server.level.ServerPlayer p) { return dex(p.server, p.getUUID()); }
+    static java.util.List<Integer> dex(net.minecraft.server.MinecraftServer server, UUID id) {
         int own = 0, seen = 0;
-        for (var r : com.cobblemon.mod.common.Cobblemon.INSTANCE.getPlayerDataManager().getPokedexData(p).getSpeciesRecords().values()) {
+        for (var r : com.cobblemon.mod.common.Cobblemon.INSTANCE.getPlayerDataManager().getPokedexData(id).getSpeciesRecords().values()) {
             var k = r.getKnowledge();
             if (k == com.cobblemon.mod.common.api.pokedex.PokedexEntryProgress.OWNED) own++;
             if (k != com.cobblemon.mod.common.api.pokedex.PokedexEntryProgress.UNREGISTERED) seen++;
