@@ -1,0 +1,227 @@
+{
+ "order": 99,
+ "species": "cobblemon:kyurem",
+ "variations": [
+  {
+   "aspects": [],
+   "poser": "cobblemon:kyurem",
+   "model": "cobblemon:kyurem.geo",
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_shiny.png"
+  },
+  {
+   "aspects": [],
+   "poser": "cobblemon:kyurem",
+   "model": "cobblemon:kyurem.geo",
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_shiny.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "black-fusion"
+   ],
+   "poser": "cobblemon:kyuremblack",
+   "model": "cobblemon:kyuremblack.geo",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_emissive.png",
+     "translucent": false
+    },
+    {
+     "name": "lightning",
+     "emissive": true,
+     "texture": {
+      "frames": [
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_lightning_1.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_lightning_2.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_lightning_3.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_lightning_4.png"
+      ],
+      "fps": 5,
+      "loop": true,
+      "translucent": false
+     }
+    }
+   ],
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_black.png"
+  },
+  {
+   "aspects": [
+    "black-fusion",
+    "shiny"
+   ],
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_emissive.png",
+     "translucent": false
+    },
+    {
+     "name": "lightning",
+     "emissive": true,
+     "texture": {
+      "frames": [
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_lightning_1.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_lightning_2.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_lightning_3.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_lightning_4.png"
+      ],
+      "fps": 5,
+      "loop": true,
+      "translucent": false
+     }
+    }
+   ],
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny.png"
+  },
+  {
+   "aspects": [
+    "white-fusion"
+   ],
+   "poser": "cobblemon:kyuremwhite",
+   "model": "cobblemon:kyuremwhite.geo",
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyuremwhite.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyuremwhite_emissive.png",
+     "translucent": true
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "white-fusion",
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyuremwhite_shiny.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyuremwhite_emissive_shiny.png",
+     "translucent": true
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "black-fusion"
+   ],
+   "poser": "cobblemon:kyurem_black",
+   "model": "cobblemon:kyurem_black.geo",
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_black.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_emissive.png",
+     "translucent": false
+    },
+    {
+     "name": "lightning",
+     "emissive": true,
+     "texture": {
+      "frames": [
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_lightning_1.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_lightning_2.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_lightning_3.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_lightning_4.png"
+      ],
+      "fps": 5,
+      "loop": true,
+      "translucent": false
+     }
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "shiny",
+    "black-fusion"
+   ],
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_emissive.png",
+     "translucent": false
+    },
+    {
+     "name": "lightning",
+     "emissive": true,
+     "texture": {
+      "frames": [
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_lightning_1.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_lightning_2.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_lightning_3.png",
+       "cobblemon:textures/pokemon/0646_kyurem/kyurem_black_shiny_lightning_4.png"
+      ],
+      "fps": 5,
+      "loop": true,
+      "translucent": false
+     }
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "white-fusion"
+   ],
+   "poser": "cobblemon:kyurem_white",
+   "model": "cobblemon:kyurem_white.geo",
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_white.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_white_emissive.png"
+    },
+    {
+     "name": "emissive2",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_white_tube_emissive.png",
+     "translucent": false
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "shiny",
+    "white-fusion"
+   ],
+   "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_white_shiny.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_white_emissive.png",
+     "translucent": false
+    },
+    {
+     "name": "emissive2",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0646_kyurem/kyurem_white_tube_emissive.png",
+     "translucent": false
+    }
+   ]
+  }
+ ]
+}

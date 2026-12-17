@@ -1,0 +1,62 @@
+{
+ "order": 99,
+ "species": "cobblemon:zekrom",
+ "variations": [
+  {
+   "aspects": [],
+   "poser": "cobblemon:zekrom",
+   "model": "cobblemon:zekrom.geo",
+   "texture": "cobblemon:textures/pokemon/0644_zekrom/zekrom.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0644_zekrom/zekrom_emissive.png",
+     "translucent": true
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0644_zekrom/zekrom_shiny.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0644_zekrom/zekrom_shiny_emissive.png",
+     "translucent": false
+    }
+   ]
+  },
+  {
+   "aspects": [],
+   "poser": "cobblemon:zekrom",
+   "model": "cobblemon:zekrom.geo",
+   "texture": "cobblemon:textures/pokemon/0644_zekrom/zekrom.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0644_zekrom/zekrom_emissive.png",
+     "translucent": false
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0644_zekrom/zekrom_shiny.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": true,
+     "texture": "cobblemon:textures/pokemon/0644_zekrom/zekrom_shiny_emissive.png",
+     "translucent": false
+    }
+   ]
+  }
+ ]
+}

@@ -20,14 +20,14 @@
    ],
    "poser": "cobblemon:urshifu_rapidstrike",
    "model": "cobblemon:urshifu.geo",
-   "texture": "cobblemon:textures/pokemon/0892_urshifu/urshifu_rapidstrike.png"
+   "texture": "cobblemon:textures/pokemon/0892_urshifu/urshifurs.png"
   },
   {
    "aspects": [
     "shiny",
     "rapid_strike-style"
    ],
-   "texture": "cobblemon:textures/pokemon/0892_urshifu/urshifu_rapidstrike_shiny.png"
+   "texture": "cobblemon:textures/pokemon/0892_urshifu/urshifurs_shiny.png"
   },
   {
    "aspects": [

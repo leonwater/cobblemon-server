@@ -1,0 +1,588 @@
+{
+ "order": 99,
+ "species": "cobblemon:pikachu",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [
+    {
+     "emissive": true,
+     "name": "emissive",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_emissive.png",
+     "translucent": false
+    }
+   ],
+   "model": "cobblemon:pikachu_male.geo",
+   "poser": "cobblemon:pikachu",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "layers": [
+    {
+     "emissive": true,
+     "name": "emissive",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_emissive_shiny.png",
+     "translucent": false
+    }
+   ],
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_shiny.png"
+  },
+  {
+   "aspects": [
+    "female"
+   ],
+   "layers": [
+    {
+     "emissive": true,
+     "name": "emissive",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_emissive.png",
+     "translucent": false
+    }
+   ],
+   "model": "cobblemon:pikachu_female.geo",
+   "poser": "cobblemon:pikachu",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu.png"
+  },
+  {
+   "aspects": [
+    "shiny",
+    "female"
+   ],
+   "layers": [
+    {
+     "emissive": true,
+     "name": "emissive",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_emissive_shiny.png",
+     "translucent": false
+    }
+   ],
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_shiny.png"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-rage_candy_bar"
+   ],
+   "layers": [
+    {
+     "name": "original",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_original.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_male.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-pewter_crunchies"
+   ],
+   "layers": [
+    {
+     "name": "partner",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_partner.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_male.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-lava_cookie"
+   ],
+   "layers": [
+    {
+     "name": "hoenn",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_hoenn.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_male.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-old_gateau"
+   ],
+   "layers": [
+    {
+     "name": "sinnoh",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_sinnoh.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_male.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-casteliacone"
+   ],
+   "layers": [
+    {
+     "name": "unova",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_unova.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_male.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-lumiose_galette"
+   ],
+   "layers": [
+    {
+     "name": "kalos",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_kalos.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_male.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-big_malasada"
+   ],
+   "layers": [
+    {
+     "name": "alola",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_alola.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_male.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-smoked_tail_curry"
+   ],
+   "layers": [
+    {
+     "name": "world",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_world.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_male.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-shears"
+   ],
+   "model": "cobblemon:pikachu_fluff_male.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-leather_helmet"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_detective.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_detective_male.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-sinister_tea"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_detective.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_detective_male.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-cocoa_beans"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_detective.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_detective_male.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-paper"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_taped.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_male_female.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-paper",
+    "shiny"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_taped_shiny.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_male_female.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-rage_candy_bar",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "original",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_original.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_female.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-pewter_crunchies",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "partner",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_partner.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_female.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-lava_cookie",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "hoenn",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_hoenn.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_female.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-old_gateau",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "sinnoh",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_sinnoh.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_female.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-casteliacone",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "unova",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_unova.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_female.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-lumiose_galette",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "kalos",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_kalos.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_female.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-big_malasada",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "alola",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_alola.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_female.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-smoked_tail_curry",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "world",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_world.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_cap_female.geo",
+   "poser": "cobblemon:pikachu_cap"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-shears",
+    "female"
+   ],
+   "model": "cobblemon:pikachu_fluff_female.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-leather_helmet",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_detective.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_detective_female.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-sinister_tea",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_detective.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_detective_female.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-cocoa_beans",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_detective.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_detective_female.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-paper",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_taped.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_female_male.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-paper",
+    "female",
+    "shiny"
+   ],
+   "layers": [
+    {
+     "name": "detective",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_taped_shiny.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_female_male.geo"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-compass"
+   ],
+   "layers": [
+    {
+     "name": "captain",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_captain.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_captain_male.geo",
+   "poser": "cobblemon:pikachu_captain"
+  },
+  {
+   "aspects": [
+    "cosmetic_item-compass",
+    "female"
+   ],
+   "layers": [
+    {
+     "name": "captain",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_captain.png"
+    }
+   ],
+   "model": "cobblemon:pikachu_captain_female.geo",
+   "poser": "cobblemon:pikachu_captain"
+  },
+  {
+   "aspects": [
+    "alpha_eyes"
+   ],
+   "layers": [
+    {
+     "emissive": true,
+     "name": "alpha_eyes",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_alpha.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "gmax"
+   ],
+   "poser": "cobblemon:pikachu_gigantamax",
+   "model": "cobblemon:pikachu_gigantamax.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_gigantamax.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_gigantamax_emissive.png",
+     "emissive": true
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "gmax",
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_gigantamax_shiny.png"
+  },
+  {
+   "aspects": [
+    "cosplay"
+   ],
+   "model": "cobblemon:pikachu_cosplay.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "belle"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_belle.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_belle.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "belle"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_belle.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_belle.png"
+  },
+  {
+   "aspects": [
+    "belle",
+    "shiny"
+   ],
+   "model": "cobblemon:pikachu_belle.geo",
+   "poser": "cobblemon:old_pikachu_poser",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_belle_shiny.png"
+  },
+  {
+   "aspects": [
+    "libre"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_libre.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_libre.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "libre",
+    "shiny"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_libre.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_libre_shiny.png"
+  },
+  {
+   "aspects": [
+    "phd"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_phd.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_phd.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "phd",
+    "shiny"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_phd.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_phd_shiny.png"
+  },
+  {
+   "aspects": [
+    "pop_star"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_popstar.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_popstar.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "pop_star",
+    "shiny"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_popstar.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_popstar_shiny.png"
+  },
+  {
+   "aspects": [
+    "rock_star"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_rockstar.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_rockstar.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "rock_star",
+    "shiny"
+   ],
+   "poser": "cobblemon:old_pikachu_poser",
+   "model": "cobblemon:pikachu_rockstar.geo",
+   "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cosplay_rockstar_shiny.png"
+  }
+ ]
+}

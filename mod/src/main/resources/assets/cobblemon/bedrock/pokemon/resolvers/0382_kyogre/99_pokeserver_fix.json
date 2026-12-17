@@ -4,41 +4,31 @@
  "variations": [
   {
    "aspects": [],
-   "poser": "cobblemon:kyogre",
-   "model": "cobblemon:kyogre.geo",
-   "texture": "cobblemon:textures/pokemon/0382_kyogre/kyogre.png",
    "layers": [
     {
+     "emissive": true,
      "name": "emissive",
      "texture": "cobblemon:textures/pokemon/0382_kyogre/kyogre_emissive.png",
-     "emissive": true
+     "translucent": true
     }
-   ]
+   ],
+   "model": "cobblemon:kyogre.geo",
+   "poser": "cobblemon:kyogre",
+   "texture": "cobblemon:textures/pokemon/0382_kyogre/kyogre.png"
   },
   {
    "aspects": [
     "shiny"
    ],
-   "texture": "cobblemon:textures/pokemon/0382_kyogre/kyogre_shiny.png",
    "layers": [
     {
+     "emissive": true,
      "name": "emissive",
-     "texture": "cobblemon:textures/pokemon/0382_kyogre/kyogre_emissive_shiny.png",
-     "emissive": true
+     "texture": "cobblemon:textures/pokemon/0382_kyogre/kyogre_emissive.png",
+     "translucent": true
     }
-   ]
-  },
-  {
-   "aspects": [
-    "alpha_eyes"
    ],
-   "layers": [
-    {
-     "name": "alpha_eyes",
-     "texture": "cobblemon:textures/pokemon/0382_kyogre/kyogre_alpha.png",
-     "emissive": true
-    }
-   ]
+   "texture": "cobblemon:textures/pokemon/0382_kyogre/kyogre_shiny.png"
   },
   {
    "aspects": [

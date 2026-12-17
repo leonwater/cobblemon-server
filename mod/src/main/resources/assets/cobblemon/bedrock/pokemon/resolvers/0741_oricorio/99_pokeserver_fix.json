@@ -24,7 +24,7 @@
    ],
    "poser": "cobblemon:pompom_oricorio",
    "model": "cobblemon:pompom_oricorio.geo",
-   "texture": "cobblemon:textures/pokemon/0741_oricorio/oricorio_pom_pom.png",
+   "texture": "cobblemon:textures/pokemon/0741_oricorio/oricorio_pompom.png",
    "layers": []
   },
   {
@@ -34,7 +34,7 @@
    ],
    "poser": "cobblemon:pompom_oricorio",
    "model": "cobblemon:pompom_oricorio.geo",
-   "texture": "cobblemon:textures/pokemon/0741_oricorio/oricorio_pom_pom_shiny.png",
+   "texture": "cobblemon:textures/pokemon/0741_oricorio/oricorio_pompom_shiny.png",
    "layers": []
   },
   {
@@ -43,7 +43,7 @@
    ],
    "poser": "cobblemon:pau_oricorio",
    "model": "cobblemon:pau_oricorio.geo",
-   "texture": "cobblemon:textures/pokemon/0741_oricorio/oricorio_pau.png",
+   "texture": "cobblemon:textures/pokemon/0741_oricorio/oricorio_paupau.png",
    "layers": []
   },
   {
@@ -53,7 +53,7 @@
    ],
    "poser": "cobblemon:pau_oricorio",
    "model": "cobblemon:pau_oricorio.geo",
-   "texture": "cobblemon:textures/pokemon/0741_oricorio/oricorio_pau_shiny.png",
+   "texture": "cobblemon:textures/pokemon/0741_oricorio/oricorio_paupau_shiny.png",
    "layers": []
   },
   {

@@ -1,0 +1,54 @@
+{
+ "order": 99,
+ "species": "cobblemon:coalossal",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [
+    {
+     "emissive": true,
+     "name": "emissive",
+     "texture": "cobblemon:textures/pokemon/0839_coalossal/coalossal_emissive.png",
+     "translucent": true
+    }
+   ],
+   "model": "cobblemon:coalossal.geo",
+   "poser": "cobblemon:coalossal",
+   "texture": "cobblemon:textures/pokemon/0839_coalossal/coalossal.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0839_coalossal/coalossal_shiny.png"
+  },
+  {
+   "aspects": [
+    "alpha_eyes"
+   ],
+   "layers": [
+    {
+     "emissive": true,
+     "name": "alpha_eyes",
+     "texture": "cobblemon:textures/pokemon/0839_coalossal/coalossal_alpha.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "gmax"
+   ],
+   "poser": "cobblemon:coalossalgmax",
+   "model": "cobblemon:gmax_coalossal.geo",
+   "texture": "cobblemon:textures/pokemon/0839_coalossal/gmax_coalossal.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "gmax",
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0839_coalossal/gmax_coalossal_shiny.png"
+  }
+ ]
+}

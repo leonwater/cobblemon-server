@@ -1,0 +1,38 @@
+{
+ "order": 99,
+ "species": "cobblemon:palossand",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:palossand.geo",
+   "poser": "cobblemon:palossand",
+   "texture": "cobblemon:textures/pokemon/0770_palossand/palossand.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0770_palossand/palossand_shiny.png"
+  },
+  {
+   "aspects": [
+    "alpha_eyes"
+   ],
+   "layers": []
+  },
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:palossand.geo",
+   "poser": "cobblemon:palossand",
+   "texture": "cobblemon:textures/pokemon/0770_palossand/palossand.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0770_palossand/palossand_shiny.png"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "order": 99,
+ "species": "cobblemon:floette",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [
+    {
+     "texture": "cobblemon:textures/pokemon/0670_floette/floette_flower_red.png"
+    }
+   ],
+   "model": "cobblemon:floette.geo",
+   "poser": "cobblemon:floette",
+   "texture": "cobblemon:textures/pokemon/0670_floette/floette.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0670_floette/floette_shiny.png"
+  },
+  {
+   "aspects": [
+    "flower-red"
+   ],
+   "layers": [
+    {
+     "texture": "cobblemon:textures/pokemon/0670_floette/floette_flower_red.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "flower-blue"
+   ],
+   "layers": [
+    {
+     "texture": "cobblemon:textures/pokemon/0670_floette/floette_flower_blue.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "flower-orange"
+   ],
+   "layers": [
+    {
+     "texture": "cobblemon:textures/pokemon/0670_floette/floette_flower_orange.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "flower-yellow"
+   ],
+   "layers": [
+    {
+     "texture": "cobblemon:textures/pokemon/0670_floette/floette_flower_yellow.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "flower-white"
+   ],
+   "layers": [
+    {
+     "texture": "cobblemon:textures/pokemon/0670_floette/floette_flower_white.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "flower-pink"
+   ],
+   "layers": [
+    {
+     "texture": "cobblemon:textures/pokemon/0670_floette/floette_flower_pink.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "alpha_eyes"
+   ],
+   "layers": [
+    {
+     "emissive": true,
+     "name": "alpha_eyes",
+     "texture": "cobblemon:textures/pokemon/0670_floette/floette_alpha.png"
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "flower-eternal"
+   ],
+   "poser": "cobblemon:floette_eternal",
+   "model": "cobblemon:floette_eternal.geo",
+   "texture": "cobblemon:textures/pokemon/0670_floette/floette_eternal.png"
+  },
+  {
+   "aspects": [
+    "flower-eternal",
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0670_floette/floette_eternal_shiny.png"
+  },
+  {
+   "aspects": [
+    "flower-eternal",
+    "mega"
+   ],
+   "poser": "cobblemon:floette_eternal_mega",
+   "model": "cobblemon:floette_eternal_mega.geo"
+  },
+  {
+   "aspects": [
+    "flower-eternal",
+    "mega",
+    "shiny"
+   ]
+  },
+  {
+   "aspects": [
+    "flower-eternal"
+   ],
+   "poser": "cobblemon:floette_eternalflower",
+   "model": "cobblemon:floette_eternalflower.geo",
+   "texture": "cobblemon:textures/pokemon/0670_floette/floette_eternal.png",
+   "layers": []
+  },
+  {
+   "aspects": [
+    "shiny",
+    "flower-eternal"
+   ],
+   "texture": "cobblemon:textures/pokemon/0670_floette/floette_eternal_shiny.png",
+   "layers": []
+  }
+ ]
+}

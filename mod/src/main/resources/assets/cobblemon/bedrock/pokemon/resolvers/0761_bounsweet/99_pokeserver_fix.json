@@ -1,0 +1,25 @@
+{
+ "order": 99,
+ "species": "cobblemon:bounsweet",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:bounsweet.geo",
+   "poser": "cobblemon:bounsweet",
+   "texture": "cobblemon:textures/pokemon/0761_bounsweet/bounsweet.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0761_bounsweet/bounsweet_shiny.png"
+  },
+  {
+   "aspects": [
+    "alpha_eyes"
+   ],
+   "layers": []
+  }
+ ]
+}

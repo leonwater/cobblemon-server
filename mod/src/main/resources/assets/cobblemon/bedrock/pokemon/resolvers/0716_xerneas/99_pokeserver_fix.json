@@ -23,14 +23,14 @@
    ],
    "poser": "cobblemon:xerneas",
    "model": "cobblemon:xerneas.geo",
-   "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas.png"
+   "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas_active.png"
   },
   {
    "aspects": [
     "shiny",
     "active-mode"
    ],
-   "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas_shiny.png"
+   "texture": "cobblemon:textures/pokemon/0716_xerneas/xerneas_active_shiny.png"
   },
   {
    "aspects": [],

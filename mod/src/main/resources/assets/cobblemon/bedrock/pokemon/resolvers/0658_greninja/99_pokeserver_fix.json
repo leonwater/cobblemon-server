@@ -115,7 +115,8 @@
    ],
    "model": "cobblemon:greninja_mega.geo",
    "poser": "cobblemon:greninja_mega",
-   "texture": "cobblemon:textures/pokemon/0658_greninja/greninja_mega.png"
+   "texture": "cobblemon:textures/pokemon/0658_greninja/greninja_mega.png",
+   "layers": []
   },
   {
    "aspects": [

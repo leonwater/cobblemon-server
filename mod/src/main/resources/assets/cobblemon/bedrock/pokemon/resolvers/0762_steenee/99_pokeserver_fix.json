@@ -1,0 +1,25 @@
+{
+ "order": 99,
+ "species": "cobblemon:steenee",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:steenee.geo",
+   "poser": "cobblemon:steenee",
+   "texture": "cobblemon:textures/pokemon/0762_steenee/steenee.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0762_steenee/steenee_shiny.png"
+  },
+  {
+   "aspects": [
+    "alpha_eyes"
+   ],
+   "layers": []
+  }
+ ]
+}

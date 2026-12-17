@@ -1,0 +1,61 @@
+{
+ "order": 99,
+ "species": "cobblemon:yveltal",
+ "variations": [
+  {
+   "aspects": [],
+   "poser": "cobblemon:yveltal",
+   "model": "cobblemon:yveltal.geo",
+   "texture": "cobblemon:textures/pokemon/0717_yveltal/yveltal.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "texture": "cobblemon:textures/pokemon/0717_yveltal/yveltal_emissive.png",
+     "emissive": false
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0717_yveltal/yveltal_shiny.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": false,
+     "texture": "cobblemon:textures/pokemon/0717_yveltal/yveltal_emissive.png",
+     "translucent": false
+    }
+   ]
+  },
+  {
+   "aspects": [],
+   "poser": "cobblemon:yveltal",
+   "model": "cobblemon:yveltal.geo",
+   "texture": "cobblemon:textures/pokemon/0717_yveltal/yveltal.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": false,
+     "texture": "cobblemon:textures/pokemon/0717_yveltal/yveltal_emissive.png",
+     "translucent": false
+    }
+   ]
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/0717_yveltal/yveltal_shiny.png",
+   "layers": [
+    {
+     "name": "emissive",
+     "emissive": false,
+     "texture": "cobblemon:textures/pokemon/0717_yveltal/yveltal_emissive.png",
+     "translucent": false
+    }
+   ]
+  }
+ ]
+}

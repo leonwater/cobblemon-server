@@ -4,8 +4,8 @@
  "variations": [
   {
    "aspects": [],
-   "poser": "cobblemon:ogerpon_teal",
-   "model": "cobblemon:ogerpon_teal.geo",
+   "poser": "cobblemon:ogerpon",
+   "model": "cobblemon:ogerpon.geo",
    "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon.png",
    "layers": [
     {
@@ -20,28 +20,6 @@
     "shiny"
    ],
    "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_shiny.png"
-  },
-  {
-   "aspects": [
-    "embody-aspect"
-   ],
-   "poser": "cobblemon:ogerpon_tealtera",
-   "model": "cobblemon:ogerpon_tealtera.geo",
-   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_tealtera.png",
-   "layers": [
-    {
-     "name": "glow",
-     "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_tealtera_emissive.png",
-     "emissive": true
-    }
-   ]
-  },
-  {
-   "aspects": [
-    "embody-aspect",
-    "shiny"
-   ],
-   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_tealtera_shiny.png"
   },
   {
    "aspects": [
@@ -72,22 +50,14 @@
    ],
    "poser": "cobblemon:ogerpon_firetera",
    "model": "cobblemon:ogerpon_firetera.geo",
-   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_firetera.png",
-   "layers": [
-    {
-     "name": "glow",
-     "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_firetera_emissive.png",
-     "emissive": true
-    }
-   ]
+   "layers": []
   },
   {
    "aspects": [
     "hearthflame-mask",
     "embody-aspect",
     "shiny"
-   ],
-   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_firetera_shiny.png"
+   ]
   },
   {
    "aspects": [
@@ -140,22 +110,14 @@
    ],
    "poser": "cobblemon:ogerpon_rocktera",
    "model": "cobblemon:ogerpon_rocktera.geo",
-   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_rocktera.png",
-   "layers": [
-    {
-     "name": "glow",
-     "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_rocktera_emissive.png",
-     "emissive": true
-    }
-   ]
+   "layers": []
   },
   {
    "aspects": [
     "cornerstone-mask",
     "embody-aspect",
     "shiny"
-   ],
-   "texture": "cobblemon:textures/pokemon/1017_ogerpon/ogerpon_rocktera_shiny.png"
+   ]
   },
   {
    "aspects": [
