@@ -405,8 +405,7 @@ public final class CobblemonHooks {
         if (now < PokeServer.nextLegend) return;
         PokeServer.nextLegend = now + PokeServer.LEGEND_TICKS;
         // 4.17.0 확률 + 보정: LEGEND_PITY번 연속 안 나왔으면 이번엔 꼭 시도. 안 나오면(확률 실패·야생에 사람 없음) 공지
-        boolean roll = PokeServer.legendReserved || PokeServer.legendMiss >= PokeServer.LEGEND_PITY || server.overworld().getRandom().nextDouble() < PokeServer.LEGEND_CHANCE;
-        PokeServer.legendReserved = false;   // 4.23.0 예약은 한 번만
+        boolean roll = PokeServer.legendMiss >= PokeServer.LEGEND_PITY || server.overworld().getRandom().nextDouble() < PokeServer.LEGEND_CHANCE;
         if (roll && spawnLegend(server) != null) { PokeServer.legendMiss = 0; return; }
         PokeServer.legendMiss++;
         String why = roll ? "전설의 포켓몬이 나타나려 했지만 야생(초보 구역 밖)·지옥·엔더에 아무도 없었다..." : "이번 시간에는 전설의 포켓몬이 나타나지 않았다...";
