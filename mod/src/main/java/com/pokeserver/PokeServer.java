@@ -169,7 +169,7 @@ public class PokeServer implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, env) -> {
             dispatcher.register(admin());
             Teleport.register(dispatcher);
-            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.registerSpectate(dispatcher); CobblemonHooks.registerSpawnInfo(dispatcher); }
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.registerSpectate(dispatcher); CobblemonHooks.registerSpawnInfo(dispatcher); MiracleTrade.register(dispatcher); }
             // 4·5. 명령어는 한국어·영어 둘 다 (같은 일)
             for (String name : new String[]{"money", "돈"}) dispatcher.register(Commands.literal(name).executes(PokeServer::balance));
             for (String name : new String[]{"spawn", "광장"}) dispatcher.register(Commands.literal(name).executes(c -> {
@@ -234,7 +234,7 @@ public class PokeServer implements ModInitializer {
 
     /** /명령어 (/commands) 와 G 메뉴 "명령어" 버튼이 보여 주는 목록. */
     static final String[] HELP = {"── 명령어 (한국어 / English) ──", "G 키: 메인 메뉴  ·  /메뉴 /menu",
-            "/돈 /money: 잔액", "/송금 /pay 닉네임 금액: 돈 보내기",
+            "/돈 /money: 잔액", "/송금 /pay 닉네임 금액: 돈 보내기", "/미라클교환 /miracle: 파티 포켓몬 하나를 같은 레벨의 무작위 포켓몬으로 (하루 횟수 제한)",
             "/가기 /tp 닉네임: 그 사람에게 이동 (상대 동의)", "/부르기 /tpa 닉네임: 내 쪽으로 부르기 (상대 동의)", "/관전 /spectate 닉네임: 그 사람의 배틀 관전", "/출현 /spawninfo 포켓몬: 나오는 곳·조건·확률 (예: /출현 리자몽)", "/checkspawn 등급: 지금 자리에서 나올 포켓몬·확률 (common·uncommon·rare·ultra-rare)",
             "/수락 /accept · /거절 /deny: 텔레포트 요청에 대답", "/광장 /spawn: 광장으로", "/명령어 /commands: 이 목록",
             "R 키: 포켓몬 꺼내기 · M 키: 상태창 · ↑↓: 파티 선택"};
@@ -485,6 +485,19 @@ public class PokeServer implements ModInitializer {
                             data.setDirty();
                             return 1;
                         }))))
+                // 4.29.0 미라클 교환 하루 횟수 보기·바꾸기 (0 = 끔)
+                .then(Commands.literal("miracle").executes(c -> {
+                    int n = ServerData.get(c.getSource().getServer()).miracleLimit;
+                    c.getSource().sendSuccess(() -> Component.literal("미라클 교환: 한 사람당 하루 " + n + "번 (바꾸려면 /pokeserver miracle 숫자, 0이면 끔)"), false);
+                    return n;
+                }).then(Commands.argument("count", IntegerArgumentType.integer(0, 100)).executes(c -> {
+                    int n = IntegerArgumentType.getInteger(c, "count");
+                    var data = ServerData.get(c.getSource().getServer());
+                    data.miracleLimit = n;
+                    data.setDirty();
+                    c.getSource().sendSuccess(() -> Component.literal("미라클 교환 하루 횟수: " + n + "번" + (n == 0 ? " (꺼짐)" : "") + ". 오늘 이미 쓴 횟수는 그대로 셈"), true);
+                    return 1;
+                })))
                 // 한 사람 정보 보기: 돈·배지·땅·포켓몬·칭호 (4.28.12 접속 안 한 사람도, MC 이름·닉네임)
                 .then(Commands.literal("info").then(Commands.argument("target", StringArgumentType.greedyString())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(PlayerInfo.suggestions(c.getSource().getServer()), b))
