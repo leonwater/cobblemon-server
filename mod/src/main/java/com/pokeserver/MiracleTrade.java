@@ -86,16 +86,10 @@ final class MiracleTrade {
         PokeServer.LOG.info("미라클 교환 목록: {}종 (전설·환상 {}종, 전설이 나올 확률 {}%)", list.size(), legends.size(), String.format("%.2f", 100.0 * legendTotal / total));
     }
 
-    static String legendPct(MinecraftServer server) {
-        if (pool == null) build(server);
-        return String.format("%.1f", 100.0 * legendTotal / total);
-    }
-
     static int info(ServerPlayer p) {
         var limit = ServerData.get(p.server).miracleLimit;
         p.sendSystemMessage(Component.literal("── 미라클 교환 ──").withStyle(ChatFormatting.GOLD));
-        p.sendSystemMessage(Component.literal("파티 포켓몬 하나를 보내면 같은 레벨의 무작위 포켓몬이 옵니다. 나머지(종·성격·개체값·특성·색 등)는 모두 무작위. 전설·환상은 약 "
-                + legendPct(p.server) + "%. 지닌 물건은 돌려받아요."));
+        p.sendSystemMessage(Component.literal("파티 포켓몬 하나를 보내면 같은 레벨의 무작위 포켓몬이 옵니다. 나머지(종·성격·개체값·특성·색 등)는 모두 무작위. 전설·환상도 드물게 나와요. 지닌 물건은 돌려받아요."));
         p.sendSystemMessage(Component.literal("오늘 남은 횟수: " + left(p) + "/" + limit + " (매일 0시에 다시 채워짐)").withStyle(ChatFormatting.YELLOW));
         var party = Cobblemon.INSTANCE.getStorage().getParty(p);
         var line = Component.literal("보낼 포켓몬 고르기: ");
