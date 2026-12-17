@@ -488,9 +488,13 @@ public class PokeServer implements ModInitializer {
                 // 4.29.0 미라클 교환 하루 횟수 보기·바꾸기 (0 = 끔)
                 .then(Commands.literal("miracle").executes(c -> {
                     int n = ServerData.get(c.getSource().getServer()).miracleLimit;
-                    c.getSource().sendSuccess(() -> Component.literal("미라클 교환: 한 사람당 하루 " + n + "번 (바꾸려면 /pokeserver miracle 숫자, 0이면 끔)"), false);
+                    c.getSource().sendSuccess(() -> Component.literal("미라클 교환: 한 사람당 하루 " + n + "번 (바꾸려면 /pokeserver miracle 숫자, 0이면 끔 · 한 사람에게 더 주기: /pokeserver miracle give 횟수 이름)"), false);
                     return n;
-                }).then(Commands.argument("count", IntegerArgumentType.integer(0, 100)).executes(c -> {
+                }).then(Commands.literal("give").then(Commands.argument("count", IntegerArgumentType.integer(-100, 100))   // 4.29.2 한 사람에게 추가 횟수
+                        .then(Commands.argument("target", StringArgumentType.greedyString())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(PlayerInfo.suggestions(c.getSource().getServer()), b))
+                                .executes(c -> MiracleTrade.give(c.getSource(), IntegerArgumentType.getInteger(c, "count"), StringArgumentType.getString(c, "target"))))))
+                .then(Commands.argument("count", IntegerArgumentType.integer(0, 100)).executes(c -> {
                     int n = IntegerArgumentType.getInteger(c, "count");
                     var data = ServerData.get(c.getSource().getServer());
                     data.miracleLimit = n;

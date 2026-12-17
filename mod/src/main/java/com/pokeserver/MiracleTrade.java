@@ -30,7 +30,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 /** 4.29.0 미라클 교환: 파티 포켓몬 하나를 넣으면 같은 레벨의 무작위 포켓몬이 대신 옴 (종·폼·성격·개체값·특성·성별·색 모두 무작위).
- *  한 사람당 하루(한국 날짜) ServerData.miracleLimit번. 하루 기록은 칭호 기록(stats)의 miracleDay·miracleUsed. */
+ *  한 사람당 하루(한국 날짜) ServerData.miracleLimit번. 하루 기록은 칭호 기록(stats)의 miracleDay·miracleUsed.
+ *  4.29.2 운영자가 준 추가 횟수(miracleBonus)는 날이 바뀌어도 남고, 그날 횟수를 다 쓴 뒤에 씀. */
 final class MiracleTrade {
     /** 일반 종 하나의 가중치. 전설·환상은 legendWeight(1·2·6)라 어느 전설도 일반 종 하나보다 덜 나옴. */
     static final int NORMAL = 12;
@@ -54,7 +55,28 @@ final class MiracleTrade {
         var t = ServerData.get(p.server).stats.get(p.getUUID());
         return t != null && t.getLong("miracleDay") == today() ? t.getInt("miracleUsed") : 0;
     }
-    static int left(ServerPlayer p) { return Math.max(0, ServerData.get(p.server).miracleLimit - used(p)); }
+    static int daily(ServerPlayer p) { return Math.max(0, ServerData.get(p.server).miracleLimit - used(p)); }
+    static int bonus(ServerPlayer p) {
+        var t = ServerData.get(p.server).stats.get(p.getUUID());
+        return t == null ? 0 : t.getInt("miracleBonus");
+    }
+    static int left(ServerPlayer p) { return ServerData.get(p.server).miracleLimit == 0 ? 0 : daily(p) + bonus(p); }   // 0이면 꺼짐 (추가 횟수도 못 씀)
+    static String leftText(ServerPlayer p) {
+        int b = bonus(p);
+        return daily(p) + "/" + ServerData.get(p.server).miracleLimit + (b > 0 ? " + 추가 " + b + "번" : "");
+    }
+
+    /** 4.29.2 /pokeserver miracle give 횟수 이름: 그 사람에게 추가 횟수 (빼기도 됨, 0 아래로는 안 내려감). 접속 안 한 사람도. */
+    static int give(CommandSourceStack src, int n, String q) {
+        var w = PlayerInfo.find(src.getServer(), q);
+        if (w == null) { src.sendFailure(Component.literal("그런 사람을 못 찾았어요: " + q + " (이 서버에 접속한 적 있는 MC 이름이나 닉네임)")); return 0; }
+        var t = ServerData.get(src.getServer()).stats(w.id());
+        int b = Math.max(0, t.getInt("miracleBonus") + n);
+        t.putInt("miracleBonus", b);
+        src.sendSuccess(() -> Component.literal("미라클 교환 추가 횟수: " + w.name() + " " + (n >= 0 ? "+" : "") + n + " → 지금 추가 " + b + "번 (날이 바뀌어도 남음)"), true);
+        if (w.online() != null && n > 0) w.online().sendSystemMessage(Component.literal("운영자가 미라클 교환 횟수를 " + n + "번 더 줬어요! (/미라클교환)").withStyle(ChatFormatting.YELLOW));
+        return b;
+    }
 
     static void build(MinecraftServer server) {
         if (CobblemonHooks.legends == null) CobblemonHooks.buildLegends(server);
@@ -90,7 +112,7 @@ final class MiracleTrade {
         var limit = ServerData.get(p.server).miracleLimit;
         p.sendSystemMessage(Component.literal("── 미라클 교환 ──").withStyle(ChatFormatting.GOLD));
         p.sendSystemMessage(Component.literal("파티 포켓몬 하나를 보내면 같은 레벨의 무작위 포켓몬이 옵니다. 나머지(종·성격·개체값·특성·색 등)는 모두 무작위. 전설·환상도 드물게 나와요. 지닌 물건은 돌려받아요."));
-        p.sendSystemMessage(Component.literal("오늘 남은 횟수: " + left(p) + "/" + limit + " (매일 0시에 다시 채워짐)").withStyle(ChatFormatting.YELLOW));
+        p.sendSystemMessage(Component.literal((limit == 0 ? "지금은 운영자가 꺼 두었어요." : "오늘 남은 횟수: " + leftText(p) + " (매일 0시에 다시 채워짐)")).withStyle(ChatFormatting.YELLOW));
         var party = Cobblemon.INSTANCE.getStorage().getParty(p);
         var line = Component.literal("보낼 포켓몬 고르기: ");
         for (int i = 0; i < 6; i++) {
@@ -152,9 +174,11 @@ final class MiracleTrade {
         party.add(got);
         if (!held.isEmpty() && !p.getInventory().add(held)) p.drop(held, false);
         var t = ServerData.get(p.server).stats(p.getUUID());
-        int n = used(p) + 1;
-        t.putLong("miracleDay", today());
-        t.putInt("miracleUsed", n);
+        if (daily(p) > 0) {   // 그날 횟수부터, 다 쓰면 추가 횟수에서
+            int n = used(p) + 1;
+            t.putLong("miracleDay", today());
+            t.putInt("miracleUsed", n);
+        } else t.putInt("miracleBonus", Math.max(0, t.getInt("miracleBonus") - 1));
         // 모두에게: 누가 무엇을 무엇으로 바꿨는지
         p.server.getPlayerList().broadcastSystemMessage(Component.literal("✦ [미라클 교환] " + Nicknames.nick(p) + "님이 ").withStyle(ChatFormatting.GOLD)
                 .append(give.getSpecies().getTranslatedName().copy().append(" Lv" + give.getLevel()).withStyle(ChatFormatting.WHITE))
@@ -162,7 +186,7 @@ final class MiracleTrade {
                 .append(Component.literal((got.getShiny() ? "색이 다른 " : "") + (e.legend() ? "전설의 포켓몬 " : "")).withStyle(ChatFormatting.LIGHT_PURPLE))
                 .append(got.getSpecies().getTranslatedName().copy().append(" Lv" + got.getLevel()).withStyle(ChatFormatting.YELLOW))
                 .append(Component.literal(" (으)로 교환했다!").withStyle(ChatFormatting.GOLD)), false);
-        p.sendSystemMessage(Component.literal("오늘 남은 미라클 교환: " + left(p) + "/" + ServerData.get(p.server).miracleLimit).withStyle(ChatFormatting.GRAY));
+        p.sendSystemMessage(Component.literal("오늘 남은 미라클 교환: " + leftText(p)).withStyle(ChatFormatting.GRAY));
         return 1;
     }
 }
