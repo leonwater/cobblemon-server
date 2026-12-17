@@ -357,7 +357,8 @@ public class PokeServer implements ModInitializer {
                     var server = c.getSource().getServer();
                     if (!ServerData.get(server).legendsOn) { c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 꺼짐 (켜려면 /pokeserver legend)"), false); return 0; }
                     int left = Math.max(0, (nextLegend < 0 ? LEGEND_TICKS : nextLegend - server.getTickCount()) / 20);
-                    c.getSource().sendSuccess(() -> Component.literal(String.format("다음 전설 출현 시도까지 %d분 %d초 (%s, 지금 %d번 연속 안 나옴, 2번이면 다음엔 꼭. 서버가 느리면 조금 늦어질 수 있음)", left / 60, left % 60, legendReserved ? "예약: 꼭 나옴" : "50% 확률", legendMiss)), false);
+                    c.getSource().sendSuccess(() -> Component.literal(String.format("다음 전설 출현 시도까지 %d분 %d초 (%s, 지금 %d번 연속 안 나옴, 2번이면 다음엔 꼭. 서버가 느리면 조금 늦어질 수 있음)", left / 60, left % 60, legendReserved ? "예약: 꼭 나옴" : "50% 확률", legendMiss)
+                            + "\n최근 나온 전설(덜 나옴): " + (ServerData.get(server).recentLegends.isEmpty() ? "없음" : String.join(", ", ServerData.get(server).recentLegends))), false);
                     return left;
                 })).then(Commands.literal("stop").executes(c -> {   // 자동 출현 다시 끄기
                     var data = ServerData.get(c.getSource().getServer());

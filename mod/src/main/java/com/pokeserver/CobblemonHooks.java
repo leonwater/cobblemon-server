@@ -418,6 +418,11 @@ public final class CobblemonHooks {
     static final Set<String> BATTLE_ONLY = Set.of("core-percent", "complete-percent", "mega", "mega_x", "mega_y", "primal", "eternamax", "ultra-fusion", "crowned", "active-mode", "terastal-form", "stellar-form");
 
     /** 4.17.0 전설 등급 가중치(종마다 한 번): 종족값 660 이상(그란돈·아르세우스 등) 1, 환상 2, 나머지 전설 6 */
+    /** 4.28.10 최근 LEGEND_RECENT번 안에 나온 종은 뽑힐 가중치가 1/LEGEND_RECENT_CUT (같은 전설이 연달아 안 나오게). */
+    static final int LEGEND_RECENT = 5, LEGEND_RECENT_CUT = 4;
+    static int pickWeight(java.util.List<String> recent, com.cobblemon.mod.common.pokemon.Species sp) {
+        return legendWeight(sp) * (recent.contains(sp.getResourceIdentifier().toString()) ? 1 : LEGEND_RECENT_CUT);
+    }
     static int legendWeight(com.cobblemon.mod.common.pokemon.Species sp) {
         int bst = sp.getBaseStats().values().stream().mapToInt(Integer::intValue).sum();
         return bst >= 660 ? 1 : sp.getLabels().contains("mythical") ? 2 : 6;
@@ -519,9 +524,10 @@ public final class CobblemonHooks {
             var pool = legends.get(level.dimension().location().toString());
             var biome = level.getBiome(p.blockPosition());
             // 4.18.2 종은 등급 가중치로 그 차원 목록에서 (4.18.2 지옥·엔더 전용 전설은 그 차원에서만). 그 종 설정 중 지금 바이옴에 맞는 게 있으면 그것, 없으면 아무거나
-            int r = level.getRandom().nextInt(pool.keySet().stream().mapToInt(CobblemonHooks::legendWeight).sum());
+            var recent = ServerData.get(server).recentLegends;
+            int r = level.getRandom().nextInt(pool.keySet().stream().mapToInt(sp -> pickWeight(recent, sp)).sum());
             var all = pool.values().iterator().next();
-            for (var e : pool.entrySet()) if ((r -= legendWeight(e.getKey())) < 0) { all = e.getValue(); break; }
+            for (var e : pool.entrySet()) if ((r -= pickWeight(recent, e.getKey())) < 0) { all = e.getValue(); break; }
             var fit = all.stream().filter(d -> fitsBiome(d, biome)).toList();
             var same = fit.isEmpty() ? all : fit;
             var d = same.get(level.getRandom().nextInt(same.size()));
@@ -542,6 +548,10 @@ public final class CobblemonHooks {
             if (y == Integer.MIN_VALUE) { x = p.getBlockX(); y = p.getBlockY(); z = p.getBlockZ(); }
             mon.moveTo(x + .5, y, z + .5, level.getRandom().nextFloat() * 360, 0);
             level.addFreshEntity(mon);
+            String id = mon.getPokemon().getSpecies().getResourceIdentifier().toString();
+            recent.remove(id); recent.add(0, id);
+            while (recent.size() > LEGEND_RECENT) recent.remove(recent.size() - 1);
+            ServerData.get(server).setDirty();
             var name = mon.getPokemon().getSpecies().getTranslatedName();
             server.getPlayerList().broadcastSystemMessage(Component.literal("✦ 전설의 포켓몬 ").withStyle(ChatFormatting.GOLD)
                     .append(name.copy().withStyle(ChatFormatting.YELLOW)).append(Component.literal(" 이(가) " + p.getGameProfile().getName() + " 근처에 나타났다!").withStyle(ChatFormatting.GOLD)), false);
@@ -721,10 +731,11 @@ public final class CobblemonHooks {
             for (String dim : LEGEND_DIMS) {
                 var pool = legends.getOrDefault(dim, java.util.Map.of());
                 if (!pool.containsKey(sp)) continue;
-                double share = (double) legendWeight(sp) / pool.keySet().stream().mapToInt(CobblemonHooks::legendWeight).sum();
+                var recent = ServerData.get(server).recentLegends;
+                double share = (double) pickWeight(recent, sp) / pool.keySet().stream().mapToInt(s -> pickWeight(recent, s)).sum();
                 out.add(label("장소").copy().append(Component.literal(DIM_KO.get(dim) + " 어디든" + (dim.equals("poke:wild") ? " (초보 구역 밖)" : ""))));
                 out.add(label("조건").copy().append(Component.literal("1시간마다, 야생·지옥·엔더에 있는 접속자 중 무작위 1명 근처 (그 사람이 " + DIM_KO.get(dim) + "에 있을 때)")));
-                out.add(label("확률").copy().append(Component.literal("1시간마다 약 " + pct(400.0 / 7 * share) + "% (전설 출현 약 57% × 이 종 " + pct(100 * share) + "%)")));
+                out.add(label("확률").copy().append(Component.literal("1시간마다 약 " + pct(400.0 / 7 * share) + "% (전설 출현 약 57% × 이 종 " + pct(100 * share) + "%)" + (recent.contains(sp.getResourceIdentifier().toString()) ? ", 최근 " + LEGEND_RECENT + "번 안에 나와서 1/" + LEGEND_RECENT_CUT + "로 낮아짐" : ""))));
             }
             if (out.isEmpty()) out.add(label("장소").copy().append(Component.literal("없음")));
             return out;
