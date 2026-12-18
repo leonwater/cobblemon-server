@@ -530,20 +530,21 @@ def casino(cats):
         {'item': MG + 'arcade_coin_case', 'buy': 5000, 'sell': 0}]   # 코인 케이스: 게임 상금이 먼저 들어가고 인벤토리 칸을 안 씀
     rare = [{'item': 'pokeserver:shiny_ticket', 'buy': 5000, 'sell': 0},                         # 이로치 변경권 = 50만 원어치
             {'item': C + 'master_ball', 'buy': 30000, 'sell': 0, 'badges': 9},
-            {'item': 'obc:bottle_cap_gold', 'buy': 2000, 'sell': 0, 'badges': 8},
-            {'item': 'obc:bottle_cap', 'buy': 500, 'sell': 0, 'badges': 8},
-            {'item': C + 'ability_patch', 'buy': 600, 'sell': 0, 'badges': 8},
-            {'item': C + 'ability_capsule', 'buy': 120, 'sell': 0, 'badges': 5},
-            {'item': C + 'rare_candy', 'buy': 150, 'sell': 0, 'badges': 6}]
+            # 4.30.2 돈 상점에 있는 것은 돈 상점 값과 같게 (1코인 = 100원)
+            {'item': 'obc:bottle_cap_gold', 'buy': 1600, 'sell': 0, 'badges': 8},
+            {'item': 'obc:bottle_cap', 'buy': 100, 'sell': 0, 'badges': 8},   # 은왕관: 능력치 왕관(4만 원)의 재료라 그보다 싸게
+            {'item': C + 'ability_patch', 'buy': 500, 'sell': 0, 'badges': 8},
+            {'item': C + 'ability_capsule', 'buy': 100, 'sell': 0, 'badges': 5},
+            {'item': C + 'rare_candy', 'buy': 120, 'sell': 0, 'badges': 6}]
     rare.insert(1, {'item': 'pokeserver:title#casino_coin', 'buy': 10000, 'sell': 0})      # 4.30.0 카지노 칭호 (사면 바로 칭호가 생김)
     rare.insert(2, {'item': 'pokeserver:title#casino_high', 'buy': 50000, 'sell': 0})
     rare.insert(3, {'item': 'pokeserver:title#casino_owner', 'buy': 200000, 'sell': 0})
     # 4.30.0 일반 상점엔 없는 볼: 고대 볼(히스이)·울트라볼
     balls = [{'item': C + 'ancient_' + n + '_ball', 'buy': c, 'sell': 0} for n, c in (
         ('poke', 3), ('great', 6), ('ultra', 10), ('heavy', 8), ('leaden', 12), ('gigaton', 16), ('feather', 8), ('wing', 12), ('jet', 16))]
-    balls.append({'item': C + 'beast_ball', 'buy': 500, 'sell': 0, 'badges': 6})
-    # 4.30.0 배틀 도구·육성 도구: 일반 상점 값의 80%를 코인으로 (배지 조건은 같음)
-    def coin(x): return {'item': x['item'], 'buy': max(1, x['buy'] * 8 // 10 // COIN), 'sell': 0, **({'badges': x['badges']} if x.get('badges') else {})}
+    balls.append({'item': C + 'beast_ball', 'buy': 100, 'sell': 0, 'badges': 6})   # 4.30.2 울트라비스트가 거의 없어 모으는 용도
+    # 배틀 도구·육성 도구: 일반 상점 값 그대로 코인으로 (4.30.2 80% → 100%: 돈 → 코인 → 경품으로 20% 싸게 사는 길을 막음, 배지 조건은 같음)
+    def coin(x): return {'item': x['item'], 'buy': max(1, x['buy'] // COIN), 'sell': 0, **({'badges': x['badges']} if x.get('badges') else {})}
     battle = [coin(x) for x in by['도구'] if x['item'].split(':')[1] in (
         'choice_band', 'choice_scarf', 'choice_specs', 'heavy_duty_boots', 'life_orb', 'focus_sash', 'air_balloon', 'leftovers',
         'assault_vest', 'rocky_helmet', 'weakness_policy', 'eviolite')]

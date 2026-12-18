@@ -50,7 +50,7 @@ hash = "a344cbc4e4e69b4c507e5e616dd95d9414263eb1958c79d4d9c12629c63ef8fe"
 
 [[files]]
 file = "config/pokeserver/shop.json"
-hash = "b90cd73f119425279ba7de987bcf7663774b84f1dca843af63bb2b4ca233d51c"
+hash = "9a20f725159abb1f555951fd28d25aadf3518a0711725dfc43ee57ba1a14f35b"
 
 [[files]]
 file = "config/rctmod-server.toml"
@@ -141,8 +141,8 @@ hash = "50123c09c4693cf847ac3420fcef7cdb94ba57096b9dbb9f13deabedc8d9f62e"
 metafile = true
 
 [[files]]
-file = "mods/pokeserver-4.30.1.jar"
-hash = "fa37c4406c33dcbf5839e78007030c7598befd088f5447317813939fc5e3192a"
+file = "mods/pokeserver-4.30.2.jar"
+hash = "54ab341e7e343b61af09f12cd428bd34ffec5df8b64e497bbd9d3403057de7c5"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"

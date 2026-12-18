@@ -59,6 +59,7 @@ public class PokeServer implements ModInitializer {
     @Override
     public void onInitialize() {
         Reset.run();   // 월드를 열기 전에 (데이터팩·월드 로딩보다 먼저 실행됨)
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) PickTicket.init();   // 4.30.2 선택권 우클릭·채팅 도감번호
         PayloadTypeRegistry.playS2C().register(Net.ClaimPopup.TYPE, Net.ClaimPopup.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.ClaimConfirm.TYPE, Net.ClaimConfirm.CODEC);
         PayloadTypeRegistry.playS2C().register(Net.ShopOpen.TYPE, Net.ShopOpen.CODEC);
@@ -173,7 +174,7 @@ public class PokeServer implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, env) -> {
             dispatcher.register(admin());
             Teleport.register(dispatcher);
-            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.registerSpectate(dispatcher); CobblemonHooks.registerSpawnInfo(dispatcher); MiracleTrade.register(dispatcher); Casino.register(dispatcher); }
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.registerSpectate(dispatcher); CobblemonHooks.registerSpawnInfo(dispatcher); MiracleTrade.register(dispatcher); Casino.register(dispatcher); PickTicket.register(dispatcher); }
             // 4·5. 명령어는 한국어·영어 둘 다 (같은 일)
             for (String name : new String[]{"money", "돈"}) dispatcher.register(Commands.literal(name).executes(PokeServer::balance));
             for (String name : new String[]{"spawn", "광장"}) dispatcher.register(Commands.literal(name).executes(c -> {
@@ -523,14 +524,12 @@ public class PokeServer implements ModInitializer {
                                 .executes(c -> MiracleTrade.give(c.getSource(), IntegerArgumentType.getInteger(c, "count"), StringArgumentType.getString(c, "target")))))))
                 // 4.30.1 포켓몬 선택권: give 개수 이름 (보상으로 줌) · use 이름 포켓몬 (건네받은 선택권 1장을 쓰고 그 사람에게 줌)
                 .then(Commands.literal("pickticket").executes(c -> {
-                    c.getSource().sendSuccess(() -> Component.literal("포켓몬 선택권: /pokeserver pickticket give 개수 이름 (주기) · use 이름 포켓몬 (가방의 선택권 1장을 쓰고 지급, 전설·환상 제외·첫 진화 단계·Lv1)"), false);
+                    c.getSource().sendSuccess(() -> Component.literal("포켓몬 선택권: /pokeserver pickticket give 개수 이름 (주기). 받은 사람이 우클릭 → 채팅에 도감번호 → 버튼으로 받음 (전설·환상·울트라비스트·패러독스 제외·첫 진화 단계·Lv1)"), false);
                     return 1;
                 }).then(Commands.literal("give").then(Commands.argument("count", IntegerArgumentType.integer(1, 64))
                         .then(Commands.argument("target", StringArgumentType.greedyString())
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(PlayerInfo.suggestions(c.getSource().getServer()), b))
-                                .executes(c -> PickTicket.give(c.getSource(), IntegerArgumentType.getInteger(c, "count"), StringArgumentType.getString(c, "target"))))))
-                        .then(Commands.literal("use").then(Commands.argument("args", StringArgumentType.greedyString())
-                                .executes(c -> PickTicket.use(c.getSource(), StringArgumentType.getString(c, "args"))))))
+                                .executes(c -> PickTicket.give(c.getSource(), IntegerArgumentType.getInteger(c, "count"), StringArgumentType.getString(c, "target")))))))
                 // 한 사람 정보 보기: 돈·배지·땅·포켓몬·칭호 (4.28.12 접속 안 한 사람도, MC 이름·닉네임)
                 .then(Commands.literal("info").then(Commands.argument("target", StringArgumentType.greedyString())
                         .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(PlayerInfo.suggestions(c.getSource().getServer()), b))

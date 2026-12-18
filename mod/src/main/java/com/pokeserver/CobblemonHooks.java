@@ -633,6 +633,19 @@ public final class CobblemonHooks {
             java.util.Map.entry("Eternal", "영원의꽃"), java.util.Map.entry("Bloodmoon", "붉은보름달"), java.util.Map.entry("Galar-Zen", "가라르달마모드"),
             java.util.Map.entry("flower:Yellow", "노란꽃"), java.util.Map.entry("flower:Orange", "주황꽃"), java.util.Map.entry("flower:Blue", "파란꽃"), java.util.Map.entry("flower:White", "하얀꽃"),
             java.util.Map.entry("squawkabilly:Blue", "파란깃털"), java.util.Map.entry("squawkabilly:Yellow", "노란깃털"), java.util.Map.entry("squawkabilly:White", "하얀깃털"));
+    /** 4.30.2 그 모습(aspects: 알로라 등)으로 포켓몬 만들기. PokemonProperties.setAspects는 실제 포켓몬에 안 들어가서(일반 모습이 됨)
+     *  "종 aspect… level=N" 문자열로 만들어 종 특성(지역 폼 등)을 켬. 그래도 모습이 다르면 그 aspect를 고정으로 넣음. */
+    static com.cobblemon.mod.common.pokemon.Pokemon make(com.cobblemon.mod.common.pokemon.Species sp, java.util.Collection<String> aspects, int level) {
+        var mon = com.cobblemon.mod.common.api.pokemon.PokemonProperties.Companion.parse(sp.getResourceIdentifier() + " " + String.join(" ", aspects) + " level=" + level).create();
+        if (mon.getSpecies() != sp) {   // 다른 낱말로 읽힌 때를 대비해 종부터 다시
+            var props = new com.cobblemon.mod.common.api.pokemon.PokemonProperties();
+            props.setSpecies(sp.getResourceIdentifier().toString());
+            props.setLevel(level);
+            mon = props.create();
+        }
+        if (!mon.getForm().getAspects().containsAll(aspects)) mon.setForcedAspects(new java.util.HashSet<>(aspects));
+        return mon;
+    }
     static String formKo(com.cobblemon.mod.common.pokemon.Species sp, String form) {
         String n = sp.getName().toLowerCase(java.util.Locale.ROOT);
         return FORM_KO.getOrDefault((n.equals("flabebe") || n.equals("floette") || n.equals("florges") ? "flower" : n) + ":" + form, FORM_KO.getOrDefault(form, form));

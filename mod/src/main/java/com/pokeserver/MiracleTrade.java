@@ -13,7 +13,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -157,15 +156,11 @@ final class MiracleTrade {
         int r = rnd.nextInt(total);
         Entry e = pool.get(pool.size() - 1);
         for (var x : pool) if ((r -= x.weight()) < 0) { e = x; break; }
-        var props = new PokemonProperties();
-        props.setSpecies(e.sp().getResourceIdentifier().toString());
-        props.setAspects(new HashSet<>(e.forms().get(rnd.nextInt(e.forms().size()))));
-        props.setLevel(give.getLevel());
-        Pokemon got = props.create();
+        Pokemon got = CobblemonHooks.make(e.sp(), e.forms().get(rnd.nextInt(e.forms().size())), give.getLevel());   // 4.30.2 지역 폼이 일반 폼으로 나오던 것 고침
         if (rnd.nextFloat() * Cobblemon.INSTANCE.getConfig().getShinyRate() < 1) got.setShiny(true);
         // 2. 보낼 포켓몬: 기록을 로그에 남기고(운영자가 되돌릴 수 있게) 꺼내 놓았으면 넣고, 지닌 물건은 돌려줌
         PokeServer.LOG.info("미라클 교환: {} 보냄 {} Lv{} → 받음 {} Lv{}{} / 보낸 포켓몬 NBT {}", p.getGameProfile().getName(), give.getSpecies().getName(), give.getLevel(),
-                got.getSpecies().getName(), got.getLevel(), got.getShiny() ? " (색이 다름)" : "", give.saveToNBT(p.server.registryAccess(), new net.minecraft.nbt.CompoundTag()));
+                got.getSpecies().getName() + (got.getForm() == got.getSpecies().getStandardForm() ? "" : " " + got.getForm().getName()), got.getLevel(), got.getShiny() ? " (색이 다름)" : "", give.saveToNBT(p.server.registryAccess(), new net.minecraft.nbt.CompoundTag()));
         if (give.getEntity() != null) give.recall();
         var held = give.removeHeldItem();
         if (!party.remove(give)) { if (!held.isEmpty()) give.swapHeldItem(held, false, false); return fail(p, "보내지 못했어요. 다시 해 주세요."); }
