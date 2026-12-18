@@ -33,8 +33,6 @@ public class ServerData extends SavedData {
     public final Map<String, Integer> shopSeen = new HashMap<>();
     /** 4.28.10 최근에 나온 전설 종 id (최근 것이 앞, 최대 CobblemonHooks.LEGEND_RECENT개). 여기 있는 종은 덜 뽑힘. */
     public final java.util.List<String> recentLegends = new java.util.ArrayList<>();
-    /** 4.29.0 미라클 교환: 한 사람당 하루 횟수 (운영자가 /pokeserver miracle 숫자 로 바꿈). */
-    public int miracleLimit = 1;
 
     public CompoundTag stats(UUID id) {
         setDirty();
@@ -85,7 +83,6 @@ public class ServerData extends SavedData {
         for (String k : seen.getAllKeys()) d.shopSeen.put(k, seen.getInt(k));
         var recent = tag.getList("recentLegends", net.minecraft.nbt.Tag.TAG_STRING);
         for (int i = 0; i < recent.size(); i++) d.recentLegends.add(recent.getString(i));
-        if (tag.contains("miracleLimit")) d.miracleLimit = tag.getInt("miracleLimit");   // 예전 월드는 기본 1
         return d;
     }
 
@@ -111,7 +108,6 @@ public class ServerData extends SavedData {
         var recent = new net.minecraft.nbt.ListTag();
         recentLegends.forEach(i -> recent.add(net.minecraft.nbt.StringTag.valueOf(i)));
         tag.put("recentLegends", recent);
-        tag.putInt("miracleLimit", miracleLimit);
         CompoundTag prices = new CompoundTag();
         shopPrices.forEach((k, v) -> { CompoundTag t = new CompoundTag(); t.putLong("buy", v[0]); t.putLong("sell", v[1]); t.putLong("origBuy", v[2]); t.putLong("origSell", v[3]); prices.put(k, t); });
         tag.put("shopPrices", prices);
