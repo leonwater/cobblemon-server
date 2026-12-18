@@ -1,0 +1,13 @@
+name = "Cobblemon MiniGames"
+filename = "cobblemonminigames-fabric-4.4.0+cobblemon1.8.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/KVNtCTpr/versions/3cSA57ty/cobblemonminigames-fabric-4.4.0%2Bcobblemon1.8.0.jar"
+hash-format = "sha512"
+hash = "508093fc9522c6b2a3d37309f77ab4094fe1e29d56673a190ab8dc994979d2e4222b287e8fb8086ebc6c72d786af34fcc073180c5e03f81b7cbea698d56da3e9"
+
+[update]
+[update.modrinth]
+mod-id = "KVNtCTpr"
+version = "3cSA57ty"

@@ -157,11 +157,12 @@ public class PokeServer implements ModInitializer {
         // 상인(poke.merchant) → 상점, 체육관 안내원(poke.gymguide) → 도전 목록, 세대 트레이너 안내원(poke.genguide) → 세대 목록, 오박사(poke.tutor) → 튜토리얼 설명 창 (Cobblemon NPC 스크립트 대신 직접 처리)
         net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
             var tags = entity.getTags();
-            boolean merchant = tags.contains("poke.merchant_poke") || tags.contains("poke.merchant_mc");
+            boolean merchant = tags.contains("poke.merchant_poke") || tags.contains("poke.merchant_mc") || tags.contains("poke.merchant_casino") || tags.contains("poke.merchant_prize");
             if (level.isClientSide() || !(merchant || tags.contains("poke.gymguide") || tags.contains("poke.genguide") || tags.contains("poke.tutor")))
                 return net.minecraft.world.InteractionResult.PASS;
             if (hit == null && hand == net.minecraft.world.InteractionHand.MAIN_HAND) {   // 우클릭 한 번에 한 번만
-                if (merchant) Shop.open((ServerPlayer) player, tags.contains("poke.merchant_poke") ? "poke" : "mc");
+                if (merchant) Shop.open((ServerPlayer) player, tags.contains("poke.merchant_poke") ? "poke" : tags.contains("poke.merchant_casino") ? "casino"   // 4.30.0 카지노 환전소·경품 교환소
+                        : tags.contains("poke.merchant_prize") ? Shop.COIN : "mc");
                 else if (tags.contains("poke.tutor")) ServerPlayNetworking.send((ServerPlayer) player, Net.TutorialOpen.of((ServerPlayer) player));
                 else if (tags.contains("poke.genguide")) Gym.openGens((ServerPlayer) player);
                 else Gym.open((ServerPlayer) player);
@@ -172,7 +173,7 @@ public class PokeServer implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, env) -> {
             dispatcher.register(admin());
             Teleport.register(dispatcher);
-            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.registerSpectate(dispatcher); CobblemonHooks.registerSpawnInfo(dispatcher); MiracleTrade.register(dispatcher); }
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { CobblemonHooks.registerSpectate(dispatcher); CobblemonHooks.registerSpawnInfo(dispatcher); MiracleTrade.register(dispatcher); Casino.register(dispatcher); }
             // 4·5. 명령어는 한국어·영어 둘 다 (같은 일)
             for (String name : new String[]{"money", "돈"}) dispatcher.register(Commands.literal(name).executes(PokeServer::balance));
             for (String name : new String[]{"spawn", "광장"}) dispatcher.register(Commands.literal(name).executes(c -> {
@@ -237,7 +238,7 @@ public class PokeServer implements ModInitializer {
 
     /** /명령어 (/commands) 와 G 메뉴 "명령어" 버튼이 보여 주는 목록. */
     static final String[] HELP = {"── 명령어 (한국어 / English) ──", "G 키: 메인 메뉴  ·  /메뉴 /menu",
-            "/돈 /money: 잔액", "/송금 /pay 닉네임 금액: 돈 보내기", "/미라클교환 /miracle: 파티 포켓몬 하나를 같은 레벨의 무작위 포켓몬으로 (운영자가 준 횟수만큼)",
+            "/돈 /money: 잔액", "/송금 /pay 닉네임 금액: 돈 보내기", "/미라클교환 /miracle: 파티 포켓몬 하나를 같은 레벨의 무작위 포켓몬으로 (운영자가 준 횟수만큼)", "/이로치변경: 이로치 변경권으로 파티 포켓몬을 색이 다른 모습으로 (변경권은 카지노 경품)",
             "/가기 /tp 닉네임: 그 사람에게 이동 (상대 동의)", "/부르기 /tpa 닉네임: 내 쪽으로 부르기 (상대 동의)", "/관전 /spectate 닉네임: 그 사람의 배틀 관전", "/출현 /spawninfo 포켓몬: 나오는 곳·조건·확률 (예: /출현 리자몽)", "/checkspawn 등급: 지금 자리에서 나올 포켓몬·확률 (common·uncommon·rare·ultra-rare)",
             "/수락 /accept · /거절 /deny: 텔레포트 요청에 대답", "/광장 /spawn: 광장으로", "/명령어 /commands: 이 목록",
             "R 키: 포켓몬 꺼내기 · M 키: 상태창 · ↑↓: 파티 선택"};
@@ -495,6 +496,12 @@ public class PokeServer implements ModInitializer {
                             data.setDirty();
                             return 1;
                         }))))
+                // 4.30.0 카지노 열기·닫기 (G 메뉴 → 워프 → 카지노). 닫으면 안에 있던 사람은 광장으로
+                .then(Commands.literal("casino").executes(c -> {
+                    c.getSource().sendSuccess(() -> Component.literal("카지노 지금 " + (ServerData.get(c.getSource().getServer()).casinoOpen ? "열림" : "닫힘") + " · /pokeserver casino open (열기) · close (닫기)"), false);
+                    return 1;
+                }).then(Commands.literal("open").executes(c -> Casino.set(c.getSource(), true)))
+                        .then(Commands.literal("close").executes(c -> Casino.set(c.getSource(), false))))
                 // 4.29.3 미라클 교환 횟수는 운영자가 줌: /pokeserver miracle give 횟수 이름 (이름이 모두·all이면 서버에 온 모든 사람)
                 .then(Commands.literal("miracle").executes(c -> {
                     c.getSource().sendSuccess(() -> Component.literal("미라클 교환 횟수 주기: /pokeserver miracle give 횟수 이름 (빼려면 음수, 모두에게는 이름 대신 모두)"), false);

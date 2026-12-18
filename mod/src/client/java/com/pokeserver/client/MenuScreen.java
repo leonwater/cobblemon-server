@@ -31,7 +31,8 @@ public class MenuScreen extends Screen {
                     new Tile("광장", "minecraft:bell", "warp:hall"),          // 광장 마을 (항상 같은 자리)
                     new Tile("농장", "minecraft:wheat", "warp:farm"),
                     new Tile("체육관", "minecraft:red_banner", "warp:gym"),
-                    new Tile("경기장", "cobblemon:poke_ball", "warp:arena"))),   // 4.0.0 배틀 경기장 (플레이어끼리)
+                    new Tile("경기장", "cobblemon:poke_ball", "warp:arena"),   // 4.0.0 배틀 경기장 (플레이어끼리)
+                    new Tile("카지노", "cobblemonminigames:slotmachine_machine", "warp:casino"))),   // 4.30.0 운영자가 연 때만 (서버가 막음)
             new Cat("탐험", "minecraft:compass", List.of(                       // 4.6.0 포켓몬이 나오는 곳만 따로 (모두 마지막 위치)
                     new Tile("야생", "minecraft:grass_block", "warp:wild"),   // 처음이면 광장 밖
                     new Tile("지옥", "minecraft:netherrack", "warp:nether"),   // 4.5.0 처음이면 안전한 땅
@@ -75,7 +76,7 @@ public class MenuScreen extends Screen {
     private int tile() { return Math.min(TILE, (cw() + GAP) / Math.max(1, tiles().size()) - GAP); }
     private int tileX(int i) { return cx() + i * (tile() + GAP); }
     private int tileY(int i) { return 26; }
-    private int cardY() { return 26 + TILE + 14; }                           // 분류마다 칸은 한 줄 (가장 많은 메뉴·워프 4칸)
+    private int cardY() { return 26 + TILE + 14; }                           // 분류마다 칸은 한 줄 (가장 많은 워프 5칸, 칸이 많으면 좁아짐)
     private int noticeY() { return height - 40; }                         // 공지사항은 맨 아래 (왼쪽 아래 작은 버튼과 나란히)
     static final int CARD_H = 122;
     private int smallX(int i) { return 18 + i * 66; }

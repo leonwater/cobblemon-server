@@ -62,7 +62,7 @@ final class Menu {
                 if (FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.STARTER_AT.put(p.getUUID(), p.server.getTickCount() + 40);
             }
             case "starter" -> { if (FabricLoader.getInstance().isModLoaded("cobblemon")) CobblemonHooks.offerStarter(p); }
-            case "warp:hall", "warp:wild", "warp:gym", "warp:farm", "warp:arena", "warp:nether", "warp:end" -> {
+            case "warp:hall", "warp:wild", "warp:gym", "warp:farm", "warp:arena", "warp:nether", "warp:end", "warp:casino" -> {
                 // 튜토리얼을 건너뛰지 못하게
                 if (!p.getTags().contains("poke.tutorial_done")) {
                     p.displayClientMessage(Component.literal("튜토리얼을 먼저 끝내 주세요.").withStyle(ChatFormatting.RED), true);
@@ -73,6 +73,7 @@ final class Menu {
                     p.displayClientMessage(Component.literal("도전 중엔 이동할 수 없어요. 포기하려면 관장 맞은편 주황 발판을 밟으세요.").withStyle(ChatFormatting.RED), true);
                     return;
                 }
+                if (a.equals("warp:casino") && !Casino.canEnter(p)) return;   // 4.30.0 운영자가 연 때만
                 String key = a.substring(5);
                 // 광장·체육관은 항상 같은 자리, 농장·야생은 마지막 위치 (처음이면 농장 입구·광장)
                 boolean last = key.equals("farm") || key.equals("wild") || key.equals("nether") || key.equals("end");   // 4.5.0 지옥·엔더도 마지막 위치

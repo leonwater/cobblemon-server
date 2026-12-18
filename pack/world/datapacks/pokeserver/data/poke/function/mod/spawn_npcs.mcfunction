@@ -6,3 +6,5 @@ execute in poke:hub run function poke:mod/spawn_npc {id:"poke:tutorial_guide", x
 # 간호사(회복), 점원(우클릭 → 상점), 체육관 안내원(우클릭 → 도전 목록; 모드가 태그로 처리)
 execute in poke:town run function poke:mod/spawn_npc {id:"poke:gym_guide", x:2004, y:-56, z:12, tag:"poke.gymguide", yaw:180}
 execute in poke:town run function poke:mod/spawn_npc {id:"poke:gen_guide", x:1996, y:-56, z:12, tag:"poke.genguide", yaw:180}
+execute in poke:town run function poke:mod/spawn_npc {id:"poke:merchant", x:5009, y:-59, z:-22, tag:"poke.merchant_casino", yaw:0}
+execute in poke:town run function poke:mod/spawn_npc {id:"poke:merchant", x:5041, y:-59, z:-22, tag:"poke.merchant_prize", yaw:0}

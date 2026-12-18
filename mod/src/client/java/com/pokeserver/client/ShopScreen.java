@@ -43,7 +43,12 @@ public class ShopScreen extends Screen {
         this.badges = badges;
         if (category >= data.categories().size()) category = 0;
         ShopScreen.balance = balance;
+        coin = !data.categories().isEmpty() && data.categories().stream().allMatch(c -> com.pokeserver.Shop.COIN.equals(c.shop()));
     }
+
+    /** 4.30.0 카지노 경품 교환소: 값과 잔액이 원 대신 아케이드 코인. */
+    static boolean coin;
+    private static String unitName() { return coin ? "코인" : "원"; }
 
     /** 화면(GUI)이 640×360보다 작으면 전체를 줄여 그림 → GUI 크기 4(전체 화면)에서도 분류·안내 글이 잘리지 않음. */
     private float k = 1;
@@ -86,7 +91,7 @@ public class ShopScreen extends Screen {
     static String nameOf(String id) {
         String n = Shop.stack(id).getHoverName().getString();
         int h = id.indexOf('#');
-        return h < 0 ? n : n + ": " + Component.translatable("cobblemon.move." + id.substring(h + 1)).getString();
+        return !id.startsWith("cobblemon:technical_machine#") ? n : n + ": " + Component.translatable("cobblemon.move." + id.substring(h + 1)).getString();
     }
 
     /** 이 카드를 판매로 거래하나: 보는 탭에서 거래가 안 되면(검색으로 나온 것) 반대 탭으로. */
@@ -169,7 +174,7 @@ public class ShopScreen extends Screen {
         g.fill(x + MW - 12 - chipW, y + 12, x + MW - 12, y + 24, modalSell ? GREEN : Theme.SELECT);
         g.drawString(font, Theme.t(verb), x + MW - 7 - chipW, y + 14, Theme.TEXT, false);
         g.drawString(font, Theme.t(Theme.fit(font, nameOf(modalEntry().item()), MW - 50 - chipW - 16)), x + 42, y + 12, Theme.TEXT, false);
-        g.drawString(font, Theme.t("개당 " + Theme.money(font, unit(), "원", MW - 54 - font.width(Theme.t("개당 ")))), x + 42, y + 24, Theme.SUBTEXT, false);
+        g.drawString(font, Theme.t("개당 " + Theme.money(font, unit(), unitName(), MW - 54 - font.width(Theme.t("개당 ")))), x + 42, y + 24, Theme.SUBTEXT, false);
         // 수량: [-] 숫자 [+]
         int ry = y + 44;
         button(g, mx, my, x + 12, ry, 24, 20, "-", qty > 1, false);
@@ -190,7 +195,7 @@ public class ShopScreen extends Screen {
             String why = modalSell ? "보유 아이템 없음" : "잔액 부족";
             g.drawString(font, Theme.t(why), x + MW - 12 - font.width(Theme.t(why)), ty, 0xFFFF6B6B, false);
         } else {
-            String total = Theme.money(font, unit() * qty, "원", MW - 60);
+            String total = Theme.money(font, unit() * qty, unitName(), MW - 60);
             g.drawString(font, Theme.t(total), x + MW - 12 - font.width(Theme.t(total)), ty, Theme.GOLD, false);
         }
         button(g, mx, my, x + 12, y + MH - 30, 98, 20, "취소", true, false);
@@ -268,7 +273,7 @@ public class ShopScreen extends Screen {
         int bw = font.width(Theme.t(bal)) + 34, bx = width - 16 - 130 - 10 - bw;
         float flash = Math.max(0, 1 - (System.currentTimeMillis() - balanceChangedAt) / 400f);
         Theme.panel(g, bx, 14, bx + bw, 30, 0xE0181B22, Theme.mix(Theme.BORDER, Theme.GOLD, flash));
-        g.renderItem(new ItemStack(Items.GOLD_NUGGET), bx + 4, 14);
+        g.renderItem(coin ? Shop.stack("cobblemonminigames:arcade_coin") : new ItemStack(Items.GOLD_NUGGET), bx + 4, 14);
         g.drawString(font, Theme.t(bal), bx + 26, 18, Theme.mix(Theme.GOLD, Theme.TEXT, flash));
     }
 
@@ -293,10 +298,10 @@ public class ShopScreen extends Screen {
         g.renderItem(st, 0, 0);
         g.pose().popPose();
         g.drawString(font, Theme.t("x1"), cardW() - 16, 34, Theme.SUBTEXT);
-        g.drawCenteredString(font, Theme.t(Theme.fit(font, e.item().contains("#") ? Component.translatable("cobblemon.move." + e.item().substring(e.item().indexOf('#') + 1)).getString() : nameOf(e.item()), cardW() - 8)), cardW() / 2, 49, Theme.TEXT);
+        g.drawCenteredString(font, Theme.t(Theme.fit(font, e.item().startsWith("cobblemon:technical_machine#") ? Component.translatable("cobblemon.move." + e.item().substring(e.item().indexOf('#') + 1)).getString() : nameOf(e.item()), cardW() - 8)), cardW() / 2, 49, Theme.TEXT);
         // 상태 띠: 판매 탭은 보유 수량, 구매 탭은 잔액 부족만
         String badge = locked ? (e.badges() >= 9 ? "사천왕 클리어 필요" : "배지 " + e.badges() + "개 필요") : sell != ShopScreen.sell ? (sell ? "판매만 가능" : "구매만 가능")
-                : sell ? (have == 0 ? "보유 아이템 없음" : "보유 " + have + "개") : (blocked ? "잔액 부족" : null);
+                : sell ? (have == 0 ? "보유 아이템 없음" : "보유 " + have + "개") : (blocked ? (coin ? "코인 부족" : "잔액 부족") : null);
         if (badge != null) {
             g.fill(4, 60, cardW() - 4, 71, locked ? 0xFF5A4A72 : sell != ShopScreen.sell ? 0xFF2F5F8A : sell && have > 0 ? GREEN : RED);
             g.drawCenteredString(font, Theme.t(Theme.fit(font, badge, cardW() - 8)), cardW() / 2, 62, Theme.TEXT);

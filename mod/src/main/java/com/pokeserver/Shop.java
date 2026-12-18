@@ -42,6 +42,8 @@ public final class Shop {
     /** 상점 항목 → 아이템. "pokeserver:farm_deed"는 땅 문서, "cobblemon:technical_machine#기술"은 그 기술의 기술머신. */
     public static ItemStack stack(String id) {
         if ("pokeserver:farm_deed".equals(id)) return Farms.deed();
+        if ("pokeserver:shiny_ticket".equals(id)) return Casino.ticket();   // 4.30.0 카지노 경품
+        if (Casino.bundle(id) > 0) return Casino.bundleStack(Casino.bundle(id));   // 4.30.0 환전소 코인 묶음
         int hash = id.indexOf('#');
         ResourceLocation rl = ResourceLocation.tryParse(hash < 0 ? id : id.substring(0, hash));
         if (rl == null) return ItemStack.EMPTY;
@@ -104,7 +106,9 @@ public final class Shop {
     /** 판매할 때 이 아이템이 이 상품인가. 기술머신은 기술까지 같아야 함 (지진 기술머신 줄로 다른 기술머신을 못 팔게). */
     public static boolean matches(ItemStack have, String id) {
         if ("pokeserver:farm_deed".equals(id)) return Farms.isDeed(have);
-        if (have.isEmpty() || Farms.isDeed(have)) return false;
+        if (have.isEmpty() || Farms.isDeed(have) || Casino.marked(have)) return false;   // 4.30.0 카지노 경품은 못 팖
+        if ("pokeserver:shiny_ticket".equals(id)) return Casino.isTicket(have);
+        if (Casino.isTicket(have)) return false;
         ItemStack want = stack(id);
         if (want.isEmpty() || !have.is(want.getItem())) return false;
         return id.indexOf('#') < 0 || java.util.Objects.equals(have.get(tmMove()), want.get(tmMove()));
@@ -123,14 +127,19 @@ public final class Shop {
 
     static void open(ServerPlayer p, String shop) {
         opened.put(p.getUUID(), shop);
-        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Net.ShopOpen(jsonFor(p), Money.get(p), level(p)));
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Net.ShopOpen(jsonFor(p), balance(p), level(p)));
     }
+
+    /** 4.30.0 카지노 경품 교환소(shop "prize")는 돈 대신 아케이드 코인으로 사고, 팔지는 않음. */
+    public static final String COIN = "prize";
+    static boolean coin(ServerPlayer p) { return COIN.equals(opened.get(p.getUUID())); }
+    static long balance(ServerPlayer p) { return coin(p) ? Casino.coins(p) : Money.get(p); }
 
     /** 이 사람이 지금 보는 분류 (클라이언트가 보내는 분류 번호도 이 목록 기준). */
     static List<Category> cats(ServerPlayer p) {
         String s = opened.get(p.getUUID());
         var added = ServerData.get(p.server).shopAdded;
-        return data.categories().stream().filter(c -> s == null || s.equals(c.shop()))
+        return data.categories().stream().filter(c -> s == null ? !COIN.equals(c.shop()) : s.equals(c.shop()))   // 전체 상점(관리자)엔 코인 경품을 안 넣음 (돈으로 코인 값에 사지 않게)
                 .map(c -> new Category(c.name(), c.icon(), c.shop(), java.util.stream.Stream.concat(c.items().stream(),   // 4.18.0 운영자가 넣은 물품은 분류 맨 끝 (열린 화면의 번호가 안 밀리게)
                         added.entrySet().stream().filter(a -> a.getValue().cat().equals(c.name()) && original(a.getKey()) == null)
                                 .map(a -> new Entry(a.getKey(), a.getValue().buy(), a.getValue().sell(), a.getValue().badges(), null)))
@@ -174,7 +183,7 @@ public final class Shop {
     /** shop.json의 원래 항목 (없으면 null). 4.25.0 기믹 물품은 '오늘의 상점'(daily, 판매가 0)과 '기믹' 두 곳에 있어 늘 파는 쪽을 먼저. */
     static Entry original(String item) {
         Entry first = null;
-        for (var c : data.categories()) for (var e : c.items()) if (e.item().equals(item)) {
+        for (var c : data.categories()) if (!COIN.equals(c.shop())) for (var e : c.items()) if (e.item().equals(item)) {   // 경품(코인 가격)은 원래 가격이 아님
             if (e.daily() == null) return e;
             if (first == null) first = e;
         }
@@ -225,8 +234,24 @@ public final class Shop {
             if (e.buy() <= 0 || e.badges() > level(p)) return;
             long total = 0;
             for (int k = 0; k < qty; k++) total += isDeedEntry(e) ? deedPrice(p, e.buy(), k) : e.buy();
-            if (!Money.take(p, total)) {
-                msg(p, "잔액이 부족합니다.", ChatFormatting.RED);
+            boolean coin = coin(p);
+            long bundle = Casino.bundle(e.item());
+            if (coin ? !Casino.takeCoins(p, total) : !Money.take(p, total)) {
+                msg(p, coin ? "코인이 부족합니다." : "잔액이 부족합니다.", ChatFormatting.RED);
+            } else if (bundle > 0) {   // 4.30.0 환전: 코인은 코인 케이스 → 인벤토리로 (자리가 없으면 돈을 돌려줌)
+                if (Casino.giveCoins(p, bundle * qty)) {
+                    Titles.add(p, "spent", total);
+                    msg(p, "카지노 코인 " + bundle * qty + "개 환전 (-" + Money.fmt(total) + ")", ChatFormatting.GREEN);
+                    PokeServer.LOG.info("카지노 환전: {} 코인 {}개 ({})", p.getGameProfile().getName(), bundle * qty, Money.fmt(total));
+                } else {
+                    Money.add(p.server, p.getUUID(), total);
+                    msg(p, "코인을 넣을 자리가 없어요. 인벤토리를 비우거나 코인 케이스를 가져오세요.", ChatFormatting.RED);
+                }
+            } else if (coin) {   // 4.30.0 경품: 코인으로 삼, 산 물건엔 표시 (상점에 못 팖)
+                for (int left = qty; left > 0; left -= proto.getMaxStackSize())
+                    p.getInventory().placeItemBackInInventory(Casino.mark(proto.copyWithCount(Math.min(left, proto.getMaxStackSize()))));
+                msg(p, proto.getHoverName().getString() + " " + qty + "개 교환 (-" + total + "코인)", ChatFormatting.GREEN);
+                PokeServer.LOG.info("카지노 경품: {} {} {}개 ({}코인)", p.getGameProfile().getName(), e.item(), qty, total);
             } else {
                 Titles.add(p, "spent", total);
                 for (int left = qty; left > 0; left -= proto.getMaxStackSize()) {
@@ -260,7 +285,7 @@ public final class Shop {
                 msg(p, proto.getHoverName().getString() + " " + n + "개 판매 (+" + Money.fmt(e.sell() * n) + ")", ChatFormatting.GREEN);
             }
         }
-        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Net.Balance(Money.get(p)));
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, new Net.Balance(balance(p)));
     }
 
     static void msg(ServerPlayer p, String s, ChatFormatting c) {

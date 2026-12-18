@@ -516,6 +516,27 @@ def check(cats):
         assert sell[M + m] * n < sell[M + b] < price.get(M + m, 10 ** 9) * n, f'{b} 판매가 {sell[M + b]} (재료 {sell[M + m]}×{n})'
 
 
+# 4.30.0 카지노 (Shop.java: shop "casino" = 환전소(돈), "prize" = 경품 교환소(아케이드 코인, 팔기 없음, 산 물건은 상점에 못 팖))
+COIN = 100   # 코인 1개 = 100원 (원작 게임코너처럼 돈 → 코인만, 코인 → 돈은 없음)
+MG = 'cobblemonminigames:'
+
+
+def casino(tms):
+    ex = [{'item': f'pokeserver:coins#{n}', 'buy': n * COIN, 'sell': 0} for n in (10, 100, 1000)] + [
+        {'item': MG + 'arcade_coin_case', 'buy': 5000, 'sell': 0}]   # 코인 케이스: 게임 상금이 먼저 들어가고 인벤토리 칸을 안 씀
+    rare = [{'item': 'pokeserver:shiny_ticket', 'buy': 5000, 'sell': 0},                         # 이로치 변경권 = 50만 원어치
+            {'item': C + 'master_ball', 'buy': 30000, 'sell': 0, 'badges': 9},
+            {'item': 'obc:bottle_cap_gold', 'buy': 2000, 'sell': 0, 'badges': 8},
+            {'item': 'obc:bottle_cap', 'buy': 500, 'sell': 0, 'badges': 8},
+            {'item': C + 'ability_patch', 'buy': 600, 'sell': 0, 'badges': 8},
+            {'item': C + 'ability_capsule', 'buy': 120, 'sell': 0, 'badges': 5},
+            {'item': C + 'rare_candy', 'buy': 150, 'sell': 0, 'badges': 6}]
+    tm = [{'item': x['item'], 'buy': 150, 'sell': 0} for x in tms]   # 기술머신 전부 늘 (돈 상점은 하루 10개만 10,000원)
+    return [{'name': '환전', 'icon': MG + 'arcade_coin', 'shop': 'casino', 'items': ex},
+            {'name': '희귀 경품', 'icon': 'pokeserver:shiny_ticket', 'shop': 'prize', 'items': rare},
+            {'name': '기술머신 경품', 'icon': C + 'technical_machine', 'shop': 'prize', 'items': tm}]
+
+
 if __name__ == '__main__':
     cats = categories()
     check(cats)
@@ -525,5 +546,6 @@ if __name__ == '__main__':
     assert {n for n, _, _ in cats} == POKE | MC and not POKE & MC, f'분류가 어느 상점인지 정해야 함: {[n for n, _, _ in cats]}'
     assert all(len(n.split()) == 1 or n == '오늘의 상점' for n, _, _ in cats), '분류 이름은 한 단어'
     out = {'categories': [{'name': n, 'icon': i, 'shop': 'poke' if n in POKE else 'mc', 'items': xs} for n, i, xs in cats]}
+    out['categories'] += casino(next(xs for n, _, xs in cats if n == '기술머신'))
     (ROOT / 'pack/config/pokeserver/shop.json').write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
     print({n: len(xs) for n, _, xs in cats})

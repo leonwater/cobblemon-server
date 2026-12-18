@@ -34,13 +34,19 @@ E4R = (3600, 3650, -46, 65)          # 4.27.0 사천왕 재도전 본부: 클리
 E4_TOP = 16                          # 바닥 G 위로 천장 높이
 PVP = (4000, 4060, -36, 36)          # 배틀 경기장 (플레이어끼리, 4.0.0): 필드 31x55 + 양옆 관중석. 가장 큰 포켓몬(고래왕·레쿠쟈 8칸)도 들어가게 체육관(17x25)보다 크게
 PVP_TOP = 30                         # 바닥 G 위로 천장 높이
+CASINO = (5000, 5050, -26, 26)       # 4.30.0 카지노 (세대 트레이너 경기장 x 4100~4530 너머) (닫힌 방, Casino.java X1·X2·Z1·Z2와 같게): 북쪽 환전소·경품 교환소, 가운데 게임기 줄, 남쪽 입구
+CASINO_TOP = 12
 # 워프 도착 (x, y, z, yaw): 0 남, 180 북
 WARPS = {'gym': (2000.5, LOBBY_Y + 1, -11.5, 0),   # 광장(hall)은 모드가 정함 (Plaza.java)
-         'arena': (4013.5, G + 1, 0.5, -90)}        # 배틀 경기장: 서쪽 관중석 앞 통로 (필드를 봄)
+         'arena': (4013.5, G + 1, 0.5, -90),        # 배틀 경기장: 서쪽 관중석 앞 통로 (필드를 봄)
+         'casino': (5025.5, G + 1, 21.5, 180)}      # 4.30.0 카지노 입구 (북쪽 게임기를 봄)
 NPCS = [  # (NPC 종류, 차원, x, y, z, 태그, yaw). 광장 NPC는 tools/plaza.py
     # 4.28.0 안내원 둘: 문(x 2000) 기준 좌우 대칭 — 들어와서(남쪽을 보고) 왼쪽 체육관(동쪽 x 2004), 오른쪽 세대 트레이너(x 1996)
     ('poke:gym_guide', 'poke:town', 2004, LOBBY_Y + 1, 12, 'poke.gymguide', 180),
     ('poke:gen_guide', 'poke:town', 1996, LOBBY_Y + 1, 12, 'poke.genguide', 180),
+    # 4.30.0 카지노: 환전소(돈 → 코인)·경품 교환소(코인 → 경품). 북쪽 계산대 뒤에서 남쪽(입구)을 봄
+    ('poke:merchant', 'poke:town', 5009, G + 1, -22, 'poke.merchant_casino', 0),
+    ('poke:merchant', 'poke:town', 5041, G + 1, -22, 'poke.merchant_prize', 0),
 ]
 
 
@@ -92,7 +98,7 @@ def pvp_geom():
 
 def arenas():
     """닫힌 방들의 (x1, x2, z1, z2) — 범위 검사·청크 불러오기에 씀."""
-    return [gym_geom(n)['box'] for n in [*range(1, 9), *range(GEN + 1, GEN + 10)]] + [E4, E4R, PVP]
+    return [gym_geom(n)['box'] for n in [*range(1, 9), *range(GEN + 1, GEN + 10)]] + [E4, E4R, PVP, CASINO]
 
 
 # ── 농장 (poke:farm, 평지 지면 y=-60) ──
@@ -644,6 +650,88 @@ def pvp_arena():
     return L
 
 
+MG = 'cobblemonminigames:'
+# 4.30.0 카지노 게임기 (Cobblemon MiniGames): 이름 → (블록, 폭). 폭 1 = 위아래 2칸(half), 폭 2 = 옆으로 2칸(part, 1번 칸은 바라보는 쪽의 시계 방향)
+MACHINES = {'slot': ('slotmachine_machine', 1), 'blackjack': ('blackjack_machine', 1), 'derby': ('derby_machine', 1),
+            'voltorb': ('voltorbflip_machine', 1), 'snake': ('snake_machine', 1), 'flappy': ('flappybird_machine', 1),
+            'stacker': ('blockstacker_machine', 1), 'roulette': ('roulette_machine', 2), 'meowth': ('meowth_pinball', 2),
+            'diglett': ('diglett_pinball', 2), 'seel': ('seel_pinball', 2), 'gengar': ('gengar_pinball', 2)}
+CW = {'north': (1, 0), 'south': (-1, 0)}   # 바라보는 쪽의 시계 방향 x (북 → 동, 남 → 서)
+
+
+def machine(x, z, kind, face):
+    """게임기 하나 (setblock은 이웃 칸만 갱신하므로 아랫칸·0번 칸을 먼저 놓으면 둘째 칸을 놓을 때 서로 이어짐)."""
+    blk, w = MACHINES[kind]
+    if w == 1:
+        return [sb(x, G + 1, z, f'{MG}{blk}[facing={face},half=lower]'), sb(x, G + 2, z, f'{MG}{blk}[facing={face},half=upper]')]
+    dx = CW[face][0]
+    return [sb(x, G + 1, z, f'{MG}{blk}[facing={face},part=0]'), sb(x + dx, G + 1, z, f'{MG}{blk}[facing={face},part=1]')]
+
+
+def casino():
+    """카지노 (닫힌 방): 검은 벽·금 기둥·자홍 네온, 빨강·검정 체크 바닥. 북쪽 벽에 환전소(서)·경품 교환소(동) 계산대,
+    가운데 게임기 줄(등 맞댄 두 줄씩 3쌍, 가운데 통로 3칸), 남쪽 입구(워프 도착). G키 워프는 운영자가 열 때만 (Casino.java)."""
+    x1, x2, z1, z2 = CASINO
+    xm, top = (x1 + x2) // 2, G + CASINO_TOP
+    m = lambda b: 'minecraft:' + b
+    L = ['# ── 카지노 (4.30.0) ──', fill(x1, G - 1, z1, x2, G - 1, z2, m('bedrock'))]
+    L += checker_floor(x1 + 1, x2 - 1, z1 + 1, z2 - 1, 'red_terracotta', 'black_concrete', 'gold_block')
+    L += walls(x1, x2, z1, z2, G, top, m('polished_blackstone_bricks'))
+    L += walls(x1, x2, z1, z2, G + 1, G + 1, m('gilded_blackstone'))                       # 밑동
+    L += walls(x1, x2, z1, z2, G + 6, G + 6, m('magenta_stained_glass'))                    # 자홍 네온 띠 (뒤에 빛)
+    L += walls(x1, x2, z1, z2, G + 9, G + 9, m('gold_block'))
+    for x in range(x1, x2 + 1, 5):                                                          # 금 기둥
+        L += [fill(x, G + 1, z1, x, top, z1, m('quartz_pillar')), fill(x, G + 1, z2, x, top, z2, m('quartz_pillar'))]
+    for z in range(z1, z2 + 1, 5):
+        L += [fill(x1, G + 1, z, x1, top, z, m('quartz_pillar')), fill(x2, G + 1, z, x2, top, z, m('quartz_pillar'))]
+    L.append(fill(x1, top + 1, z1, x2, top + 1, z2, m('black_concrete')))                  # 천장 + 조명 격자
+    for x in range(x1 + 3, x2 - 1, 5):
+        for z in range(z1 + 3, z2 - 1, 5):
+            L += [sb(x, top + 1, z, m('pearlescent_froglight')), sb(x, top, z, m('chain')), sb(x, top - 1, z, m('lantern[hanging=true]'))]
+    # 북쪽 계산대: 환전소(서, 노랑)·경품 교환소(동, 자홍). 상인은 계산대 뒤(z1+3)
+    for cx, col, name, sub in ((x1 + 9, 'yellow', '환전소', '돈 → 카지노 코인 (1코인 = 100원, 되팔기 없음)'),
+                               (x1 + 41, 'light_purple', '경품 교환소', '코인 → 기술머신 전부·이로치 변경권·왕관 등')):
+        wool = 'yellow' if col == 'yellow' else 'magenta'
+        L += [fill(cx - 5, G + 1, z1 + 5, cx + 5, G + 1, z1 + 5, m(f'{wool}_glazed_terracotta')),
+              fill(cx - 5, G + 1, z1 + 1, cx - 5, G + 2, z1 + 4, m('gold_block')), fill(cx + 5, G + 1, z1 + 1, cx + 5, G + 2, z1 + 4, m('gold_block')),
+              fill(cx - 4, G, z1 + 1, cx + 4, G, z1 + 4, m('black_concrete')),
+              fill(cx - 4, G + 4, z1 + 1, cx + 4, G + 4, z1 + 1, m(f'{wool}_stained_glass')),
+              label(cx + .5, G + 4.2, z1 + 5.5, name, col, 1.4, sub=sub)]
+    L += [label(xm + .5, G + 7.5, z1 + 1.5, '★ GAME CORNER ★', 'gold', 3.0), label(xm + .5, G + 5.2, z1 + 1.5, '잡켓몬 카지노', 'light_purple', 2.0),
+          fill(xm - 6, G + 1, z1 + 1, xm + 6, G + 1, z1 + 1, m('gold_block')), fill(xm - 6, G + 2, z1 + 1, xm + 6, G + 2, z1 + 1, m('shroomlight'))]
+    # 게임기 줄: (z, 바라보는 쪽, 서쪽 묶음, 동쪽 묶음). 1칸 기계는 2칸 간격, 2칸 기계는 3칸 간격. 사람은 바라보는 쪽 칸에 섬
+    rows = [(-11, 'north', ['slot'] * 6, ['blackjack'] * 6), (-10, 'south', ['slot'] * 6, ['derby'] * 6),
+            (-1, 'north', ['roulette'] * 2, ['meowth', 'diglett']), (0, 'south', ['seel', 'gengar'], ['voltorb'] * 6),
+            (9, 'north', ['snake'] * 3 + ['flappy'] * 3, ['stacker'] * 3 + ['voltorb'] * 3), (10, 'south', ['blackjack'] * 3 + ['derby'] * 3, ['slot'] * 6)]
+    for z, face, west, east in rows:
+        for group, start, end in ((west, x1 + 5, xm - 3), (east, xm + 3, x2 - 5)):
+            span = sum(3 if MACHINES[k][1] == 2 else 2 for k in group) - 1
+            x = start + (end - start - span) // 2                     # 묶음을 자기 쪽 가운데에
+            for k in group:
+                w = MACHINES[k][1]
+                ox = x + (1 if w == 2 and face == 'south' else 0)     # 남향 2칸 기계는 1번 칸이 서쪽 → 0번을 오른쪽에
+                L += machine(ox, z, k, face)
+                x += 3 if w == 2 else 2
+    # 줄마다 안내판 (기계 위 공중, 통로 쪽)
+    signs = [(-12.5, x1 + 12, '슬롯머신', '1~3줄 베팅 · 7 세 개 300배'), (-12.5, x1 + 38, '블랙잭', '이기면 2배 · 블랙잭 2.5배 · 10코인 단위'),
+             (-8.5, x1 + 12, '슬롯머신', '체리 2~4 · 연꽃모 6 · 루리리 12'), (-8.5, x1 + 38, '포니타 더비 (포켓몬 경주)', '6마리 중 1등 맞히기 · 1.1~3배'),
+             (-2.5, x1 + 12, '룰렛', '칸 12배 · 줄 3~6배'), (-2.5, x1 + 38, '핀볼 (나옹·디그다)', '점수만큼 코인'),
+             (1.5, x1 + 12, '핀볼 (쥬쥬·팬텀)', '점수만큼 코인'), (1.5, x1 + 38, '찌리리공 뒤집기', '2·3을 찾고 찌리리공은 피하기'),
+             (7.5, x1 + 12, '롱스톤 스네이크 · 버터플 플래피', '점수만큼 코인 (실력 게임)'), (7.5, x1 + 38, '블록 쌓기 · 찌리리공 뒤집기', '8줄 끝까지 쌓으면 큰 상금'),
+             (11.5, x1 + 12, '블랙잭 · 포니타 더비', ''), (11.5, x1 + 38, '슬롯머신', '')]
+    for z, x, name, sub in signs:
+        L.append(label(x + .5, G + 3.8, z + .5, name, 'gold', 0.9, sub=sub or None))
+    # 입구 쪽: 빨간 카펫 길, 금 받침 화분, 안내
+    L.append(fill(xm - 1, G + 1, 12, xm + 1, G + 1, z2 - 1, m('red_carpet')))
+    for x in (x1 + 3, x2 - 3):
+        for z in (14, 19, 24):
+            L += [sb(x, G + 1, z, m('gold_block')), sb(x, G + 2, z, m('potted_flowering_azalea_bush'))]
+    L += [label(xm + .5, G + 3.5, z2 - 2.5, '카지노에 오신 걸 환영해요!', 'light_purple', 1.0,
+                sub='환전소에서 코인을 사서 게임 → 코인으로 경품 교환 · 나가기: G키 → 워프')]
+    L += glow(x1, x2, z1, z2, G + 4) + glow(x1, x2, z1, z2, G + 8, 6)
+    return L
+
+
 def e4_hall(box=E4):
     """사천왕 본부 (닫힌 방 4개, 서로 막힘) + 명예의 전당. 순간이동으로만 드나듦. box = E4R이면 재도전 본부 (같은 모양)."""
     g = e4_geom(box)
@@ -693,7 +781,7 @@ def town():
     L += lobby() + island_walls(GYM_PLAY, '체육관')
     for n in [*range(1, 9), *range(GEN + 1, GEN + 10)]:
         L += arena(n)
-    L += e4_hall() + e4_hall(E4R) + pvp_arena()
+    L += e4_hall() + e4_hall(E4R) + pvp_arena() + casino()
     return L
 
 
@@ -720,6 +808,7 @@ GEN_REGION = (GEN_X - 10, GEN_X + ARENA_STEP * 8 + 40, -28, 22)         # 4.28.0
 E4_REGION = (E4[0] - 10, E4[1] + 10, E4[2] - 4, E4[3] + 4)            # 사천왕 본부 (forceload 한도 256청크라 경기장과 따로)
 E4R_REGION = (E4R[0] - 10, E4R[1] + 10, E4R[2] - 4, E4R[3] + 4)       # 4.27.0 사천왕 재도전 본부
 PVP_REGION = (PVP[0] - 4, PVP[1] + 4, PVP[2] - 4, PVP[3] + 4)       # 배틀 경기장
+CASINO_REGION = (CASINO[0] - 4, CASINO[1] + 4, CASINO[2] - 4, CASINO[3] + 4)   # 4.30.0 카지노
 
 
 def build_start():
@@ -731,6 +820,7 @@ def build_start():
     L.append(f'execute in poke:town run forceload add {chunks(E4R_REGION)}')
     L.append(f'execute in poke:town run forceload add {chunks(GEN_REGION)}')
     L.append(f'execute in poke:town run forceload add {chunks(PVP_REGION)}')
+    L.append(f'execute in poke:town run forceload add {chunks(CASINO_REGION)}')
     for _, box in OLD_ISLANDS:
         L.append(f'execute in poke:town run forceload add {chunks(box)}')
     L += ['# 청크가 다 불러와질 때까지 3초 기다렸다가 짓기', 'schedule function poke:build/run 60t']

@@ -25,6 +25,7 @@ public class ServerData extends SavedData {
     public final Map<UUID, CompoundTag> stats = new HashMap<>();
     /** 1. 전설 자동 출현(1시간마다)은 운영자가 /pokeserver legend 를 처음 친 뒤부터. */
     public boolean legendsOn;
+    public boolean casinoOpen;   // 4.30.0 카지노 열림 (운영자 /pokeserver casino open|close, 처음엔 닫힘)
     /** 4.19.0 /pokeserver biomefix off: 야생 바이옴 맞추기를 끄고 고쳤던 청크를 원래 바이옴으로 되돌림 (불러올 때마다). */
     public boolean biomeFixOff;
     /** 4.26.0 오늘의 상품: 고른 날(-1 = 아직), 그날 상품, 상품별로 뜬 횟수 (안 뜬 것일수록 잘 뜨게). */
@@ -75,6 +76,7 @@ public class ServerData extends SavedData {
         CompoundTag caps = tag.getCompound("capFloor");
         for (String k : caps.getAllKeys()) d.capFloor.put(UUID.fromString(k), caps.getInt(k));
         d.legendsOn = tag.getBoolean("legendsOn");
+        d.casinoOpen = tag.getBoolean("casinoOpen");
         d.biomeFixOff = tag.getBoolean("biomeFixOff");
         if (tag.contains("shopDay")) d.shopDay = tag.getLong("shopDay");
         var pick = tag.getList("shopPick", net.minecraft.nbt.Tag.TAG_STRING);
@@ -97,6 +99,7 @@ public class ServerData extends SavedData {
         });
         tag.put("plots", plots);
         tag.putBoolean("legendsOn", legendsOn);
+        tag.putBoolean("casinoOpen", casinoOpen);
         tag.putBoolean("biomeFixOff", biomeFixOff);
         tag.putLong("shopDay", shopDay);
         var pick = new net.minecraft.nbt.ListTag();
