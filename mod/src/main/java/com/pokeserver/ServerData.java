@@ -35,6 +35,7 @@ public class ServerData extends SavedData {
     public final Map<String, Integer> shopSeen = new HashMap<>();
     /** 4.28.10 최근에 나온 전설 종 id (최근 것이 앞, 최대 CobblemonHooks.LEGEND_RECENT개). 여기 있는 종은 덜 뽑힘. */
     public final java.util.List<String> recentLegends = new java.util.ArrayList<>();
+    public final java.util.Set<String> vouchers = new java.util.HashSet<>();   // 4.30.1 발급했고 아직 안 쓴 선택권·이로치 변경권 번호 (위조·복사 막기)
 
     public CompoundTag stats(UUID id) {
         setDirty();
@@ -87,6 +88,8 @@ public class ServerData extends SavedData {
         for (String k : seen.getAllKeys()) d.shopSeen.put(k, seen.getInt(k));
         var recent = tag.getList("recentLegends", net.minecraft.nbt.Tag.TAG_STRING);
         for (int i = 0; i < recent.size(); i++) d.recentLegends.add(recent.getString(i));
+        var vs = tag.getList("vouchers", net.minecraft.nbt.Tag.TAG_STRING);
+        for (int i = 0; i < vs.size(); i++) d.vouchers.add(vs.getString(i));
         return d;
     }
 
@@ -114,6 +117,9 @@ public class ServerData extends SavedData {
         var recent = new net.minecraft.nbt.ListTag();
         recentLegends.forEach(i -> recent.add(net.minecraft.nbt.StringTag.valueOf(i)));
         tag.put("recentLegends", recent);
+        var vs = new net.minecraft.nbt.ListTag();
+        vouchers.forEach(i -> vs.add(net.minecraft.nbt.StringTag.valueOf(i)));
+        tag.put("vouchers", vs);
         CompoundTag prices = new CompoundTag();
         shopPrices.forEach((k, v) -> { CompoundTag t = new CompoundTag(); t.putLong("buy", v[0]); t.putLong("sell", v[1]); t.putLong("origBuy", v[2]); t.putLong("origSell", v[3]); prices.put(k, t); });
         tag.put("shopPrices", prices);

@@ -240,7 +240,7 @@ public final class Casino {
 
     static int tickets(ServerPlayer p) {
         int n = 0;
-        for (ItemStack s : p.getInventory().items) if (isTicket(s)) n += s.getCount();
+        for (ItemStack s : p.getInventory().items) if (isTicket(s) && PickTicket.valid(p.server, s, TICKET)) n++;   // 4.30.1 서버가 발급한 것만
         return n;
     }
 
@@ -284,9 +284,9 @@ public final class Casino {
         if (mon == null) return fail(p, "그 포켓몬이 이제 파티에 없어요. 다시 골라 주세요.");
         if (mon.getShiny()) return fail(p, "이미 색이 다른 포켓몬이에요.");
         // 변경권을 먼저 쓰고(없으면 아무것도 안 바뀜) 바꿈
-        boolean used = false;
-        for (ItemStack s : p.getInventory().items) if (isTicket(s)) { s.shrink(1); used = true; break; }
-        if (!used) return fail(p, "이로치 변경권이 없어요.");
+        int slot = PickTicket.find(p, TICKET, "이로치 변경권");   // 4.30.1 위조·복사본은 못 씀
+        if (slot < 0) return fail(p, "이로치 변경권이 없어요.");
+        PickTicket.spend(p, slot, TICKET);
         if (mon.getEntity() != null) mon.recall();
         mon.setShiny(true);
         PokeServer.LOG.info("이로치 변경권: {} → {} Lv{} ({})", p.getGameProfile().getName(), mon.getSpecies().getName(), mon.getLevel(), mon.getUuid());

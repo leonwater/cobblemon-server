@@ -108,7 +108,7 @@ public final class Shop {
     public static boolean matches(ItemStack have, String id) {
         if ("pokeserver:farm_deed".equals(id)) return Farms.isDeed(have);
         if (Casino.titleId(id) != null) return false;   // 칭호는 물건이 아님
-        if (have.isEmpty() || Farms.isDeed(have) || Casino.marked(have)) return false;   // 4.30.0 카지노 경품은 못 팖
+        if (have.isEmpty() || Farms.isDeed(have) || Casino.marked(have) || PickTicket.is(have)) return false;   // 4.30.1 포켓몬 선택권은 종이로 못 팖   // 4.30.0 카지노 경품은 못 팖
         if ("pokeserver:shiny_ticket".equals(id)) return Casino.isTicket(have);
         if (Casino.isTicket(have)) return false;
         ItemStack want = stack(id);
@@ -263,7 +263,9 @@ public final class Shop {
                 PokeServer.LOG.info("카지노 경품: {} 칭호 {} ({}코인)", p.getGameProfile().getName(), title, total);
             } else if (coin) {   // 4.30.0 경품: 코인으로 삼, 산 물건엔 표시 (상점에 못 팖)
                 Titles.add(p, "casino_prize", total);   // 나옹의 VVIP
-                for (int left = qty; left > 0; left -= proto.getMaxStackSize())
+                if (Casino.isTicket(proto))   // 4.30.1 이로치 변경권은 한 장마다 서버 발급 번호 (위조·복사 막기)
+                    for (int k = 0; k < qty; k++) p.getInventory().placeItemBackInInventory(Casino.mark(PickTicket.issue(p.server, proto, Casino.TICKET)));
+                else for (int left = qty; left > 0; left -= proto.getMaxStackSize())
                     p.getInventory().placeItemBackInInventory(Casino.mark(proto.copyWithCount(Math.min(left, proto.getMaxStackSize()))));
                 msg(p, proto.getHoverName().getString() + " " + qty + "개 교환 (-" + total + "코인)", ChatFormatting.GREEN);
                 PokeServer.LOG.info("카지노 경품: {} {} {}개 ({}코인)", p.getGameProfile().getName(), e.item(), qty, total);
