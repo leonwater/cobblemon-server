@@ -45,6 +45,7 @@ public final class Shop {
         if ("pokeserver:shiny_ticket".equals(id)) return Casino.ticket();   // 4.30.0 카지노 경품
         if (Casino.bundle(id) > 0) return Casino.bundleStack(Casino.bundle(id));   // 4.30.0 환전소 코인 묶음
         if (Casino.titleId(id) != null) return Casino.titleStack(Casino.titleId(id));   // 4.30.0 경품 교환소 칭호
+        if (Casino.MIRACLE.equals(id)) return Casino.miracleStack();   // 4.30.4 미라클 교환 횟수권
         int hash = id.indexOf('#');
         ResourceLocation rl = ResourceLocation.tryParse(hash < 0 ? id : id.substring(0, hash));
         if (rl == null) return ItemStack.EMPTY;
@@ -107,7 +108,7 @@ public final class Shop {
     /** 판매할 때 이 아이템이 이 상품인가. 기술머신은 기술까지 같아야 함 (지진 기술머신 줄로 다른 기술머신을 못 팔게). */
     public static boolean matches(ItemStack have, String id) {
         if ("pokeserver:farm_deed".equals(id)) return Farms.isDeed(have);
-        if (Casino.titleId(id) != null) return false;   // 칭호는 물건이 아님
+        if (Casino.titleId(id) != null || Casino.MIRACLE.equals(id)) return false;   // 칭호·미라클 횟수는 물건이 아님
         if (have.isEmpty() || Farms.isDeed(have) || Casino.marked(have) || PickTicket.is(have)) return false;   // 4.30.1 포켓몬 선택권은 종이로 못 팖   // 4.30.0 카지노 경품은 못 팖
         if ("pokeserver:shiny_ticket".equals(id)) return Casino.isTicket(have);
         if (Casino.isTicket(have)) return false;
@@ -255,6 +256,12 @@ public final class Shop {
                     Money.add(p.server, p.getUUID(), total);
                     msg(p, "코인을 넣을 자리가 없어요. 인벤토리를 비우거나 코인 케이스를 가져오세요.", ChatFormatting.RED);
                 }
+            } else if (Casino.MIRACLE.equals(e.item())) {   // 4.30.4 미라클 교환 횟수: 물건 없이 바로 늘어남
+                int now = MiracleTrade.add(p.server, p.getUUID(), qty);
+                Titles.add(p, "casino_prize", total);
+                ServerData.get(p.server).setDirty();
+                msg(p, "미라클 교환 횟수 +" + qty + " → 지금 " + now + "번 (/미라클교환, -" + total + "코인)", ChatFormatting.GREEN);
+                PokeServer.LOG.info("카지노 경품: {} 미라클 교환 +{} ({}코인)", p.getGameProfile().getName(), qty, total);
             } else if (title != null) {   // 4.30.0 칭호: 물건 없이 바로 생김 (Titles.check가 알림)
                 Titles.add(p, "casino_buy_" + title, 1);
                 Titles.add(p, "casino_prize", total);

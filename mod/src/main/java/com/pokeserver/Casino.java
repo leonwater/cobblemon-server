@@ -219,6 +219,18 @@ public final class Casino {
         return st;
     }
 
+    // ── 4.30.4 미라클 교환 횟수권: 물건 없이 사면 바로 횟수가 늘어남 (칭호처럼, 위조할 물건이 없음) ──
+    static final String MIRACLE = "pokeserver:miracle";
+
+    static ItemStack miracleStack() {
+        ItemStack st = new ItemStack(Items.PAPER);
+        st.set(DataComponents.CUSTOM_NAME, Component.literal("미라클 교환 +1회").withStyle(s -> s.withItalic(false).withColor(ChatFormatting.YELLOW)));
+        st.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        st.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(java.util.List.of(
+                Component.literal("사면 바로 미라클 교환 횟수가 늘어나요 (/미라클교환)").withStyle(s -> s.withItalic(false).withColor(ChatFormatting.GRAY)))));
+        return st;
+    }
+
     static boolean isTicket(ItemStack st) {
         var d = st.get(DataComponents.CUSTOM_DATA);
         return d != null && d.contains(TICKET);

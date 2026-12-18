@@ -7939,6 +7939,11 @@
           "sell": 0
         },
         {
+          "item": "pokeserver:miracle",
+          "buy": 1000,
+          "sell": 0
+        },
+        {
           "item": "cobblemon:master_ball",
           "buy": 36000,
           "sell": 0,

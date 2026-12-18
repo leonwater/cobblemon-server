@@ -560,6 +560,7 @@ def casino(cats):
             {'item': C + 'ability_patch', 'buy': 500, 'sell': 0, 'badges': 8},
             {'item': C + 'ability_capsule', 'buy': 100, 'sell': 0, 'badges': 5},
             {'item': C + 'rare_candy', 'buy': 120, 'sell': 0, 'badges': 6}]
+    rare.insert(1, {'item': 'pokeserver:miracle', 'buy': 1000, 'sell': 0})   # 4.30.4 미라클 교환 +1회 = 10만 원어치 (전설 약 3% → 전설 하나에 평균 약 340만 원어치, 마스터볼 값쯤)
     rare.insert(1, {'item': 'pokeserver:title#casino_coin', 'buy': 10000, 'sell': 0})      # 4.30.0 카지노 칭호 (사면 바로 칭호가 생김)
     rare.insert(2, {'item': 'pokeserver:title#casino_high', 'buy': 50000, 'sell': 0})
     rare.insert(3, {'item': 'pokeserver:title#casino_owner', 'buy': 200000, 'sell': 0})
@@ -575,7 +576,7 @@ def casino(cats):
     grow = [coin(x) for x in by['성장'] if x['item'].split(':')[1] in ('exp_candy_l', 'exp_candy_xl', 'link_cable')]
     grow += [coin(x) for x in by['능력치'] if x['item'].endswith('_mint')]
     assert len(battle) == 12 and len(grow) > 3, (len(battle), len(grow))
-    for x in [y for y in rare if '#casino_' not in y['item']] + balls + battle + grow:   # 4.30.2 칭호(이미 비쌈)만 빼고 모두 일반 상점보다 비싸게
+    for x in [y for y in rare if '#casino_' not in y['item'] and y['item'] != 'pokeserver:miracle'] + balls + battle + grow:   # 4.30.2 칭호(이미 비쌈)만 빼고 모두 일반 상점보다 비싸게
         x['buy'] = -(-x['buy'] * MARKUP // 100)
     power = move_power()   # 4.30.2 기술머신 전부 늘, 값은 위력 등급별 3만~10만 원 (돈 상점은 하루 10개만 10,000원)
     tm = [{'item': x['item'], 'buy': tm_coin(x['item'].split('#')[1], power), 'sell': 0} for x in tms]
