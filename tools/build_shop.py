@@ -7,7 +7,7 @@
 - 가격 근거: 몬스터볼·회복약·진화의 돌·비타민은 원작(스칼렛·바이올렛) 상점 가격, 원작에서 BP 교환인 실전 도구는 희귀도에 맞춰 정함.
 - 검사: 아이템 id가 실제로 있는지(모드 jar·마인크래프트 jar 언어 파일), 조합 재료보다 완성품이 싸지 않은지.
 """
-import json, zipfile
+import io, json, re, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -120,6 +120,29 @@ def tm_moves():
     with zipfile.ZipFile(jar) as z:
         return sorted(f.split('/')[-1][:-5] for f in z.namelist() if f.startswith('data/cobblemon/tms/') and f.endswith('.json'))
 
+
+
+def move_power():
+    """4.30.2 기술 이름 → (분류, 위력) (코블몬 안 쇼다운 data/moves.js). 변화기는 ('Status', 0), 위력이 상황마다 바뀌는 기술은 위력 0."""
+    jar = next((ROOT / 'tools/.jarcache').glob('Cobblemon-*.jar'))
+    with zipfile.ZipFile(jar) as z, zipfile.ZipFile(io.BytesIO(z.read('data/cobblemon/showdown.zip'))) as sd:
+        txt = sd.read('data/moves.js').decode()
+    out = {}
+    for m in re.finditer(r'\n  (\w+): \{\n(.*?)\n  \}', txt, re.S):
+        bp, cat = re.search(r'\n    basePower: (\d+)', m.group(2)), re.search(r'\n    category: "(\w+)"', m.group(2))
+        out[m.group(1)] = (cat.group(1) if cat else 'Status', int(bp.group(1)) if bp else 0)
+    return out
+
+
+# 카지노 기술머신 값 (코인, 1코인 = 100원): 위력 등급별. 변화기·위력이 바뀌는 기술은 2등급
+TM_TIERS = [(120, 1000), (100, 700), (80, 500), (60, 400), (1, 300)]   # (이 위력 이상, 코인) — 가장 낮은 것 3만 원
+
+
+def tm_coin(move, power):
+    cat, bp = power[move]
+    if cat == 'Status' or bp == 0:
+        return 400
+    return next(c for lo, c in TM_TIERS if bp >= lo)
 
 # 4. 농장 물품으로 만든 것 (판매만): 결과 1개(쿠키는 8개 중 1개)를 만드는 재료. 우유·그릇처럼 값이 없는 재료도 종류에는 셈
 CRAFTED = {
@@ -554,7 +577,8 @@ def casino(cats):
     assert len(battle) == 12 and len(grow) > 3, (len(battle), len(grow))
     for x in [y for y in rare if '#casino_' not in y['item']] + balls + battle + grow:   # 4.30.2 칭호(이미 비쌈)만 빼고 모두 일반 상점보다 비싸게
         x['buy'] = -(-x['buy'] * MARKUP // 100)
-    tm = [{'item': x['item'], 'buy': 150, 'sell': 0} for x in tms]   # 기술머신 전부 늘 (돈 상점은 하루 10개만 10,000원 → 50% 비쌈)
+    power = move_power()   # 4.30.2 기술머신 전부 늘, 값은 위력 등급별 3만~10만 원 (돈 상점은 하루 10개만 10,000원)
+    tm = [{'item': x['item'], 'buy': tm_coin(x['item'].split('#')[1], power), 'sell': 0} for x in tms]
     return [{'name': '환전', 'icon': MG + 'arcade_coin', 'shop': 'casino', 'items': ex},
             {'name': '희귀 경품', 'icon': 'pokeserver:shiny_ticket', 'shop': 'prize', 'items': rare},
             {'name': '볼 경품', 'icon': C + 'ancient_ultra_ball', 'shop': 'prize', 'items': balls},
