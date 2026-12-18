@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvent;
 public final class Bgm {
     private Bgm() {}
 
+    private static final Map<String, Music> MADE = new java.util.HashMap<>();
     static final Music TITLE = music("bgm_1");                      // 마인크래프트 메인 화면
     static final Map<String, Music> AT = Map.of(
             "광장 마을", music("bgm_2"),
@@ -23,9 +24,11 @@ public final class Bgm {
             "체육관", music("bgm_20"),                              // 로비만 (관장을 고르면 가는 경기장은 "경기장"이라 없음)
             "오박사 연구소", music("bgm_13"));                       // 튜토리얼 공간
 
-    /** 같은 곡이 끝나면 쉬지 않고 다시 (delay 0), 다른 음악이 나오던 중이면 바로 바꿈. */
+    /** 같은 곡이 끝나면 쉬지 않고 다시 (delay 0), 다른 음악이 나오던 중이면 바로 바꿈.
+     *  4.30.4 같은 곡은 한 객체만 (상점·카지노 둘 다 9번): 따로 만들면 tick()이 같은 소리를 "다른 곡"으로 보고 매 틱 끄고 다시 틀어
+     *  소리가 끊기고, 끄기 전에 시작된 소리가 남아 다른 곳에 가도 안 멈췄음. */
     static Music music(String id) {
-        return new Music(Holder.direct(SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("pokeserver", "bgm." + id))), 0, 0, true);
+        return MADE.computeIfAbsent(id, k -> new Music(Holder.direct(SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("pokeserver", "bgm." + k))), 0, 0, true));
     }
 
     /** 지금 자리의 곡 (없으면 null = 마인크래프트 기본 음악). MusicMixin이 부름. */
@@ -41,6 +44,6 @@ public final class Bgm {
         Music want = now(mc);
         var mm = mc.getMusicManager();
         if (want != TITLE && mm.isPlayingMusic(TITLE)) mm.stopPlaying(TITLE);
-        for (Music m : AT.values()) if (m != want && mm.isPlayingMusic(m)) mm.stopPlaying(m);
+        for (Music m : MADE.values()) if (m != want && m != TITLE && mm.isPlayingMusic(m)) mm.stopPlaying(m);
     }
 }

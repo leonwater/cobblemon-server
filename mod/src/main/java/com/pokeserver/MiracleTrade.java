@@ -95,7 +95,7 @@ final class MiracleTrade {
         CobblemonHooks.legends.values().forEach(m -> m.keySet().forEach(sp -> legends.put(sp, CobblemonHooks.legendWeight(sp))));
         var list = new ArrayList<Entry>();
         for (var sp : PokemonSpecies.getImplemented()) {
-            boolean legend = sp.getLabels().contains("legendary") || sp.getLabels().contains("mythical");
+            boolean legend = CobblemonHooks.legend(sp);
             if (legend && !legends.containsKey(sp)) continue;   // 1시간 출현에 안 나오는 전설(배틀 전용 등)은 뺌
             var f = forms.get(sp);
             list.add(new Entry(sp, f == null ? List.of(List.of()) : List.copyOf(f), legend ? legends.get(sp) : NORMAL, legend));

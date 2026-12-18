@@ -689,14 +689,13 @@ def casino():
         for z in range(z1 + 3, z2 - 1, 5):
             L += [sb(x, top + 1, z, m('pearlescent_froglight')), sb(x, top, z, m('chain')), sb(x, top - 1, z, m('lantern[hanging=true]'))]
     # 북쪽 계산대: 환전소(서, 노랑)·경품 교환소(동, 자홍). 상인은 계산대 뒤(z1+3)
-    for cx, col, name, sub in ((x1 + 9, 'yellow', '환전소', '돈 → 카지노 코인 (1코인 = 100원, 되팔기 없음)'),
-                               (x1 + 41, 'light_purple', '경품 교환소', '코인 → 기술머신 전부·이로치 변경권·왕관 등')):
+    for cx, col, name in ((x1 + 9, 'yellow', '환전소'), (x1 + 41, 'light_purple', '경품 교환소')):   # 4.30.4 아래 회색 설명 줄은 뺌
         wool = 'yellow' if col == 'yellow' else 'magenta'
         L += [fill(cx - 5, G + 1, z1 + 5, cx + 5, G + 1, z1 + 5, m(f'{wool}_glazed_terracotta')),
               fill(cx - 5, G + 1, z1 + 1, cx - 5, G + 2, z1 + 4, m('gold_block')), fill(cx + 5, G + 1, z1 + 1, cx + 5, G + 2, z1 + 4, m('gold_block')),
               fill(cx - 4, G, z1 + 1, cx + 4, G, z1 + 4, m('black_concrete')),
               fill(cx - 4, G + 4, z1 + 1, cx + 4, G + 4, z1 + 1, m(f'{wool}_stained_glass')),
-              label(cx + .5, G + 4.2, z1 + 5.5, name, col, 1.4, sub=sub)]
+              label(cx + .5, G + 4.2, z1 + 5.5, name, col, 1.4)]
     L += [label(xm + .5, G + 7.5, z1 + 1.5, '★ GAME CORNER ★', 'gold', 3.0), label(xm + .5, G + 5.2, z1 + 1.5, '잡켓몬 카지노', 'light_purple', 2.0),
           fill(xm - 6, G + 1, z1 + 1, xm + 6, G + 1, z1 + 1, m('gold_block')), fill(xm - 6, G + 2, z1 + 1, xm + 6, G + 2, z1 + 1, m('shroomlight'))]
     # 게임기 줄: (z, 바라보는 쪽, 서쪽 묶음, 동쪽 묶음). 1칸 기계는 2칸 간격, 2칸 기계는 3칸 간격. 사람은 바라보는 쪽 칸에 섬
@@ -713,21 +712,18 @@ def casino():
                 L += machine(ox, z, k, face)
                 x += 3 if w == 2 else 2
     # 줄마다 안내판 (기계 위 공중, 통로 쪽)
-    signs = [(-12.5, x1 + 12, '슬롯머신', '1~3줄 베팅 · 7 세 개 300배'), (-12.5, x1 + 38, '블랙잭', '이기면 2배 · 블랙잭 2.5배 · 10코인 단위'),
-             (-8.5, x1 + 12, '슬롯머신', '체리 2~4 · 연꽃모 6 · 루리리 12'), (-8.5, x1 + 38, '포니타 더비 (포켓몬 경주)', '6마리 중 1등 맞히기 · 1.1~3배'),
-             (-2.5, x1 + 12, '룰렛', '칸 12배 · 줄 3~6배'), (-2.5, x1 + 38, '핀볼 (나옹·디그다)', '점수만큼 코인'),
-             (1.5, x1 + 12, '핀볼 (쥬쥬·팬텀)', '점수만큼 코인'), (1.5, x1 + 38, '찌리리공 뒤집기', '2·3을 찾고 찌리리공은 피하기'),
-             (7.5, x1 + 12, '롱스톤 스네이크 · 버터플 플래피', '점수만큼 코인 (실력 게임)'), (7.5, x1 + 38, '블록 쌓기 · 찌리리공 뒤집기', '8줄 끝까지 쌓으면 큰 상금'),
-             (11.5, x1 + 12, '블랙잭 · 포니타 더비', ''), (11.5, x1 + 38, '슬롯머신', '')]
-    for z, x, name, sub in signs:
-        L.append(label(x + .5, G + 3.8, z + .5, name, 'gold', 0.9, sub=sub or None))
+    signs = [(-12.5, x1 + 12, '슬롯머신'), (-12.5, x1 + 38, '블랙잭'), (-8.5, x1 + 12, '슬롯머신'), (-8.5, x1 + 38, '포니타 더비 (포켓몬 경주)'),
+             (-2.5, x1 + 12, '룰렛'), (-2.5, x1 + 38, '핀볼 (나옹·디그다)'), (1.5, x1 + 12, '핀볼 (쥬쥬·팬텀)'), (1.5, x1 + 38, '찌리리공 뒤집기'),
+             (7.5, x1 + 12, '롱스톤 스네이크 · 버터플 플래피'), (7.5, x1 + 38, '블록 쌓기 · 찌리리공 뒤집기'),
+             (11.5, x1 + 12, '블랙잭 · 포니타 더비'), (11.5, x1 + 38, '슬롯머신')]
+    for z, x, name in signs:
+        L.append(label(x + .5, G + 3.8, z + .5, name, 'gold', 0.9))
     # 입구 쪽: 빨간 카펫 길, 금 받침 화분, 안내
     L.append(fill(xm - 1, G + 1, 12, xm + 1, G + 1, z2 - 1, m('red_carpet')))
     for x in (x1 + 3, x2 - 3):
         for z in (14, 19, 24):
             L += [sb(x, G + 1, z, m('gold_block')), sb(x, G + 2, z, m('potted_flowering_azalea_bush'))]
-    L += [label(xm + .5, G + 3.5, z2 - 2.5, '카지노에 오신 걸 환영해요!', 'light_purple', 1.0,
-                sub='환전소에서 코인을 사서 게임 → 코인으로 경품 교환 · 나가기: G키 → 워프')]
+    L += [label(xm + .5, G + 3.5, z2 - 2.5, '카지노에 오신 걸 환영해요!', 'light_purple', 1.0)]
     L += glow(x1, x2, z1, z2, G + 4) + glow(x1, x2, z1, z2, G + 8, 6)
     return L
 
@@ -961,7 +957,12 @@ if __name__ == '__main__':
     old_town = FN / 'build/town.mcfunction'
     if old_town.exists():
         old_town.unlink()
+    # 건물 번호는 load.mcfunction 한 곳에서만 정함 (둘이 다르면 서버를 켤 때마다 다시 지음)
+    BUILD = int(re.search(r'\{build:(\d+)\}', (FN / 'load.mcfunction').read_text()).group(1))
+    # 4.30.4 장식 글씨·아이템에 건물 번호 태그: 다시 지을 때 kill이 아직 안 불러온 엔티티를 못 지워 옛 글씨가 겹쳐 남던 것 →
+    #   모드(Protection.staleDeco)가 불러올 때 옛 번호 장식을 지움
     for k, part in enumerate(parts):
+        part = [c.replace('Tags:["poke.deco"]', f'Tags:["poke.deco","poke.b{BUILD}"]') for c in part]
         out[f'build/terrain/{k}.mcfunction'] = ['# 자동 생성: tools/build_world.py (지형 → 마을 건물 순서)'] + part
         nxt = f'poke:build/terrain/run_{k + 1}' if k + 1 < len(parts) else 'poke:build/finish'
         out[f'build/terrain/run_{k}.mcfunction'] = [f'execute in poke:town run function poke:build/terrain/{k}', f'schedule function {nxt} 2t']
@@ -971,8 +972,6 @@ if __name__ == '__main__':
         f'schedule clear poke:build/terrain/run_{k}' for k in range(len(parts))]
     out['build/run.mcfunction'] = ['# 자동 생성: tools/build_world.py. 지형을 여러 틱에 나눠 지은 뒤 build/finish',
                                    'function poke:build/terrain/run_0']
-    # 건물 번호는 load.mcfunction 한 곳에서만 정함 (둘이 다르면 서버를 켤 때마다 다시 지음)
-    BUILD = int(re.search(r'\{build:(\d+)\}', (FN / 'load.mcfunction').read_text()).group(1))
     out['build/finish.mcfunction'] = [
         '# 자동 생성: tools/build_world.py',
         'execute in poke:hub run function poke:build/tutorial',

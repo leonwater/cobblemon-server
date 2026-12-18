@@ -560,7 +560,7 @@ def casino(cats):
             {'item': C + 'ability_patch', 'buy': 500, 'sell': 0, 'badges': 8},
             {'item': C + 'ability_capsule', 'buy': 100, 'sell': 0, 'badges': 5},
             {'item': C + 'rare_candy', 'buy': 120, 'sell': 0, 'badges': 6}]
-    rare.insert(1, {'item': 'pokeserver:miracle', 'buy': 1000, 'sell': 0})   # 4.30.4 미라클 교환 +1회 = 10만 원어치 (전설 약 3% → 전설 하나에 평균 약 340만 원어치, 마스터볼 값쯤)
+    rare.insert(1, {'item': 'pokeserver:miracle', 'buy': 1500, 'sell': 0})   # 4.30.4 미라클 교환 +1회 = 15만 원어치 (전설 약 3% → 전설 하나에 평균 약 510만 원어치)
     rare.insert(1, {'item': 'pokeserver:title#casino_coin', 'buy': 10000, 'sell': 0})      # 4.30.0 카지노 칭호 (사면 바로 칭호가 생김)
     rare.insert(2, {'item': 'pokeserver:title#casino_high', 'buy': 50000, 'sell': 0})
     rare.insert(3, {'item': 'pokeserver:title#casino_owner', 'buy': 200000, 'sell': 0})

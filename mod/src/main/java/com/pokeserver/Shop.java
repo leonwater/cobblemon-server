@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -142,12 +143,84 @@ public final class Shop {
     /** 이 사람이 지금 보는 분류 (클라이언트가 보내는 분류 번호도 이 목록 기준). */
     static List<Category> cats(ServerPlayer p) {
         String s = opened.get(p.getUUID());
-        var added = ServerData.get(p.server).shopAdded;
+        var d = ServerData.get(p.server);
         return data.categories().stream().filter(c -> s == null ? !COIN.equals(c.shop()) : s.equals(c.shop()))   // 전체 상점(관리자)엔 코인 경품을 안 넣음 (돈으로 코인 값에 사지 않게)
-                .map(c -> new Category(c.name(), c.icon(), c.shop(), java.util.stream.Stream.concat(c.items().stream(),   // 4.18.0 운영자가 넣은 물품은 분류 맨 끝 (열린 화면의 번호가 안 밀리게)
-                        added.entrySet().stream().filter(a -> a.getValue().cat().equals(c.name()) && original(a.getKey()) == null)
-                                .map(a -> new Entry(a.getKey(), a.getValue().buy(), a.getValue().sell(), a.getValue().badges(), null)))
-                        .map(e -> today(priced(e, p.server), p.server)).toList())).toList();
+                .map(c -> COIN.equals(c.shop())
+                        // 4.30.4 경품 교환소: 운영자가 넣은 경품·바꾼 코인 값 (돈 상점 가격 명령과 따로)
+                        ? new Category(c.name(), c.icon(), c.shop(), java.util.stream.Stream.concat(c.items().stream(),
+                                d.casinoAdded.entrySet().stream().filter(a -> a.getValue().cat().equals(c.name()) && casinoOriginal(a.getKey()) == null)
+                                        .map(a -> new Entry(a.getKey(), a.getValue().buy(), 0, a.getValue().badges(), null)))
+                                .map(e -> d.casinoPrices.containsKey(e.item()) ? e.with(d.casinoPrices.get(e.item())) : e).toList())
+                        : new Category(c.name(), c.icon(), c.shop(), java.util.stream.Stream.concat(c.items().stream(),   // 4.18.0 운영자가 넣은 물품은 분류 맨 끝 (열린 화면의 번호가 안 밀리게)
+                                d.shopAdded.entrySet().stream().filter(a -> a.getValue().cat().equals(c.name()) && original(a.getKey()) == null)
+                                        .map(a -> new Entry(a.getKey(), a.getValue().buy(), a.getValue().sell(), a.getValue().badges(), null)))
+                                .map(e -> today(priced(e, p.server), p.server)).toList())).toList();
+    }
+
+    /** 4.30.4 shop.json의 카지노 경품 항목 (없으면 null). */
+    static Entry casinoOriginal(String item) {
+        for (var c : data.categories()) if (COIN.equals(c.shop())) for (var e : c.items()) if (e.item().equals(item)) return e;
+        return null;
+    }
+
+    static java.util.List<String> casinoCats() {
+        return data.categories().stream().filter(c -> COIN.equals(c.shop())).map(Category::name).toList();
+    }
+
+    static java.util.List<String> casinoIds(net.minecraft.server.MinecraftServer server) {
+        return java.util.stream.Stream.concat(data.categories().stream().filter(c -> COIN.equals(c.shop())).flatMap(c -> c.items().stream()).map(Entry::item),
+                ServerData.get(server).casinoAdded.keySet().stream()).toList();
+    }
+
+    // ── 4.30.4 카지노 경품 교환소 편집 (/pokeserver casino shop …): 값은 코인, 팔기는 없음 ──
+    static int casinoAdd(CommandSourceStack src, String item, long coins, int badges, String cat) {
+        String why = stack(item).isEmpty() ? "없는 아이템: " + item
+                : casinoOriginal(item) != null ? "이미 경품 교환소에 있는 물품이에요. 값은 /pokeserver casino shop price 코인 물품id 로 바꿔 주세요."
+                : !casinoCats().contains(cat) ? "경품 교환소에 없는 분류: " + cat + " (탭으로 고르기)"
+                : coins <= 0 ? "코인 값은 1 이상이어야 해요." : null;
+        if (why != null) { src.sendFailure(Component.literal(why)); return 0; }
+        var d = ServerData.get(src.getServer());
+        d.casinoAdded.put(item, new ServerData.Added(cat, coins, 0, badges));
+        d.casinoPrices.remove(item);
+        d.setDirty();
+        export(src.getServer());
+        src.sendSuccess(() -> Component.literal("경품 교환소 " + cat + "에 " + item + " 넣음: " + coins + "코인" + (badges >= 9 ? " · 사천왕 클리어 뒤" : badges > 0 ? " · 배지 " + badges + "개" : "") + " (교환소를 다시 열면 보임)"), true);
+        return 1;
+    }
+
+    static int casinoPrice(CommandSourceStack src, long coins, String item) {
+        var d = ServerData.get(src.getServer());
+        var a = d.casinoAdded.get(item);
+        if (a != null) d.casinoAdded.put(item, new ServerData.Added(a.cat(), coins, 0, a.badges()));
+        else if (casinoOriginal(item) != null) d.casinoPrices.put(item, coins);
+        else { src.sendFailure(Component.literal("경품 교환소에 없는 물품: " + item + " (넣으려면 /pokeserver casino shop add)")); return 0; }
+        d.setDirty();
+        export(src.getServer());
+        src.sendSuccess(() -> Component.literal(item + " 경품 값: " + (coins == 0 ? "안 팜 (숨김)" : coins + "코인")), true);
+        return 1;
+    }
+
+    static int casinoRemove(CommandSourceStack src, String item) {
+        var d = ServerData.get(src.getServer());
+        String msg;
+        if (d.casinoAdded.remove(item) != null) msg = item + " 경품 교환소에서 뺌";
+        else if (d.casinoPrices.remove(item) != null) msg = item + " 경품 값을 원래대로 (" + casinoOriginal(item).buy() + "코인)";
+        else { src.sendFailure(Component.literal(item + ": 운영자가 넣거나 바꾼 경품이 아니에요 (원래 경품을 숨기려면 price 0)")); return 0; }
+        d.setDirty();
+        export(src.getServer());
+        src.sendSuccess(() -> Component.literal(msg), true);
+        return 1;
+    }
+
+    static int casinoList(CommandSourceStack src) {
+        var d = ServerData.get(src.getServer());
+        var sb = new StringBuilder("경품 교환소 편집: 넣은 물품 " + d.casinoAdded.size() + "개 · 바꾼 값 " + d.casinoPrices.size() + "개");
+        d.casinoAdded.forEach((k, a) -> sb.append("\n+ ").append(k).append(": ").append(a.cat()).append(" · ").append(a.buy()).append("코인")
+                .append(a.badges() >= 9 ? " · 사천왕 클리어" : a.badges() > 0 ? " · 배지 " + a.badges() : ""));
+        d.casinoPrices.forEach((k, v) -> { var o = casinoOriginal(k);
+            sb.append("\n✎ ").append(k).append(": ").append(v == 0 ? "안 팜" : v + "코인").append(o == null ? " (⚠ 업데이트로 경품에서 빠짐 → remove)" : " (원래 " + o.buy() + "코인)"); });
+        src.sendSuccess(() -> Component.literal(sb.toString()), false);
+        return 1;
     }
 
     /** 4.11.0 운영자가 게임 안에서 바꾼 가격(/pokeserver price)을 덮어씀. 화면과 실제 거래가 모두 이 목록(cats)을 씀. */
@@ -174,6 +247,12 @@ public final class Shop {
         d.shopAdded.forEach((k, a) -> added.add(k, GSON.toJsonTree(a)));
         out.add("prices", prices);
         out.add("added", added);
+        var cprices = new com.google.gson.JsonObject();
+        d.casinoPrices.forEach(cprices::addProperty);
+        var cadded = new com.google.gson.JsonObject();
+        d.casinoAdded.forEach((k, a) -> cadded.add(k, GSON.toJsonTree(a)));
+        out.add("casinoPrices", cprices);
+        out.add("casinoAdded", cadded);
         try {
             Files.writeString(FabricLoader.getInstance().getConfigDir().resolve("pokeserver/shop_changes.json"), new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(out));
         } catch (java.io.IOException ex) {

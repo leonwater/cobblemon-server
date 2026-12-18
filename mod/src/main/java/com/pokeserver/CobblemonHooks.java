@@ -40,7 +40,7 @@ public final class CobblemonHooks {
             if (WILD_COUNT.getOrDefault(level.dimension(), 0) >= wildCap(level)) { e.cancel(); return Unit.INSTANCE; }
             var mon = pe.getPokemon();
             // 전설·환상은 자연 출현(낚시 포함) 없음: 1시간마다 서버가 직접 소환하는 것만 (spawnLegend는 이 이벤트를 안 거침)
-            if (mon.getSpecies().getLabels().contains("legendary") || mon.getSpecies().getLabels().contains("mythical")) { e.cancel(); return Unit.INSTANCE; }
+            if (legend(mon.getSpecies())) { e.cancel(); return Unit.INSTANCE; }
             boolean near = level.dimension().location().toString().equals("poke:wild") && nearFirstSpawn(level.getServer(), e.getSpawnablePosition().getPosition());   // 첫 스폰 근처는 야생에만 (지옥·엔더의 같은 좌표 X)
             // 전설·환상·울트라비스트·패러독스(Complete Cobblemon Collection의 야생 출현)는 첫 스폰 근처에선 아예 안 나옴 (15레벨로 깎이면 너무 쉬움)
             if (near && mon.getSpecies().getLabels().stream().anyMatch(STRONG::contains)) { e.cancel(); return Unit.INSTANCE; }
@@ -184,7 +184,7 @@ public final class CobblemonHooks {
         // 7. 칭호: 전설·환상 포켓몬을 잡으면 기록
         CobblemonEvents.POKEMON_CAPTURED.subscribe(Priority.NORMAL, e -> {
             var labels = e.getPokemon().getSpecies().getLabels();
-            if (labels.contains("legendary") || labels.contains("mythical")) Titles.add(e.getPlayer(), "legend", 1);
+            if (legend(labels)) Titles.add(e.getPlayer(), "legend", 1);
             if (e.getPokemon().getShiny()) Titles.add(e.getPlayer(), "shiny", 1);
             return Unit.INSTANCE;
         });
@@ -247,6 +247,9 @@ public final class CobblemonHooks {
         return need;
     }
     static final Set<String> STRONG = Set.of("legendary", "mythical", "ultra_beast", "paradox");
+    /** 전설·환상 (1시간 전설 출현·미라클 교환·선택권 등이 같이 씀). */
+    static boolean legend(java.util.Collection<String> labels) { return labels.contains("legendary") || labels.contains("mythical"); }
+    static boolean legend(com.cobblemon.mod.common.pokemon.Species sp) { return legend(sp.getLabels()); }
     /** 스타팅 포켓몬 세대 (Cobblemon 기본 분류 이름). 피카츄·이브이(Special)와 히스이는 뺌. */
     static final java.util.List<String> GENS = java.util.List.of("kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea");
 
@@ -464,7 +467,7 @@ public final class CobblemonHooks {
             for (String n : names) {
                 if (n == null) continue;
                 var sp = com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByName(n.contains(":") ? n.substring(n.indexOf(':') + 1) : n);
-                if (sp == null || sp.getLabels().contains("legendary") || sp.getLabels().contains("mythical")) continue;
+                if (sp == null || legend(sp)) continue;
                 sb.merge(sp.getName(), ab.clone(), (x, y) -> new long[]{x[0] + y[0], x[1] + y[1]});
             }
         }
@@ -488,7 +491,7 @@ public final class CobblemonHooks {
             String name = pd.getPokemon().getSpecies();
             var sp = name.contains(":") ? com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByIdentifier(net.minecraft.resources.ResourceLocation.parse(name))
                     : com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByName(name);
-            if (sp == null || !(sp.getLabels().contains("legendary") || sp.getLabels().contains("mythical"))) continue;
+            if (sp == null || !(legend(sp))) continue;
             if (pd.getPokemon().create().getForm().getAspects().stream().anyMatch(BATTLE_ONLY::contains)) { PokeServer.LOG.info("전설 출현에서 뺌(배틀 전용 폼): {}", pd.getPokemon().getOriginalString()); continue; }
             bySpecies.computeIfAbsent(sp, k -> new java.util.ArrayList<>()).add(pd);
         }
@@ -606,7 +609,7 @@ public final class CobblemonHooks {
         for (var hr : herds.entrySet()) src.sendSuccess(() -> Component.literal(String.format("  무리 %s: 무리가 나올 확률 %.4f%%, 무리 한 마리가 이 종일 비율 %.0f%%", hr.getKey(), hr.getValue()[0], hr.getValue()[1] * 100)), false);
         // 서버 규칙 (ENTITY_SPAWN에서 거르는 것)
         var labels = species.getLabels();
-        if (labels.contains("legendary") || labels.contains("mythical"))
+        if (legend(labels))
             src.sendSuccess(() -> Component.literal("  ※ 전설·환상: 자연 출현은 서버가 막음. 1시간마다 자동 소환으로만 나옴").withStyle(ChatFormatting.RED), false);
         else if (level.dimension().location().toString().equals("poke:wild") && nearFirstSpawn(p.getServer(), p.blockPosition()))
             src.sendSuccess(() -> Component.literal("  ※ 초보 구역: 15레벨로 깎이고, 종족값 300 넘는 종·그 레벨에 아직 진화 못 했을 종은 안 나옴").withStyle(ChatFormatting.GRAY), false);
@@ -740,7 +743,7 @@ public final class CobblemonHooks {
         spawnTables(server);
         var out = new java.util.ArrayList<Component>();
         var labels = sp.getLabels();
-        if (labels.contains("legendary") || labels.contains("mythical")) {
+        if (legend(labels)) {
             if (legends == null) buildLegends(server);
             for (String dim : LEGEND_DIMS) {
                 var pool = legends.getOrDefault(dim, java.util.Map.of());
@@ -887,7 +890,7 @@ public final class CobblemonHooks {
         java.util.function.Predicate<com.cobblemon.mod.common.api.pokemon.PokemonProperties> ok = props -> {
             var form = props.create().getForm();
             var labels = form.getSpecies().getLabels();
-            if (labels.contains("legendary") || labels.contains("mythical")) return false;
+            if (legend(labels)) return false;
             return !near || labels.stream().noneMatch(STRONG::contains) && bst(form) <= SAFE_BST && evolveLevel(form) <= SAFE_LEVEL;
         };
         float before = 0, after = 0;

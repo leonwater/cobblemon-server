@@ -50,7 +50,7 @@ hash = "a344cbc4e4e69b4c507e5e616dd95d9414263eb1958c79d4d9c12629c63ef8fe"
 
 [[files]]
 file = "config/pokeserver/shop.json"
-hash = "90dac364bf3598c6e10edb72a3f01ebca5dd6218d90c849d0023ce97968ad1fb"
+hash = "9d86e308b78ed1d987c605ca93c98b293a78133a8d040a92a4bdbae13ca8e173"
 
 [[files]]
 file = "config/rctmod-server.toml"
@@ -142,7 +142,7 @@ metafile = true
 
 [[files]]
 file = "mods/pokeserver-4.30.4.jar"
-hash = "8b09a041e4e7f6748d87df9b0ad760c33bfecb6cf1854ab22984ef7aa1b8ec0a"
+hash = "12b303ca70789f75e11cb00827d2d1a731b82a2f794bdb181824f0d065603d10"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"
@@ -447,7 +447,7 @@ hash = "518d55a1c83476f020a3302eab5e3adc8e40a9625e14d0c739973871515820ef"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/finish.mcfunction"
-hash = "27cd20f86aa5fc6b3203e1fe4930782463a1b63c882de55e502b8a2ff8cc4548"
+hash = "c5f71b5ff59b30b90cac9c9af59fac0f1b6f9230960f2ca2584f93e20db2b6cb"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/plaza/0.mcfunction"
@@ -551,27 +551,27 @@ hash = "277f56a6edb02f51e69348cb091f19307b1ce96add244a1d364149310463bfa0"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/4.mcfunction"
-hash = "7c0dc4a3d1b55ccf1907aac9aa51c202387f57c9fb7396bb56a95269886ac4b5"
+hash = "0eb86c5d8c44656465cf2c345af0098b239dc79fa2fd5888ddd3fe66104f8d10"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/5.mcfunction"
-hash = "fcede16ce757a84853d399f69d696f958ca53146bf79e4e1642a56cd12f9f54c"
+hash = "51781ed585c03a8c20ab3f570f5943a45d546ef21b5950be603225b58e7afad6"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/6.mcfunction"
-hash = "253451d5d1c4a3190687ac6f949630cecfc1564b9b9819a40a9a7634672acec4"
+hash = "6971c76e4c432f817f99d82535e5bdae5cddea388fc3438ba2f15dc0dbf35165"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/7.mcfunction"
-hash = "dc1330b51b41cb4989ddce03649b15d7c150c865f8a2002c3ab33e7f8d2d9f41"
+hash = "a95f7e5011017a7385ce940bb4a86f7461177cfa4c560485814c2afb61b14d7a"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/8.mcfunction"
-hash = "2a1954ac7dc60669604fe4d8e559723c8faa83933d883725f101fcb96f6652df"
+hash = "990ffbbb403899fdb329402f0996021e9b7532fbaa351614bcb8aca9c1f02d70"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/9.mcfunction"
-hash = "72886b7a328e4ed86d2d850d435a2776930187d3207f0e1dc73afb7fa82c467c"
+hash = "1c3d28bf891946263834203f1daea1c11c0f4c66116400c04a986582a062cd23"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/build/terrain/run_0.mcfunction"
@@ -939,7 +939,7 @@ hash = "038e24409514638de832c91a4e3f9760432c5a36db1bec15c650fad33a31d5a3"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/load.mcfunction"
-hash = "673db4fd3dec163730e1630682649f302eaf475e44e2bf6f48fc158e0094d5d9"
+hash = "0a2d8eed1adcd3e8dfb8693a05fa84fe10f8c11a0ea23011720d814a39c3beab"
 
 [[files]]
 file = "world/datapacks/pokeserver/data/poke/function/mobs.mcfunction"

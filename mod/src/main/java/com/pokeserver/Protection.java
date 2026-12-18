@@ -61,6 +61,17 @@ public final class Protection {
     }
 
     static void register() {
+        // 4.30.4 마을(poke:town)의 옛 장식 지우기: 다시 지을 때 build/terrain의 kill은 아직 안 불러온 엔티티를 못 지워
+        //   옛 글씨·아이템 장식이 새 것과 겹쳐 남았음. 장식마다 붙인 건물 번호(poke.bN)가 지금 번호(poke:state build)보다 작으면 불러올 때 지움
+        //   (짓는 중엔 저장된 번호가 아직 옛 번호라 새 장식(N이 더 큼)은 남음, 번호가 없는 4.30.3 이전 장식은 0으로 봄)
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (!(entity instanceof net.minecraft.world.entity.Display) || !entity.getTags().contains("poke.deco")
+                    || !level.dimension().location().toString().equals("poke:town")) return;
+            int have = 0;
+            for (String t : entity.getTags()) if (t.matches("poke\\.b\\d+")) have = Integer.parseInt(t.substring(6));
+            int now = level.getServer().getCommandStorage().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("poke", "state")).getInt("build");
+            if (have < now) entity.discard();
+        });
         // 9. 블록을 못 고치는 곳(광장·마을·연구소·남의 농장 땅)에선 플레이어끼리 때릴 수 없음 (화살 등 포함)
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> {
             if (!(source.getEntity() instanceof Player attacker) || attacker == victim) return true;

@@ -244,6 +244,10 @@ public final class Casino {
                 .then(Commands.literal("확인").executes(c -> confirm(c.getSource().getPlayerOrException())))
                 .then(Commands.argument("slot", IntegerArgumentType.integer(1, 6))
                         .executes(c -> pick(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "slot")))));
+    }
+
+    /** 서버 시작 때 한 번: 이로치 변경권 우클릭 (4.30.4 명령 등록 안에 있어 /reload마다 겹쳐 붙던 것을 옮김). */
+    static void init() {
         net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
             if (!level.isClientSide() && player instanceof ServerPlayer p && isTicket(p.getItemInHand(hand))) info(p);
             return net.minecraft.world.InteractionResultHolder.pass(player.getItemInHand(hand));

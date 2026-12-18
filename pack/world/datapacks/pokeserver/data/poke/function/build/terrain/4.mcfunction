@@ -985,7 +985,7 @@ setblock 2003 -29 -16 minecraft:black_concrete
 setblock 2004 -33 -16 minecraft:black_concrete
 setblock 2004 -32 -16 minecraft:black_concrete
 setblock 2004 -31 -16 minecraft:black_concrete
-summon minecraft:text_display 2000.5 -47.2 -18.6 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포켓몬 체육관","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\nPOKéMON GYM · 안내원에게 도전 신청","color":"gray","bold":false}]}'}
+summon minecraft:text_display 2000.5 -47.2 -18.6 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포켓몬 체육관","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\nPOKéMON GYM · 안내원에게 도전 신청","color":"gray","bold":false}]}'}
 fill 1997 -56 -15 2003 -52 -14 minecraft:air
 fill 1996 -56 -15 1996 -51 -15 minecraft:polished_blackstone
 fill 2004 -56 -15 2004 -51 -15 minecraft:polished_blackstone
@@ -1060,35 +1060,35 @@ fill 1995 -55 14 2005 -55 14 minecraft:smooth_quartz_slab
 fill 2009 -51 18 2010 -50 18 minecraft:gray_concrete
 setblock 2009 -52 17 minecraft:quartz_slab[type=top]
 setblock 2010 -52 17 minecraft:quartz_slab[type=top]
-summon minecraft:item_display 2010.0 -50.0 17.94 {Tags:["poke.deco"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1001}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:item_display 2010.0 -50.0 17.94 {Tags:["poke.deco","poke.b33"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1001}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
 fill 2006 -51 18 2007 -50 18 minecraft:orange_concrete
 setblock 2006 -52 17 minecraft:quartz_slab[type=top]
 setblock 2007 -52 17 minecraft:quartz_slab[type=top]
-summon minecraft:item_display 2007.0 -50.0 17.94 {Tags:["poke.deco"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1002}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:item_display 2007.0 -50.0 17.94 {Tags:["poke.deco","poke.b33"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1002}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
 fill 2003 -51 18 2004 -50 18 minecraft:red_concrete
 setblock 2003 -52 17 minecraft:quartz_slab[type=top]
 setblock 2004 -52 17 minecraft:quartz_slab[type=top]
-summon minecraft:item_display 2004.0 -50.0 17.94 {Tags:["poke.deco"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1003}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:item_display 2004.0 -50.0 17.94 {Tags:["poke.deco","poke.b33"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1003}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
 fill 2000 -51 18 2001 -50 18 minecraft:pink_concrete
 setblock 2000 -52 17 minecraft:quartz_slab[type=top]
 setblock 2001 -52 17 minecraft:quartz_slab[type=top]
-summon minecraft:item_display 2001.0 -50.0 17.94 {Tags:["poke.deco"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1004}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:item_display 2001.0 -50.0 17.94 {Tags:["poke.deco","poke.b33"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1004}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
 fill 1997 -51 18 1998 -50 18 minecraft:yellow_concrete
 setblock 1997 -52 17 minecraft:quartz_slab[type=top]
 setblock 1998 -52 17 minecraft:quartz_slab[type=top]
-summon minecraft:item_display 1998.0 -50.0 17.94 {Tags:["poke.deco"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1005}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:item_display 1998.0 -50.0 17.94 {Tags:["poke.deco","poke.b33"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1005}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
 fill 1994 -51 18 1995 -50 18 minecraft:green_concrete
 setblock 1994 -52 17 minecraft:quartz_slab[type=top]
 setblock 1995 -52 17 minecraft:quartz_slab[type=top]
-summon minecraft:item_display 1995.0 -50.0 17.94 {Tags:["poke.deco"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1006}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:item_display 1995.0 -50.0 17.94 {Tags:["poke.deco","poke.b33"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1006}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
 fill 1991 -51 18 1992 -50 18 minecraft:lime_concrete
 setblock 1991 -52 17 minecraft:quartz_slab[type=top]
 setblock 1992 -52 17 minecraft:quartz_slab[type=top]
-summon minecraft:item_display 1992.0 -50.0 17.94 {Tags:["poke.deco"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1007}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:item_display 1992.0 -50.0 17.94 {Tags:["poke.deco","poke.b33"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1007}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
 fill 1988 -51 18 1989 -50 18 minecraft:blue_concrete
 setblock 1988 -52 17 minecraft:quartz_slab[type=top]
 setblock 1989 -52 17 minecraft:quartz_slab[type=top]
-summon minecraft:item_display 1989.0 -50.0 17.94 {Tags:["poke.deco"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1008}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:item_display 1989.0 -50.0 17.94 {Tags:["poke.deco","poke.b33"],item:{id:"minecraft:gold_nugget",count:1,components:{"minecraft:custom_model_data":1008}},transformation:{scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f]}}
 setblock 1986 -56 -8 minecraft:spruce_stairs[facing=west]
 setblock 2014 -56 -8 minecraft:spruce_stairs[facing=east]
 setblock 1986 -56 -4 minecraft:spruce_stairs[facing=west]
@@ -1454,8 +1454,8 @@ fill 3029 -57 -14 3029 -57 14 minecraft:sandstone_stairs[facing=east]
 fill 3012 -60 13 3018 -60 16 minecraft:quartz_block
 fill 3012 -59 16 3018 -59 16 minecraft:stone
 fill 3015 -60 -17 3015 -60 -17 minecraft:orange_stained_glass
-summon minecraft:text_display 3015.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-summon minecraft:text_display 3015.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"1번 체육관 · 바위 타입","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3015.5 -57.8 -16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3015.5 -52 16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"1번 체육관 · 바위 타입","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 3002 -55 -16 minecraft:light[level=15]
 setblock 3002 -55 -12 minecraft:light[level=15]
 setblock 3002 -55 -8 minecraft:light[level=15]
@@ -1797,8 +1797,8 @@ fill 3079 -57 -14 3079 -57 14 minecraft:cut_copper_stairs[facing=east]
 fill 3062 -60 13 3068 -60 16 minecraft:quartz_block
 fill 3062 -59 16 3068 -59 16 minecraft:yellow_concrete
 fill 3065 -60 -17 3065 -60 -17 minecraft:orange_stained_glass
-summon minecraft:text_display 3065.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-summon minecraft:text_display 3065.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"2번 체육관 · 전기 타입","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3065.5 -57.8 -16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3065.5 -52 16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"2번 체육관 · 전기 타입","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 3052 -55 -16 minecraft:light[level=15]
 setblock 3052 -55 -12 minecraft:light[level=15]
 setblock 3052 -55 -8 minecraft:light[level=15]

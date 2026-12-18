@@ -20,6 +20,8 @@ public class ServerData extends SavedData {
     public final Map<String, long[]> shopPrices = new HashMap<>();   // 4.11.0 운영자가 바꾼 상점 가격: 물품 id → {구매가, 판매가, 바꿀 때의 원래 구매가, 원래 판매가} (-1 = 원래대로 / 모름)
     public record Added(String cat, long buy, long sell, int badges) {}
     public final Map<String, Added> shopAdded = new java.util.LinkedHashMap<>();   // 4.18.0 운영자가 상점에 넣은 물품: 물품 id → 분류·가격
+    public final Map<String, Long> casinoPrices = new HashMap<>();   // 4.30.4 운영자가 바꾼 카지노 경품 값: 물품 id → 코인 (0 = 안 팜). 돈 상점 가격(shopPrices)과 따로
+    public final Map<String, Added> casinoAdded = new java.util.LinkedHashMap<>();   // 4.30.4 운영자가 카지노 경품 교환소에 넣은 물품 (buy = 코인, sell 0)
     public final Map<UUID, Integer> capFloor = new HashMap<>();     // 4.10.0 운영자가 올려 준 레벨 제한 (RCT 값보다 낮으면 이 값)
     /** 칭호용 기록: earned(번 돈) spent(상점에서 쓴 돈) pvp(플레이어 배틀 승) legend(전설 포획) title(고른 칭호) got(얻은 칭호 목록). */
     public final Map<UUID, CompoundTag> stats = new HashMap<>();
@@ -75,6 +77,13 @@ public class ServerData extends SavedData {
             CompoundTag t = added.getCompound(k);
             d.shopAdded.put(k, new Added(t.getString("cat"), t.getLong("buy"), t.getLong("sell"), t.getInt("badges")));
         }
+        CompoundTag cp = tag.getCompound("casinoPrices");
+        for (String k : cp.getAllKeys()) d.casinoPrices.put(k, cp.getLong(k));
+        CompoundTag ca = tag.getCompound("casinoAdded");
+        for (String k : ca.getAllKeys()) {
+            CompoundTag t = ca.getCompound(k);
+            d.casinoAdded.put(k, new Added(t.getString("cat"), t.getLong("buy"), 0, t.getInt("badges")));
+        }
         CompoundTag caps = tag.getCompound("capFloor");
         for (String k : caps.getAllKeys()) d.capFloor.put(UUID.fromString(k), caps.getInt(k));
         d.legendsOn = tag.getBoolean("legendsOn");
@@ -126,6 +135,12 @@ public class ServerData extends SavedData {
         CompoundTag added = new CompoundTag();
         shopAdded.forEach((k, a) -> { CompoundTag t = new CompoundTag(); t.putString("cat", a.cat()); t.putLong("buy", a.buy()); t.putLong("sell", a.sell()); t.putInt("badges", a.badges()); added.put(k, t); });
         tag.put("shopAdded", added);
+        CompoundTag cp = new CompoundTag();
+        casinoPrices.forEach(cp::putLong);
+        tag.put("casinoPrices", cp);
+        CompoundTag ca = new CompoundTag();
+        casinoAdded.forEach((k, a) -> { CompoundTag t = new CompoundTag(); t.putString("cat", a.cat()); t.putLong("buy", a.buy()); t.putInt("badges", a.badges()); ca.put(k, t); });
+        tag.put("casinoAdded", ca);
         CompoundTag caps = new CompoundTag();
         capFloor.forEach((k, v) -> caps.putInt(k.toString(), v));
         tag.put("capFloor", caps);

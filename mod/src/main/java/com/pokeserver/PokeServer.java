@@ -59,7 +59,7 @@ public class PokeServer implements ModInitializer {
     @Override
     public void onInitialize() {
         Reset.run();   // 월드를 열기 전에 (데이터팩·월드 로딩보다 먼저 실행됨)
-        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) PickTicket.init();   // 4.30.2 선택권 우클릭·채팅 도감번호
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cobblemon")) { PickTicket.init(); Casino.init(); }   // 4.30.2 선택권 우클릭·채팅 도감번호
         PayloadTypeRegistry.playS2C().register(Net.ClaimPopup.TYPE, Net.ClaimPopup.CODEC);
         PayloadTypeRegistry.playC2S().register(Net.ClaimConfirm.TYPE, Net.ClaimConfirm.CODEC);
         PayloadTypeRegistry.playS2C().register(Net.ShopOpen.TYPE, Net.ShopOpen.CODEC);
@@ -448,7 +448,7 @@ public class PokeServer implements ModInitializer {
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggestResource(net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet(), b))
                                 .then(Commands.argument("buy", LongArgumentType.longArg(0)).then(Commands.argument("sell", LongArgumentType.longArg(0))
                                 .then(Commands.argument("badges", IntegerArgumentType.integer(0, 9)).then(Commands.argument("category", StringArgumentType.greedyString())
-                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Shop.data.categories().stream().map(Shop.Category::name), b))
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Shop.data.categories().stream().filter(x -> !Shop.COIN.equals(x.shop())).map(Shop.Category::name), b))
                                         .executes(PokeServer::shopAdd)))))))
                         .then(Commands.literal("remove").then(Commands.argument("item", StringArgumentType.greedyString())
                                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(ServerData.get(c.getSource().getServer()).shopAdded.keySet(), b)).executes(c -> {
@@ -513,7 +513,26 @@ public class PokeServer implements ModInitializer {
                             d.setDirty();
                             c.getSource().sendSuccess(() -> Component.literal("블랙잭·더비 판돈: " + Casino.MIN_BET + "~" + n + "코인"), true);
                             return 1;
-                        }))))
+                        })))
+                        // 4.30.4 경품 교환소 편집: add 물품id 코인 배지 분류 · price 코인 물품id (0 = 안 팜) · remove 물품id · list
+                        .then(Commands.literal("shop")
+                                .then(Commands.literal("add").then(Commands.argument("item", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(
+                                                java.util.stream.Stream.of("pokeserver:shiny_ticket", "pokeserver:miracle"), net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet().stream().map(Object::toString)), b))
+                                        .then(Commands.argument("coins", LongArgumentType.longArg(1, 10_000_000)).then(Commands.argument("badges", IntegerArgumentType.integer(0, 9))
+                                        .then(Commands.argument("category", StringArgumentType.greedyString())
+                                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Shop.casinoCats(), b))
+                                                .executes(c -> Shop.casinoAdd(c.getSource(), net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "item").toString(),
+                                                        LongArgumentType.getLong(c, "coins"), IntegerArgumentType.getInteger(c, "badges"), StringArgumentType.getString(c, "category").trim())))))))
+                                .then(Commands.literal("price").then(Commands.argument("coins", LongArgumentType.longArg(0, 10_000_000))
+                                        .then(Commands.argument("item", StringArgumentType.greedyString())
+                                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Shop.casinoIds(c.getSource().getServer()), b))
+                                                .executes(c -> Shop.casinoPrice(c.getSource(), LongArgumentType.getLong(c, "coins"), StringArgumentType.getString(c, "item").trim())))))
+                                .then(Commands.literal("remove").then(Commands.argument("item", StringArgumentType.greedyString())
+                                        .suggests((c, b) -> { var d = ServerData.get(c.getSource().getServer()); return net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                java.util.stream.Stream.concat(d.casinoAdded.keySet().stream(), d.casinoPrices.keySet().stream()), b); })
+                                        .executes(c -> Shop.casinoRemove(c.getSource(), StringArgumentType.getString(c, "item").trim()))))
+                                .then(Commands.literal("list").executes(c -> Shop.casinoList(c.getSource())))))
                 // 4.29.3 미라클 교환 횟수는 운영자가 줌: /pokeserver miracle give 횟수 이름 (이름이 모두·all이면 서버에 온 모든 사람)
                 .then(Commands.literal("miracle").executes(c -> {
                     c.getSource().sendSuccess(() -> Component.literal("미라클 교환 횟수 주기: /pokeserver miracle give 횟수 이름 (빼려면 음수, 모두에게는 이름 대신 모두)"), false);
@@ -578,6 +597,7 @@ public class PokeServer implements ModInitializer {
         int badges = IntegerArgumentType.getInteger(c, "badges");
         String why = Shop.stack(item).isEmpty() ? "없는 아이템: " + item
                 : Shop.original(item) != null ? "이미 상점에 있는 물품이에요. 가격은 /pokeserver price buy|sell 로 바꿔 주세요."
+                : Shop.casinoCats().contains(cat) ? "카지노 경품은 /pokeserver casino shop add 로 넣어 주세요 (값이 코인)."
                 : Shop.data.categories().stream().noneMatch(x -> x.name().equals(cat)) ? "없는 분류: " + cat + " (탭으로 고르기)"
                 : buy == 0 && sell == 0 ? "구매가·판매가가 모두 0이면 상점에 보이지 않아요."
                 : !Shop.fair(buy, sell) ? "판매가가 구매가 이상이면 사서 되팔아 돈을 벌 수 있어요." : null;

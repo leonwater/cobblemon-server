@@ -256,8 +256,8 @@ fill 4429 -57 -14 4429 -57 14 minecraft:dark_oak_stairs[facing=east]
 fill 4412 -60 13 4418 -60 16 minecraft:quartz_block
 fill 4412 -59 16 4418 -59 16 minecraft:gold_block
 fill 4415 -60 -17 4415 -60 -17 minecraft:orange_stained_glass
-summon minecraft:text_display 4415.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-summon minecraft:text_display 4415.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"7세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4415.5 -57.8 -16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4415.5 -52 16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"7세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 4402 -55 -16 minecraft:light[level=15]
 setblock 4402 -55 -12 minecraft:light[level=15]
 setblock 4402 -55 -8 minecraft:light[level=15]
@@ -599,8 +599,8 @@ fill 4479 -57 -14 4479 -57 14 minecraft:dark_oak_stairs[facing=east]
 fill 4462 -60 13 4468 -60 16 minecraft:quartz_block
 fill 4462 -59 16 4468 -59 16 minecraft:gold_block
 fill 4465 -60 -17 4465 -60 -17 minecraft:orange_stained_glass
-summon minecraft:text_display 4465.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-summon minecraft:text_display 4465.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"8세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4465.5 -57.8 -16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4465.5 -52 16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"8세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 4452 -55 -16 minecraft:light[level=15]
 setblock 4452 -55 -12 minecraft:light[level=15]
 setblock 4452 -55 -8 minecraft:light[level=15]
@@ -942,8 +942,8 @@ fill 4529 -57 -14 4529 -57 14 minecraft:dark_oak_stairs[facing=east]
 fill 4512 -60 13 4518 -60 16 minecraft:quartz_block
 fill 4512 -59 16 4518 -59 16 minecraft:gold_block
 fill 4515 -60 -17 4515 -60 -17 minecraft:orange_stained_glass
-summon minecraft:text_display 4515.5 -57.8 -16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
-summon minecraft:text_display 4515.5 -52 16.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"9세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4515.5 -57.8 -16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 4515.5 -52 16.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.6f,1.6f,1.6f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"9세대 트레이너","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 4502 -55 -16 minecraft:light[level=15]
 setblock 4502 -55 -12 minecraft:light[level=15]
 setblock 4502 -55 -8 minecraft:light[level=15]
@@ -1251,7 +1251,7 @@ setblock 3545 -44 -43 minecraft:sea_lantern
 setblock 3545 -44 -27 minecraft:sea_lantern
 setblock 3548 -44 -43 minecraft:sea_lantern
 setblock 3548 -44 -27 minecraft:sea_lantern
-summon minecraft:text_display 3543.5 -55.8 -34.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 1번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
+summon minecraft:text_display 3543.5 -55.8 -34.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 1번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
 fill 3501 -60 -23 3549 -60 -3 minecraft:iron_block
 fill 3501 -44 -23 3549 -44 -3 minecraft:quartz_block
 setblock 3524 -60 -14 minecraft:black_concrete
@@ -1408,7 +1408,7 @@ setblock 3545 -44 -21 minecraft:sea_lantern
 setblock 3545 -44 -5 minecraft:sea_lantern
 setblock 3548 -44 -21 minecraft:sea_lantern
 setblock 3548 -44 -5 minecraft:sea_lantern
-summon minecraft:text_display 3543.5 -55.8 -12.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 2번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
+summon minecraft:text_display 3543.5 -55.8 -12.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 2번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
 fill 3501 -60 -1 3549 -60 19 minecraft:blackstone
 fill 3501 -44 -1 3549 -44 19 minecraft:quartz_block
 setblock 3524 -60 8 minecraft:black_concrete
@@ -1565,7 +1565,7 @@ setblock 3545 -44 1 minecraft:sea_lantern
 setblock 3545 -44 17 minecraft:sea_lantern
 setblock 3548 -44 1 minecraft:sea_lantern
 setblock 3548 -44 17 minecraft:sea_lantern
-summon minecraft:text_display 3543.5 -55.8 9.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 3번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
+summon minecraft:text_display 3543.5 -55.8 9.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 3번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
 fill 3501 -60 21 3549 -60 41 minecraft:purpur_block
 fill 3501 -44 21 3549 -44 41 minecraft:quartz_block
 setblock 3524 -60 30 minecraft:black_concrete
@@ -1722,7 +1722,7 @@ setblock 3545 -44 23 minecraft:sea_lantern
 setblock 3545 -44 39 minecraft:sea_lantern
 setblock 3548 -44 23 minecraft:sea_lantern
 setblock 3548 -44 39 minecraft:sea_lantern
-summon minecraft:text_display 3543.5 -55.8 31.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 4번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
+summon minecraft:text_display 3543.5 -55.8 31.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.2f,1.2f,1.2f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"사천왕 4번째 방","color":"light_purple","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n역대 최강 챔피언","color":"gray","bold":false}]}'}
 fill 3501 -60 43 3549 -60 63 minecraft:gold_block
 fill 3501 -44 43 3549 -44 63 minecraft:quartz_block
 setblock 3503 -44 45 minecraft:sea_lantern
@@ -1758,17 +1758,17 @@ setblock 3545 -44 61 minecraft:sea_lantern
 setblock 3548 -44 45 minecraft:sea_lantern
 setblock 3548 -44 61 minecraft:sea_lantern
 fill 3546 -59 45 3548 -57 61 minecraft:gold_block
-summon minecraft:text_display 3543.5 -56 53.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[2.0f,2.0f,2.0f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"명예의 전당","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n사천왕을 모두 이긴 트레이너","color":"gray","bold":false}]}'}
+summon minecraft:text_display 3543.5 -56 53.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[2.0f,2.0f,2.0f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"명예의 전당","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[{"text":"\\n사천왕을 모두 이긴 트레이너","color":"gray","bold":false}]}'}
 fill 3502 -60 47 3502 -60 49 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.5 48.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.0f,1.0f,1.0f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"◀ 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3502.5 -57.5 48.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[1.0f,1.0f,1.0f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"◀ 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 3502 -60 -35 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.8 -34.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3502.5 -57.8 -34.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 3502 -60 -13 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.8 -12.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3502.5 -57.8 -12.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 3502 -60 9 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.8 9.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3502.5 -57.8 9.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 setblock 3502 -60 31 minecraft:orange_stained_glass
-summon minecraft:text_display 3502.5 -57.8 31.5 {Tags:["poke.deco"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
+summon minecraft:text_display 3502.5 -57.8 31.5 {Tags:["poke.deco","poke.b33"],billboard:"center",shadow:1b,background:-1442840576,transformation:{scale:[0.7f,0.7f,0.7f],translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]},text:'{"text":"포기하고 나가기","color":"gold","bold":true,"font":"pokeserver:galmuri","extra":[""]}'}
 fill 3500 -43 -46 3550 -43 65 minecraft:purple_terracotta
 setblock 3502 -56 -44 minecraft:light[level=15]
 setblock 3502 -56 -40 minecraft:light[level=15]
