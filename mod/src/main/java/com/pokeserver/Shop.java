@@ -44,6 +44,7 @@ public final class Shop {
         if ("pokeserver:farm_deed".equals(id)) return Farms.deed();
         if ("pokeserver:shiny_ticket".equals(id)) return Casino.ticket();   // 4.30.0 카지노 경품
         if (Casino.bundle(id) > 0) return Casino.bundleStack(Casino.bundle(id));   // 4.30.0 환전소 코인 묶음
+        if (Casino.titleId(id) != null) return Casino.titleStack(Casino.titleId(id));   // 4.30.0 경품 교환소 칭호
         int hash = id.indexOf('#');
         ResourceLocation rl = ResourceLocation.tryParse(hash < 0 ? id : id.substring(0, hash));
         if (rl == null) return ItemStack.EMPTY;
@@ -106,6 +107,7 @@ public final class Shop {
     /** 판매할 때 이 아이템이 이 상품인가. 기술머신은 기술까지 같아야 함 (지진 기술머신 줄로 다른 기술머신을 못 팔게). */
     public static boolean matches(ItemStack have, String id) {
         if ("pokeserver:farm_deed".equals(id)) return Farms.isDeed(have);
+        if (Casino.titleId(id) != null) return false;   // 칭호는 물건이 아님
         if (have.isEmpty() || Farms.isDeed(have) || Casino.marked(have)) return false;   // 4.30.0 카지노 경품은 못 팖
         if ("pokeserver:shiny_ticket".equals(id)) return Casino.isTicket(have);
         if (Casino.isTicket(have)) return false;
@@ -116,6 +118,7 @@ public final class Shop {
 
     /** 플레이어 주 인벤토리(입고 있는 장비 제외)에 몇 개 있나. */
     public static int count(net.minecraft.world.entity.player.Player p, String id) {
+        if (Casino.bundle(id) > 0) return (int) Math.min(Integer.MAX_VALUE, Casino.coinCount(p) / Casino.bundle(id));   // 4.30.0 코인 되팔기: 묶음 몇 개어치
         int n = 0;
         for (ItemStack s : p.getInventory().items) if (matches(s, id)) n += s.getCount();
         return n;
@@ -236,18 +239,30 @@ public final class Shop {
             for (int k = 0; k < qty; k++) total += isDeedEntry(e) ? deedPrice(p, e.buy(), k) : e.buy();
             boolean coin = coin(p);
             long bundle = Casino.bundle(e.item());
+            String title = Casino.titleId(e.item());
+            if (title != null && Titles.stat(p).getLong("casino_buy_" + title) > 0) {   // 4.30.0 칭호는 한 번만
+                msg(p, "이미 가진 칭호예요.", ChatFormatting.RED);
+                return;
+            }
+            if (title != null) total = e.buy();   // 수량을 골라도 하나만
             if (coin ? !Casino.takeCoins(p, total) : !Money.take(p, total)) {
                 msg(p, coin ? "코인이 부족합니다." : "잔액이 부족합니다.", ChatFormatting.RED);
             } else if (bundle > 0) {   // 4.30.0 환전: 코인은 코인 케이스 → 인벤토리로 (자리가 없으면 돈을 돌려줌)
-                if (Casino.giveCoins(p, bundle * qty)) {
-                    Titles.add(p, "spent", total);
+                if (Casino.giveCoins(p, bundle * qty)) {   // "쓴 돈" 칭호엔 안 셈 (환전을 오가며 칭호를 못 얻게)
                     msg(p, "카지노 코인 " + bundle * qty + "개 환전 (-" + Money.fmt(total) + ")", ChatFormatting.GREEN);
                     PokeServer.LOG.info("카지노 환전: {} 코인 {}개 ({})", p.getGameProfile().getName(), bundle * qty, Money.fmt(total));
                 } else {
                     Money.add(p.server, p.getUUID(), total);
                     msg(p, "코인을 넣을 자리가 없어요. 인벤토리를 비우거나 코인 케이스를 가져오세요.", ChatFormatting.RED);
                 }
+            } else if (title != null) {   // 4.30.0 칭호: 물건 없이 바로 생김 (Titles.check가 알림)
+                Titles.add(p, "casino_buy_" + title, 1);
+                Titles.add(p, "casino_prize", total);
+                ServerData.get(p.server).setDirty();
+                msg(p, "칭호를 샀어요! G 메뉴 → 칭호에서 고르세요 (-" + total + "코인)", ChatFormatting.GREEN);
+                PokeServer.LOG.info("카지노 경품: {} 칭호 {} ({}코인)", p.getGameProfile().getName(), title, total);
             } else if (coin) {   // 4.30.0 경품: 코인으로 삼, 산 물건엔 표시 (상점에 못 팖)
+                Titles.add(p, "casino_prize", total);   // 나옹의 VVIP
                 for (int left = qty; left > 0; left -= proto.getMaxStackSize())
                     p.getInventory().placeItemBackInInventory(Casino.mark(proto.copyWithCount(Math.min(left, proto.getMaxStackSize()))));
                 msg(p, proto.getHoverName().getString() + " " + qty + "개 교환 (-" + total + "코인)", ChatFormatting.GREEN);
@@ -269,8 +284,15 @@ public final class Shop {
         } else {
             if (e.sell() <= 0) return;
             int n = Math.min(qty, count(p, e.item()));
+            long bundle = Casino.bundle(e.item());
             if (n == 0) {
-                msg(p, "판매할 아이템이 없습니다.", ChatFormatting.RED);
+                msg(p, bundle > 0 ? "코인이 모자라요." : "판매할 아이템이 없습니다.", ChatFormatting.RED);
+            } else if (bundle > 0) {   // 4.30.0 코인 → 돈 (코인 케이스 안 코인도 씀). "번 돈" 칭호엔 안 셈
+                if (Casino.takeCoins(p, bundle * n)) {
+                    Money.add(p.server, p.getUUID(), e.sell() * n);
+                    msg(p, "코인 " + bundle * n + "개 → " + Money.fmt(e.sell() * n), ChatFormatting.GREEN);
+                    PokeServer.LOG.info("카지노 되팔기: {} 코인 {}개 ({})", p.getGameProfile().getName(), bundle * n, Money.fmt(e.sell() * n));
+                }
             } else {
                 int left = n;
                 for (ItemStack s : p.getInventory().items) {

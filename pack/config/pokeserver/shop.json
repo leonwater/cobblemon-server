@@ -7894,17 +7894,17 @@
         {
           "item": "pokeserver:coins#10",
           "buy": 1000,
-          "sell": 0
+          "sell": 800
         },
         {
           "item": "pokeserver:coins#100",
           "buy": 10000,
-          "sell": 0
+          "sell": 8000
         },
         {
           "item": "pokeserver:coins#1000",
           "buy": 100000,
-          "sell": 0
+          "sell": 80000
         },
         {
           "item": "cobblemonminigames:arcade_coin_case",
@@ -7921,6 +7921,21 @@
         {
           "item": "pokeserver:shiny_ticket",
           "buy": 5000,
+          "sell": 0
+        },
+        {
+          "item": "pokeserver:title#casino_coin",
+          "buy": 10000,
+          "sell": 0
+        },
+        {
+          "item": "pokeserver:title#casino_high",
+          "buy": 50000,
+          "sell": 0
+        },
+        {
+          "item": "pokeserver:title#casino_owner",
+          "buy": 200000,
           "sell": 0
         },
         {
@@ -7956,6 +7971,294 @@
         {
           "item": "cobblemon:rare_candy",
           "buy": 150,
+          "sell": 0,
+          "badges": 6
+        }
+      ]
+    },
+    {
+      "name": "볼 경품",
+      "icon": "cobblemon:ancient_ultra_ball",
+      "shop": "prize",
+      "items": [
+        {
+          "item": "cobblemon:ancient_poke_ball",
+          "buy": 3,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:ancient_great_ball",
+          "buy": 6,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:ancient_ultra_ball",
+          "buy": 10,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:ancient_heavy_ball",
+          "buy": 8,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:ancient_leaden_ball",
+          "buy": 12,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:ancient_gigaton_ball",
+          "buy": 16,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:ancient_feather_ball",
+          "buy": 8,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:ancient_wing_ball",
+          "buy": 12,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:ancient_jet_ball",
+          "buy": 16,
+          "sell": 0
+        },
+        {
+          "item": "cobblemon:beast_ball",
+          "buy": 500,
+          "sell": 0,
+          "badges": 6
+        }
+      ]
+    },
+    {
+      "name": "배틀 도구 경품",
+      "icon": "cobblemon:life_orb",
+      "shop": "prize",
+      "items": [
+        {
+          "item": "cobblemon:leftovers",
+          "buy": 120,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:rocky_helmet",
+          "buy": 120,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:focus_sash",
+          "buy": 120,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:eviolite",
+          "buy": 120,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:assault_vest",
+          "buy": 120,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:heavy_duty_boots",
+          "buy": 120,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:weakness_policy",
+          "buy": 120,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:air_balloon",
+          "buy": 120,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:choice_band",
+          "buy": 200,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:choice_specs",
+          "buy": 200,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:choice_scarf",
+          "buy": 200,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:life_orb",
+          "buy": 200,
+          "sell": 0,
+          "badges": 6
+        }
+      ]
+    },
+    {
+      "name": "육성 경품",
+      "icon": "cobblemon:adamant_mint",
+      "shop": "prize",
+      "items": [
+        {
+          "item": "cobblemon:exp_candy_l",
+          "buy": 24,
+          "sell": 0,
+          "badges": 3
+        },
+        {
+          "item": "cobblemon:link_cable",
+          "buy": 40,
+          "sell": 0,
+          "badges": 4
+        },
+        {
+          "item": "cobblemon:exp_candy_xl",
+          "buy": 48,
+          "sell": 0,
+          "badges": 5
+        },
+        {
+          "item": "cobblemon:lonely_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:adamant_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:naughty_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:brave_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:bold_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:impish_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:lax_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:relaxed_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:modest_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:mild_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:rash_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:quiet_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:calm_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:gentle_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:careful_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:sassy_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:timid_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:hasty_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:jolly_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:naive_mint",
+          "buy": 160,
+          "sell": 0,
+          "badges": 6
+        },
+        {
+          "item": "cobblemon:serious_mint",
+          "buy": 160,
           "sell": 0,
           "badges": 6
         }

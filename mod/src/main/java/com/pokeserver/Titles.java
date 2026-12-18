@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 public final class Titles {
     private Titles() {}
 
-    /** group: 고르기 창에서 같은 줄로 묶는 갈래 (0 숨기기·운영자, 1 리그, 2 대결, 3 도감, 4 포획, 5 야생·육성, 6 배틀 기믹, 7 돈, 8 농장, 9 꾸준함).
+    /** group: 고르기 창에서 같은 줄로 묶는 갈래 (0 숨기기·운영자, 1 리그, 2 대결, 3 도감, 4 포획, 5 야생·육성, 6 배틀 기믹, 7 돈, 8 농장, 9 꾸준함, 10 카지노).
      *  rank: 우선순위 (작을수록 높음, 안 고르면 이것이 붙음). need: 조건 값이 이 이상이면 얻음. announce: 얻으면 서버 전체 공지. */
     record Title(String id, int group, int rank, String name, String color, String hint, ToLongFunction<ServerPlayer> value, long need, boolean announce) {
         boolean has(ServerPlayer p) { return value.applyAsLong(p) >= need; }
@@ -97,7 +97,26 @@ public final class Titles {
             new Title("landlord", 8, 31, "텃밭 농부", "§a", "여러 칸 땅을 가꾸는 농부", Titles::plots, 3, false),
             new Title("harvest", 8, 30, "나무열매 명인", "§2", "부지런히 거둔 농부", stat("harvest"), 1000, false),
             // 꾸준함
-            new Title("hours", 9, 32, "오랜 파트너", "§b", "오랜 시간 함께한 트레이너", Titles::hours, 100, false));
+            new Title("hours", 9, 32, "오랜 파트너", "§b", "오랜 시간 함께한 트레이너", Titles::hours, 100, false),
+            // 4.30.0 카지노 (기록은 Casino.onBet·onWin·Shop 경품 교환소, 산 칭호는 casino_buy_<id>)
+            new Title("casino_play", 10, 45, "게임코너의 단골", "§a", "게임코너를 자주 찾는 손님", stat("casino_play"), 50, false),
+            new Title("casino_jackpot", 10, 40, "황금빛 잭팟", "§6", "슬롯이나 룰렛에서 최고 배당을 맞힌 행운아", stat("casino_jackpot"), 1, true),
+            new Title("casino_flip", 10, 41, "지뢰를 피하는 자", "§b", "찌리리공 뒤집기 끝 단계를 이긴 트레이너", stat("casino_flip"), 1, false),
+            new Title("casino_longshot", 10, 42, "역배의 신", "§d", "아무도 안 믿던 경주 포켓몬에 걸어 이긴 사람", stat("casino_longshot"), 1, true),
+            new Title("casino_broke", 10, 47, "빈털터리", "§7", "가진 코인을 한 번에 몽땅 건 사람", stat("casino_broke"), 1, false),
+            new Title("casino_vvip", 10, 39, "나옹의 VVIP", "§e", "경품 교환소의 최고 손님", stat("casino_prize"), 100_000, true),
+            new Title("casino_boss", 10, 23, "로켓단 간부", "§4", "카지노 칭호를 여럿 모은 큰손", Titles::casinoTitles, 4, true),
+            new Title("casino_coin", 10, 46, "코인 수집가", "§e", "경품 교환소에서 살 수 있는 칭호", stat("casino_buy_casino_coin"), 1, false),
+            new Title("casino_high", 10, 44, "하이롤러", "§6", "경품 교환소에서 살 수 있는 칭호", stat("casino_buy_casino_high"), 1, false),
+            new Title("casino_owner", 10, 38, "게임코너 오너", "§d", "경품 교환소에서 살 수 있는 칭호", stat("casino_buy_casino_owner"), 1, true));
+
+    /** 로켓단 간부: 사지 않고 얻는 카지노 칭호 6개 중 몇 개 가졌나. */
+    static long casinoTitles(ServerPlayer p) {
+        long n = 0;
+        for (String k : new String[]{"casino_play", "casino_jackpot", "casino_flip", "casino_longshot", "casino_broke", "casino_vvip"})
+            for (Title t : ALL) if (t.id().equals(k) && t.has(p)) n++;
+        return n;
+    }
 
     /** 우선순위 순 (shown()이 앞에서부터 찾음). */
     static final List<Title> BY_RANK = ALL.stream().sorted(java.util.Comparator.comparingInt(Title::rank)).toList();

@@ -10,7 +10,7 @@ hash = "277b29bc0e40a8979ebd2635a52ff488d970b34fa299240b9dfd6792456cff1d"
 
 [[files]]
 file = "config/cobblemonminigames/config.yml"
-hash = "847163f6a6ecc2b3244711bc6884f82d319643378c27f798c4f336e4fec24e85"
+hash = "409b643772d6742efe3110077a623cde1ae5875c08587aa2d8d2512d2ca810ef"
 
 [[files]]
 file = "config/cobblemonminigames/shop/cobblemon.yml"
@@ -50,7 +50,7 @@ hash = "a344cbc4e4e69b4c507e5e616dd95d9414263eb1958c79d4d9c12629c63ef8fe"
 
 [[files]]
 file = "config/pokeserver/shop.json"
-hash = "ae5557b4c5a5e0ce03fd7d44e3d3814289b3562fb2efb576761fb6c130dc9f7a"
+hash = "b90cd73f119425279ba7de987bcf7663774b84f1dca843af63bb2b4ca233d51c"
 
 [[files]]
 file = "config/rctmod-server.toml"
@@ -142,7 +142,7 @@ metafile = true
 
 [[files]]
 file = "mods/pokeserver-4.30.0.jar"
-hash = "9092b79b54fe4c4fcc823e7b9829a799580c306913c32393e92da0aa977b6507"
+hash = "04a42be182090adf215a7d7139e697442e2bf953e2927cbfd288198d95f9c244"
 
 [[files]]
 file = "mods/pokeserver-assets-1.2.0.jar"

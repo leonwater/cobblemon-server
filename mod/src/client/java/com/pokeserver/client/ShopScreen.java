@@ -44,6 +44,7 @@ public class ShopScreen extends Screen {
         if (category >= data.categories().size()) category = 0;
         ShopScreen.balance = balance;
         coin = !data.categories().isEmpty() && data.categories().stream().allMatch(c -> com.pokeserver.Shop.COIN.equals(c.shop()));
+        if (coin) sell = false;   // 경품 교환소엔 팔 것이 없음 (환전소에서 고른 판매 탭이 남지 않게)
     }
 
     /** 4.30.0 카지노 경품 교환소: 값과 잔액이 원 대신 아케이드 코인. */

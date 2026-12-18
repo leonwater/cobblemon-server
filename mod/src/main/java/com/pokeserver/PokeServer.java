@@ -498,10 +498,21 @@ public class PokeServer implements ModInitializer {
                         }))))
                 // 4.30.0 카지노 열기·닫기 (G 메뉴 → 워프 → 카지노). 닫으면 안에 있던 사람은 광장으로
                 .then(Commands.literal("casino").executes(c -> {
-                    c.getSource().sendSuccess(() -> Component.literal("카지노 지금 " + (ServerData.get(c.getSource().getServer()).casinoOpen ? "열림" : "닫힘") + " · /pokeserver casino open (열기) · close (닫기)"), false);
+                    var d = ServerData.get(c.getSource().getServer());
+                    c.getSource().sendSuccess(() -> Component.literal("카지노 지금 " + (d.casinoOpen ? "열림" : "닫힘") + " · 블랙잭·더비 판돈 " + Casino.MIN_BET + "~" + d.casinoMaxBet
+                            + "코인 · /pokeserver casino open (열기) · close (닫기) · maxbet 코인 (판돈 상한)"), false);
                     return 1;
                 }).then(Commands.literal("open").executes(c -> Casino.set(c.getSource(), true)))
-                        .then(Commands.literal("close").executes(c -> Casino.set(c.getSource(), false))))
+                        .then(Commands.literal("close").executes(c -> Casino.set(c.getSource(), false)))
+                        // 4.30.0 블랙잭·더비 한 번에 거는 코인 상한 (최소는 모드가 정한 10코인)
+                        .then(Commands.literal("maxbet").then(Commands.argument("coins", LongArgumentType.longArg(Casino.MIN_BET, 1_000_000)).executes(c -> {
+                            long n = LongArgumentType.getLong(c, "coins");
+                            var d = ServerData.get(c.getSource().getServer());
+                            d.casinoMaxBet = n;
+                            d.setDirty();
+                            c.getSource().sendSuccess(() -> Component.literal("블랙잭·더비 판돈: " + Casino.MIN_BET + "~" + n + "코인"), true);
+                            return 1;
+                        }))))
                 // 4.29.3 미라클 교환 횟수는 운영자가 줌: /pokeserver miracle give 횟수 이름 (이름이 모두·all이면 서버에 온 모든 사람)
                 .then(Commands.literal("miracle").executes(c -> {
                     c.getSource().sendSuccess(() -> Component.literal("미라클 교환 횟수 주기: /pokeserver miracle give 횟수 이름 (빼려면 음수, 모두에게는 이름 대신 모두)"), false);

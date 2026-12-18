@@ -20,8 +20,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 
 /** 4.30.0 카지노 (마을 차원의 닫힌 건물, tools/build_world.py CASINO): G 메뉴 → 카지노, 운영자가 열고 닫음.
- *  게임은 Cobblemon MiniGames 모드(아케이드 코인)로 하고, 코인은 환전소에서 돈으로만 삼 (되팔기 없음). 경품 교환소는 코인으로 삼. */
-final class Casino {
+ *  게임은 Cobblemon MiniGames 모드(아케이드 코인)로 하고, 코인은 환전소에서 돈으로 사고 되팖 (되팔 땐 조금 싸게). 경품 교환소는 코인으로 삼.
+ *  게임 판돈·상금은 mixin/CasinoCoinMixin → onBet·onWin (판돈 상한, 상금 상한, 카지노 칭호 기록). */
+public final class Casino {
     private Casino() {}
 
     /** 건물 칸 (tools/build_world.py CASINO와 같게). */
@@ -83,6 +84,97 @@ final class Casino {
     /** 코인 주기: 코인 케이스 → 인벤토리 순 (모드가 넣을 자리가 모자라면 아무것도 안 넣고 false). */
     static boolean giveCoins(ServerPlayer p, long n) {
         try { return eco() && give.invoke(eco, p, n).toString().equals("SUCCESS"); } catch (ReflectiveOperationException ex) { return false; }
+    }
+
+    /** 손에 든 코인 + 코인 케이스 안 코인 (클라이언트도 씀: 환전소 판매 탭의 "보유 N개"). MiniGames CoinEconomy와 같은 칸을 셈. */
+    static long coinCount(net.minecraft.world.entity.player.Player p) {
+        long n = 0;
+        var inv = p.getInventory();
+        for (var list : java.util.List.of(inv.items, inv.offhand))
+            for (ItemStack s : list) {
+                String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
+                if (id.equals("cobblemonminigames:arcade_coin")) n += s.getCount();
+                else if (id.equals("cobblemonminigames:arcade_coin_case")) n += s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("ArcadeCoins");
+            }
+        return n;
+    }
+
+    // ── 게임 판돈·상금 (CasinoCoinMixin이 MiniGames CoinEconomy.consumeArcadeCoins·giveArcadeCoins 앞에서 부름) ──
+    /** 플레이어가 판돈을 고르는 게임 (블랙잭·더비): 한 번에 거는 코인 상한. 나머지 게임은 config.yml의 정해진 값. */
+    static final long MIN_BET = 10;   // 두 게임 모두 10코인 단위 (모드 고정)
+    static long maxBet(net.minecraft.server.MinecraftServer s) { return ServerData.get(s).casinoMaxBet; }
+    private static final Map<String, Long> LAST_BET = new HashMap<>();   // "uuid/게임" → 마지막으로 건 코인 (상금 배율 계산)
+    private static final Map<String, Long> LAST_PLAY = new HashMap<>();  // "uuid/게임" → 마지막으로 판수를 센 시각 (슬롯 3코인 등은 한 판)
+
+    /** 지금 코인을 쓰는 게임 이름 (MiniGames games 패키지 이름: slotmachine, blackjack, derby, roulette, voltorbflip …), 게임이 아니면 null (우리 상점 등). */
+    static String game() {
+        return StackWalker.getInstance().walk(fs -> fs.map(f -> f.getClassName())
+                .filter(c -> c.startsWith("com.barto.cobblemonminigames.games.")).findFirst()
+                .map(c -> c.substring("com.barto.cobblemonminigames.games.".length()).split("\\.")[0]).orElse(null));
+    }
+
+    /** 게임이 코인을 걷기 직전. false면 걷지 않음 (게임이 "NO COINS"로 처리). */
+    public static boolean onBet(ServerPlayer p, long amount) {
+        String g = game();
+        if (g == null || amount <= 0) return true;
+        if ((g.equals("blackjack") || g.equals("derby")) && amount > maxBet(p.server)) {
+            p.displayClientMessage(Component.literal("한 번에 최대 " + maxBet(p.server) + "코인까지 걸 수 있어요.").withStyle(ChatFormatting.RED), true);
+            return false;
+        }
+        long before = coins(p);
+        if (before < amount) return true;   // 어차피 모자라 실패
+        String k = p.getUUID() + "/" + g;
+        LAST_BET.put(k, amount);
+        long now = System.currentTimeMillis();
+        if (now - LAST_PLAY.getOrDefault(k, 0L) > 3000) Titles.add(p, "casino_play", 1);
+        LAST_PLAY.put(k, now);
+        if (before >= 100 && before == amount) Titles.add(p, "casino_broke", 1);   // 100코인 넘게 가진 채 전부를 한 번에 검 (잔액 0)
+        return true;
+    }
+
+    /** 게임이 상금을 주기 직전: 고친 상금을 돌려줌. 더비 잉어킹(원래 999,999,999코인)은 건 코인의 10배까지. */
+    public static long onWin(ServerPlayer p, long amount) {
+        String g = game();
+        if (g == null || amount <= 0) return amount;
+        long bet = LAST_BET.getOrDefault(p.getUUID() + "/" + g, 0L);
+        if (g.equals("derby")) {
+            amount = Math.min(amount, Math.max(bet, MIN_BET) * 10);
+            if (bet > 0 && amount >= bet * 5) Titles.add(p, "casino_longshot", 1);
+        }
+        if (g.equals("slotmachine") && amount >= 300 || g.equals("roulette") && bet > 0 && amount >= bet * 12) Titles.add(p, "casino_jackpot", 1);   // 슬롯 7·7·7 = 300, 룰렛 12배
+        if (g.equals("voltorbflip") && voltorbTop(p)) Titles.add(p, "casino_flip", 1);
+        if (amount >= 10000) PokeServer.LOG.info("카지노 큰 상금: {} {} {}코인 (건 코인 {})", p.getGameProfile().getName(), g, amount, bet);
+        return amount;
+    }
+
+    /** 찌리리공 뒤집기 최고 단계(8)를 이겼나 (모드 세션을 리플렉션으로 봄, 실패하면 false). */
+    private static boolean voltorbTop(ServerPlayer p) {
+        try {
+            Class<?> c = Class.forName("com.barto.cobblemonminigames.games.voltorbflip.VoltorbFlipController");
+            Object session = c.getMethod("getSession$cobblemonminigames_common", ServerPlayer.class).invoke(c.getField("INSTANCE").get(null), p);
+            Object game = session.getClass().getMethod("getGame").invoke(session);
+            return (int) game.getClass().getMethod("getLevel").invoke(game) >= 8 && game.getClass().getMethod("getOutcome").invoke(game).toString().equals("WON");
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            return false;
+        }
+    }
+
+    // ── 경품 교환소 칭호: "pokeserver:title#casino_high" (사면 stats casino_buy_<id> = 1 → Titles가 그 칭호를 줌) ──
+    static final Map<String, String[]> SHOP_TITLES = Map.of(
+            "casino_coin", new String[]{"코인 수집가", "§e"}, "casino_high", new String[]{"하이롤러", "§6"}, "casino_owner", new String[]{"게임코너 오너", "§d"});
+
+    static String titleId(String id) {
+        return id.startsWith("pokeserver:title#") ? id.substring("pokeserver:title#".length()) : null;
+    }
+
+    static ItemStack titleStack(String t) {
+        String[] n = SHOP_TITLES.get(t);
+        if (n == null) return ItemStack.EMPTY;
+        ItemStack st = new ItemStack(Items.NAME_TAG);
+        st.set(DataComponents.CUSTOM_NAME, Component.literal(n[1] + "[" + n[0] + "]").withStyle(s -> s.withItalic(false)));
+        st.set(DataComponents.LORE, new net.minecraft.world.item.component.ItemLore(java.util.List.of(
+                Component.literal("칭호: 사면 바로 생겨요 (G 메뉴 → 칭호)").withStyle(s -> s.withItalic(false).withColor(ChatFormatting.GRAY)))));
+        return st;
     }
 
     /** 환전소 상품 "pokeserver:coins#100" → 코인 100개 묶음 (0이면 코인 묶음이 아님). */
