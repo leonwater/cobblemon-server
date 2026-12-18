@@ -7920,7 +7920,7 @@
       "items": [
         {
           "item": "pokeserver:shiny_ticket",
-          "buy": 5000,
+          "buy": 6000,
           "sell": 0
         },
         {
@@ -7940,37 +7940,37 @@
         },
         {
           "item": "cobblemon:master_ball",
-          "buy": 30000,
+          "buy": 36000,
           "sell": 0,
           "badges": 9
         },
         {
           "item": "obc:bottle_cap_gold",
-          "buy": 1600,
+          "buy": 1920,
           "sell": 0,
           "badges": 8
         },
         {
           "item": "obc:bottle_cap",
-          "buy": 100,
+          "buy": 120,
           "sell": 0,
           "badges": 8
         },
         {
           "item": "cobblemon:ability_patch",
-          "buy": 500,
+          "buy": 600,
           "sell": 0,
           "badges": 8
         },
         {
           "item": "cobblemon:ability_capsule",
-          "buy": 100,
+          "buy": 120,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:rare_candy",
-          "buy": 120,
+          "buy": 144,
           "sell": 0,
           "badges": 6
         }
@@ -7983,52 +7983,52 @@
       "items": [
         {
           "item": "cobblemon:ancient_poke_ball",
-          "buy": 3,
+          "buy": 4,
           "sell": 0
         },
         {
           "item": "cobblemon:ancient_great_ball",
-          "buy": 6,
+          "buy": 8,
           "sell": 0
         },
         {
           "item": "cobblemon:ancient_ultra_ball",
-          "buy": 10,
+          "buy": 12,
           "sell": 0
         },
         {
           "item": "cobblemon:ancient_heavy_ball",
-          "buy": 8,
+          "buy": 10,
           "sell": 0
         },
         {
           "item": "cobblemon:ancient_leaden_ball",
-          "buy": 12,
+          "buy": 15,
           "sell": 0
         },
         {
           "item": "cobblemon:ancient_gigaton_ball",
-          "buy": 16,
+          "buy": 20,
           "sell": 0
         },
         {
           "item": "cobblemon:ancient_feather_ball",
-          "buy": 8,
+          "buy": 10,
           "sell": 0
         },
         {
           "item": "cobblemon:ancient_wing_ball",
-          "buy": 12,
+          "buy": 15,
           "sell": 0
         },
         {
           "item": "cobblemon:ancient_jet_ball",
-          "buy": 16,
+          "buy": 20,
           "sell": 0
         },
         {
           "item": "cobblemon:beast_ball",
-          "buy": 100,
+          "buy": 120,
           "sell": 0,
           "badges": 6
         }
@@ -8041,73 +8041,73 @@
       "items": [
         {
           "item": "cobblemon:leftovers",
-          "buy": 150,
+          "buy": 180,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:rocky_helmet",
-          "buy": 150,
+          "buy": 180,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:focus_sash",
-          "buy": 150,
+          "buy": 180,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:eviolite",
-          "buy": 150,
+          "buy": 180,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:assault_vest",
-          "buy": 150,
+          "buy": 180,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:heavy_duty_boots",
-          "buy": 150,
+          "buy": 180,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:weakness_policy",
-          "buy": 150,
+          "buy": 180,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:air_balloon",
-          "buy": 150,
+          "buy": 180,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:choice_band",
-          "buy": 250,
+          "buy": 300,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:choice_specs",
-          "buy": 250,
+          "buy": 300,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:choice_scarf",
-          "buy": 250,
+          "buy": 300,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:life_orb",
-          "buy": 250,
+          "buy": 300,
           "sell": 0,
           "badges": 6
         }
@@ -8120,145 +8120,145 @@
       "items": [
         {
           "item": "cobblemon:exp_candy_l",
-          "buy": 30,
+          "buy": 36,
           "sell": 0,
           "badges": 3
         },
         {
           "item": "cobblemon:link_cable",
-          "buy": 50,
+          "buy": 60,
           "sell": 0,
           "badges": 4
         },
         {
           "item": "cobblemon:exp_candy_xl",
-          "buy": 60,
+          "buy": 72,
           "sell": 0,
           "badges": 5
         },
         {
           "item": "cobblemon:lonely_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:adamant_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:naughty_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:brave_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:bold_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:impish_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:lax_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:relaxed_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:modest_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:mild_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:rash_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:quiet_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:calm_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:gentle_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:careful_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:sassy_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:timid_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:hasty_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:jolly_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:naive_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         },
         {
           "item": "cobblemon:serious_mint",
-          "buy": 200,
+          "buy": 240,
           "sell": 0,
           "badges": 6
         }

@@ -50,7 +50,7 @@ hash = "a344cbc4e4e69b4c507e5e616dd95d9414263eb1958c79d4d9c12629c63ef8fe"
 
 [[files]]
 file = "config/pokeserver/shop.json"
-hash = "9a20f725159abb1f555951fd28d25aadf3518a0711725dfc43ee57ba1a14f35b"
+hash = "72dcbf2cbc6bb4a0b64dab28f8a781799ad108f19822d5595bca741933fb96da"
 
 [[files]]
 file = "config/rctmod-server.toml"

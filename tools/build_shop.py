@@ -519,6 +519,7 @@ def check(cats):
 # 4.30.0 카지노 (Shop.java: shop "casino" = 환전소(돈), "prize" = 경품 교환소(아케이드 코인, 팔기 없음, 산 물건은 상점에 못 팖))
 COIN = 100        # 코인 1개 = 100원 (환전소에서 삼)
 SELL_COIN = 80    # 4.30.0 코인을 돈으로 되팔 때 1코인 값
+MARKUP = 120      # 4.30.2 카지노 경품은 일반 상점(1코인 = 100원으로 쳐서)보다 20% 비싸게
 MG = 'cobblemonminigames:'
 
 
@@ -530,7 +531,7 @@ def casino(cats):
         {'item': MG + 'arcade_coin_case', 'buy': 5000, 'sell': 0}]   # 코인 케이스: 게임 상금이 먼저 들어가고 인벤토리 칸을 안 씀
     rare = [{'item': 'pokeserver:shiny_ticket', 'buy': 5000, 'sell': 0},                         # 이로치 변경권 = 50만 원어치
             {'item': C + 'master_ball', 'buy': 30000, 'sell': 0, 'badges': 9},
-            # 4.30.2 돈 상점에 있는 것은 돈 상점 값과 같게 (1코인 = 100원)
+            # 아래 값은 돈 상점 값(1코인 = 100원) 기준, 마지막에 MARKUP만큼 비싸게
             {'item': 'obc:bottle_cap_gold', 'buy': 1600, 'sell': 0, 'badges': 8},
             {'item': 'obc:bottle_cap', 'buy': 100, 'sell': 0, 'badges': 8},   # 은왕관: 능력치 왕관(4만 원)의 재료라 그보다 싸게
             {'item': C + 'ability_patch', 'buy': 500, 'sell': 0, 'badges': 8},
@@ -543,7 +544,7 @@ def casino(cats):
     balls = [{'item': C + 'ancient_' + n + '_ball', 'buy': c, 'sell': 0} for n, c in (
         ('poke', 3), ('great', 6), ('ultra', 10), ('heavy', 8), ('leaden', 12), ('gigaton', 16), ('feather', 8), ('wing', 12), ('jet', 16))]
     balls.append({'item': C + 'beast_ball', 'buy': 100, 'sell': 0, 'badges': 6})   # 4.30.2 울트라비스트가 거의 없어 모으는 용도
-    # 배틀 도구·육성 도구: 일반 상점 값 그대로 코인으로 (4.30.2 80% → 100%: 돈 → 코인 → 경품으로 20% 싸게 사는 길을 막음, 배지 조건은 같음)
+    # 배틀 도구·육성 도구: 일반 상점 값 기준 (4.30.2 80% → 120%: 돈 → 코인 → 경품으로 싸게 사는 길을 막고 카지노가 더 비싸게, 배지 조건은 같음)
     def coin(x): return {'item': x['item'], 'buy': max(1, x['buy'] // COIN), 'sell': 0, **({'badges': x['badges']} if x.get('badges') else {})}
     battle = [coin(x) for x in by['도구'] if x['item'].split(':')[1] in (
         'choice_band', 'choice_scarf', 'choice_specs', 'heavy_duty_boots', 'life_orb', 'focus_sash', 'air_balloon', 'leftovers',
@@ -551,7 +552,9 @@ def casino(cats):
     grow = [coin(x) for x in by['성장'] if x['item'].split(':')[1] in ('exp_candy_l', 'exp_candy_xl', 'link_cable')]
     grow += [coin(x) for x in by['능력치'] if x['item'].endswith('_mint')]
     assert len(battle) == 12 and len(grow) > 3, (len(battle), len(grow))
-    tm = [{'item': x['item'], 'buy': 150, 'sell': 0} for x in tms]   # 기술머신 전부 늘 (돈 상점은 하루 10개만 10,000원)
+    for x in [y for y in rare if '#casino_' not in y['item']] + balls + battle + grow:   # 4.30.2 칭호(이미 비쌈)만 빼고 모두 일반 상점보다 비싸게
+        x['buy'] = -(-x['buy'] * MARKUP // 100)
+    tm = [{'item': x['item'], 'buy': 150, 'sell': 0} for x in tms]   # 기술머신 전부 늘 (돈 상점은 하루 10개만 10,000원 → 50% 비쌈)
     return [{'name': '환전', 'icon': MG + 'arcade_coin', 'shop': 'casino', 'items': ex},
             {'name': '희귀 경품', 'icon': 'pokeserver:shiny_ticket', 'shop': 'prize', 'items': rare},
             {'name': '볼 경품', 'icon': C + 'ancient_ultra_ball', 'shop': 'prize', 'items': balls},
