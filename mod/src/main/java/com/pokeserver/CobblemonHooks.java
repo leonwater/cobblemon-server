@@ -397,7 +397,7 @@ public final class CobblemonHooks {
     }
 
     /** 데이터팩이 저장한 야생 첫 스폰(storage poke:state wildspawn) 근처인가. */
-    /** 6. 1시간마다(서버가 켜져 있는 동안) 50% 확률(2번 연속 안 나오면 다음엔 꼭)로 야생·지옥·엔더의 무작위 플레이어 근처에, 그 차원에 맞는 전설·환상 포켓몬 하나 (종은 등급 가중치 legendWeight, 배틀 전용 폼 제외).
+    /** 6. 1시간마다(서버가 켜져 있는 동안) LEGEND_CHANCE(4.29.4부터 70%) 확률(2번 연속 안 나오면 다음엔 꼭)로 야생·지옥·엔더의 무작위 플레이어 근처에, 그 차원에 맞는 전설·환상 포켓몬 하나 (종은 등급 가중치 legendWeight, 배틀 전용 폼 제외).
      *  초보 구역(첫 스폰 근처)엔 안 나옴. 그 시각에 셋 다 아무도 없으면 이번은 건너뛰고 다음 시각에. */
     static void legendTick(MinecraftServer server) {
         int now = server.getTickCount();
@@ -616,7 +616,7 @@ public final class CobblemonHooks {
 
     /** 4.22.0 /출현 종 (/spawninfo): 누구나. 그 종이 나오는 곳(차원·바이옴)·조건·확률만 본인에게만 보여 줌 (다른 글 없음).
      *  확률은 바이옴마다 (그룹 비율 × 이 설정 가중치 ÷ 그 바이옴에 맞는 같은 그룹·같은 자리 종류 설정의 가중치 합)이라 시간·날씨·주변 블록은 뺀 대략값.
-     *  전설·환상은 자연 출현을 막으니 1시간 소환 기준 (legendTick: 50%, 2번 연속 실패하면 다음엔 꼭 → 오래 보면 시간당 4/7). */
+     *  전설·환상은 자연 출현을 막으니 1시간 소환 기준 (legendTick: LEGEND_CHANCE, 2번 연속 실패하면 다음엔 꼭 → 오래 보면 시간당 PokeServer.legendRate()). */
     static void registerSpawnInfo(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> d) {
         for (String name : new String[]{"출현", "spawninfo"}) d.register(net.minecraft.commands.Commands.literal(name)
                 .then(net.minecraft.commands.Commands.argument("species", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
@@ -736,7 +736,7 @@ public final class CobblemonHooks {
                 double share = (double) pickWeight(recent, sp) / pool.keySet().stream().mapToInt(s -> pickWeight(recent, s)).sum();
                 out.add(label("장소").copy().append(Component.literal(DIM_KO.get(dim) + " 어디든" + (dim.equals("poke:wild") ? " (초보 구역 밖)" : ""))));
                 out.add(label("조건").copy().append(Component.literal("1시간마다, 야생·지옥·엔더에 있는 접속자 중 무작위 1명 근처 (그 사람이 " + DIM_KO.get(dim) + "에 있을 때)")));
-                out.add(label("확률").copy().append(Component.literal("1시간마다 약 " + pct(400.0 / 7 * share) + "% (전설 출현 약 57% × 이 종 " + pct(100 * share) + "%)" + (recent.contains(sp.getResourceIdentifier().toString()) ? ", 최근 " + LEGEND_RECENT + "번 안에 나와서 1/" + LEGEND_RECENT_CUT + "로 낮아짐" : ""))));
+                out.add(label("확률").copy().append(Component.literal("1시간마다 약 " + pct(PokeServer.legendRate() * share) + "% (전설 출현 약 " + Math.round(PokeServer.legendRate()) + "% × 이 종 " + pct(100 * share) + "%)" + (recent.contains(sp.getResourceIdentifier().toString()) ? ", 최근 " + LEGEND_RECENT + "번 안에 나와서 1/" + LEGEND_RECENT_CUT + "로 낮아짐" : ""))));
             }
             if (out.isEmpty()) out.add(label("장소").copy().append(Component.literal("없음")));
             return out;

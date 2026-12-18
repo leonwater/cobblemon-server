@@ -25,7 +25,10 @@ public class PokeServer implements ModInitializer {
     /** 전설 자동 출현 간격(1시간)과 다음 출현 틱 (4.15.1: 마지막 출현·명령 1시간 뒤, -1 = 서버 켠 뒤 처음). Cobblemon 없는 시험 서버에서도 읽히게 여기 둠.
      *  4.17.0 매시간 LEGEND_CHANCE 확률, LEGEND_PITY번 연속 안 나오면 다음엔 꼭 (legendMiss는 서버를 다시 켜면 0부터) */
     static final int LEGEND_TICKS = Integer.getInteger("pokeserver.legendticks", 72000);   // 시험 때 -Dpokeserver.legendticks=200
-    static final double LEGEND_CHANCE = 0.5;
+    static final double LEGEND_CHANCE = 0.7;   // 4.29.4 50% → 70%
+    /** 오래 보면 1시간에 전설이 나올 확률(%): 한 번 나온 뒤 다음이 나올 때까지 평균 시간의 역수 (LEGEND_PITY=2 기준 c + 2(1-c)c + 3(1-c)²). */
+    static double legendRate() { double c = LEGEND_CHANCE, m = 1 - c; return 100 / (c + 2 * m * c + 3 * m * m); }
+    static final String LEGEND_PCT = (int) Math.round(LEGEND_CHANCE * 100) + "%";
     static final int LEGEND_PITY = 2;
     static int nextLegend = -1, legendMiss = 0;
 
@@ -257,8 +260,15 @@ public class PokeServer implements ModInitializer {
         if (from == to) { from.sendSystemMessage(Component.literal("자기 자신에게는 보낼 수 없습니다.").withStyle(ChatFormatting.RED)); return 0; }
         if (!Money.take(from, amount)) { from.sendSystemMessage(Component.literal("잔액이 부족합니다.").withStyle(ChatFormatting.RED)); return 0; }
         Money.add(from.server, to.getUUID(), amount);
-        from.sendSystemMessage(Component.literal(Nicknames.nick(to) + "님에게 " + Money.fmt(amount) + " 보냄").withStyle(ChatFormatting.GREEN));
-        to.sendSystemMessage(Component.literal(Nicknames.nick(from) + "님에게서 " + Money.fmt(amount) + " 받음").withStyle(ChatFormatting.GREEN));
+        // 4.29.4 송금 내역: 보낸 사람·받은 사람 각자에게 시각·상대·금액·남은 잔액, 서버 로그에도
+        String time = java.time.LocalTime.now(java.time.ZoneId.of("Asia/Seoul")).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
+        from.sendSystemMessage(Component.literal("[송금 내역 " + time + "] ").withStyle(ChatFormatting.GOLD)
+                .append(Component.literal(Nicknames.nick(to) + "님에게 " + Money.fmt(amount) + " 보냄").withStyle(ChatFormatting.WHITE))
+                .append(Component.literal(" · 남은 잔액 " + Money.fmt(Money.get(from))).withStyle(ChatFormatting.GRAY)));
+        to.sendSystemMessage(Component.literal("[송금 내역 " + time + "] ").withStyle(ChatFormatting.GOLD)
+                .append(Component.literal(Nicknames.nick(from) + "님에게서 " + Money.fmt(amount) + " 받음").withStyle(ChatFormatting.GREEN))
+                .append(Component.literal(" · 잔액 " + Money.fmt(Money.get(to))).withStyle(ChatFormatting.GRAY)));
+        LOG.info("송금: {} → {} {}", from.getGameProfile().getName(), to.getGameProfile().getName(), Money.fmt(amount));
         return 1;
     }
 
@@ -327,7 +337,7 @@ public class PokeServer implements ModInitializer {
                     data.legendsOn = true;
                     data.setDirty();
                     nextLegend = server.getTickCount() + LEGEND_TICKS;   // 다시 치면 타이머도 지금부터 다시
-                    c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 켬: 1시간 뒤 첫 시도, 이후 1시간마다 50% 확률 (2번 연속 안 나오면 다음엔 꼭)"), true);
+                    c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 켬: 1시간 뒤 첫 시도, 이후 1시간마다 " + LEGEND_PCT + " 확률 (2번 연속 안 나오면 다음엔 꼭)"), true);
                     return 1;
                 }).then(Commands.literal("now").executes(c -> {   // 4.16.0 지금 바로 한 마리 + 자동 출현 켜고 이때부터 1시간마다 (연달아 안 나오게)
                     var server = c.getSource().getServer();
@@ -347,13 +357,13 @@ public class PokeServer implements ModInitializer {
                     data.legendsOn = true;
                     data.setDirty();
                     nextLegend = server.getTickCount() + min * 1200;
-                    c.getSource().sendSuccess(() -> Component.literal("전설 출현 시간 변경: " + min + "분 뒤에 시도 (평소처럼 50% 확률, 2번 연속 안 나왔으면 꼭). 그 뒤로는 1시간마다"), true);
+                    c.getSource().sendSuccess(() -> Component.literal("전설 출현 시간 변경: " + min + "분 뒤에 시도 (평소처럼 " + LEGEND_PCT + " 확률, 2번 연속 안 나왔으면 꼭). 그 뒤로는 1시간마다"), true);
                     return 1;
                 }))).then(Commands.literal("time").executes(c -> {   // 4.16.0 다음 자동 출현까지 남은 시간
                     var server = c.getSource().getServer();
                     if (!ServerData.get(server).legendsOn) { c.getSource().sendSuccess(() -> Component.literal("전설 자동 출현 꺼짐 (켜려면 /pokeserver legend)"), false); return 0; }
                     int left = Math.max(0, (nextLegend < 0 ? LEGEND_TICKS : nextLegend - server.getTickCount()) / 20);
-                    c.getSource().sendSuccess(() -> Component.literal(String.format("다음 전설 출현 시도까지 %d분 %d초 (50%% 확률, 지금 %d번 연속 안 나옴, 2번이면 다음엔 꼭. 서버가 느리면 조금 늦어질 수 있음)", left / 60, left % 60, legendMiss)
+                    c.getSource().sendSuccess(() -> Component.literal(String.format("다음 전설 출현 시도까지 %d분 %d초 (%s 확률, 지금 %d번 연속 안 나옴, 2번이면 다음엔 꼭. 서버가 느리면 조금 늦어질 수 있음)", left / 60, left % 60, LEGEND_PCT, legendMiss)
                             + "\n최근 나온 전설(덜 나옴): " + (ServerData.get(server).recentLegends.isEmpty() ? "없음" : String.join(", ", ServerData.get(server).recentLegends))), false);
                     return left;
                 })).then(Commands.literal("stop").executes(c -> {   // 자동 출현 다시 끄기
